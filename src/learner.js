@@ -10,11 +10,12 @@
    ============================================================ */
 
 /* apps：その人のアプリ選択画面に出すアプリ（勉強履歴はだれでも見られる）。
-   ZY は Claude 認定だけ、ZWJ は Claude 認定以外、Guest はおためしなので全部。 */
+   ZY は Claude 認定だけ、ZWJ は Claude 認定以外、Guest はおためしなので全部。
+   スケジュール管理（schedule、v1.48.0〜）は全員。 */
 export const LEARNERS = [
-  { id: "ZWJ", label: "ZWJ", color: "#2F7A4F", apps: ["drill", "eiken", "sapix"], note: "ドリル・英検・Sapix" },
-  { id: "ZY", label: "ZY", color: "#2F5D8A", apps: ["claudeCert"], note: "Claude 認定" },
-  { id: "Guest", label: "Guest", color: "#6B7280", apps: ["drill", "eiken", "claudeCert", "sapix"], note: "すべて（おためし）" },
+  { id: "ZWJ", label: "ZWJ", color: "#2F7A4F", apps: ["drill", "eiken", "sapix", "schedule"], note: "ドリル・英検・Sapix" },
+  { id: "ZY", label: "ZY", color: "#2F5D8A", apps: ["claudeCert", "schedule"], note: "Claude 認定" },
+  { id: "Guest", label: "Guest", color: "#6B7280", apps: ["drill", "eiken", "claudeCert", "sapix", "schedule"], note: "すべて（おためし）" },
 ];
 
 /** これまでの記録の持ち主。この人だけはキーに名前をつけない */

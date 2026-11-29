@@ -24,6 +24,8 @@ test("学習記録のキーだけを同期の対象にする", () => {
   assert.deepEqual(parseRecordKey("ccaofMistakesV1::ZY"), { base: "ccaofMistakesV1", learner: "ZY" });
   assert.deepEqual(parseRecordKey("sapixG5MathReviewV1::Guest"), { base: "sapixG5MathReviewV1", learner: "Guest" });
   assert.deepEqual(parseRecordKey("studyLogV1::ZY"), { base: "studyLogV1", learner: "ZY" });
+  assert.deepEqual(parseRecordKey("scheduleV1"), { base: "scheduleV1", learner: "ZWJ" });
+  assert.deepEqual(parseRecordKey("scheduleV1::ZY"), { base: "scheduleV1", learner: "ZY" });
   ["studyToolsActiveApp", "studyToolsSyncConfigV1", "studyToolsClaudeCopiedV1::ZY", "ccaofShowZh", "ccaofAudioSettings", "eikenProgressV1::Someone"].forEach((k) =>
     assert.equal(parseRecordKey(k), null, k)
   );

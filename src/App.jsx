@@ -13,6 +13,7 @@ const EikenApp = lazy(() => import("./EikenApp.jsx"));
 const ClaudeCertApp = lazy(() => import("./claudeCert/ClaudeCertApp.jsx"));
 const SapixApp = lazy(() => import("./SapixApp.jsx"));
 const StudyHistory = lazy(() => import("./StudyHistory.jsx"));
+const ScheduleApp = lazy(() => import("./ScheduleApp.jsx"));
 
 /** 同期を待つのはここまで。電波が弱くても勉強を始められるように */
 const SYNC_WAIT_MS = 10000;
@@ -187,6 +188,13 @@ export default function App() {
         <LearnerBadge learner={learner} />
       </Suspense>
     );
+  if (active === "schedule")
+    return (
+      <Suspense fallback={<AppLoading />}>
+        <ScheduleApp key={learner} learner={learner} onBack={backToMenu} />
+        <LearnerBadge learner={learner} />
+      </Suspense>
+    );
   if (active === "history")
     return (
       <Suspense fallback={<AppLoading />}>
@@ -250,6 +258,12 @@ export default function App() {
             <button className="app-switcher-card" style={{ "--c": "#2F7A8A" }} onClick={() => choose("sapix")}>
               <div className="label">Sapix</div>
               <div className="desc">学年 → 科目（算数・国語・理科・社会・英語）→ 単元の順に選ぶ。いまは4年（冬期講習相当、英語は英検5級〜4級程度）。解説・まちがえた問題の復習・単元ごとの正答率つき</div>
+            </button>
+          )}
+          {show("schedule") && (
+            <button className="app-switcher-card" style={{ "--c": "#3B6E5A" }} onClick={() => choose("schedule")}>
+              <div className="label">🗓 スケジュール管理</div>
+              <div className="desc">週ごとに毎日の学習内容を決めて、開始・終了の時刻と状態（完了・一部完了など）を記録する。日ごと・週ごとの合計時間と達成率つき</div>
             </button>
           )}
           <button className="app-switcher-card" style={{ "--c": "#5A3B8A" }} onClick={() => choose("history")}>

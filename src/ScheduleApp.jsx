@@ -1,0 +1,422 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { LEARNERS } from "./learner";
+import {
+  STATUSES, FINISH_STATUSES, SUBJECTS, statusOf, subjectOf,
+  ymd, parseYmd, addDays, weekStart, weekDays, dayLabel, weekLabel,
+  durationMinutes, formatMinutes, daySummary, weekSummary,
+  itemsOf, addItem, updateItem, removeItem, moveItem, startItem, finishItem, copyPreviousWeek,
+  loadSchedule, saveSchedule,
+} from "./schedule";
+import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./scheduleBackup";
+
+/* ============================================================
+   スケジュール管理：週（月〜日）ごとに毎日の学習内容を決めて、
+   開始・終了の時刻と状態を記録する。ロジックは schedule.js。
+   ============================================================ */
+
+const FONT = "'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif";
+
+function todayStr() {
+  return ymd(new Date());
+}
+
+/** 状態の色つきの選択（あとからいつでも変えられる） */
+function StatusSelect({ value, onChange }) {
+  const st = statusOf(value);
+  return (
+    <select
+      className="sc-status"
+      style={{ color: st.color, background: st.bg, borderColor: st.color }}
+      value={st.id}
+      onChange={(e) => onChange(e.target.value)}
+      aria-label="状態"
+    >
+      {STATUSES.map((s) => (
+        <option key={s.id} value={s.id}>{s.label}</option>
+      ))}
+    </select>
+  );
+}
+
+function SubjectTag({ id }) {
+  const s = subjectOf(id);
+  if (!s.id) return null;
+  return <span className="sc-subject" style={{ "--sc": s.color }}>{s.label}</span>;
+}
+
+/** 項目の編集（名前・メモ・分類・時刻・状態・削除） */
+function ItemEditor({ item, onSave, onCancel, onDelete }) {
+  const [f, setF] = useState({ ...item });
+  const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
+  return (
+    <div className="sc-edit">
+      <label>項目名<input value={f.title} onChange={set("title")} maxLength={60} /></label>
+      <label>メモ（任意）<textarea value={f.memo} onChange={set("memo")} rows={2} maxLength={300} /></label>
+      <div className="sc-edit-row">
+        <label>分類
+          <select value={f.subject} onChange={set("subject")}>
+            {SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+          </select>
+        </label>
+        <label>状態
+          <select value={f.status} onChange={set("status")}>
+            {STATUSES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="sc-edit-row">
+        <label>開始<input type="time" value={f.start} onChange={set("start")} /></label>
+        <label>終了<input type="time" value={f.end} onChange={set("end")} /></label>
+      </div>
+      {f.start && f.end && <div className="sc-edit-dur">所要時間：{formatMinutes(durationMinutes(f))}</div>}
+      <div className="sc-edit-btns">
+        <button className="sc-btn primary" onClick={() => onSave(f)} disabled={!f.title.trim()}>保存</button>
+        <button className="sc-btn" onClick={onCancel}>やめる</button>
+        <button className="sc-btn danger" onClick={onDelete}>削除</button>
+      </div>
+    </div>
+  );
+}
+
+function ItemRow({ item, index, count, editing, finishing, actions }) {
+  const dur = durationMinutes(item);
+  if (editing) {
+    return (
+      <ItemEditor
+        item={item}
+        onSave={(f) => actions.save(item.id, f)}
+        onCancel={actions.closeEdit}
+        onDelete={() => actions.remove(item)}
+      />
+    );
+  }
+  const st = statusOf(item.status);
+  return (
+    <div className="sc-item" style={{ "--st": st.color, "--stbg": st.bg }}>
+      <div className="sc-item-top">
+        <div className="sc-item-main">
+          <div className="sc-item-title">
+            <SubjectTag id={item.subject} />
+            <span>{item.title}</span>
+          </div>
+          {item.memo && <div className="sc-item-memo">{item.memo}</div>}
+          <div className="sc-item-time">
+            {item.start || item.end ? `${item.start || "--:--"}〜${item.end || (item.status === "doing" ? "（進行中）" : "--:--")}` : "時刻の記録なし"}
+            {dur !== null && <b>　{formatMinutes(dur)}</b>}
+          </div>
+        </div>
+        <StatusSelect value={item.status} onChange={(v) => actions.patch(item.id, { status: v })} />
+      </div>
+      {finishing ? (
+        <div className="sc-finish">
+          <span>どうでしたか？</span>
+          {FINISH_STATUSES.map((id, i) => (
+            <button
+              key={id}
+              className={`sc-btn ${i === 0 ? "primary" : ""}`}
+              onClick={() => actions.finish(item.id, id)}
+            >
+              {statusOf(id).label}
+            </button>
+          ))}
+          <button className="sc-btn link" onClick={actions.closeFinish}>やめる</button>
+        </div>
+      ) : (
+        <div className="sc-item-btns">
+          {item.status === "doing" ? (
+            <button className="sc-btn primary" onClick={() => actions.openFinish(item.id)}>■ 終了</button>
+          ) : (
+            <button className="sc-btn" onClick={() => actions.start(item)}>▶ 開始</button>
+          )}
+          <button className="sc-btn" onClick={() => actions.openEdit(item.id)}>✎ 編集</button>
+          <button className="sc-btn icon" onClick={() => actions.move(item.id, -1)} disabled={index === 0} aria-label="上へ">↑</button>
+          <button className="sc-btn icon" onClick={() => actions.move(item.id, 1)} disabled={index === count - 1} aria-label="下へ">↓</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AddForm({ onAdd }) {
+  const [open, setOpen] = useState(false);
+  const [title, setTitle] = useState("");
+  const [memo, setMemo] = useState("");
+  const [subject, setSubject] = useState("");
+  const submit = (e) => {
+    e.preventDefault();
+    if (!title.trim()) return;
+    onAdd({ title, memo, subject });
+    setTitle("");
+    setMemo("");
+  };
+  if (!open) return <button className="sc-add-open" onClick={() => setOpen(true)}>＋ 学習項目を追加</button>;
+  return (
+    <form className="sc-add" onSubmit={submit}>
+      <input autoFocus placeholder="項目名（例：英検 単語 1組）" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={60} />
+      <input placeholder="メモ（任意）" value={memo} onChange={(e) => setMemo(e.target.value)} maxLength={300} />
+      <div className="sc-add-row">
+        <select value={subject} onChange={(e) => setSubject(e.target.value)} aria-label="分類">
+          {SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+        </select>
+        <button type="submit" className="sc-btn primary" disabled={!title.trim()}>追加</button>
+        <button type="button" className="sc-btn link" onClick={() => setOpen(false)}>閉じる</button>
+      </div>
+    </form>
+  );
+}
+
+export default function ScheduleApp({ learner, onBack }) {
+  const [data, setData] = useState(() => loadSchedule(learner));
+  const [monday, setMonday] = useState(() => weekStart(todayStr()));
+  const [today, setToday] = useState(todayStr);
+  const [editing, setEditing] = useState(null); // "date|id"
+  const [finishing, setFinishing] = useState(null); // "date|id"
+  const [msg, setMsg] = useState(null);
+  const fileRef = useRef(null);
+  const color = (LEARNERS.find((l) => l.id === learner) || LEARNERS[0]).color;
+
+  // 開いたときは今日の欄まで動かす（日曜は一番下になるので）
+  useEffect(() => {
+    const el = document.querySelector(".sc-day.today");
+    if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) el.scrollIntoView({ block: "start" });
+  }, []);
+
+  // 日付が変わったら「今日」を動かす（開きっぱなしの iPad でも）
+  useEffect(() => {
+    const t = setInterval(() => setToday(todayStr()), 60000);
+    return () => clearInterval(t);
+  }, []);
+
+  const commit = (next) => {
+    setData(next);
+    if (!saveSchedule(next, learner)) setMsg({ kind: "ng", text: "保存できませんでした（端末の容量がいっぱいかもしれません）。" });
+  };
+
+  const days = weekDays(monday);
+  const week = useMemo(() => weekSummary(data, monday), [data, monday]);
+  const isThisWeek = monday === weekStart(today);
+  const prevWeekCount = weekDays(addDays(monday, -7)).reduce((n, d) => n + itemsOf(data, d).length, 0);
+
+  const actionsFor = (date) => ({
+    patch: (id, p) => commit(updateItem(data, date, id, p)),
+    save: (id, f) => {
+      commit(updateItem(data, date, id, { title: f.title, memo: f.memo, subject: f.subject, status: f.status, start: f.start, end: f.end }));
+      setEditing(null);
+    },
+    remove: (item) => {
+      if (!window.confirm(`「${item.title}」を削除します。よろしいですか？`)) return;
+      commit(removeItem(data, date, item.id));
+      setEditing(null);
+    },
+    move: (id, dir) => commit(moveItem(data, date, id, dir)),
+    start: (item) => {
+      if (item.end && !window.confirm("開始し直すと、記録した時刻は今の時刻に置きかわります。よろしいですか？")) return;
+      commit(startItem(data, date, item.id));
+    },
+    finish: (id, status) => {
+      commit(finishItem(data, date, id, status));
+      setFinishing(null);
+    },
+    openEdit: (id) => { setEditing(`${date}|${id}`); setFinishing(null); },
+    closeEdit: () => setEditing(null),
+    openFinish: (id) => setFinishing(`${date}|${id}`),
+    closeFinish: () => setFinishing(null),
+  });
+
+  const handleCopy = () => {
+    const thisCount = week.total;
+    const q = thisCount
+      ? `前の週の予定（${prevWeekCount}項目）を、今の週の予定に足します（今ある ${thisCount} 項目はそのまま）。よろしいですか？`
+      : `前の週の予定（${prevWeekCount}項目）を、同じ曜日にコピーします。よろしいですか？`;
+    if (!window.confirm(q)) return;
+    const r = copyPreviousWeek(data, monday);
+    commit(r.data);
+    setMsg({ kind: "ok", text: `${r.added} 項目をコピーしました（状態は未着手、時刻は空）。` });
+  };
+
+  const handleExport = () => {
+    const d = downloadBackup(learner);
+    setMsg({ kind: "ok", text: `${d.days}日ぶん・${d.items}項目の予定を書き出しました。ファイルを安全な場所に保存してください。` });
+  };
+
+  const handleImport = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    const r = parseBackup(await file.text());
+    if (!r.ok) return setMsg({ kind: "ng", text: r.error });
+    const d = describeBackup(r.backup);
+    const when = d.exportedAt ? new Date(d.exportedAt).toLocaleDateString() : "日付不明";
+    const ok = window.confirm(
+      `${when} のバックアップです。\n\n` +
+        `・予定のある日　${d.days}日${d.from ? `（${d.from}〜${d.to}）` : ""}\n` +
+        `・学習項目　${d.items}項目（完了 ${d.done}）\n\n` +
+        `今この端末にある ${learner} さんのスケジュールは、これで置き換えられます。よろしいですか？`
+    );
+    if (!ok) return;
+    applyBackup(r.backup, learner);
+    setData(loadSchedule(learner));
+    setMsg({ kind: "ok", text: "スケジュールを戻しました。" });
+  };
+
+  return (
+    <div className="schedule-app" style={{ "--c": color }}>
+      <style>{`
+        .schedule-app { min-height: 100vh; background: #F7F6F2; font-family: ${FONT}; padding: 20px 16px 60px; color: #2B2E28; }
+        .sc-inner { max-width: 640px; margin: 0 auto; }
+        .sc-back { background: none; border: none; color: #6B7280; font-size: 14px; cursor: pointer; padding: 0; text-decoration: underline; }
+        .sc-title { font-family: 'Shippori Mincho', serif; font-size: 26px; margin: 14px 0 4px; }
+        .sc-who { font-size: 15px; margin-bottom: 12px; color: #6B7280; }
+        .sc-who b { color: var(--c); font-size: 18px; }
+        .sc-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .sc-nav-label { flex: 1; text-align: center; font-weight: 800; font-size: 15px; }
+        .sc-nav button { background: #fff; border: 1.5px solid #D8DCD3; border-radius: 10px; padding: 7px 12px; cursor: pointer; font-size: 14px; white-space: nowrap; color: #2B2E28; }
+        .sc-nav-today { text-align: center; margin-bottom: 12px; min-height: 22px; }
+        .sc-nav-today button { background: none; border: none; color: var(--c); font-weight: 800; text-decoration: underline; cursor: pointer; font-size: 13px; }
+        .sc-sum { background: #fff; border: 1px solid #E4E2DA; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+        .sc-sum-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+        .sc-sum-rate { font-size: 28px; font-weight: 800; color: var(--c); font-variant-numeric: tabular-nums; }
+        .sc-sum-rate small { font-size: 13px; color: #6B7280; font-weight: 700; margin-left: 6px; }
+        .sc-sum-time { font-size: 14px; color: #6B7280; }
+        .sc-sum-time b { color: #2B2E28; font-size: 16px; }
+        .sc-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #EEE; margin: 10px 0 8px; }
+        .sc-bar span { display: block; height: 100%; }
+        .sc-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: #4B5563; }
+        .sc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+        .sc-copy { display: block; width: 100%; background: #fff; border: 1.5px dashed #C9CDC3; border-radius: 10px; padding: 9px; cursor: pointer; font-size: 13px; color: #4B5563; margin-bottom: 12px; }
+        .sc-msg { margin-bottom: 12px; padding: 8px 10px; border-radius: 6px; font-size: 12.5px; line-height: 1.6; display: flex; justify-content: space-between; gap: 8px; }
+        .sc-msg.ok { background: #F2F8F4; color: #1C4433; }
+        .sc-msg.ng { background: #FEF2F2; color: #991B1B; }
+        .sc-msg button { background: none; border: none; cursor: pointer; color: inherit; }
+        .sc-day { background: #fff; border: 1px solid #E4E2DA; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+        .sc-day.today { border: 2px solid var(--c); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+        .sc-day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; padding-bottom: 6px; }
+        .sc-day-date { font-weight: 800; font-size: 16px; }
+        .sc-day-date.sat { color: #2F5D8A; }
+        .sc-day-date.sun { color: #B5452F; }
+        .sc-today-badge { display: inline-block; margin-left: 6px; background: var(--c); color: #fff; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 8px; vertical-align: 2px; }
+        .sc-day-total { font-size: 12.5px; color: #6B7280; font-variant-numeric: tabular-nums; }
+        .sc-day-total b { color: var(--c); }
+        .sc-empty { font-size: 13px; color: #9AA093; padding: 4px 0 6px; }
+        .sc-item { border-top: 1px dashed #E4E2DA; padding: 10px 0 10px 10px; border-left: 4px solid var(--st); margin-left: -4px; }
+        .sc-item-top { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+        .sc-item-main { min-width: 0; flex: 1; }
+        .sc-item-title { font-weight: 800; font-size: 15px; word-break: break-word; }
+        .sc-subject { display: inline-block; font-size: 11px; font-weight: 800; color: var(--sc); border: 1px solid var(--sc); border-radius: 999px; padding: 0 7px; margin-right: 6px; vertical-align: 1px; }
+        .sc-item-memo { font-size: 12.5px; color: #6B7280; margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
+        .sc-item-time { font-size: 12.5px; color: #6B7280; margin-top: 3px; font-variant-numeric: tabular-nums; }
+        .sc-item-time b { color: #2B2E28; }
+        .sc-status { border: 1.5px solid; border-radius: 999px; padding: 3px 6px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; font-family: inherit; }
+        .sc-item-btns, .sc-finish { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+        .sc-finish span { font-size: 13px; font-weight: 700; margin-right: 2px; }
+        .sc-btn { background: #fff; border: 1.5px solid #D8DCD3; border-radius: 8px; padding: 6px 11px; font-size: 13px; cursor: pointer; color: #2B2E28; font-family: inherit; }
+        .sc-btn.primary { background: var(--c); border-color: var(--c); color: #fff; font-weight: 800; }
+        .sc-btn.danger { border-color: #E3B3AA; color: #991B1B; margin-left: auto; }
+        .sc-btn.link { border: none; background: none; text-decoration: underline; color: #6B7280; }
+        .sc-btn.icon { padding: 6px 10px; }
+        .sc-btn:disabled { opacity: 0.4; cursor: default; }
+        .sc-add-open { background: none; border: none; color: var(--c); font-weight: 800; font-size: 14px; cursor: pointer; padding: 8px 0 2px; }
+        .sc-add, .sc-edit { display: flex; flex-direction: column; gap: 8px; border-top: 1px dashed #E4E2DA; padding-top: 10px; margin-top: 4px; }
+        .sc-add input, .sc-edit input, .sc-edit textarea, .sc-add select, .sc-edit select { width: 100%; box-sizing: border-box; border: 1.5px solid #D8DCD3; border-radius: 8px; padding: 8px 10px; font-size: 16px; font-family: inherit; background: #fff; color: #2B2E28; }
+        .sc-add-row { display: flex; gap: 8px; align-items: center; }
+        .sc-add-row select { flex: 1; width: auto; }
+        .sc-edit label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #6B7280; flex: 1; min-width: 0; }
+        .sc-edit-row { display: flex; gap: 8px; }
+        .sc-edit-dur { font-size: 13px; color: #4B5563; }
+        .sc-edit-btns { display: flex; gap: 8px; align-items: center; }
+        .sc-sub-head { font-weight: 800; font-size: 14px; margin: 22px 0 8px; }
+        .sc-backup { display: flex; flex-direction: column; gap: 8px; }
+        .sc-backup button { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid #1F6B45; background: #fff; color: #1F6B45; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .sc-note { font-size: 11px; color: #9CA3AF; line-height: 1.6; margin-top: 12px; }
+      `}</style>
+      <div className="sc-inner">
+        <button className="sc-back" onClick={onBack}>← アプリの選択にもどる</button>
+        <h1 className="sc-title">🗓 スケジュール管理</h1>
+        <div className="sc-who">勉強者：<b>👤 {learner}</b></div>
+
+        <div className="sc-nav">
+          <button onClick={() => setMonday(addDays(monday, -7))}>‹ 前の週</button>
+          <div className="sc-nav-label">{weekLabel(monday)}</div>
+          <button onClick={() => setMonday(addDays(monday, 7))}>次の週 ›</button>
+        </div>
+        <div className="sc-nav-today">
+          {isThisWeek ? <span style={{ fontSize: 12, color: "#9AA093" }}>今週</span> : <button onClick={() => setMonday(weekStart(today))}>今週にもどる</button>}
+        </div>
+
+        <div className="sc-sum">
+          <div className="sc-sum-top">
+            <div className="sc-sum-rate">
+              {week.rate}%<small>達成率（完了 {week.done} ／ {week.total}項目）</small>
+            </div>
+            <div className="sc-sum-time">週の合計 <b>{formatMinutes(week.minutes)}</b></div>
+          </div>
+          <div className="sc-bar" aria-hidden="true">
+            {week.total > 0 && STATUSES.map((s) => (
+              week.counts[s.id] ? <span key={s.id} style={{ width: `${(week.counts[s.id] / week.total) * 100}%`, background: s.color }} /> : null
+            ))}
+          </div>
+          <div className="sc-legend">
+            {STATUSES.map((s) => (
+              <span key={s.id}><i style={{ background: s.color }} />{s.label} {week.counts[s.id]}</span>
+            ))}
+          </div>
+        </div>
+
+        {prevWeekCount > 0 && (
+          <button className="sc-copy" onClick={handleCopy}>📋 前の週の予定をこの週にコピー（{prevWeekCount}項目）</button>
+        )}
+        {msg && (
+          <div className={`sc-msg ${msg.kind}`}>
+            <span>{msg.text}</span>
+            <button onClick={() => setMsg(null)} aria-label="閉じる">×</button>
+          </div>
+        )}
+
+        {days.map((date) => {
+          const items = itemsOf(data, date);
+          const sum = daySummary(items);
+          const dow = parseYmd(date).getDay();
+          const actions = actionsFor(date);
+          return (
+            <div key={date} className={`sc-day ${date === today ? "today" : ""}`}>
+              <div className="sc-day-head">
+                <div className={`sc-day-date ${dow === 6 ? "sat" : dow === 0 ? "sun" : ""}`}>
+                  {dayLabel(date)}
+                  {date === today && <span className="sc-today-badge">今日</span>}
+                </div>
+                {sum.total > 0 && (
+                  <div className="sc-day-total">完了 <b>{sum.done}</b>／{sum.total}　合計 <b>{formatMinutes(sum.minutes)}</b></div>
+                )}
+              </div>
+              {items.length === 0 && <div className="sc-empty">まだ予定がありません。</div>}
+              {items.map((it, i) => (
+                <ItemRow
+                  key={it.id}
+                  item={it}
+                  index={i}
+                  count={items.length}
+                  editing={editing === `${date}|${it.id}`}
+                  finishing={finishing === `${date}|${it.id}`}
+                  actions={actions}
+                />
+              ))}
+              <AddForm onAdd={(f) => commit(addItem(data, date, f))} />
+            </div>
+          );
+        })}
+
+        <div className="sc-sub-head">予定のバックアップ</div>
+        <div className="sc-backup">
+          <button onClick={handleExport}>⬇ ファイルに書き出す</button>
+          <button onClick={() => fileRef.current?.click()}>⬆ ファイルから戻す</button>
+          <input ref={fileRef} type="file" accept="application/json,.json" style={{ display: "none" }} onChange={handleImport} />
+        </div>
+        <div className="sc-note">
+          予定と記録はこの端末のブラウザに保存されます（オフラインでも使えます）。
+          「☁️ 記録の同期（GitHub）」を設定した端末どうしでは同じスケジュールになります。
+          ときどき書き出して保存しておくと、端末を替えても戻せます。
+        </div>
+      </div>
+    </div>
+  );
+}
