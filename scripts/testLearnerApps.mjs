@@ -47,6 +47,10 @@ test("Guest は全部", () => {
   assert.deepEqual(allowed("Guest"), APPS);
 });
 
+test("スケジュール管理はだれでも使える", () => {
+  LEARNERS.forEach((l) => assert.ok(canUseApp(l.id, "schedule"), l.id));
+});
+
 test("メニューと勉強履歴はだれでも、知らない人はアプリを開けない", () => {
   LEARNERS.forEach((l) => {
     assert.ok(canUseApp(l.id, "menu"));

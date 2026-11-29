@@ -1,0 +1,189 @@
+/* ============================================================
+   スケジュール管理のテスト（src/schedule.js・src/scheduleBackup.js）
+
+   - 週は月曜はじまり、前後の週へ動ける
+   - 項目の追加・編集・削除・並べ替え、開始・終了で時刻と状態
+   - 所要時間（日をまたぐときも）、日ごと・週ごとの合計と達成率
+   - 前の週の予定をコピー（状態と時刻は空）
+   - 保存は勉強者ごと、バックアップの書き出し・読み込み
+   ============================================================ */
+
+import assert from "node:assert/strict";
+
+/** localStorage の代わり（learner.js・schedule.js は window.localStorage を使う） */
+const mem = new Map();
+globalThis.window = {
+  localStorage: {
+    get length() { return mem.size; },
+    key: (i) => [...mem.keys()][i] ?? null,
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+  },
+  sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+};
+
+const S = await import("../src/schedule.js");
+const B = await import("../src/scheduleBackup.js");
+
+let passed = 0;
+function test(name, fn) {
+  fn();
+  passed += 1;
+  console.log(`  ✓ ${name}`);
+}
+
+console.log("\nスケジュール管理のテスト\n");
+
+test("週は月曜はじまり（日曜はその前の月曜の週）", () => {
+  assert.equal(S.weekStart("2026-11-29"), "2026-11-23"); // 日曜
+  assert.equal(S.weekStart("2026-11-30"), "2026-11-30"); // 月曜
+  assert.equal(S.weekStart("2026-12-05"), "2026-11-30"); // 土曜
+  const days = S.weekDays("2026-11-30");
+  assert.equal(days.length, 7);
+  assert.equal(days[6], "2026-12-06");
+  assert.equal(S.addDays("2026-11-30", -7), "2026-11-23");
+  assert.equal(S.addDays("2026-12-28", 7), "2027-01-04", "年をまたぐ");
+  assert.equal(S.dayLabel("2026-11-30"), "11月30日（月）");
+  assert.equal(S.weekLabel("2026-12-28"), "2026年12月28日〜2027年1月3日");
+});
+
+test("追加・編集・並べ替え・削除", () => {
+  let d = S.emptyData();
+  d = S.addItem(d, "2026-11-30", { title: "  英検 単語 1組 ", subject: "eiken" });
+  d = S.addItem(d, "2026-11-30", { title: "Sapix 算数 速さ", memo: "p.12〜", subject: "sapix" });
+  d = S.addItem(d, "2026-11-30", { title: "   " }); // 名前なしは足さない
+  let items = S.itemsOf(d, "2026-11-30");
+  assert.equal(items.length, 2);
+  assert.equal(items[0].title, "英検 単語 1組");
+  assert.equal(items[0].status, "todo");
+  assert.equal(items[1].memo, "p.12〜");
+  const [a, b] = items;
+  d = S.moveItem(d, "2026-11-30", b.id, -1);
+  assert.deepEqual(S.itemsOf(d, "2026-11-30").map((x) => x.id), [b.id, a.id]);
+  assert.equal(S.moveItem(d, "2026-11-30", b.id, -1), d, "一番上はそれ以上上がらない");
+  d = S.updateItem(d, "2026-11-30", a.id, { title: "英検 単語 2組", subject: "nope", start: "25:00" });
+  const a2 = S.itemsOf(d, "2026-11-30").find((x) => x.id === a.id);
+  assert.equal(a2.title, "英検 単語 2組");
+  assert.equal(a2.subject, "", "知らない分類は分類なし");
+  assert.equal(a2.start, "", "おかしな時刻は入れない");
+  d = S.removeItem(d, "2026-11-30", a.id);
+  d = S.removeItem(d, "2026-11-30", b.id);
+  assert.equal(d.days["2026-11-30"], undefined, "空になった日は消す");
+});
+
+test("開始で進行中、終了で時刻と状態（既定は完了、えらべる）", () => {
+  let d = S.addItem(S.emptyData(), "2026-11-30", { title: "国語" });
+  const id = S.itemsOf(d, "2026-11-30")[0].id;
+  d = S.startItem(d, "2026-11-30", id, new Date(2026, 10, 30, 9, 5));
+  let it = S.itemsOf(d, "2026-11-30")[0];
+  assert.equal(it.status, "doing");
+  assert.equal(it.start, "09:05");
+  assert.equal(it.end, "");
+  d = S.finishItem(d, "2026-11-30", id, undefined, new Date(2026, 10, 30, 9, 50));
+  it = S.itemsOf(d, "2026-11-30")[0];
+  assert.equal(it.status, "done");
+  assert.equal(it.end, "09:50");
+  assert.equal(S.durationMinutes(it), 45);
+  d = S.finishItem(d, "2026-11-30", id, "partial", new Date(2026, 10, 30, 10, 0));
+  assert.equal(S.itemsOf(d, "2026-11-30")[0].status, "partial");
+  // あとから状態だけ変える
+  d = S.updateItem(d, "2026-11-30", id, { status: "skipped" });
+  assert.equal(S.itemsOf(d, "2026-11-30")[0].status, "skipped");
+});
+
+test("所要時間：日をまたぐとき・記録が足りないとき", () => {
+  assert.equal(S.durationMinutes({ start: "23:30", end: "00:15" }), 45);
+  assert.equal(S.durationMinutes({ start: "09:00", end: "" }), null);
+  assert.equal(S.formatMinutes(95), "1時間35分");
+  assert.equal(S.formatMinutes(120), "2時間");
+  assert.equal(S.formatMinutes(40), "40分");
+  assert.equal(S.formatMinutes(0), "0分");
+});
+
+test("日ごと・週ごとの合計と達成率（完了の割合）", () => {
+  let d = S.emptyData();
+  const add = (date, title, patch) => {
+    d = S.addItem(d, date, { title });
+    const it = S.itemsOf(d, date).at(-1);
+    d = S.updateItem(d, date, it.id, patch);
+  };
+  add("2026-11-30", "a", { status: "done", start: "09:00", end: "09:30" });
+  add("2026-11-30", "b", { status: "partial", start: "10:00", end: "10:20" });
+  add("2026-12-02", "c", { status: "done", start: "18:00", end: "19:00" });
+  add("2026-12-06", "d", { status: "skipped" });
+  add("2026-12-07", "次の週", { status: "done", start: "08:00", end: "09:00" });
+  const day = S.daySummary(S.itemsOf(d, "2026-11-30"));
+  assert.equal(day.total, 2);
+  assert.equal(day.done, 1);
+  assert.equal(day.minutes, 50);
+  const w = S.weekSummary(d, "2026-11-30");
+  assert.equal(w.total, 4);
+  assert.equal(w.done, 2);
+  assert.equal(w.rate, 50);
+  assert.equal(w.minutes, 110);
+  assert.equal(w.counts.skipped, 1);
+  assert.equal(S.weekSummary(S.emptyData(), "2026-11-30").rate, 0);
+});
+
+test("前の週の予定をコピー（同じ曜日、状態は未着手、時刻は空、今ある予定は残す）", () => {
+  let d = S.emptyData();
+  d = S.addItem(d, "2026-11-23", { title: "月の予定", subject: "eiken", memo: "m" });
+  d = S.addItem(d, "2026-11-29", { title: "日の予定" });
+  const first = S.itemsOf(d, "2026-11-23")[0];
+  d = S.updateItem(d, "2026-11-23", first.id, { status: "done", start: "09:00", end: "10:00" });
+  d = S.addItem(d, "2026-11-30", { title: "もとからある" });
+  const r = S.copyPreviousWeek(d, "2026-11-30");
+  assert.equal(r.added, 2);
+  const mon = S.itemsOf(r.data, "2026-11-30");
+  assert.deepEqual(mon.map((x) => x.title), ["もとからある", "月の予定"]);
+  assert.equal(mon[1].status, "todo");
+  assert.equal(mon[1].start, "");
+  assert.equal(mon[1].subject, "eiken");
+  assert.equal(mon[1].memo, "m");
+  assert.notEqual(mon[1].id, first.id);
+  assert.equal(S.itemsOf(r.data, "2026-12-06")[0].title, "日の予定");
+  assert.equal(S.itemsOf(r.data, "2026-11-23")[0].status, "done", "前の週はそのまま");
+});
+
+test("保存は勉強者ごと（ZWJ は名前なしのキー）、壊れたデータは直して読む", () => {
+  mem.clear();
+  const d = S.addItem(S.emptyData(), "2026-11-30", { title: "ZWJ の予定" });
+  S.saveSchedule(d, "ZWJ");
+  assert.ok(mem.has("scheduleV1"));
+  assert.equal(S.loadSchedule("ZY").days["2026-11-30"], undefined);
+  S.saveSchedule(S.addItem(S.emptyData(), "2026-11-30", { title: "ZY の予定" }), "ZY");
+  assert.ok(mem.has("scheduleV1::ZY"));
+  assert.equal(S.itemsOf(S.loadSchedule("ZWJ"), "2026-11-30")[0].title, "ZWJ の予定");
+  mem.set("scheduleV1::Guest", "{壊れている");
+  assert.deepEqual(S.loadSchedule("Guest").days, {});
+  const n = S.normalize({ days: { bad: { items: [] }, "2026-11-30": { items: [{ title: "x", status: "??", start: "9:00" }, { title: "" }] } } });
+  assert.deepEqual(Object.keys(n.days), ["2026-11-30"]);
+  assert.equal(n.days["2026-11-30"].items.length, 1);
+  assert.equal(n.days["2026-11-30"].items[0].status, "todo");
+  assert.equal(n.days["2026-11-30"].items[0].start, "09:00", "時刻は 2 けたにそろえる");
+});
+
+test("バックアップ：書き出し・確認・読み込み（ほかのアプリのファイルは断る）", () => {
+  mem.clear();
+  let d = S.addItem(S.emptyData(), "2026-11-30", { title: "a" });
+  d = S.addItem(d, "2026-12-01", { title: "b" });
+  d = S.updateItem(d, "2026-12-01", S.itemsOf(d, "2026-12-01")[0].id, { status: "done" });
+  S.saveSchedule(d, "ZWJ");
+  const backup = B.buildBackup("ZWJ");
+  const desc = B.describeBackup(backup);
+  assert.deepEqual([desc.days, desc.items, desc.done, desc.from, desc.to], [2, 2, 1, "2026-11-30", "2026-12-01"]);
+  const parsed = B.parseBackup(JSON.stringify(backup));
+  assert.ok(parsed.ok);
+  mem.clear();
+  B.applyBackup(parsed.backup, "Guest");
+  assert.equal(S.itemsOf(S.loadSchedule("Guest"), "2026-12-01")[0].status, "done");
+  assert.equal(B.parseBackup("{").ok, false);
+  const other = B.parseBackup(JSON.stringify({ format: "eiken-study-backup", version: 1, data: {} }));
+  assert.equal(other.ok, false);
+  assert.match(other.error, /英検/);
+  assert.equal(B.parseBackup(JSON.stringify({ format: "schedule-backup", version: 99, data: {} })).ok, false);
+  assert.match(B.backupFileName(new Date(2026, 10, 30)), /^schedule-backup-20261130\.json$/);
+});
+
+console.log(`\n✅ ${passed} 件すべて成功\n`);
