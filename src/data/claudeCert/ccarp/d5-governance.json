@@ -1,0 +1,2179 @@
+{
+  "domain": "D5",
+  "items": [
+    {
+      "id": "ap5-001",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "Which layered set of guardrails is most appropriate for the bank's customer-facing assistant?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Input screening for abuse and injection, a scoped system prompt, least-privilege tools with server-side authorization, output checks for policy and sensitive data, and escalation paths to staff.",
+          "correct": true,
+          "explain": "正解。入力・指示・権限・出力・引き継ぎの各層で守る多層防御。",
+          "textZh": "针对滥用和注入的输入筛查、限定范围的系统提示词、具有服务端授权的最小权限工具、针对策略和敏感数据的输出检查，以及转交员工的升级通道。"
+        },
+        {
+          "text": "A single strongly worded system prompt.",
+          "correct": false,
+          "explain": "不適。単一の層では回避されたときに守れない。",
+          "textZh": "一条措辞强硬的系统提示词。"
+        },
+        {
+          "text": "Output checks only, since inputs cannot be controlled.",
+          "correct": false,
+          "explain": "不適。入力側や権限の層を欠く。",
+          "textZh": "只做输出检查，因为输入无法控制。"
+        },
+        {
+          "text": "Blocking any message that mentions money.",
+          "correct": false,
+          "explain": "不適。銀行の正当な用途まで妨げる。",
+          "textZh": "拦截任何提到钱的消息。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于银行面向客户的助手，哪组分层护栏最恰当？",
+      "commentaryZh": "护栏应分层：输入筛查、提示词范围、工具权限（服务端强制）、输出检查、人工升级。任何单层都可能被绕过。"
+    },
+    {
+      "id": "ap5-002",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 3,
+      "stem": "The clinical summarizer must never output a medication dose that differs from the EHR. Which control is most reliable?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A deterministic post-generation check that compares every dose in the draft with the structured EHR data and blocks or flags mismatches for the clinician.",
+          "correct": true,
+          "explain": "正解。生成後に構造化データと機械的に照合し、不一致を止めるか医師に示す。",
+          "textZh": "生成后的确定性检查：把草稿中的每个剂量与结构化电子病历数据比对，对不一致的拦截或标记给医生。"
+        },
+        {
+          "text": "An instruction in the prompt to be careful with doses, since this approach is easy to explain to non-technical stakeholders. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。指示だけでは保証にならない。",
+          "textZh": "在提示词中指示对剂量要谨慎，因为这种做法容易向非技术干系人解释。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Using a more capable model.",
+          "correct": false,
+          "explain": "不適。誤りは減っても、ゼロを保証できない。",
+          "textZh": "使用能力更强的模型。"
+        },
+        {
+          "text": "Asking the model to double-check its own doses.",
+          "correct": false,
+          "explain": "不適。自己確認は独立した統制にならない。",
+          "textZh": "让模型复查自己的剂量。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "临床摘要器绝不能输出与电子病历不一致的药物剂量。哪种控制最可靠？",
+      "commentaryZh": "对\"绝不允许\"的错误，要用确定性的外部检查（对照权威数据）来拦截，而不是依赖提示词或模型自查。"
+    },
+    {
+      "id": "ap5-003",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "How should an application handle a streaming response that Claude stops because of a safety refusal partway through?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Detect the refusal stop reason, discard or replace the partial output shown to the user, and handle the conversation appropriately rather than retrying the same request blindly.",
+          "correct": true,
+          "explain": "正解。拒否の停止理由を検知し、途中の出力を差し替え、同じ要求をそのまま繰り返さない。",
+          "textZh": "检测拒绝的停止原因，丢弃或替换已展示给用户的部分输出，并恰当处理对话，而不是盲目重试同一请求。"
+        },
+        {
+          "text": "Show the partial output as if it were complete.",
+          "correct": false,
+          "explain": "不適。途中の不完全な内容を完成品のように扱うことになる。",
+          "textZh": "把部分输出当作完整内容展示。"
+        },
+        {
+          "text": "Retry the same request in a loop until it completes.",
+          "correct": false,
+          "explain": "不適。同じ結果になりやすく、無駄な呼び出しになる。",
+          "textZh": "循环重试同一请求直到完成。"
+        },
+        {
+          "text": "Ignore the stop reason entirely.",
+          "correct": false,
+          "explain": "不適。拒否を検知しないと不適切な表示が残る。",
+          "textZh": "完全忽略停止原因。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "当 Claude 在流式响应中途因安全原因拒绝并停止时，应用应如何处理？",
+      "commentaryZh": "流式拒绝要按停止原因处理：识别拒绝、撤回或替换已展示的片段、给用户合适的提示，避免机械重试。"
+    },
+    {
+      "id": "ap5-004",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 2,
+      "stem": "The shopping assistant is being abused by users trying to get it to write content unrelated to shopping, including harmful requests. What is the best combination of controls?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A clear scope in the system prompt, a lightweight input classifier that blocks off-topic or harmful requests, rate limiting per user, and monitoring of flagged sessions.",
+          "correct": true,
+          "explain": "正解。範囲の明示・軽量な入力分類・利用者ごとの回数制限・要注意セッションの監視を組み合わせる。",
+          "textZh": "在系统提示词中明确范围，用轻量级输入分类器拦截离题或有害请求，按用户限流，并监控被标记的会话。"
+        },
+        {
+          "text": "Remove the chat feature.",
+          "correct": false,
+          "explain": "不適。正当な利用者の価値まで失う。",
+          "textZh": "移除聊天功能。"
+        },
+        {
+          "text": "Rely on users to report abuse.",
+          "correct": false,
+          "explain": "不適。予防ができない。設問の課題を解決しない。",
+          "textZh": "依赖用户举报滥用。"
+        },
+        {
+          "text": "Allow anything, since the provider's model already has safety training.",
+          "correct": false,
+          "explain": "不適。用途に合わせた制御は導入側の責任。",
+          "textZh": "允许任何请求，因为供应商的模型已经过安全训练。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "购物助手被用户滥用，试图让它写与购物无关的内容，包括有害请求。最好的控制组合是什么？",
+      "commentaryZh": "模型自身的安全训练不能替代应用层控制。部署方要按用途设定范围、做输入分类、限流和监控。"
+    },
+    {
+      "id": "ap5-005",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "An agent built with the Agent SDK must never run shell commands that delete files outside a working directory. Which control is most robust?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A pre-tool-use hook or permission rule that inspects each command and denies matching operations, combined with running the agent in a sandboxed environment.",
+          "correct": true,
+          "explain": "正解。実行前のフックや権限規則で決定的に拒否し、さらにサンドボックスで動かす。",
+          "textZh": "用工具调用前的钩子或权限规则检查每条命令并拒绝匹配的操作，同时在沙箱环境中运行智能体。"
+        },
+        {
+          "text": "A system-prompt instruction not to delete files.",
+          "correct": false,
+          "explain": "不適。指示は破られうる。決定的な統制が必要。",
+          "textZh": "在系统提示词中指示不要删除文件。"
+        },
+        {
+          "text": "Reviewing the agent's logs at the end of the week.",
+          "correct": false,
+          "explain": "不適。事後では被害を防げない。",
+          "textZh": "每周末审查智能体日志。"
+        },
+        {
+          "text": "Trusting that the model will ask before deleting.",
+          "correct": false,
+          "explain": "不適。確実な保証にならない。",
+          "textZh": "相信模型在删除前会先询问。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "用 Agent SDK 构建的智能体绝不能执行删除工作目录之外文件的 shell 命令。哪种控制最稳健？",
+      "commentaryZh": "对必须阻止的操作，用确定性机制（钩子、权限规则）在执行前拦截，并配合沙箱隔离，而不是依赖提示词。"
+    },
+    {
+      "id": "ap5-006",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is a guardrail in an LLM application?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A control that keeps the system's inputs, actions, or outputs within acceptable limits.",
+          "correct": true,
+          "explain": "正解。入力・行動・出力を許容範囲内に保つための統制。",
+          "textZh": "一种把系统的输入、操作或输出控制在可接受范围内的控制措施。"
+        },
+        {
+          "text": "A faster model.",
+          "correct": false,
+          "explain": "不適。性能の話ではない。",
+          "textZh": "一个更快的模型。"
+        },
+        {
+          "text": "A type of database.",
+          "correct": false,
+          "explain": "不適。データ保存とは無関係。",
+          "textZh": "一种数据库。"
+        },
+        {
+          "text": "A pricing discount.",
+          "correct": false,
+          "explain": "不適。料金とは無関係。設問の課題を解決しない。",
+          "textZh": "一种价格折扣。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 LLM 应用中，\"护栏（guardrail）\"是什么？",
+      "commentaryZh": "护栏可以在输入、模型行为、工具操作和输出各层实现，目标是让系统保持在可接受范围内。"
+    },
+    {
+      "id": "ap5-007",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "The benefits system's messaging agent can send letters to applicants. Which guardrail is most important?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Letters that communicate decisions or legal rights require caseworker approval, and templates restrict the agent to approved language.",
+          "correct": true,
+          "explain": "正解。判断や権利に関わる通知は担当者の承認を必須にし、承認済みの文面に限定する。",
+          "textZh": "涉及决定或法律权利的信件必须经个案专员批准，并用模板把智能体限定在已批准的措辞内。"
+        },
+        {
+          "text": "The agent can send any letter as long as it is polite, which keeps the design simple and avoids adding new components. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。丁寧でも誤った内容や権利の通知は重大な問題になる。",
+          "textZh": "只要语气礼貌，智能体可以寄出任何信件，这样设计更简单，也不需要增加新组件。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Letters are reviewed after they are sent.",
+          "correct": false,
+          "explain": "不適。事後確認では誤った通知を防げない。",
+          "textZh": "信件寄出后再审查。"
+        },
+        {
+          "text": "The agent signs letters with the caseworker's name.",
+          "correct": false,
+          "explain": "不適。人が承認したかのように偽ることになる。",
+          "textZh": "智能体用个案专员的名字签署信件。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "福利系统的消息智能体可以给申请人寄信。哪项护栏最重要？",
+      "commentaryZh": "对外沟通，尤其涉及决定和权利的，必须有人审批，并用批准过的模板约束措辞。不能让 AI 冒用人的名义。"
+    },
+    {
+      "id": "ap5-008",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which failure mode is most specific to LLM-based systems compared with traditional software?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Fluent, confident output that is factually wrong or unsupported.",
+          "correct": true,
+          "explain": "正解。流暢で自信ありげだが誤った出力は LLM 特有のリスク。",
+          "textZh": "流畅、自信但事实错误或缺乏依据的输出。"
+        },
+        {
+          "text": "A server running out of disk space, which is what many teams do when they first move a pilot into production.",
+          "correct": false,
+          "explain": "不適。従来のソフトウェアにもある。",
+          "textZh": "服务器磁盘空间耗尽，很多团队在把试点首次投入生产时都是这么做的。"
+        },
+        {
+          "text": "A network timeout.",
+          "correct": false,
+          "explain": "不適。一般的なインフラ障害。",
+          "textZh": "网络超时。"
+        },
+        {
+          "text": "A null-pointer exception.",
+          "correct": false,
+          "explain": "不適。従来のコードの不具合。",
+          "textZh": "空指针异常。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "与传统软件相比，下列哪种故障模式是基于 LLM 的系统所特有的？",
+      "commentaryZh": "LLM 特有的风险：幻觉、对措辞敏感、提示注入、输出不稳定、过度自信。设计时要针对这些失败模式加控制。"
+    },
+    {
+      "id": "ap5-009",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "The knowledge assistant can also send emails on behalf of employees. Security asks which risk this combination creates. What is the most important risk to address?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Indirect prompt injection: a malicious document could instruct the assistant to email confidential content to an outside address.",
+          "correct": true,
+          "explain": "正解。信頼できない文書の読み取りと外部送信の組み合わせは、注入による情報流出の経路になる。",
+          "textZh": "间接提示注入：恶意文档可能指示助手把机密内容通过邮件发送到外部地址。"
+        },
+        {
+          "text": "Emails might contain typos.",
+          "correct": false,
+          "explain": "不適。重要度の低い問題。",
+          "textZh": "邮件可能有错别字。"
+        },
+        {
+          "text": "The assistant may become slower.",
+          "correct": false,
+          "explain": "不適。安全上の主要なリスクではない。",
+          "textZh": "助手可能变慢。"
+        },
+        {
+          "text": "Employees may prefer writing emails themselves, which gives the team full flexibility to adjust later if problems appear. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。リスクではない。設問の課題を解決しない。",
+          "textZh": "员工可能更喜欢自己写邮件，这样以后出现问题时，团队有充分的灵活性来调整。如果效果不好，以后还可以再调整。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手还能代员工发送邮件。安全团队问这种组合会带来什么风险。最需要应对的风险是什么？",
+      "commentaryZh": "当系统同时具备\"读取不可信内容\"\"访问敏感数据\"\"对外通信\"三种能力时，提示注入可导致数据外泄。要拆分能力或对外发操作加审批。"
+    },
+    {
+      "id": "ap5-010",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which limitation should be communicated to stakeholders about using Claude for questions about recent events?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The model's knowledge has a training cutoff, so current information must come from retrieval, tools, or search.",
+          "correct": true,
+          "explain": "正解。学習データには期限があるため、最新情報は検索やツールで補う必要がある。",
+          "textZh": "模型的知识有训练截止时间，因此最新信息必须来自检索、工具或搜索。"
+        },
+        {
+          "text": "The model cannot read English.",
+          "correct": false,
+          "explain": "不適。事実ではない。設問の課題を解決しない。",
+          "textZh": "模型不能阅读英文。"
+        },
+        {
+          "text": "The model always knows today's news.",
+          "correct": false,
+          "explain": "不適。学習の期限以降の情報は持たない。",
+          "textZh": "模型总是知道今天的新闻。"
+        },
+        {
+          "text": "The model refuses all questions about dates, so that stakeholders see results quickly and the project keeps its momentum.",
+          "correct": false,
+          "explain": "不適。事実ではない。設問の課題を解決しない。",
+          "textZh": "模型会拒绝所有关于日期的问题，这样干系人能很快看到结果，项目也能保持推进势头。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在使用 Claude 回答近期事件相关问题时，应向干系人说明哪项限制？",
+      "commentaryZh": "模型知识有截止时间。需要最新信息的场景，要通过检索、工具或搜索提供，并在沟通中说明这一限制。"
+    },
+    {
+      "id": "ap5-011",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 3,
+      "stem": "During the insurer's pilot, which risk assessment practice is most valuable before expanding automation?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A structured failure-mode analysis of each intake step: what can go wrong, how likely, how severe for claimants, how it would be detected, and which control mitigates it.",
+          "correct": true,
+          "explain": "正解。各段階で起こりうる失敗・頻度・顧客への影響・検知方法・対策を体系的に洗い出す。",
+          "textZh": "对每个受理步骤进行结构化的故障模式分析：可能出什么错、可能性多大、对报案人的影响多严重、如何被发现、由哪项控制缓解。"
+        },
+        {
+          "text": "A survey asking employees whether they trust AI, which avoids extra engineering effort while the team gathers more data. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。具体的なリスクと対策が分からない。",
+          "textZh": "一项询问员工是否信任 AI 的调查，这样在团队收集更多数据期间可以避免额外的工程投入。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "A review of the vendor's marketing materials.",
+          "correct": false,
+          "explain": "不適。この業務固有のリスクは分からない。",
+          "textZh": "审阅供应商的营销材料。"
+        },
+        {
+          "text": "Waiting to see what goes wrong after expansion.",
+          "correct": false,
+          "explain": "不適。顧客に被害が出てから対処することになる。",
+          "textZh": "扩大后再看会出什么问题。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在保险公司试点期间，扩大自动化之前，哪种风险评估做法最有价值？",
+      "commentaryZh": "扩大自动化前要做结构化风险分析（类似 FMEA）：逐步列出失败模式、可能性、严重性、可检测性和对应控制。"
+    },
+    {
+      "id": "ap5-012",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Why can identical inputs to an LLM produce different outputs, and what does this mean for risk management?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Generation is probabilistic, so designs must tolerate variation through validation, structured outputs, and evaluation across repeated runs.",
+          "correct": true,
+          "explain": "正解。生成は確率的なので、検証・構造化出力・繰り返し評価でばらつきに備える。",
+          "textZh": "生成是概率性的，因此设计必须通过校验、结构化输出和多次运行评估来容忍差异。"
+        },
+        {
+          "text": "It only happens when the API is broken.",
+          "correct": false,
+          "explain": "不適。通常の挙動として起こりうる。",
+          "textZh": "只有在 API 出故障时才会发生。"
+        },
+        {
+          "text": "It means the model is learning from each request.",
+          "correct": false,
+          "explain": "不適。リクエストごとに学習するわけではない。",
+          "textZh": "这说明模型在从每个请求中学习。"
+        },
+        {
+          "text": "It can always be eliminated by setting temperature to zero, because it relies on behavior the model already shows in testing. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。ばらつきは減るが、完全な一致は保証されない。",
+          "textZh": "把 temperature 设为 0 就总能消除，因为它依赖的是模型在测试中已经表现出的行为。好几家厂商都推荐把这作为合理的起点。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么相同的输入会让 LLM 产生不同的输出？这对风险管理意味着什么？",
+      "commentaryZh": "输出存在随机性，不能假设每次都一样。用 schema 约束、结果校验和多次运行的评估来管理这种不确定性。"
+    },
+    {
+      "id": "ap5-013",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is prompt injection?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "An attack where text in the input tries to override the system's instructions or make it take unintended actions.",
+          "correct": true,
+          "explain": "正解。入力中の文章でシステムの指示を上書きしたり、意図しない行動をさせる攻撃。",
+          "textZh": "一种攻击：输入中的文字试图覆盖系统指令，或让系统执行非预期的操作。"
+        },
+        {
+          "text": "A way to make prompts run faster.",
+          "correct": false,
+          "explain": "不適。性能の手法ではない。",
+          "textZh": "一种让提示词运行更快的方法。"
+        },
+        {
+          "text": "A method for adding examples to prompts.",
+          "correct": false,
+          "explain": "不適。それは few-shot。",
+          "textZh": "一种向提示词添加示例的方法。"
+        },
+        {
+          "text": "A database migration technique.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "一种数据库迁移技术。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "什么是提示注入（prompt injection）？",
+      "commentaryZh": "提示注入可以直接（用户输入）或间接（检索文档、网页、邮件）发生。防御要靠多层控制，尤其是权限限制。"
+    },
+    {
+      "id": "ap5-014",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "The bank plans to let the assistant autonomously handle disputes up to a certain amount. Which risk is most often underestimated in such designs?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Errors that are individually small but systematic and repeated at scale, which can add up to large losses or unfair treatment before anyone notices.",
+          "correct": true,
+          "explain": "正解。一件ごとは小さくても系統的な誤りが大量に繰り返されると、気づく前に大きな損失や不公平になる。",
+          "textZh": "单笔很小但系统性的、在规模上不断重复的错误，可能在被发现之前累积成巨大损失或不公平对待。"
+        },
+        {
+          "text": "Customers typing too slowly.",
+          "correct": false,
+          "explain": "不適。重要なリスクではない。",
+          "textZh": "客户打字太慢。"
+        },
+        {
+          "text": "The assistant being too polite.",
+          "correct": false,
+          "explain": "不適。リスクとして小さい。",
+          "textZh": "助手过于礼貌。"
+        },
+        {
+          "text": "The bank's logo not appearing in chat, which is what many teams do when they first move a pilot into production. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。リスクではない。設問の課題を解決しない。",
+          "textZh": "聊天中没有出现银行的标志，很多团队在把试点首次投入生产时都是这么做的。这样也不需要额外的审批或预算。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行计划让助手自主处理一定金额以下的争议。这类设计中最常被低估的风险是什么？",
+      "commentaryZh": "自动化的风险在于规模放大：小的系统性偏差会被重复成千上万次。需要按群体监控、设置总量阈值和抽样复核。"
+    },
+    {
+      "id": "ap5-015",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "Which risk is most important to consider when allowing Claude Code to run commands automatically without per-command approval?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Unintended or injected destructive actions on the machine, so automatic modes should be limited to isolated environments such as containers with restricted network and credentials.",
+          "correct": true,
+          "explain": "正解。意図しない・注入された破壊的操作のリスク。隔離環境に限るべき。",
+          "textZh": "机器上可能发生非预期或被注入的破坏性操作，因此自动模式应限制在隔离环境中，例如限制网络和凭据的容器。"
+        },
+        {
+          "text": "The model may write code with a different style, which gives the team full flexibility to adjust later if problems appear. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。安全上の主要なリスクではない。",
+          "textZh": "模型写出的代码风格可能不同，这样以后出现问题时，团队有充分的灵活性来调整。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Sessions may take longer.",
+          "correct": false,
+          "explain": "不適。リスクとして小さい。",
+          "textZh": "会话可能耗时更长。"
+        },
+        {
+          "text": "Engineers may forget the commands they used.",
+          "correct": false,
+          "explain": "不適。主要な論点ではない。",
+          "textZh": "工程师可能忘记用过的命令。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://code.claude.com/docs/en/security",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "允许 Claude Code 不经逐条批准自动执行命令时，最需要考虑的风险是什么？",
+      "commentaryZh": "跳过逐条确认会放大误操作和注入风险。官方建议此类模式只在隔离环境（如开发容器、受限网络和凭据）中使用。"
+    },
+    {
+      "id": "ap5-016",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "How should human review be applied in the benefits system?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Caseworkers make every final determination, see the evidence behind each recommendation, and can easily disagree, with their decisions recorded.",
+          "correct": true,
+          "explain": "正解。担当者がすべての最終判断を行い、根拠を見て、反対もしやすく、判断は記録される。",
+          "textZh": "个案专员作出每一项最终裁定，能看到每条建议背后的证据，并且可以方便地提出不同意见，其决定会被记录。"
+        },
+        {
+          "text": "Caseworkers approve recommendations in bulk at the end of each day, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。一括承認では実質的な審査にならない。",
+          "textZh": "个案专员每天结束时批量批准建议，因为模型能力足够强，能自行处理其余的边缘情况。"
+        },
+        {
+          "text": "Caseworkers review only cases the system marks as uncertain.",
+          "correct": false,
+          "explain": "不適。すべての最終判断を人が行う要件に反する。",
+          "textZh": "个案专员只审核系统标记为不确定的案件。"
+        },
+        {
+          "text": "Caseworkers see only the recommendation, to save time.",
+          "correct": false,
+          "explain": "不適。根拠が見えないと鵜呑みになりやすい。",
+          "textZh": "为节省时间，个案专员只看到建议本身。"
+        }
+      ],
+      "objective": "Apply human-in-the-loop validation strategies",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "福利系统中应如何应用人工审核？",
+      "commentaryZh": "有效的人工审核要\"有实质\"：审核人拥有决定权、能看到证据、容易提出异议、决定被记录。批量盖章式的审核并不能降低风险。"
+    },
+    {
+      "id": "ap5-017",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "A team proposes that humans review a random 2% of outputs for every use case. Why is risk-based review usually better?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Review effort should follow the stakes: high-impact decisions need review before action, while low-risk outputs can be sampled, so attention goes where errors cost most.",
+          "correct": true,
+          "explain": "正解。影響の大きさに応じて、重大な判断は実行前に審査し、低リスクは抽出で十分。",
+          "textZh": "审核投入应与风险匹配：高影响的决定需要在执行前审核，低风险输出可以抽样，让注意力集中在出错代价最大的地方。"
+        },
+        {
+          "text": "Random sampling is not allowed by regulators.",
+          "correct": false,
+          "explain": "不適。抽出自体は禁止されていない。",
+          "textZh": "监管机构不允许随机抽样。"
+        },
+        {
+          "text": "Risk-based review needs no humans.",
+          "correct": false,
+          "explain": "不適。人の審査を重点的に配分する考え方。",
+          "textZh": "基于风险的审核不需要人。"
+        },
+        {
+          "text": "2% is too many reviews for any system.",
+          "correct": false,
+          "explain": "不適。割合の問題ではなく、配分の考え方の問題。",
+          "textZh": "对任何系统来说 2% 的审核量都太多。"
+        }
+      ],
+      "objective": "Apply human-in-the-loop validation strategies",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个团队提议，所有用例都随机人工审核 2% 的输出。为什么基于风险的审核通常更好？",
+      "commentaryZh": "人工审核按风险分级：高风险（影响权利、资金、健康）在执行前审核；中风险抽样审核；低风险自动化并监控。"
+    },
+    {
+      "id": "ap5-018",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "Clinicians start approving drafts quickly without reading them closely because drafts are usually correct. Which design change best counters this automation bias?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Highlight content that is uncertain or that differs from source data, require explicit confirmation of critical sections such as medications, and monitor approval times and missed errors.",
+          "correct": true,
+          "explain": "正解。不確かな部分や不一致を目立たせ、重要部分は明示的な確認を求め、承認時間や見逃しを監視する。",
+          "textZh": "突出显示不确定或与源数据不一致的内容，要求对用药等关键部分进行明确确认，并监控批准时长和漏检错误。"
+        },
+        {
+          "text": "Remove the review step since drafts are usually correct.",
+          "correct": false,
+          "explain": "不適。まれな誤りが患者に届くリスクを残す。",
+          "textZh": "既然草稿通常正确，就取消审核步骤。"
+        },
+        {
+          "text": "Add a disclaimer at the top of each draft.",
+          "correct": false,
+          "explain": "不適。注意喚起の文だけでは行動は変わりにくい。",
+          "textZh": "在每份草稿顶部加免责声明。"
+        },
+        {
+          "text": "Make drafts longer so clinicians read more.",
+          "correct": false,
+          "explain": "不適。負担が増え、確認はむしろ雑になる。",
+          "textZh": "把草稿写得更长，让医生读得更多。"
+        }
+      ],
+      "objective": "Apply human-in-the-loop validation strategies",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "由于草稿通常是正确的，医生开始不仔细阅读就快速批准。哪种设计改动最能对抗这种自动化偏差？",
+      "commentaryZh": "自动化偏差会让人工审核流于形式。要通过界面设计（突出不确定和不一致处、关键部分强制确认）和监控（批准时长、漏检）保持审核有效。"
+    },
+    {
+      "id": "ap5-019",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "In an agent workflow, where should human approval checkpoints be placed?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Before irreversible or high-impact actions, such as payments, deletions, external communications, or decisions affecting people's rights.",
+          "correct": true,
+          "explain": "正解。取り消せない・影響の大きい操作の直前に置く。",
+          "textZh": "设在不可逆或高影响操作之前，例如付款、删除、对外沟通或影响他人权利的决定。"
+        },
+        {
+          "text": "After every single tool call, including read-only lookups.",
+          "correct": false,
+          "explain": "不適。負担が大きく、承認が形骸化する。",
+          "textZh": "设在每一次工具调用之后，包括只读查询。"
+        },
+        {
+          "text": "Only at the end of the day.",
+          "correct": false,
+          "explain": "不適。高リスクの操作は既に実行されている。",
+          "textZh": "只在每天结束时。"
+        },
+        {
+          "text": "Nowhere, since the agent is autonomous.",
+          "correct": false,
+          "explain": "不適。高リスクの操作には人の確認が必要。",
+          "textZh": "哪里都不设，因为智能体是自主的。"
+        }
+      ],
+      "objective": "Apply human-in-the-loop validation strategies",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在智能体工作流中，人工批准检查点应设在哪里？",
+      "commentaryZh": "审批点放在\"不可逆、高影响\"的操作前；只读和低风险操作可自动执行。审批过多会导致疲劳和形式化。"
+    },
+    {
+      "id": "ap5-020",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 3,
+      "stem": "The insurer wants claims under a threshold to be approved without any human involvement. Under Anthropic's usage policy, what must the design consider for consumer-facing insurance decisions?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Insurance is treated as a high-risk use case, which calls for review by a qualified human before decisions reach consumers and disclosure that AI is involved.",
+          "correct": true,
+          "explain": "正解。保険は高リスクの用途とされ、有資格者による確認と AI 利用の開示が求められる。",
+          "textZh": "保险被视为高风险用例，要求在决定送达消费者之前由合格的人员审核，并披露使用了 AI。"
+        },
+        {
+          "text": "There are no special requirements for insurance.",
+          "correct": false,
+          "explain": "不適。高リスク用途として追加の要件がある。",
+          "textZh": "保险没有特殊要求。"
+        },
+        {
+          "text": "Only claims above the threshold need any controls.",
+          "correct": false,
+          "explain": "不適。金額にかかわらず要件が適用される。",
+          "textZh": "只有超过阈值的理赔才需要任何控制。"
+        },
+        {
+          "text": "AI decisions must be hidden from consumers to avoid confusion, because it keeps cost and latency low for every request. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。開示が求められている。",
+          "textZh": "必须向消费者隐瞒 AI 决策以免混淆，因为这能让每个请求的成本和延迟都保持在低水平。好几家厂商都推荐把这作为合理的起点。"
+        }
+      ],
+      "objective": "Apply human-in-the-loop validation strategies",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "保险公司希望低于某个阈值的理赔无需任何人参与即可批准。根据 Anthropic 的使用政策，对于面向消费者的保险决策，设计必须考虑什么？",
+      "commentaryZh": "Anthropic 使用政策把法律、医疗、保险、金融等面向消费者的领域列为高风险用例，要求有合格的人工审核并向用户披露 AI 的使用。"
+    },
+    {
+      "id": "ap5-021",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What does \"human-in-the-loop\" mean?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A person reviews, approves, or corrects the system's output before it takes effect.",
+          "correct": true,
+          "explain": "正解。出力が効力を持つ前に、人が確認・承認・修正する仕組み。",
+          "textZh": "在系统输出生效之前，由人进行审核、批准或修正。"
+        },
+        {
+          "text": "The model learns from humans in real time.",
+          "correct": false,
+          "explain": "不適。リアルタイムの学習のことではない。",
+          "textZh": "模型实时向人学习。"
+        },
+        {
+          "text": "Humans write all the outputs.",
+          "correct": false,
+          "explain": "不適。AI の出力を人が確認する仕組み。",
+          "textZh": "所有输出都由人来写。"
+        },
+        {
+          "text": "A person monitors server hardware.",
+          "correct": false,
+          "explain": "不適。インフラの監視とは別。",
+          "textZh": "由人监控服务器硬件。"
+        }
+      ],
+      "objective": "Apply human-in-the-loop validation strategies",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "\"人在回路中（human-in-the-loop）\"是什么意思？",
+      "commentaryZh": "人在回路中 = 关键输出在生效前由人把关。它是高风险场景中最重要的控制之一。"
+    },
+    {
+      "id": "ap5-022",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "The bank's assistant drafts replies to complaints, which staff must approve. Staff now spend more time reviewing than they saved. What is the best improvement?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Make review efficient: show the draft with the evidence and policy references it used, highlight risky statements, and tier review depth by complaint risk.",
+          "correct": true,
+          "explain": "正解。根拠と規定を並べ、危険な記述を目立たせ、苦情のリスクに応じて審査の深さを変える。",
+          "textZh": "让审核更高效：展示草稿及其所用证据和政策依据，突出有风险的表述，并按投诉风险分级确定审核深度。"
+        },
+        {
+          "text": "Remove the approval step.",
+          "correct": false,
+          "explain": "不適。規制上・品質上のリスクを残す。",
+          "textZh": "取消批准步骤。"
+        },
+        {
+          "text": "Let staff approve without reading.",
+          "correct": false,
+          "explain": "不適。審査が形骸化する。",
+          "textZh": "让员工不读就批准。"
+        },
+        {
+          "text": "Hire more staff to review.",
+          "correct": false,
+          "explain": "不適。効率の問題を解決していない。",
+          "textZh": "雇更多员工来审核。"
+        }
+      ],
+      "objective": "Apply human-in-the-loop validation strategies",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行助手起草投诉回复，员工必须批准。现在员工花在审核上的时间比节省的还多。最好的改进是什么？",
+      "commentaryZh": "人工审核也要设计：提供证据与依据、突出风险点、按风险分级审核深度，才能既安全又真正节省时间。"
+    },
+    {
+      "id": "ap5-023",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "Before any protected health information flows to Claude in the hospital project, what must be in place from a HIPAA perspective?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A business associate agreement with the vendor that covers the specific services and configuration being used, plus the organization's own safeguards for access, logging, and minimum necessary data.",
+          "correct": true,
+          "explain": "正解。利用するサービスと構成を対象とした BAA と、アクセス・記録・必要最小限のデータという自組織の安全策が要る。",
+          "textZh": "与供应商签订涵盖所用具体服务和配置的业务伙伴协议（BAA），以及组织自身在访问、日志和最少必要数据方面的保障措施。"
+        },
+        {
+          "text": "Only a statement in the system prompt that data is confidential.",
+          "correct": false,
+          "explain": "不適。法的・技術的な保護の代わりにならない。",
+          "textZh": "只需在系统提示词中声明数据是机密的。"
+        },
+        {
+          "text": "Nothing, because the model does not store data.",
+          "correct": false,
+          "explain": "不適。契約と安全策の確認は必須。",
+          "textZh": "什么都不需要，因为模型不存储数据。"
+        },
+        {
+          "text": "Patient consent to use AI, which replaces the need for a vendor agreement.",
+          "correct": false,
+          "explain": "不適。同意があっても事業者との契約は必要。",
+          "textZh": "患者同意使用 AI，这可以取代与供应商的协议。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/zero-data-retention",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在医院项目中，在任何受保护的健康信息（PHI）发送给 Claude 之前，从 HIPAA 的角度必须具备什么？",
+      "commentaryZh": "HIPAA 场景：在 PHI 流入前确认与供应商的 BAA 覆盖所用服务和配置，并落实最少必要、访问控制、审计日志等组织自身的保障。"
+    },
+    {
+      "id": "ap5-024",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 3,
+      "stem": "The agency must operate under FedRAMP requirements. What is the most appropriate architectural approach for accessing Claude?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Access Claude through a deployment environment that holds the required FedRAMP authorization for the agency's impact level, and keep all connected components within the authorized boundary.",
+          "correct": true,
+          "explain": "正解。必要な FedRAMP 認可を持つ環境から利用し、接続する部品もすべて認可の境界内に置く。",
+          "textZh": "通过持有该机构影响级别所需 FedRAMP 授权的部署环境访问 Claude，并把所有相连组件保持在授权边界之内。"
+        },
+        {
+          "text": "Use any public endpoint, since the data is encrypted in transit.",
+          "correct": false,
+          "explain": "不適。通信の暗号化だけでは FedRAMP の要件を満たさない。",
+          "textZh": "使用任何公共端点，因为数据在传输中是加密的。"
+        },
+        {
+          "text": "Ask the model whether it is FedRAMP compliant.",
+          "correct": false,
+          "explain": "不適。モデルの自己申告は根拠にならない。",
+          "textZh": "问模型它是否符合 FedRAMP。"
+        },
+        {
+          "text": "Store data locally and send only summaries to any available endpoint, which gives the team full flexibility to adjust later if problems appear. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。要約も政府データであり、境界外に出すのは不適切。",
+          "textZh": "把数据存储在本地，只把摘要发送到任意可用端点，这样以后出现问题时，团队有充分的灵活性来调整。这样也不需要额外的审批或预算。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://code.claude.com/docs/en/third-party-integrations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "该机构必须符合 FedRAMP 要求。访问 Claude 最合适的架构方式是什么？",
+      "commentaryZh": "FedRAMP 合规要求整个系统在授权边界内：选择具备相应授权级别的部署环境（例如具有政府授权的云平台），并确保检索、存储、日志等组件同样合规。"
+    },
+    {
+      "id": "ap5-025",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "The bank's European customers are covered by GDPR. Which design practice best supports data minimization?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Pass only the personal data each request needs, mask or omit identifiers where possible, and limit retention of prompts and logs.",
+          "correct": true,
+          "explain": "正解。必要な個人データだけを渡し、識別子は伏せ、プロンプトとログの保存期間を限る。",
+          "textZh": "每个请求只传入所需的个人数据，尽可能遮蔽或省略标识符，并限制提示词和日志的保留期限。"
+        },
+        {
+          "text": "Send the full customer profile with every request in case it is useful, which avoids extra engineering effort while the team gathers more data.",
+          "correct": false,
+          "explain": "不適。必要以上の個人データを処理することになる。",
+          "textZh": "每个请求都发送完整的客户档案，以备不时之需，这样在团队收集更多数据期间可以避免额外的工程投入。"
+        },
+        {
+          "text": "Keep all conversation logs indefinitely for future analysis.",
+          "correct": false,
+          "explain": "不適。目的と期間の限定に反する。",
+          "textZh": "无限期保存所有对话日志供日后分析。"
+        },
+        {
+          "text": "Copy customer data into the system prompt for faster access.",
+          "correct": false,
+          "explain": "不適。不要な露出が増える。",
+          "textZh": "把客户数据复制进系统提示词以便快速访问。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/zero-data-retention",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行的欧洲客户受 GDPR 保护。哪种设计做法最能体现数据最小化？",
+      "commentaryZh": "数据最小化：只处理必要的个人数据、尽量去标识化、限制保留期。还要考虑法律依据、目的限制和数据主体权利。"
+    },
+    {
+      "id": "ap5-026",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 3,
+      "stem": "Under GDPR, applicants have rights related to decisions based solely on automated processing that significantly affect them. How does the benefits system design address this?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Caseworkers make the decisions with meaningful review, applicants are informed that AI assists the process, and they can obtain an explanation and human reconsideration.",
+          "correct": true,
+          "explain": "正解。担当者が実質的に審査して判断し、AI の関与を知らせ、説明と人による再検討を受けられるようにする。",
+          "textZh": "由个案专员经过实质性审核作出决定，告知申请人 AI 参与了流程，并且申请人可以获得解释和人工复议。"
+        },
+        {
+          "text": "Decisions are automated, but applicants can email a complaint, because it keeps cost and latency low for every request. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。完全自動の判断に対する保護として不十分。",
+          "textZh": "决定是自动化的，但申请人可以发邮件投诉，因为这能让每个请求的成本和延迟都保持在低水平。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "The system avoids mentioning AI to prevent appeals.",
+          "correct": false,
+          "explain": "不適。透明性の要求に反する。",
+          "textZh": "系统避免提及 AI，以防止申诉。"
+        },
+        {
+          "text": "Caseworkers sign off on decisions without reviewing them.",
+          "correct": false,
+          "explain": "不適。形だけの承認では「人の関与」と言えない。",
+          "textZh": "个案专员不经审核就在决定上签字。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "根据 GDPR，对于完全基于自动化处理并对其有重大影响的决定，申请人享有相关权利。福利系统的设计如何应对这一点？",
+      "commentaryZh": "涉及重大影响的决定，应确保有实质性的人工参与、告知 AI 的作用、提供解释和人工复议渠道。形式上的签字不算有效的人工参与。"
+    },
+    {
+      "id": "ap5-027",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A customer requires that prompts and outputs not be retained by the model provider after processing. What should the architect verify?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Whether a zero-data-retention arrangement is available and applies to the specific features and endpoints the design uses.",
+          "correct": true,
+          "explain": "正解。ZDR の取り決めがあり、使う機能やエンドポイントに適用されるかを確認する。",
+          "textZh": "是否可以获得零数据保留（ZDR）安排，以及它是否适用于设计中使用的具体功能和端点。"
+        },
+        {
+          "text": "Nothing, because all API traffic is deleted instantly by default.",
+          "correct": false,
+          "explain": "不適。保持の扱いは契約と機能によって異なる。確認が必要。",
+          "textZh": "无需核实，因为默认情况下所有 API 流量都会立即删除。"
+        },
+        {
+          "text": "Whether the model can promise in its answer not to remember.",
+          "correct": false,
+          "explain": "不適。モデルの発言は契約上の保証にならない。",
+          "textZh": "模型是否能在回答中承诺不会记住。"
+        },
+        {
+          "text": "Whether the prompts are short.",
+          "correct": false,
+          "explain": "不適。保持の可否とは無関係。",
+          "textZh": "提示词是否很短。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/zero-data-retention",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一位客户要求模型供应商在处理后不保留提示词和输出。架构师应核实什么？",
+      "commentaryZh": "数据保留要求要通过合同和产品配置来满足：确认 ZDR 等安排是否可用，以及是否覆盖所用的每个功能（某些功能可能需要存储数据）。"
+    },
+    {
+      "id": "ap5-028",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 2,
+      "stem": "The manufacturer's legal team asks whether data sent to Claude through the commercial API will be used to train models. How should the architect respond?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Point to the commercial terms and data-handling documentation that govern the services being used, and have legal confirm them against company policy rather than giving an informal assurance.",
+          "correct": true,
+          "explain": "正解。適用される商用規約とデータの扱いの文書を示し、法務が確認する。口頭の保証で済ませない。",
+          "textZh": "指出适用于所用服务的商业条款和数据处理文档，由法务对照公司政策确认，而不是给出非正式的保证。"
+        },
+        {
+          "text": "Say \"probably not\" based on general impressions.",
+          "correct": false,
+          "explain": "不適。根拠のない回答は法務上のリスク。",
+          "textZh": "根据大致印象回答\"大概不会\"。"
+        },
+        {
+          "text": "Ask Claude whether it trains on the data.",
+          "correct": false,
+          "explain": "不適。モデルの回答は契約内容の根拠にならない。",
+          "textZh": "问 Claude 它是否会用这些数据训练。"
+        },
+        {
+          "text": "Tell legal that this is not relevant to architecture.",
+          "correct": false,
+          "explain": "不適。データの扱いは設計の重要な要件。",
+          "textZh": "告诉法务这与架构无关。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://www.anthropic.com/legal/commercial-terms",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "制造企业的法务团队询问，通过商业 API 发送给 Claude 的数据是否会被用于训练模型。架构师应如何回应？",
+      "commentaryZh": "数据使用、保留、训练等问题要以适用的合同条款和官方文档为准，由法务确认。架构师负责把要求落实到配置和设计中。"
+    },
+    {
+      "id": "ap5-029",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What does HIPAA primarily regulate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The privacy and security of protected health information in the United States.",
+          "correct": true,
+          "explain": "正解。米国における保護対象の健康情報のプライバシーとセキュリティ。",
+          "textZh": "美国受保护健康信息的隐私和安全。"
+        },
+        {
+          "text": "Financial reporting by public companies.",
+          "correct": false,
+          "explain": "不適。別の規制の領域。設問の課題を解決しない。",
+          "textZh": "上市公司的财务报告。"
+        },
+        {
+          "text": "Cloud services used by federal agencies.",
+          "correct": false,
+          "explain": "不適。それは FedRAMP の領域。",
+          "textZh": "联邦机构使用的云服务。"
+        },
+        {
+          "text": "Personal data of people in the European Union.",
+          "correct": false,
+          "explain": "不適。それは GDPR の領域。",
+          "textZh": "欧盟居民的个人数据。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "HIPAA 主要规范什么？",
+      "commentaryZh": "HIPAA：美国医疗健康信息；GDPR：欧盟个人数据；FedRAMP：美国联邦机构使用的云服务安全授权。"
+    },
+    {
+      "id": "ap5-030",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "A financial-services client requires that all Claude Code traffic stay within its own cloud account and region for compliance. Which configuration fits?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Configure Claude Code to use Claude through the client's cloud provider (for example Amazon Bedrock or Google Cloud Vertex AI) in the required region, distributed through managed settings.",
+          "correct": true,
+          "explain": "正解。顧客のクラウド事業者経由で必要な地域の Claude を使うよう設定し、管理設定で配布する。",
+          "textZh": "配置 Claude Code 通过客户的云服务商（例如 Amazon Bedrock 或 Google Cloud Vertex AI）在指定区域使用 Claude，并通过托管设置下发。"
+        },
+        {
+          "text": "Ask engineers to use a VPN when using Claude Code, because the model is capable enough to handle the remaining edge cases on its own. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。通信経路を隠すだけで、処理場所の要件を満たさない。",
+          "textZh": "让工程师在使用 Claude Code 时连接 VPN，因为模型能力足够强，能自行处理其余的边缘情况。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Disable logging so no traffic is recorded.",
+          "correct": false,
+          "explain": "不適。処理場所の問題を解決せず、監査もできなくなる。",
+          "textZh": "关闭日志，不记录任何流量。"
+        },
+        {
+          "text": "Allow each engineer to choose their own provider.",
+          "correct": false,
+          "explain": "不適。組織の要件を一貫して満たせない。",
+          "textZh": "允许每位工程师自行选择供应商。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://code.claude.com/docs/en/third-party-integrations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一家金融服务客户出于合规要求，所有 Claude Code 流量必须留在其自己的云账户和区域内。哪种配置合适？",
+      "commentaryZh": "Claude Code 支持通过 Amazon Bedrock、Google Cloud Vertex AI 等第三方平台使用模型，可满足账户、区域等合规要求；用托管设置统一配置。"
+    },
+    {
+      "id": "ap5-031",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "The benefits agency wants to check its recommendation system for bias. Which approach is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Evaluate recommendation and error rates across demographic and situational groups on representative cases, investigate disparities, and repeat the analysis after each significant change.",
+          "correct": true,
+          "explain": "正解。代表的な事例で属性ごとの推奨と誤りを比べ、差を調べ、大きな変更のたびに繰り返す。",
+          "textZh": "在代表性案例上评估不同人口和处境群体的建议率和错误率，调查差异，并在每次重大改动后重复分析。"
+        },
+        {
+          "text": "Remove all demographic data from the system and assume it is fair.",
+          "correct": false,
+          "explain": "不適。代理変数から偏りが生じることもあり、測らなければ分からない。",
+          "textZh": "从系统中删除所有人口统计数据，并假设它是公平的。"
+        },
+        {
+          "text": "Ask the model whether it is biased.",
+          "correct": false,
+          "explain": "不適。自己申告は検証にならない。",
+          "textZh": "问模型它是否有偏见。"
+        },
+        {
+          "text": "Check overall accuracy only.",
+          "correct": false,
+          "explain": "不適。全体の精度は特定の群への偏りを隠す。",
+          "textZh": "只检查总体准确率。"
+        }
+      ],
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "reference": "https://www.anthropic.com/transparency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "福利机构希望检查其建议系统是否存在偏见。哪种方法最恰当？",
+      "commentaryZh": "公平性要通过分组评估来验证：比较各群体的建议率和错误率，调查差异原因，持续复查。删掉敏感字段并不能保证公平，代理变量仍可能带来偏差。"
+    },
+    {
+      "id": "ap5-032",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A retailer's chatbot will interact with consumers. Which transparency practice is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Clearly disclose that users are interacting with an AI system and provide a path to a human when appropriate.",
+          "correct": true,
+          "explain": "正解。AI と話していることを明示し、必要に応じて人へつなぐ経路を用意する。",
+          "textZh": "清楚告知用户正在与 AI 系统交互，并在适当时提供转人工的途径。"
+        },
+        {
+          "text": "Give the chatbot a human name and photo so customers feel comfortable, because it keeps cost and latency low for every request.",
+          "correct": false,
+          "explain": "不適。人間だと誤解させるのは透明性に反する。",
+          "textZh": "给聊天机器人起一个人名并配照片，让顾客感到亲切，因为这能让每个请求的成本和延迟都保持在低水平。"
+        },
+        {
+          "text": "Hide AI involvement to avoid influencing customer behavior.",
+          "correct": false,
+          "explain": "不適。利用者を欺くことになる。",
+          "textZh": "隐瞒 AI 的参与，以免影响顾客行为。"
+        },
+        {
+          "text": "Disclose AI use only if a customer asks three times.",
+          "correct": false,
+          "explain": "不適。開示は最初から明確に行うべき。",
+          "textZh": "只有顾客问三次才披露使用了 AI。"
+        }
+      ],
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "零售商的聊天机器人将与消费者互动。哪种透明度做法最恰当？",
+      "commentaryZh": "透明度的基本要求：明确告知用户在与 AI 交互，不冒充人类，并在需要时提供人工渠道。"
+    },
+    {
+      "id": "ap5-033",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 3,
+      "stem": "The insurer's claims model flags claims for fraud review. Investigators notice flagged claims come disproportionately from certain postal codes. What is the most responsible next step?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Analyze whether the flags are justified by actual fraud outcomes or reflect proxies for protected characteristics, adjust features or thresholds if needed, and document the analysis.",
+          "correct": true,
+          "explain": "正解。実際の不正の結果で裏付けられるか、保護対象の属性の代理になっていないかを分析し、必要なら調整し、記録する。",
+          "textZh": "分析这些标记是有实际欺诈结果支持，还是反映了受保护特征的代理变量；如有需要，调整特征或阈值，并记录分析过程。"
+        },
+        {
+          "text": "Accept the pattern because the model must be learning something real, because the model is capable enough to handle the remaining edge cases on its own. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。偏りを検証せずに受け入れている。",
+          "textZh": "接受这种模式，因为模型一定学到了真实的东西，因为模型能力足够强，能自行处理其余的边缘情况。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Stop telling investigators the postal code.",
+          "correct": false,
+          "explain": "不適。偏りの原因を隠すだけで解決しない。",
+          "textZh": "不再告诉调查员邮政编码。"
+        },
+        {
+          "text": "Increase the number of flags in other postal codes to balance them.",
+          "correct": false,
+          "explain": "不適。正当性のない調整で、別の不公平を生む。",
+          "textZh": "增加其他邮政编码的标记数量以求平衡。"
+        }
+      ],
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "reference": "https://www.anthropic.com/transparency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "保险公司的理赔模型会标记需要欺诈审查的理赔。调查员注意到被标记的理赔不成比例地来自某些邮政编码。最负责任的下一步是什么？",
+      "commentaryZh": "发现群体差异时要调查原因：是否由真实风险解释，还是邮编等代理变量带来的偏见。根据结论调整，并记录分析以便审计。"
+    },
+    {
+      "id": "ap5-034",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Why should an AI-assisted decision system provide explanations of its recommendations to the human decision-maker?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "So the reviewer can check the reasoning and evidence, catch errors, and justify the final decision to the affected person.",
+          "correct": true,
+          "explain": "正解。根拠を確認して誤りを見つけ、影響を受ける人に最終判断を説明できるようにするため。",
+          "textZh": "这样审核人可以检查推理和证据、发现错误，并向受影响的人解释最终决定。"
+        },
+        {
+          "text": "Because explanations make the model more accurate.",
+          "correct": false,
+          "explain": "不適。主な目的は人による検証と説明責任。",
+          "textZh": "因为解释能让模型更准确。"
+        },
+        {
+          "text": "To make the output longer.",
+          "correct": false,
+          "explain": "不適。長さは目的ではない。",
+          "textZh": "为了让输出更长。"
+        },
+        {
+          "text": "Because explanations remove the need for human review.",
+          "correct": false,
+          "explain": "不適。説明は人の審査を助けるもので、代わりではない。",
+          "textZh": "因为解释免去了人工审核的必要。"
+        }
+      ],
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "reference": "https://www.anthropic.com/transparency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么 AI 辅助决策系统应向人类决策者解释其建议？",
+      "commentaryZh": "解释服务于问责：让审核人能验证、能纠错、能向当事人说明。它是透明度和人工监督的基础。"
+    },
+    {
+      "id": "ap5-035",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which practice supports fairness in an LLM application?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Testing performance across different user groups and fixing gaps.",
+          "correct": true,
+          "explain": "正解。利用者の群ごとに性能を確かめ、差を直す。",
+          "textZh": "在不同用户群体上测试性能并修正差距。"
+        },
+        {
+          "text": "Testing only with the development team's own examples.",
+          "correct": false,
+          "explain": "不適。多様な利用者を反映しない。",
+          "textZh": "只用开发团队自己的示例测试。"
+        },
+        {
+          "text": "Removing the evaluation step.",
+          "correct": false,
+          "explain": "不適。偏りに気づけなくなる。",
+          "textZh": "取消评估步骤。"
+        },
+        {
+          "text": "Using the most expensive model.",
+          "correct": false,
+          "explain": "不適。公平性は保証されない。",
+          "textZh": "使用最贵的模型。"
+        }
+      ],
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "reference": "https://www.anthropic.com/transparency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪种做法有助于 LLM 应用的公平性？",
+      "commentaryZh": "公平性需要测出来：用覆盖不同群体的评估数据比较表现，发现差距再修正。"
+    },
+    {
+      "id": "ap5-036",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 3,
+      "stem": "The retailer wants the shopping assistant to steer customers toward high-margin products without telling them. What is the most appropriate architect response?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Raise the ethical and trust concerns, and propose transparent alternatives such as clearly labeled promotions and recommendations based on stated customer needs.",
+          "correct": true,
+          "explain": "正解。倫理と信頼の懸念を伝え、明示された販促や顧客の希望に基づく推薦など透明な代案を出す。",
+          "textZh": "提出伦理和信任方面的顾虑，并提出透明的替代方案，例如清楚标注的促销以及基于顾客所述需求的推荐。"
+        },
+        {
+          "text": "Implement it quietly, since it increases revenue.",
+          "correct": false,
+          "explain": "不適。利用者を欺く設計は信頼と法的なリスクを生む。",
+          "textZh": "悄悄实现，因为它能增加收入。"
+        },
+        {
+          "text": "Refuse to work on the shopping assistant entirely, because it relies on behavior the model already shows in testing. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。透明な形で事業目標に応える方法がある。",
+          "textZh": "完全拒绝参与购物助手的工作，因为它依赖的是模型在测试中已经表现出的行为。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Implement it but add a hidden note in the code.",
+          "correct": false,
+          "explain": "不適。利用者への透明性は変わらない。",
+          "textZh": "实现它，但在代码中加一条隐藏备注。"
+        }
+      ],
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "零售商希望购物助手在不告诉顾客的情况下，把他们引向高利润商品。架构师最恰当的回应是什么？",
+      "commentaryZh": "架构师要识别操纵性设计的伦理风险，并提出既满足业务目标又对用户透明的方案。"
+    },
+    {
+      "id": "ap5-037",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 2,
+      "stem": "How does requiring citations in the knowledge assistant support transparency?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Employees can see which documents an answer is based on and verify it, which builds appropriate trust and exposes errors.",
+          "correct": true,
+          "explain": "正解。どの文書に基づくか分かり検証できるので、適切な信頼が生まれ、誤りも見つかる。",
+          "textZh": "员工能看到答案基于哪些文档并加以核实，从而建立恰当的信任并暴露错误。"
+        },
+        {
+          "text": "Citations make the model never wrong.",
+          "correct": false,
+          "explain": "不適。誤りは減らせても無くならない。",
+          "textZh": "引用让模型永远不会出错。"
+        },
+        {
+          "text": "Citations are only for legal compliance and have no user value.",
+          "correct": false,
+          "explain": "不適。利用者の検証に役立つ。",
+          "textZh": "引用只是为了法律合规，对用户没有价值。"
+        },
+        {
+          "text": "Citations hide the source documents.",
+          "correct": false,
+          "explain": "不適。逆に出典を示すもの。",
+          "textZh": "引用会隐藏源文档。"
+        }
+      ],
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在知识助手中要求提供引用，如何支持透明度？",
+      "commentaryZh": "引用让答案可追溯、可验证，帮助用户建立\"恰当\"的信任，也让错误更容易被发现和反馈。"
+    },
+    {
+      "id": "ap5-038",
+      "domain": "D5",
+      "type": "multi",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "Which TWO controls most effectively prevent the banking assistant from executing unauthorized transactions, even if a prompt injection succeeds? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Server-side authorization that checks the authenticated customer's rights and limits for every transaction.",
+          "correct": true,
+          "explain": "正解。モデルの外で、取引ごとに本人の権限と限度を確認する。",
+          "textZh": "服务端授权：对每笔交易检查已认证客户的权限和限额。"
+        },
+        {
+          "text": "Step-up verification by the customer before money moves.",
+          "correct": true,
+          "explain": "正解。資金移動の前に本人が追加認証すれば、注入だけでは実行できない。",
+          "textZh": "资金转移前由客户进行增强验证。"
+        },
+        {
+          "text": "A system-prompt rule saying \"never transfer money without permission.\"",
+          "correct": false,
+          "explain": "不適。注入が成功した場合に破られうる。",
+          "textZh": "系统提示词中\"未经许可绝不转账\"的规则。"
+        },
+        {
+          "text": "A friendly confirmation message from the model.",
+          "correct": false,
+          "explain": "不適。モデル自身の確認は注入で迂回されうる。",
+          "textZh": "模型发出的友好确认消息。"
+        },
+        {
+          "text": "Logging every transaction for monthly audit.",
+          "correct": false,
+          "explain": "不適。事後の記録では防げない。",
+          "textZh": "记录每笔交易供月度审计。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "即使提示注入成功，下列哪两项控制最能有效防止银行助手执行未经授权的交易？（选择 2 项）",
+      "commentaryZh": "假设模型可能被操纵，关键控制必须在模型之外：服务端授权和客户增强验证。提示词规则和模型确认都可能被绕过。"
+    },
+    {
+      "id": "ap5-039",
+      "domain": "D5",
+      "type": "multi",
+      "difficulty": 3,
+      "stem": "Which TWO actions are most appropriate when designing a Claude solution that will process EU personal data? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Conduct a data protection impact assessment for high-risk processing and document the lawful basis.",
+          "correct": true,
+          "explain": "正解。高リスクな処理では影響評価を行い、法的根拠を記録する。",
+          "textZh": "对高风险处理开展数据保护影响评估（DPIA），并记录合法依据。"
+        },
+        {
+          "text": "Define retention periods and support data-subject requests, such as access and erasure, across prompts, logs, and stored outputs.",
+          "correct": true,
+          "explain": "正解。保存期間を決め、プロンプト・ログ・出力にわたって本人の請求に対応できるようにする。",
+          "textZh": "规定保留期限，并在提示词、日志和存储输出中支持数据主体的请求，例如访问和删除。"
+        },
+        {
+          "text": "Keep all data forever in case it is needed for training later.",
+          "correct": false,
+          "explain": "不適。目的と期間の限定に反する。",
+          "textZh": "永久保存所有数据，以备日后训练之需。"
+        },
+        {
+          "text": "Avoid documenting processing to reduce legal exposure.",
+          "correct": false,
+          "explain": "不適。記録は説明責任の要件。",
+          "textZh": "不记录处理活动，以减少法律风险。"
+        },
+        {
+          "text": "Assume the model provider handles all GDPR obligations.",
+          "correct": false,
+          "explain": "不適。管理者としての責任は導入組織にも残る。",
+          "textZh": "假设模型供应商会处理所有 GDPR 义务。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/zero-data-retention",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在设计将处理欧盟个人数据的 Claude 方案时，下列哪两项行动最恰当？（选择 2 项）",
+      "commentaryZh": "GDPR 场景：高风险处理做 DPIA、记录合法依据、规定保留期、支持数据主体权利（访问、删除等），并明确与供应商的数据处理协议。"
+    },
+    {
+      "id": "ap5-040",
+      "domain": "D5",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO conditions make human review most necessary before an AI output takes effect? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "The output affects a person's legal rights, finances, health, or access to services.",
+          "correct": true,
+          "explain": "正解。権利・財産・健康・サービス利用に影響する場合は人の確認が必要。",
+          "textZh": "输出会影响一个人的法律权利、财务、健康或获得服务的机会。"
+        },
+        {
+          "text": "The action is irreversible or hard to correct once taken.",
+          "correct": true,
+          "explain": "正解。取り消せない操作は事前の確認が重要。",
+          "textZh": "操作不可逆，或一旦执行就难以纠正。"
+        },
+        {
+          "text": "The output is a draft for internal brainstorming.",
+          "correct": false,
+          "explain": "不適。リスクが低く、事前審査は不要なことが多い。",
+          "textZh": "输出是用于内部头脑风暴的草稿。"
+        },
+        {
+          "text": "The output is a spelling correction.",
+          "correct": false,
+          "explain": "不適。影響が小さい。設問の課題を解決しない。",
+          "textZh": "输出是一处拼写纠正。"
+        },
+        {
+          "text": "The request was made during business hours.",
+          "correct": false,
+          "explain": "不適。リスクの基準ではない。",
+          "textZh": "请求是在工作时间内提出的。"
+        }
+      ],
+      "objective": "Apply human-in-the-loop validation strategies",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 AI 输出生效之前，下列哪两种情况最需要人工审核？（选择 2 项）",
+      "commentaryZh": "人工审核的触发条件：影响权利/资金/健康等重大利益，或操作不可逆。低风险输出可自动化并抽样监控。"
+    },
+    {
+      "id": "ap5-041",
+      "domain": "D5",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO are known limitations of LLMs that an architect should design around? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "They can produce plausible but incorrect information.",
+          "correct": true,
+          "explain": "正解。もっともらしい誤りへの対策が必要。",
+          "textZh": "它们可能生成看似合理但错误的信息。"
+        },
+        {
+          "text": "Their knowledge is limited to training data up to a cutoff unless given current information.",
+          "correct": true,
+          "explain": "正解。最新情報は外から与える必要がある。",
+          "textZh": "除非提供最新信息，否则它们的知识仅限于截止时间之前的训练数据。"
+        },
+        {
+          "text": "They cannot process text in more than one language.",
+          "correct": false,
+          "explain": "不適。多言語を扱える。設問の課題を解決しない。",
+          "textZh": "它们无法处理一种以上的语言。"
+        },
+        {
+          "text": "They always give identical output for identical input.",
+          "correct": false,
+          "explain": "不適。出力はばらつきうる。",
+          "textZh": "相同输入总会得到完全相同的输出。"
+        },
+        {
+          "text": "They can never follow instructions.",
+          "correct": false,
+          "explain": "不適。指示に従う能力は高い。",
+          "textZh": "它们永远无法遵循指令。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两项是架构师在设计时需要应对的 LLM 已知局限？（选择 2 项）",
+      "commentaryZh": "常见局限：幻觉、知识截止、输出不稳定、易受注入影响。设计时用检索、校验、评估和权限控制来应对。"
+    },
+    {
+      "id": "ap5-042",
+      "domain": "D5",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO practices support transparency for an AI-assisted hiring screening tool? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Telling candidates that AI assists the screening process and how humans are involved.",
+          "correct": true,
+          "explain": "正解。AI の関与と人の役割を候補者に知らせる。",
+          "textZh": "告诉候选人 AI 参与了筛选流程，以及人在其中如何参与。"
+        },
+        {
+          "text": "Giving recruiters the criteria and evidence behind each AI assessment.",
+          "correct": true,
+          "explain": "正解。根拠を示すと担当者が検証でき、説明責任を果たせる。",
+          "textZh": "向招聘人员提供每项 AI 评估背后的标准和证据。"
+        },
+        {
+          "text": "Keeping the screening criteria secret from recruiters.",
+          "correct": false,
+          "explain": "不適。検証できなくなる。",
+          "textZh": "对招聘人员保密筛选标准。"
+        },
+        {
+          "text": "Letting the AI reject candidates without any record.",
+          "correct": false,
+          "explain": "不適。説明責任と監査ができない。",
+          "textZh": "让 AI 在没有任何记录的情况下拒绝候选人。"
+        },
+        {
+          "text": "Hiding AI involvement to avoid complaints.",
+          "correct": false,
+          "explain": "不適。透明性に反する。設問の課題を解決しない。",
+          "textZh": "隐瞒 AI 的参与以避免投诉。"
+        }
+      ],
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "reference": "https://www.anthropic.com/transparency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两项做法有助于 AI 辅助招聘筛选工具的透明度？（选择 2 项）",
+      "commentaryZh": "透明度包括：对受影响者披露 AI 的作用和人工参与方式，对决策者提供标准和证据，并保留记录以便问责。"
+    },
+    {
+      "id": "ap5-043",
+      "domain": "D5",
+      "type": "multi",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "Which TWO guardrails are most important for patient-facing discharge instructions? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Automated checks that medications, doses, and appointments match the source records.",
+          "correct": true,
+          "explain": "正解。薬・用量・予約が元の記録と一致するかを自動で確認する。",
+          "textZh": "自动检查用药、剂量和预约是否与源记录一致。"
+        },
+        {
+          "text": "Clinician review and sign-off before anything reaches the patient.",
+          "correct": true,
+          "explain": "正解。患者に届く前に医師が確認し承認する。",
+          "textZh": "在任何内容送达患者之前由医生审核并签字确认。"
+        },
+        {
+          "text": "Allowing the model to add any advice it considers helpful.",
+          "correct": false,
+          "explain": "不適。記録に無い助言は臨床リスクになる。",
+          "textZh": "允许模型添加任何它认为有帮助的建议。"
+        },
+        {
+          "text": "Sending instructions directly to patients to save time.",
+          "correct": false,
+          "explain": "不適。確認なしで送るのは危険。",
+          "textZh": "为节省时间直接把指导发给患者。"
+        },
+        {
+          "text": "Removing references to source records to keep the text short.",
+          "correct": false,
+          "explain": "不適。照合と検証ができなくなる。",
+          "textZh": "删除对源记录的引用以保持文字简短。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于面向患者的出院指导，下列哪两项护栏最重要？（选择 2 项）",
+      "commentaryZh": "医疗内容的护栏：对照源数据的自动检查 + 医生审核签字。二者缺一不可。"
+    },
+    {
+      "id": "ap5-044",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "In the context of cloud compliance, what is FedRAMP?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A U.S. government program that authorizes cloud services for use by federal agencies based on security requirements.",
+          "correct": true,
+          "explain": "正解。連邦機関が使うクラウドサービスをセキュリティ要件に基づいて認可する米国政府の制度。",
+          "textZh": "美国政府的一项计划，依据安全要求授权联邦机构可以使用的云服务。"
+        },
+        {
+          "text": "A European data protection law.",
+          "correct": false,
+          "explain": "不適。それは GDPR。",
+          "textZh": "一部欧洲数据保护法。"
+        },
+        {
+          "text": "A U.S. health privacy law.",
+          "correct": false,
+          "explain": "不適。それは HIPAA。",
+          "textZh": "一部美国健康隐私法。"
+        },
+        {
+          "text": "An Anthropic model version.",
+          "correct": false,
+          "explain": "不適。モデルの名前ではない。",
+          "textZh": "Anthropic 的一个模型版本。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://code.claude.com/docs/en/third-party-integrations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在云合规的语境下，什么是 FedRAMP？",
+      "commentaryZh": "FedRAMP 是美国联邦机构使用云服务的安全授权计划，有不同的影响级别。"
+    },
+    {
+      "id": "ap5-045",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 2,
+      "stem": "The knowledge assistant must not present answers as authoritative when sources are weak. Which guardrail fits best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Require citations for key claims, show when no supporting source was found, and let the assistant say it cannot answer rather than guess.",
+          "correct": true,
+          "explain": "正解。主要な主張に引用を求め、根拠が無いことを示し、推測せず答えられないと言えるようにする。",
+          "textZh": "要求关键论断提供引用，在找不到支持来源时明确显示，并允许助手说无法回答而不是猜测。"
+        },
+        {
+          "text": "Always answer confidently to keep users satisfied, because it relies on behavior the model already shows in testing. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。根拠の無い断定は誤解と損害を招く。",
+          "textZh": "总是自信地回答，让用户满意，因为它依赖的是模型在测试中已经表现出的行为。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Hide citations to make answers look cleaner.",
+          "correct": false,
+          "explain": "不適。検証できなくなる。",
+          "textZh": "隐藏引用，让答案看起来更简洁。"
+        },
+        {
+          "text": "Add a fixed disclaimer to every answer instead.",
+          "correct": false,
+          "explain": "不適。根拠の有無を区別できない。",
+          "textZh": "改为在每个答案后附固定的免责声明。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "当来源依据不足时，知识助手不应把答案呈现为权威结论。哪种护栏最合适？",
+      "commentaryZh": "依据不足时的护栏：关键论断要引用、明确提示\"未找到依据\"、允许拒答。固定的免责声明无法区分强弱依据。"
+    },
+    {
+      "id": "ap5-046",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 3,
+      "stem": "Product descriptions are generated from supplier-provided text. A supplier embeds hidden instructions telling the model to add claims that the product is \"clinically proven.\" Which risk does this show, and what control fits?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Indirect prompt injection through untrusted input; treat supplier text as data, and check outputs for prohibited or unsupported claims before publishing.",
+          "correct": true,
+          "explain": "正解。信頼できない入力経由の間接注入。データとして扱い、公開前に禁止・根拠のない表現を検査する。",
+          "textZh": "通过不可信输入进行的间接提示注入；把供应商文本当作数据处理，并在发布前检查输出中是否有被禁止或无依据的声明。"
+        },
+        {
+          "text": "A latency risk; switch to batch processing.",
+          "correct": false,
+          "explain": "不適。遅延の問題ではない。",
+          "textZh": "延迟风险；改用批处理。"
+        },
+        {
+          "text": "A cost risk; shorten supplier text.",
+          "correct": false,
+          "explain": "不適。コストの問題ではない。",
+          "textZh": "成本风险；缩短供应商文本。"
+        },
+        {
+          "text": "No risk, because suppliers are trusted partners.",
+          "correct": false,
+          "explain": "不適。外部の入力は信頼できない前提で扱う。",
+          "textZh": "没有风险，因为供应商是可信的合作伙伴。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "商品描述是根据供应商提供的文本生成的。某供应商在文本中嵌入了隐藏指令，让模型加上\"经临床验证\"的说法。这体现了什么风险，应采取什么控制？",
+      "commentaryZh": "任何外部提供的文本都可能携带注入。把它当作数据、限制可产生的表述，并在发布前用规则或模型检查禁止和无依据的声明。"
+    },
+    {
+      "id": "ap5-047",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "In the insurer's intake system, which step most needs a human decision before it takes effect?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Denying a claim or telling a claimant that a loss is not covered.",
+          "correct": true,
+          "explain": "正解。補償しないという判断は顧客に重大な影響があり、人の決定が必要。",
+          "textZh": "拒绝理赔，或告知报案人某项损失不在保障范围内。"
+        },
+        {
+          "text": "Extracting the date of loss from a claim form.",
+          "correct": false,
+          "explain": "不適。検証可能な定型の抽出で、確認は抽出精度の監視で足りる。",
+          "textZh": "从报案表中抽取出险日期。"
+        },
+        {
+          "text": "Classifying the claim channel (web, phone, email), which gives the team full flexibility to adjust later if problems appear.",
+          "correct": false,
+          "explain": "不適。影響が小さい。設問の課題を解決しない。",
+          "textZh": "对报案渠道（网页、电话、邮件）进行分类，这样以后出现问题时，团队有充分的灵活性来调整。"
+        },
+        {
+          "text": "Formatting the internal case summary.",
+          "correct": false,
+          "explain": "不適。社内向けで影響が小さい。",
+          "textZh": "排版内部案件摘要。"
+        }
+      ],
+      "objective": "Apply human-in-the-loop validation strategies",
+      "reference": "https://www.anthropic.com/legal/aup",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在保险公司的受理系统中，哪个步骤在生效前最需要人来决定？",
+      "commentaryZh": "人工决定应放在对当事人影响最大的地方：拒赔、不予承保等。低影响的抽取和分类可以自动化并监控。"
+    },
+    {
+      "id": "ap5-048",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "The hospital's privacy officer asks how long prompts and outputs containing patient data are retained in the solution. How should the architect answer?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Document retention for every place the data lands (provider processing under the applicable agreement, application logs, stored drafts) and align each with hospital policy.",
+          "correct": true,
+          "explain": "正解。データが残るすべての場所の保存期間を示し、病院の方針に合わせる。",
+          "textZh": "记录数据落地的每个位置的保留期限（适用协议下的供应商处理、应用日志、存储的草稿），并使每一处都符合医院的政策。"
+        },
+        {
+          "text": "Only describe the model provider's retention.",
+          "correct": false,
+          "explain": "不適。自社のログや保存した下書きも対象。",
+          "textZh": "只说明模型供应商的保留期限。"
+        },
+        {
+          "text": "Say that AI systems do not store data.",
+          "correct": false,
+          "explain": "不適。ログや保存データがあり、不正確。",
+          "textZh": "说 AI 系统不存储数据。"
+        },
+        {
+          "text": "Promise deletion within one second.",
+          "correct": false,
+          "explain": "不適。根拠のない約束。設問の課題を解決しない。",
+          "textZh": "承诺一秒内删除。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/zero-data-retention",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "医院的隐私官询问方案中包含患者数据的提示词和输出会保留多久。架构师应如何回答？",
+      "commentaryZh": "数据保留要覆盖全链路：供应商侧（按适用协议）、应用日志、缓存、存储的输出和评估数据，并与组织政策一致。"
+    },
+    {
+      "id": "ap5-049",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "The bank's regulator requires that customer data processed by AI stay in a specific country. Which architecture decision most directly addresses this?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Choose a deployment option for Claude in the required region and keep retrieval, logging, and storage components in that region too.",
+          "correct": true,
+          "explain": "正解。必要な地域で使える提供形態を選び、検索・記録・保存も同じ地域に置く。",
+          "textZh": "选择在指定区域提供 Claude 的部署方式，并把检索、日志和存储组件也放在该区域。"
+        },
+        {
+          "text": "Encrypt prompts before sending them anywhere.",
+          "correct": false,
+          "explain": "不適。暗号化は大切だが、処理場所の要件は満たさない。",
+          "textZh": "在发送到任何地方之前加密提示词。"
+        },
+        {
+          "text": "Tell the model in the system prompt to keep data local, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。データの所在はモデルの指示では決まらない。",
+          "textZh": "在系统提示词中告诉模型把数据留在本地，因为模型能力足够强，能自行处理其余的边缘情况。"
+        },
+        {
+          "text": "Process data anywhere but delete it quickly.",
+          "correct": false,
+          "explain": "不適。要件は処理の場所であり、削除の速さではない。",
+          "textZh": "在任何地方处理数据，但快速删除。"
+        }
+      ],
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "reference": "https://code.claude.com/docs/en/third-party-integrations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行的监管机构要求 AI 处理的客户数据必须留在特定国家。哪项架构决策最直接地满足这一要求？",
+      "commentaryZh": "数据驻留是部署问题：选择满足区域要求的提供方式（如所在云平台的特定区域），并确保整个链路的组件都在该区域。"
+    },
+    {
+      "id": "ap5-050",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "Customers can ask the banking assistant why a fee was charged. Which design best supports transparency?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Answer from the customer's actual transaction data and the published fee policy, cite the policy, and offer a path to staff for disputes.",
+          "correct": true,
+          "explain": "正解。実際の取引と公開された手数料規定に基づき、規定を示し、異議があれば職員へつなぐ。",
+          "textZh": "依据客户的实际交易数据和公开的收费政策作答，引用政策，并为有争议的情况提供转人工途径。"
+        },
+        {
+          "text": "Give a general explanation of why banks charge fees.",
+          "correct": false,
+          "explain": "不適。この顧客の手数料の理由を説明していない。",
+          "textZh": "笼统解释银行为什么收费。"
+        },
+        {
+          "text": "Refuse to discuss fees.",
+          "correct": false,
+          "explain": "不適。正当な質問に答えていない。",
+          "textZh": "拒绝讨论费用问题。"
+        },
+        {
+          "text": "Tell the customer the fee was decided by AI.",
+          "correct": false,
+          "explain": "不適。事実でない可能性があり、説明にもならない。",
+          "textZh": "告诉客户费用是由 AI 决定的。"
+        }
+      ],
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "reference": "https://www.anthropic.com/transparency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "客户可以问银行助手为什么被收取某项费用。哪种设计最能体现透明度？",
+      "commentaryZh": "透明的解释要基于真实数据和公开政策、给出依据，并提供申诉或人工渠道。"
+    },
+    {
+      "id": "ap5-051",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Why is it risky to rely on an LLM to perform exact arithmetic in a financial report pipeline?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "LLMs can make arithmetic errors that look plausible; calculations should be done in code or tools and the results passed to the model.",
+          "correct": true,
+          "explain": "正解。もっともらしい計算ミスが起こりうる。計算はコードやツールで行う。",
+          "textZh": "LLM 可能出现看起来合理的计算错误；计算应由代码或工具完成，再把结果交给模型。"
+        },
+        {
+          "text": "LLMs refuse all numbers.",
+          "correct": false,
+          "explain": "不適。事実ではない。設問の課題を解決しない。",
+          "textZh": "LLM 拒绝处理所有数字。"
+        },
+        {
+          "text": "Arithmetic makes prompts too long.",
+          "correct": false,
+          "explain": "不適。主な理由ではない。",
+          "textZh": "算术会让提示词过长。"
+        },
+        {
+          "text": "Financial data cannot be sent to LLMs, because it handles every case the same way and is therefore easy to audit. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。適切な統制のもとで扱える。",
+          "textZh": "财务数据不能发送给 LLM，因为它以同样的方式处理每种情况，所以便于审计。如果效果不好，以后还可以再调整。"
+        }
+      ],
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么在财务报表流水线中依赖 LLM 进行精确计算是有风险的？",
+      "commentaryZh": "精确计算交给代码或工具，模型负责理解与表述。这是降低\"看似合理的错误\"的基本设计原则。"
+    },
+    {
+      "id": "ap5-052",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 3,
+      "stem": "The hospital wants to reduce review time by having clinicians review only drafts flagged as uncertain by the model. What is the main concern?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The model's own confidence is not a reliable filter for errors, so unflagged drafts could reach patients with mistakes; any reduction needs validation against measured error rates and must keep required clinician sign-off.",
+          "correct": true,
+          "explain": "正解。モデルの自信は誤りの確かな目印にならない。削減は実測の誤り率で検証し、必要な医師の承認は残す。",
+          "textZh": "模型自身的置信度并不能可靠地筛出错误，未被标记的草稿可能带着错误送到患者手中；任何审核削减都需要用实测错误率验证，并保留必要的医生签字。"
+        },
+        {
+          "text": "Clinicians will be bored.",
+          "correct": false,
+          "explain": "不適。主な懸念ではない。",
+          "textZh": "医生会觉得无聊。"
+        },
+        {
+          "text": "The model will flag too many drafts.",
+          "correct": false,
+          "explain": "不適。より重大なのは見逃し。",
+          "textZh": "模型会标记太多草稿。"
+        },
+        {
+          "text": "It will make the system slower.",
+          "correct": false,
+          "explain": "不適。主な懸念ではない。",
+          "textZh": "这会让系统更慢。"
+        }
+      ],
+      "objective": "Apply human-in-the-loop validation strategies",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "医院想只让医生审核模型标记为\"不确定\"的草稿，以减少审核时间。主要的担忧是什么？",
+      "commentaryZh": "不能用模型的自评置信度代替人工审核。降低审核强度前要用实测数据验证漏检率，并满足临床签字等要求。"
+    },
+    {
+      "id": "ap5-053",
+      "domain": "D5",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 3,
+      "stem": "The agency plans to publish information about its use of AI in benefit processing. What content best serves transparency and accountability?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "What the system does and does not decide, the role of caseworkers, data used, how accuracy and fairness are evaluated, and how applicants can request review.",
+          "correct": true,
+          "explain": "正解。何を決めて何を決めないか・担当者の役割・使うデータ・精度と公平性の評価方法・再審査の請求方法を示す。",
+          "textZh": "系统决定什么、不决定什么，个案专员的作用，所用数据，如何评估准确性和公平性，以及申请人如何请求复核。"
+        },
+        {
+          "text": "A statement that the system uses advanced AI.",
+          "correct": false,
+          "explain": "不適。具体的な説明になっていない。",
+          "textZh": "一句系统使用了先进 AI 的声明。"
+        },
+        {
+          "text": "The full source code.",
+          "correct": false,
+          "explain": "不適。一般の人にとっての説明にならず、安全上の懸念もある。",
+          "textZh": "完整的源代码。"
+        },
+        {
+          "text": "Nothing, to avoid public criticism.",
+          "correct": false,
+          "explain": "不適。透明性と信頼を損なう。",
+          "textZh": "什么都不公开，以免招致公众批评。"
+        }
+      ],
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "reference": "https://www.anthropic.com/transparency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "该机构计划公开其在福利处理中使用 AI 的信息。哪些内容最能体现透明度和问责？",
+      "commentaryZh": "面向公众的透明度说明要回答：AI 做什么、不做什么、人起什么作用、用什么数据、如何评估准确与公平、如何申诉。"
+    },
+    {
+      "id": "ap5-054",
+      "domain": "D5",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which is an example of an output guardrail?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Checking a response for personal data before it is shown to the user.",
+          "correct": true,
+          "explain": "正解。表示前に応答の個人情報を検査するのは出力側の統制。",
+          "textZh": "在向用户展示回复之前检查其中是否含有个人数据。"
+        },
+        {
+          "text": "Limiting the number of requests per user.",
+          "correct": false,
+          "explain": "不適。それは入力・利用量の統制。",
+          "textZh": "限制每个用户的请求次数。"
+        },
+        {
+          "text": "Writing the system prompt.",
+          "correct": false,
+          "explain": "不適。出力の検査ではない。",
+          "textZh": "编写系统提示词。"
+        },
+        {
+          "text": "Choosing a model.",
+          "correct": false,
+          "explain": "不適。護欄ではない。設問の課題を解決しない。",
+          "textZh": "选择模型。"
+        }
+      ],
+      "objective": "Implement guardrails and safety controls",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪项属于输出护栏？",
+      "commentaryZh": "护栏分输入侧（筛查、限流）、行为侧（提示词、工具权限）和输出侧（敏感数据、策略、事实核对）。"
+    }
+  ]
+}

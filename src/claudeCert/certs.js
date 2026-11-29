@@ -85,9 +85,22 @@ export const CERTS = [
     code: "CCAR-P",
     name: "Claude Certified Architect – Professional",
     prefix: "ccarp",
+    studyApp: "CCAR-P 対策",
+    backupFormat: "ccarp-study-backup",
+    backupFilePrefix: "ccarp-backup",
     color: "#5A3B8A",
-    status: "planned",
-    audience: "準備中",
+    status: "ready",
+    audience: "大規模・本番の Claude システムを設計・統治する人向け（統合・評価・ガバナンス・ステークホルダー対応）",
+    title: "CCAR-P 対策",
+    eyebrow: "CCAR-P — CLAUDE CERTIFIED ARCHITECT (PROFESSIONAL)",
+    lead: "公式 Exam Guide v1.0（2026年7月発効）の 7 ドメイン・38 objectives に沿った練習問題です。CCAR-F の上位資格として、本番運用の設計判断・評価・セキュリティとガバナンス・コストと性能のトレードオフを中心にしています。問題文はすべてオリジナルで、公式の試験問題・サンプル問題は使っていません。2026-12-07 から出題内容が更新される予定です。",
+    officialDesc:
+      "受験料 ${fee}、Pearson VUE のオンライン監督またはテストセンターで受験します。申し込みは Anthropic Partner Academy から（Claude Partner Network の企業向け）。本番は 63 問・120 分の多肢選択・複数選択（シナリオ形式ではない）。配点は Integration 19% が最大です。問題はすべてオリジナルです。",
+    links: [
+      { label: "Claude 認定の紹介（claude.com） ↗", url: "https://claude.com/resources/articles/four-role-based-claude-certifications" },
+      { label: "Claude 認定プログラム（Pearson VUE） ↗", url: "https://www.pearsonvue.com/us/en/anthropic.html" },
+      { label: "Claude API ドキュメント ↗", url: "https://platform.claude.com/docs/en/home" },
+    ],
   },
 ];
 

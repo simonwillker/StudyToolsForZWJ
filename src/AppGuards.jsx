@@ -11,7 +11,7 @@ function isChunkLoadError(error) {
 }
 
 /**
- * 画面の描画エラーを受け止める（v1.48.4〜）。
+ * 画面の描画エラーを受け止める（v1.49.2〜）。
  * 1 つの問題のデータの不備などで画面全体が真っ白にならないよう、「もどる」「再読み込み」を出す。
  * 学習記録は答えるたびに保存済みなので、ここで消えることはない。
  */
@@ -94,7 +94,7 @@ function btn(bg, color) {
   return { minHeight: 44, minWidth: 120, padding: "10px 16px", borderRadius: 10, border: "1.5px solid #C8743D", background: bg, color, fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: FONT };
 }
 
-/** 保存できなかったときに画面の上に出す（v1.48.4〜） */
+/** 保存できなかったときに画面の上に出す（v1.49.2〜） */
 export function StorageWarning() {
   const [err, setErr] = useState(getStorageError);
   useEffect(() => subscribeStorageErrors(setErr), []);

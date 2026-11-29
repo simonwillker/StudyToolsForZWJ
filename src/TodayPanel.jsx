@@ -20,7 +20,7 @@ function plan(learner) {
 }
 
 /**
- * アプリ選択画面の一番上の「きょうやること」（v1.50.0〜）。
+ * アプリ選択画面の一番上の「きょうやること」（v1.51.0〜）。
  * onOpen({ app, level?, course?, cert? }) でその画面を開く。
  */
 export default function TodayPanel({ learner, onOpen }) {

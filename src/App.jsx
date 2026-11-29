@@ -282,7 +282,7 @@ export default function App() {
           {show("claudeCert") && (
             <button className="app-switcher-card" style={{ "--c": "#C8743D" }} onClick={() => choose("claudeCert")}>
               <div className="label">Claude 認定</div>
-              <div className="desc">Claude 認定資格の対策。CCAO-F（Associate）・CCDV-F（Developer）・CCAR-F（Architect）から選ぶ。ドメイン別練習・模擬試験・考点讲义・錯題本・合格予測・頻出単語つき</div>
+              <div className="desc">Claude 認定資格の対策。CCAO-F（Associate）・CCDV-F（Developer）・CCAR-F（Architect）・CCAR-P（Architect Professional）から選ぶ。ドメイン別練習・模擬試験・考点讲义・錯題本・合格予測・頻出単語つき</div>
             </button>
           )}
           {show("sapix") && (

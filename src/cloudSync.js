@@ -12,7 +12,7 @@
      { format, version, learner, updatedAt, keys: { 基本キー: { t, v } } }
      v は localStorage の値（文字列そのまま）、t は最後に書いた時刻（ms）。
      リセットなどで消した記録は v: null で残す（ほかの端末から生き返らないように）。
-   - 合わせ方（v1.49.0〜）：記録の中身を項目ごとに合わせる（syncMerge.js）。
+   - 合わせ方（v1.50.0〜）：記録の中身を項目ごとに合わせる（syncMerge.js）。
      この端末が前回そろえた値（base、IndexedDB）を共通の祖先にして、両方の端末で増えた答え・
      足した錯題・テスト結果をどちらも残し、片方で消したもの（卒業した錯題など）は消す。
      base が無いとき（この版で初めての同期）は消さない側（両方を残す・回数は大きいほう）。
@@ -308,7 +308,7 @@ async function writeRemote(cfg, learner, keys, sha, pushes) {
     learner,
     updatedAt: new Date().toISOString(),
     keys,
-    // v1.49.0〜：端末ごとに最後に送った base の世代（古い版の端末は読まずに落とすだけ）
+    // v1.50.0〜：端末ごとに最後に送った base の世代（古い版の端末は読まずに落とすだけ）
     ...(pushes ? { pushes } : {}),
   };
   const res = await api(cfg, `/contents/progress/${encodeURIComponent(learner)}.json`, {
@@ -497,7 +497,7 @@ async function writeRemoteBackupOnce(cfg, learner, remote) {
       body: JSON.stringify({
         message: `項目ごとの同期に移る前の記録の控え（${learner}）`,
         content: b64encode(
-          JSON.stringify({ format: FORMAT, version: FORMAT_VERSION, learner, updatedAt: new Date().toISOString(), note: "v1.49.0 の項目ごとの同期に移る前の記録", keys: remote.keys })
+          JSON.stringify({ format: FORMAT, version: FORMAT_VERSION, learner, updatedAt: new Date().toISOString(), note: "v1.50.0 の項目ごとの同期に移る前の記録", keys: remote.keys })
         ),
       }),
     });

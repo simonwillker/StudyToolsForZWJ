@@ -44,7 +44,7 @@ export default function CloudSyncPanel({ startEditing = false }) {
     window.location.reload();
   };
 
-  // v1.49.0 で同期の合わせ方を「項目ごと」に変えた。その前のこの端末の記録（控え）をファイルに書き出す
+  // v1.50.0 で同期の合わせ方を「項目ごと」に変えた。その前のこの端末の記録（控え）をファイルに書き出す
   const [snapshot, setSnapshot] = useState(null);
   useEffect(() => {
     let alive = true;
@@ -109,7 +109,7 @@ export default function CloudSyncPanel({ startEditing = false }) {
       )}
       {!editing && cfg && (
         <div className="cloud-sync-help">
-          2 台で別々に解いても、両方の答え・錯題本・テスト結果を合わせます（v1.49.0〜）。
+          2 台で別々に解いても、両方の答え・錯題本・テスト結果を合わせます（v1.50.0〜）。
           {snapshot && (
             <div>
               <button onClick={downloadSnapshot} style={{ marginTop: 6 }}>
