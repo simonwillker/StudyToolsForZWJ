@@ -12,10 +12,17 @@
      { format, version, learner, updatedAt, keys: { 基本キー: { t, v } } }
      v は localStorage の値（文字列そのまま）、t は最後に書いた時刻（ms）。
      リセットなどで消した記録は v: null で残す（ほかの端末から生き返らないように）。
-   - 合わせ方：キーごとに新しいほう（t が大きいほう）を使う。
-     勉強履歴（studyLogV1）だけは両方の回を足し合わせる
-     （2 台で同じ日に勉強しても、どちらの回も残るように）。
+   - 合わせ方（v1.50.0〜）：記録の中身を項目ごとに合わせる（syncMerge.js）。
+     この端末が前回そろえた値（base、IndexedDB）を共通の祖先にして、両方の端末で増えた答え・
+     足した錯題・テスト結果をどちらも残し、片方で消したもの（卒業した錯題など）は消す。
+     base が無いとき（この版で初めての同期）は消さない側（両方を残す・回数は大きいほう）。
+     勉強履歴（studyLogV1）は両方の回を足し合わせる（mergeStudyLog）。
      スケジュール（scheduleV1）は項目ごとに新しいほう（schedule.js の mergeScheduleData）。
+     中身を合わせられない記録（受験中の状態・音声の設定・JSON でないもの）と、
+     消した記録（v: null）は、今までどおりキーごとに新しいほう（t が大きいほう）。
+     ファイルの形（format・version 1・keys の { t, v }）は変えていないので、古い版の端末とも読み書きできる。
+   - 移行前の控え：この版で初めて同期する前のこの端末の記録を IndexedDB に 1 回だけ残し（「移行前の控え」で
+     ファイルに書き出せる）、GitHub 側も progress/before-item-merge/<勉強者>.json に 1 回だけ写す。
    - いつ：勉強者を選んだとき（先に取り込んでから開く）、記録が変わって
      しばらくしたとき、画面を閉じる・裏に回すとき、「今すぐ同期」。
    - トークン（fine-grained、そのリポジトリの Contents 読み書きだけ）は
@@ -24,6 +31,8 @@
 
 import { LEARNERS } from "./learner.js";
 import { mergeScheduleData } from "./schedule.js";
+import { mergeRecordValue } from "./syncMerge.js";
+import { indexedDbBaseStore, baseKeyOf, PRE_MERGE_KEY } from "./syncBaseStore.js";
 
 const CONFIG_KEY = "studyToolsSyncConfigV1";
 /** フルキー → 最後に書いた時刻（ms）。同期の判定にだけ使う */
@@ -92,10 +101,12 @@ export function mergeStudyLog(aStr, bStr) {
 }
 
 /**
- * 1 人ぶんの記録を合わせる。local / remote は { 基本キー: { t, v } }。
- * 新しいほうを使う。時刻が同じ（どちらも同期前からの記録で時刻なし）なら中身の多いほう。
+ * 1 人ぶんの記録を合わせる。local / remote は { 基本キー: { t, v } }、base は { 基本キー: 値の文字列 or null }
+ * （この端末が前回そろえた値。無ければ null）。
+ * 中身を項目ごとに合わせる（syncMerge.js）。合わせられない記録は新しいほう、
+ * 時刻が同じ（どちらも同期前からの記録で時刻なし）なら中身の多いほう。
  */
-export function mergeRecords(local, remote) {
+export function mergeRecords(local, remote, base = null) {
   const out = {};
   const keys = new Set([...Object.keys(local || {}), ...Object.keys(remote || {})]);
   keys.forEach((k) => {
@@ -111,6 +122,12 @@ export function mergeRecords(local, remote) {
     if (k === SCHEDULE_BASE && l.v != null && r.v != null && l.v !== r.v) {
       const v = JSON.stringify(mergeScheduleData(parseJson(l.v), parseJson(r.v)));
       return void (out[k] = { t: Math.max(l.t || 0, r.t || 0), v });
+    }
+    if (l.v != null && r.v != null && l.v !== r.v) {
+      const newer = (r.t || 0) > (l.t || 0) ? "remote" : "local";
+      const bv = base && Object.prototype.hasOwnProperty.call(base, k) ? base[k] : undefined;
+      const v = mergeRecordValue(k, bv, l.v, r.v, newer);
+      if (v != null) return void (out[k] = { t: Math.max(l.t || 0, r.t || 0), v });
     }
     if ((l.t || 0) !== (r.t || 0)) return void (out[k] = (l.t || 0) > (r.t || 0) ? l : r);
     out[k] = (l.v || "").length >= (r.v || "").length ? l : r;
@@ -268,7 +285,7 @@ async function readRemote(cfg, learner) {
     // リポジトリが無いのか、ファイルがまだ無いのかを分ける
     const repo = await api(cfg, "");
     if (!repo.ok) throw new SyncError(explain(repo));
-    return { sha: null, keys: {} };
+    return { sha: null, keys: {}, pushes: {} };
   }
   if (!res.ok) throw new SyncError(explain(res));
   const meta = await res.json();
@@ -280,17 +297,19 @@ async function readRemote(cfg, learner) {
     text = await raw.text();
   }
   const data = parseJson(text);
-  if (!data || data.format !== FORMAT) return { sha: meta.sha, keys: {} };
-  return { sha: meta.sha, keys: data.keys || {} };
+  if (!data || data.format !== FORMAT) return { sha: meta.sha, keys: {}, pushes: {} };
+  return { sha: meta.sha, keys: data.keys || {}, pushes: data.pushes && typeof data.pushes === "object" ? data.pushes : {} };
 }
 
-async function writeRemote(cfg, learner, keys, sha) {
+async function writeRemote(cfg, learner, keys, sha, pushes) {
   const body = {
     format: FORMAT,
     version: FORMAT_VERSION,
     learner,
     updatedAt: new Date().toISOString(),
     keys,
+    // v1.50.0〜：端末ごとに最後に送った base の世代（古い版の端末は読まずに落とすだけ）
+    ...(pushes ? { pushes } : {}),
   };
   const res = await api(cfg, `/contents/progress/${encodeURIComponent(learner)}.json`, {
     method: "PUT",
@@ -335,13 +354,179 @@ function sameRecords(a, b) {
   return ka.every((k) => b[k] && b[k].v === a[k].v && (b[k].t || 0) === (a[k].t || 0));
 }
 
+/* ---------- 前回そろえた値（base）と移行前の控え ---------- */
+
+/** テスト用：1 人ぶんの同期を、ほかの同期の実行中でも行う（2 台の割りこみを再現する） */
+export function _syncLearnerForTest(cfg, learner) {
+  return syncLearner(cfg, learner);
+}
+
+let baseStore = indexedDbBaseStore;
+
+/** テスト用：base の置き場を差しかえる */
+export function _setBaseStoreForTest(store) {
+  baseStore = store;
+}
+
+function valuesOf(records) {
+  const out = {};
+  Object.entries(records || {}).forEach(([k, r]) => {
+    out[k] = r ? (r.v == null ? null : r.v) : null;
+  });
+  return out;
+}
+
+/*
+ * base（IndexedDB）とこの端末の記録（localStorage）は別の場所なので、同期の途中でアプリが止まっても
+ * 食いちがわないように「世代」で結ぶ。
+ * - base の置き場には世代ごとの値を最近の 3 つまで置く（entries）。
+ * - この端末の記録がどの世代に合わせてあるかを localStorage（BASE_GEN_KEY）に書く。記録を取り込むのと同じ
+ *   同期処理の中で書くので、途中で止まっても記録と世代がずれない。
+ * - 送る前に、送る値を「送信中」の世代として置き、GitHub のファイルにも端末ごとの世代（pushes）を書く。
+ *   送れたあと世代を書く前に止まっても、次に GitHub の pushes を見て、送れていたらその世代を使う。
+ * 世代が分からない base は使わない（消さない側で合わせる）。
+ */
+const BASE_GEN_KEY = "studyToolsSyncBaseGenV1";
+const DEVICE_KEY = "studyToolsDeviceIdV1";
+const MAX_BASE_ENTRIES = 3;
+
+function newGen() {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+/** この端末の名前（同期のファイルの pushes に使うだけ。勉強者とは関係ない） */
+function deviceId() {
+  let id = storage().getItem(DEVICE_KEY);
+  if (!id) {
+    id = `d-${newGen()}`;
+    try {
+      storage().setItem(DEVICE_KEY, id);
+    } catch (e) {
+      // 覚えられなくても、その回だけの名前で動く
+    }
+  }
+  return id;
+}
+
+function readGens() {
+  return parseJson(storage().getItem(BASE_GEN_KEY)) || {};
+}
+
+function setLocalGen(learner, gen) {
+  if (!gen) return;
+  try {
+    const g = readGens();
+    g[learner] = gen;
+    storage().setItem(BASE_GEN_KEY, JSON.stringify(g));
+  } catch (e) {
+    // 書けなければ次は base を使わない（消さない側）
+  }
+}
+
+async function readBaseDoc(learner) {
+  try {
+    const d = await baseStore.get(baseKeyOf(learner));
+    return d && d.entries && typeof d.entries === "object" ? d : { entries: {}, order: [] };
+  } catch (e) {
+    return { entries: {}, order: [] };
+  }
+}
+
+/**
+ * 今回使う base を決める。返り値 { keys, gen } または null。
+ * 送ったあと世代を書く前に止まっていたら（GitHub の pushes がこの端末の送信中の世代）、その世代を使う。
+ */
+async function readBase(learner, remote) {
+  const doc = await readBaseDoc(learner);
+  const pushed = remote && remote.pushes ? remote.pushes[deviceId()] : null;
+  if (doc.pending && pushed === doc.pending && doc.entries[doc.pending]) {
+    setLocalGen(learner, doc.pending);
+    return { keys: doc.entries[doc.pending], gen: doc.pending };
+  }
+  const gen = readGens()[learner];
+  if (gen && doc.entries[gen]) return { keys: doc.entries[gen], gen };
+  return null;
+}
+
+/** base に 1 つの世代を足す。書けたら世代を返す（書けなければ null） */
+async function writeBase(learner, records, { pending = false } = {}) {
+  const gen = newGen();
+  try {
+    const doc = await readBaseDoc(learner);
+    const order = [...(doc.order || []).filter((g) => doc.entries[g]), gen];
+    const entries = { ...doc.entries, [gen]: valuesOf(records) };
+    while (order.length > MAX_BASE_ENTRIES) delete entries[order.shift()];
+    const next = { at: Date.now(), entries, order, pending: pending ? gen : null };
+    const ok = await baseStore.set(baseKeyOf(learner), next);
+    return ok === false ? null : gen;
+  } catch (e) {
+    return null;
+  }
+}
+
+/** この版で初めて同期する前の、この端末の全員ぶんの記録を 1 回だけ残す（上書きしない） */
+async function savePreMergeSnapshot() {
+  try {
+    if (await baseStore.get(PRE_MERGE_KEY)) return;
+    const learners = {};
+    LEARNERS.forEach((l) => {
+      learners[l.id] = localRecords(l.id);
+    });
+    await baseStore.set(PRE_MERGE_KEY, { format: "studytools-sync-premerge", at: new Date().toISOString(), learners });
+  } catch (e) {
+    // 残せなくても同期は続ける（合わせ方は消さない側から始まる）
+  }
+}
+
+/** 移行前の控え（無ければ null）。同期の設定の画面からファイルに書き出す */
+export async function getPreMergeSnapshot() {
+  try {
+    return await baseStore.get(PRE_MERGE_KEY);
+  } catch (e) {
+    return null;
+  }
+}
+
+/** GitHub 側の移行前の控え：progress/before-item-merge/<勉強者>.json を、まだ無ければ 1 回だけ作る */
+async function writeRemoteBackupOnce(cfg, learner, remote) {
+  if (!remote.sha) return;
+  try {
+    await api(cfg, `/contents/progress/before-item-merge/${encodeURIComponent(learner)}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: `項目ごとの同期に移る前の記録の控え（${learner}）`,
+        content: b64encode(
+          JSON.stringify({ format: FORMAT, version: FORMAT_VERSION, learner, updatedAt: new Date().toISOString(), note: "v1.50.0 の項目ごとの同期に移る前の記録", keys: remote.keys })
+        ),
+      }),
+    });
+    // すでにあれば 422 が返る。それでよい（最初の端末の控えを残す）
+  } catch (e) {
+    // 控えが作れなくても同期は続ける（GitHub の履歴にも前の版が残っている）
+  }
+}
+
 async function syncLearner(cfg, learner) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const remote = await readRemote(cfg, learner);
-    const merged = mergeRecords(localRecords(learner), remote.keys);
+    const base = await readBase(learner, remote);
+    if (!base) await writeRemoteBackupOnce(cfg, learner, remote);
+    // GitHub の中身を取り込むので、ここからの共通の祖先は GitHub の中身（送れなかったときもこれ）
+    const genRemote = await writeBase(learner, remote.keys);
+    // ここから applyLocal・世代の記録までは await をはさまない（途中で止まって食いちがわないように）
+    const merged = mergeRecords(localRecords(learner), remote.keys, base ? base.keys : null);
     const pulled = applyLocal(learner, merged);
+    setLocalGen(learner, genRemote);
     if (sameRecords(merged, remote.keys)) return { pulled, pushed: false };
-    if (await writeRemote(cfg, learner, merged, remote.sha)) return { pulled, pushed: true };
+    const genMerged = await writeBase(learner, merged, { pending: true });
+    const pushes = { ...(remote.pushes || {}) };
+    if (genMerged) pushes[deviceId()] = genMerged;
+    else delete pushes[deviceId()];
+    if (await writeRemote(cfg, learner, merged, remote.sha, pushes)) {
+      setLocalGen(learner, genMerged);
+      return { pulled, pushed: true };
+    }
   }
   throw new SyncError("ほかの端末と同時に書いたため、同期できませんでした。もう一度お試しください");
 }
@@ -361,6 +546,7 @@ export function syncNow() {
   running = (async () => {
     try {
       dirty = false;
+      await savePreMergeSnapshot();
       let pulled = 0;
       for (const l of LEARNERS) pulled += (await syncLearner(cfg, l.id)).pulled;
       setStatus(true, pulled ? `${pulled} 件の記録を取り込みました` : "同期しました");

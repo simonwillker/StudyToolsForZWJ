@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getSyncConfig, setSyncConfig, getSyncStatus, onSyncStatus, syncNow } from "./cloudSync";
+import { getSyncConfig, setSyncConfig, getSyncStatus, onSyncStatus, syncNow, getPreMergeSnapshot } from "./cloudSync";
 
 /* ============================================================
    アプリ選択画面の「☁️ 記録の同期（GitHub）」
@@ -44,6 +44,27 @@ export default function CloudSyncPanel({ startEditing = false }) {
     window.location.reload();
   };
 
+  // v1.50.0 で同期の合わせ方を「項目ごと」に変えた。その前のこの端末の記録（控え）をファイルに書き出す
+  const [snapshot, setSnapshot] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    if (cfg) getPreMergeSnapshot().then((s) => alive && setSnapshot(s));
+    return () => {
+      alive = false;
+    };
+  }, [cfg, status.at]);
+  const downloadSnapshot = () => {
+    if (!snapshot) return;
+    const blob = new Blob([JSON.stringify(snapshot, null, 1)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `studytools-before-item-merge-${String(snapshot.at || "").slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
   const stop = () => {
     setSyncConfig(null);
     setCfg(null);
@@ -84,6 +105,18 @@ export default function CloudSyncPanel({ startEditing = false }) {
         <div className="cloud-sync-row">
           {cfg && <button className="primary" disabled={busy} onClick={run}>{busy ? "同期中…" : "今すぐ同期"}</button>}
           <button onClick={() => setEditing(true)}>{cfg ? "設定を変える" : "設定する"}</button>
+        </div>
+      )}
+      {!editing && cfg && (
+        <div className="cloud-sync-help">
+          2 台で別々に解いても、両方の答え・錯題本・テスト結果を合わせます（v1.50.0〜）。
+          {snapshot && (
+            <div>
+              <button onClick={downloadSnapshot} style={{ marginTop: 6 }}>
+                📦 合わせ方を変える前の記録の控え（{String(snapshot.at || "").slice(0, 10)}）を保存
+              </button>
+            </div>
+          )}
         </div>
       )}
 

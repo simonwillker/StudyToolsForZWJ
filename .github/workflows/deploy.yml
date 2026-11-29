@@ -22,7 +22,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: npm install
+          cache: npm
+      # package-lock.json どおりに入れる（npm install だと lock とちがう版が入ることがある）
+      - run: npm ci
+      # データの検証とテスト。失敗したら公開しない（壊れたデータを本番に出さない）
+      - run: npm run validate
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

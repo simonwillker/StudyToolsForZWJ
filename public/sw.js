@@ -18,6 +18,15 @@
 
    CACHE_NAME を変えると古いキャッシュはすべて捨てられる。
    キャッシュの構造を変えたときはここを上げること。
+
+   古いファイルの掃除（v1.51.1〜）:
+   - sw.js そのものはデプロイのたびには変わらないので、install / activate は
+     めったに走らない。いっぽう /assets/ はデプロイごとに名前（ハッシュ）が変わり、
+     cache-first で使うたびに足されるだけだったので、古い版のファイルが端末に
+     溜まり続けていた（1 回のデプロイで最大 8 MB ほど）。
+   - そこで、ページを開いて新しい index.html が取れたときに（1 時間に 1 回まで）
+     今の asset-manifest.json を読み、そこに無い /assets/ のファイルをキャッシュから消す。
+     manifest と index.html が食いちがうとき（デプロイの途中など）・オフラインのときは何もしない。
    ============================================================ */
 
 const CACHE_NAME = "eiken-app-v2";
@@ -64,7 +73,10 @@ self.addEventListener("install", (event) => {
       try {
         const res = await fetch("./asset-manifest.json", { cache: "no-cache" });
         const manifest = await res.json();
-        const rest = (manifest.files || []).filter((u) => !u.endsWith(".map"));
+        const all = (manifest.files || []).filter((u) => !u.endsWith(".map"));
+        // すでに持っているファイルは取り直さない（sw.js を更新したときに全部を落とし直さないように）
+        const rest = [];
+        for (const u of all) if (!(await cache.match(u, MATCH))) rest.push(u);
         // 全部同時に取りに行くと回線を埋めてしまうので、少しずつ入れる
         for (let i = 0; i < rest.length; i += 4) {
           await Promise.all(
@@ -90,6 +102,7 @@ self.addEventListener("activate", (event) => {
         names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))
       );
       await self.clients.claim();
+      await pruneOldAssets(null, true);
     })()
   );
 });
@@ -100,13 +113,63 @@ self.addEventListener("activate", (event) => {
    キャッシュに当たらなくなる（実際にこれでオフライン化が失敗した）。 */
 const MATCH = { ignoreVary: true };
 
+/* ---------- 古い /assets/ の掃除 ---------- */
+
+const PRUNE_INTERVAL_MS = 60 * 60 * 1000;
+let lastPrune = 0;
+
+/**
+ * 今の asset-manifest.json に無い /assets/ のファイルをキャッシュから消す。
+ * html：いま取れた index.html の中身（あれば、manifest と食いちがっていないかを確かめる）。
+ * 失敗しても何もしない（消しすぎるよりは残すほうを選ぶ）。
+ */
+async function pruneOldAssets(html, force = false) {
+  const now = Date.now();
+  if (!force && now - lastPrune < PRUNE_INTERVAL_MS) return 0;
+  lastPrune = now;
+  try {
+    const res = await fetch("./asset-manifest.json", { cache: "no-cache" });
+    if (!res.ok) return 0;
+    const manifest = await res.json();
+    const files = (manifest && Array.isArray(manifest.files) ? manifest.files : []).filter((u) => typeof u === "string");
+    if (!files.some((u) => u.includes("/assets/"))) return 0;
+    const keep = new Set(files.map((u) => new URL(u, self.location.href).pathname));
+    // index.html が指すファイルが manifest に無い＝デプロイの途中などで食いちがっている。消さない
+    if (html) {
+      const referenced = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
+        .map((m) => m[1])
+        .filter((u) => u.includes("/assets/"))
+        .map((u) => new URL(u, self.location.href).pathname);
+      if (referenced.some((p) => !keep.has(p))) return 0;
+    }
+    const cache = await caches.open(CACHE_NAME);
+    const requests = await cache.keys();
+    let removed = 0;
+    for (const req of requests) {
+      const path = new URL(req.url).pathname;
+      if (path.includes("/assets/") && !keep.has(path)) {
+        if (await cache.delete(req, MATCH)) removed += 1;
+      }
+    }
+    return removed;
+  } catch (e) {
+    return 0;
+  }
+}
+
 /** ネットを試し、だめならキャッシュ。ページを開く操作に使う。 */
-async function networkFirst(request) {
+async function networkFirst(request, event) {
   const cache = await caches.open(CACHE_NAME);
   try {
     const fresh = await fetch(request);
     // 取得できたら次のオフラインに備えて保存しておく
-    if (fresh && fresh.ok) cache.put(request, fresh.clone());
+    if (fresh && fresh.ok) {
+      cache.put(request, fresh.clone());
+      // 新しい index.html が取れた＝オンライン。古い版のファイルを裏で掃除する
+      const html = fresh.clone().text().catch(() => null);
+      const job = html.then((h) => pruneOldAssets(h));
+      if (event && event.waitUntil) event.waitUntil(job);
+    }
     return fresh;
   } catch (e) {
     // オフライン。まずそのURL、無ければアプリの入口を返す
@@ -156,7 +219,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(networkFirst(request));
+    event.respondWith(networkFirst(request, event));
     return;
   }
 
