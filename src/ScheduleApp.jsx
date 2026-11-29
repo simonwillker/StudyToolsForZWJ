@@ -2,12 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LEARNERS } from "./learner";
 import {
   STATUSES, FINISH_STATUSES, SUBJECTS, statusOf, subjectOf,
-  ymd, parseYmd, addDays, weekStart, weekDays, dayLabel, weekLabel,
+  ymd, parseYmd, addDays, clockOf, weekStart, weekDays, dayLabel, weekLabel,
   durationMinutes, formatMinutes, daySummary, weekSummary,
   itemsOf, addItem, updateItem, removeItem, moveItem, startItem, finishItem, copyPreviousWeek,
   loadSchedule, saveSchedule,
 } from "./schedule";
 import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./scheduleBackup";
+import { getSyncConfig, getSyncStatus, onSyncStatus, syncNow } from "./cloudSync";
 
 /* ============================================================
    スケジュール管理：週（月〜日）ごとに毎日の学習内容を決めて、
@@ -173,6 +174,38 @@ export default function ScheduleApp({ learner, onBack }) {
   const [finishing, setFinishing] = useState(null); // "date|id"
   const [msg, setMsg] = useState(null);
   const fileRef = useRef(null);
+  const [sync, setSync] = useState(getSyncStatus);
+  const [syncing, setSyncing] = useState(false);
+  const syncOn = !!getSyncConfig();
+
+  /* 同期（v1.48.1〜）：開いたとき・画面にもどったとき・開いているあいだ 1 分ごとに、
+     ほかの端末の予定を取り込む。取り込んだら画面を読み直す。 */
+  const runSync = async () => {
+    if (!getSyncConfig()) return;
+    setSyncing(true);
+    await syncNow();
+    setSyncing(false);
+  };
+  useEffect(() => {
+    const off = onSyncStatus((s) => {
+      setSync(s);
+      setData(loadSchedule(learner));
+    });
+    if (!getSyncConfig()) return off;
+    runSync();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") runSync();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    const t = setInterval(() => {
+      if (document.visibilityState === "visible") syncNow();
+    }, 60000);
+    return () => {
+      off();
+      document.removeEventListener("visibilitychange", onVisible);
+      clearInterval(t);
+    };
+  }, [learner]); // eslint-disable-line react-hooks/exhaustive-deps
   const color = (LEARNERS.find((l) => l.id === learner) || LEARNERS[0]).color;
 
   // 開いたときは今日の欄まで動かす（日曜は一番下になるので）
@@ -327,6 +360,9 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-sub-head { font-weight: 800; font-size: 14px; margin: 22px 0 8px; }
         .sc-backup { display: flex; flex-direction: column; gap: 8px; }
         .sc-backup button { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid #1F6B45; background: #fff; color: #1F6B45; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .sc-sync { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #6B7280; margin-bottom: 10px; }
+        .sc-sync.ng { color: #B42318; }
+        .sc-sync button { background: #fff; border: 1.5px solid #D8DCD3; border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: #2B2E28; white-space: nowrap; }
         .sc-note { font-size: 11px; color: #9CA3AF; line-height: 1.6; margin-top: 12px; }
       `}</style>
       <div className="sc-inner">
@@ -342,6 +378,17 @@ export default function ScheduleApp({ learner, onBack }) {
         <div className="sc-nav-today">
           {isThisWeek ? <span style={{ fontSize: 12, color: "#9AA093" }}>今週</span> : <button onClick={() => setMonday(weekStart(today))}>今週にもどる</button>}
         </div>
+
+        {syncOn ? (
+          <div className={`sc-sync ${sync.ok === false ? "ng" : ""}`}>
+            <span>
+              ☁️ {syncing ? "同期しています…" : sync.at ? `${clockOf(new Date(sync.at))} ${sync.message}` : "まだ同期していません"}
+            </span>
+            <button onClick={runSync} disabled={syncing}>今すぐ同期</button>
+          </div>
+        ) : (
+          <div className="sc-sync">☁️ この端末は同期の設定がありません（アプリ選択画面の「記録の同期（GitHub）」で設定すると、ほかの端末と同じ予定になります）</div>
+        )}
 
         <div className="sc-sum">
           <div className="sc-sum-top">

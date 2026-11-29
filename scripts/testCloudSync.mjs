@@ -82,4 +82,13 @@ test("この端末の記録：その人のキーだけ、消した記録は v: n
   assert.deepEqual(localRecords("ZY", st), { ccaofProgressV1: { t: 222, v: '{"z":1}' }, ccaofMistakesV1: { t: 333, v: null } });
 });
 
+test("スケジュールは項目ごとに合わせる（新しいほうだけにしない）", () => {
+  const a = { version: 1, days: { "2026-11-30": { items: [{ id: "i1", title: "iPad", u: 100 }] } }, removed: {} };
+  const b = { version: 1, days: { "2026-11-30": { items: [{ id: "p1", title: "PC", u: 200 }] } }, removed: {} };
+  const m = mergeRecords({ scheduleV1: { t: 100, v: JSON.stringify(a) } }, { scheduleV1: { t: 200, v: JSON.stringify(b) } });
+  const titles = JSON.parse(m.scheduleV1.v).days["2026-11-30"].items.map((x) => x.title).sort();
+  assert.deepEqual(titles, ["PC", "iPad"]);
+  assert.equal(m.scheduleV1.t, 200);
+});
+
 console.log(`\n✅ ${passed} 件すべて成功\n`);
