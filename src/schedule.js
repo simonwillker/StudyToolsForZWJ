@@ -5,8 +5,10 @@
    開始・終了の時刻と状態（未着手／進行中／完了／一部完了／やらなかった）を残す。
 
    - 保存：localStorage の scheduleV1（勉強者ごと。ZWJ は名前なし、ほかは "::ZY" など）
-     { version: 1, days: { "2026-11-30": { items: [項目…] } }, updatedAt }
-     項目：{ id, title, memo, subject, status, start: "HH:MM" | "", end: "HH:MM" | "" }
+     { version: 1, days: { "2026-11-30": { items: [項目…] } }, removed: { 項目id: 消した時刻(ms) }, updatedAt }
+     項目：{ id, title, memo, subject, status, start: "HH:MM" | "", end: "HH:MM" | "", u: 最後に変えた時刻(ms) }
+   - 端末をまたいだ同期（v1.48.1〜）は項目ごとに合わせる（mergeScheduleData）。
+     同じ項目は u が新しいほう、消した項目は removed に残して、ほかの端末から生き返らないようにする
    - GitHub 同期（cloudSync.js の対象キー）とバックアップ（scheduleBackup.js）の対象
    - 画面（ScheduleApp.jsx）からはこのファイルの関数だけを使う。node のテストでも動く
    ============================================================ */
@@ -163,7 +165,7 @@ export function weekSummary(data, mondayStr) {
 /* ---------- データ（変更はすべて新しいオブジェクトを返す） ---------- */
 
 export function emptyData() {
-  return { version: 1, days: {}, updatedAt: null };
+  return { version: 1, days: {}, removed: {}, updatedAt: null };
 }
 
 /** 壊れたデータ・知らない値は直して読む */
@@ -171,6 +173,11 @@ export function normalize(raw) {
   const out = emptyData();
   if (!raw || typeof raw !== "object" || !raw.days || typeof raw.days !== "object") return out;
   out.updatedAt = raw.updatedAt || null;
+  if (raw.removed && typeof raw.removed === "object") {
+    Object.entries(raw.removed).forEach(([id, t]) => {
+      if (Number(t) > 0) out.removed[id] = Number(t);
+    });
+  }
   Object.entries(raw.days).forEach(([date, day]) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
     const items = (day && Array.isArray(day.items) ? day.items : [])
@@ -183,6 +190,7 @@ export function normalize(raw) {
         status: statusOf(it.status).id,
         start: normClock(it.start),
         end: normClock(it.end),
+        u: Number(it.u) > 0 ? Number(it.u) : 0,
       }));
     if (items.length) out.days[date] = { items };
   });
@@ -199,11 +207,20 @@ export function itemsOf(data, date) {
   return (data && data.days && data.days[date] && data.days[date].items) || [];
 }
 
-function withItems(data, date, items) {
+/** 変えた時刻。同じミリ秒に 2 回変えても後のほうが新しくなるように */
+let lastStamp = 0;
+function stamp() {
+  lastStamp = Math.max(Date.now(), lastStamp + 1);
+  return lastStamp;
+}
+
+function withItems(data, date, items, removedIds = []) {
   const days = { ...data.days };
   if (items.length) days[date] = { items };
   else delete days[date];
-  return { ...data, days, updatedAt: new Date().toISOString() };
+  const removed = { ...(data.removed || {}) };
+  removedIds.forEach((id) => (removed[id] = stamp()));
+  return { ...data, days, removed, updatedAt: new Date().toISOString() };
 }
 
 export function addItem(data, date, fields) {
@@ -217,6 +234,7 @@ export function addItem(data, date, fields) {
     status: "todo",
     start: "",
     end: "",
+    u: stamp(),
   };
   return withItems(data, date, [...itemsOf(data, date), item]);
 }
@@ -224,7 +242,7 @@ export function addItem(data, date, fields) {
 export function updateItem(data, date, id, patch) {
   const items = itemsOf(data, date).map((it) => {
     if (it.id !== id) return it;
-    const next = { ...it, ...patch };
+    const next = { ...it, ...patch, u: stamp() };
     if (patch.title !== undefined) next.title = String(patch.title).trim() || it.title;
     if (patch.subject !== undefined) next.subject = subjectOf(patch.subject).id;
     if (patch.status !== undefined) next.status = statusOf(patch.status).id;
@@ -237,7 +255,8 @@ export function updateItem(data, date, id, patch) {
 }
 
 export function removeItem(data, date, id) {
-  return withItems(data, date, itemsOf(data, date).filter((it) => it.id !== id));
+  if (!itemsOf(data, date).some((it) => it.id === id)) return data;
+  return withItems(data, date, itemsOf(data, date).filter((it) => it.id !== id), [id]);
 }
 
 /** dir: -1 で上へ、+1 で下へ */
@@ -246,7 +265,8 @@ export function moveItem(data, date, id, dir) {
   const i = items.findIndex((it) => it.id === id);
   const j = i + dir;
   if (i < 0 || j < 0 || j >= items.length) return data;
-  [items[i], items[j]] = [items[j], items[i]];
+  // 並べた順もほかの端末に伝わるように、動かした 2 つの時刻を新しくする
+  [items[i], items[j]] = [{ ...items[j], u: stamp() }, { ...items[i], u: stamp() }];
   return withItems(data, date, items);
 }
 
@@ -272,11 +292,50 @@ export function copyPreviousWeek(data, mondayStr) {
     const from = itemsOf(data, addDays(prev, i));
     if (!from.length) continue;
     const date = addDays(mondayStr, i);
-    const copies = from.map((it) => ({ id: newId(), title: it.title, memo: it.memo, subject: it.subject, status: "todo", start: "", end: "" }));
+    const copies = from.map((it) => ({ id: newId(), title: it.title, memo: it.memo, subject: it.subject, status: "todo", start: "", end: "", u: stamp() }));
     next = withItems(next, date, [...itemsOf(next, date), ...copies]);
     added += copies.length;
   }
   return { data: next, added };
+}
+
+/* ---------- 端末どうしの合わせ方（GitHub 同期から使う） ---------- */
+
+/** 消した印は 180 日で捨てる（それより古い端末の記録が戻ることはまずない） */
+const REMOVED_KEEP_MS = 180 * 86400000;
+
+/**
+ * 2 台ぶんのスケジュールを項目ごとに合わせる。
+ * - 同じ項目（id）は u が新しいほう
+ * - どちらかで消した項目は、消したあとに直されていなければ消す
+ * - 日の中の順番は、その日を最後にさわった端末の順。もう一方にしか無い項目は後ろに足す
+ */
+export function mergeScheduleData(aRaw, bRaw, now = Date.now()) {
+  const a = normalize(aRaw);
+  const b = normalize(bRaw);
+  const removed = {};
+  [a.removed, b.removed].forEach((r) =>
+    Object.entries(r).forEach(([id, t]) => {
+      if (now - t < REMOVED_KEEP_MS) removed[id] = Math.max(removed[id] || 0, t);
+    })
+  );
+  const out = { version: 1, days: {}, removed, updatedAt: [a.updatedAt, b.updatedAt].filter(Boolean).sort().pop() || null };
+  const dates = new Set([...Object.keys(a.days), ...Object.keys(b.days)]);
+  const newest = (list) => list.reduce((m, it) => Math.max(m, it.u || 0), 0);
+  [...dates].sort().forEach((date) => {
+    const la = itemsOf(a, date);
+    const lb = itemsOf(b, date);
+    const pick = new Map();
+    [...la, ...lb].forEach((it) => {
+      const cur = pick.get(it.id);
+      if (!cur || (it.u || 0) > (cur.u || 0)) pick.set(it.id, it);
+    });
+    const [first, second] = newest(lb) > newest(la) ? [lb, la] : [la, lb];
+    const order = [...first.map((it) => it.id), ...second.map((it) => it.id).filter((id) => !first.some((x) => x.id === id))];
+    const items = order.map((id) => pick.get(id)).filter((it) => !(removed[it.id] && removed[it.id] >= (it.u || 0)));
+    if (items.length) out.days[date] = { items };
+  });
+  return out;
 }
 
 /* ---------- 保存 ---------- */

@@ -15,6 +15,7 @@
    - 合わせ方：キーごとに新しいほう（t が大きいほう）を使う。
      勉強履歴（studyLogV1）だけは両方の回を足し合わせる
      （2 台で同じ日に勉強しても、どちらの回も残るように）。
+     スケジュール（scheduleV1）は項目ごとに新しいほう（schedule.js の mergeScheduleData）。
    - いつ：勉強者を選んだとき（先に取り込んでから開く）、記録が変わって
      しばらくしたとき、画面を閉じる・裏に回すとき、「今すぐ同期」。
    - トークン（fine-grained、そのリポジトリの Contents 読み書きだけ）は
@@ -22,6 +23,7 @@
    ============================================================ */
 
 import { LEARNERS } from "./learner.js";
+import { mergeScheduleData } from "./schedule.js";
 
 const CONFIG_KEY = "studyToolsSyncConfigV1";
 /** フルキー → 最後に書いた時刻（ms）。同期の判定にだけ使う */
@@ -30,6 +32,7 @@ const STATUS_KEY = "studyToolsSyncStatusV1";
 const FORMAT = "studytools-sync";
 const FORMAT_VERSION = 1;
 const LOG_BASE = "studyLogV1";
+const SCHEDULE_BASE = "scheduleV1";
 
 /** 同期する学習記録の基本キー（勉強者の名前なし） */
 const RECORD_RE = /^(eiken|sapix|ccaof|ccarf|ccdvf|ccarp|studyLog|schedule)[A-Za-z0-9]*V\d+$/;
@@ -102,6 +105,11 @@ export function mergeRecords(local, remote) {
     if (!r) return void (out[k] = l);
     if (k === LOG_BASE && l.v != null && r.v != null) {
       const v = mergeStudyLog(l.v, r.v);
+      return void (out[k] = { t: Math.max(l.t || 0, r.t || 0), v });
+    }
+    // スケジュールは項目ごとに合わせる（iPad で足した予定と PC で足した予定がどちらも残るように）
+    if (k === SCHEDULE_BASE && l.v != null && r.v != null && l.v !== r.v) {
+      const v = JSON.stringify(mergeScheduleData(parseJson(l.v), parseJson(r.v)));
       return void (out[k] = { t: Math.max(l.t || 0, r.t || 0), v });
     }
     if ((l.t || 0) !== (r.t || 0)) return void (out[k] = (l.t || 0) > (r.t || 0) ? l : r);

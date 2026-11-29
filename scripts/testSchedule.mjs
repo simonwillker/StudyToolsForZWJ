@@ -186,4 +186,36 @@ test("バックアップ：書き出し・確認・読み込み（ほかのア�
   assert.match(B.backupFileName(new Date(2026, 10, 30)), /^schedule-backup-20261130\.json$/);
 });
 
+test("同期：2 台で足した予定はどちらも残る（項目ごとに合わせる）", () => {
+  const base = S.addItem(S.emptyData(), "2026-11-30", { title: "共通" });
+  const ipad = S.addItem(base, "2026-11-30", { title: "iPad で追加" });
+  const pc = S.addItem(base, "2026-12-01", { title: "PC で追加" });
+  const m = S.mergeScheduleData(ipad, pc);
+  assert.deepEqual(S.itemsOf(m, "2026-11-30").map((x) => x.title), ["共通", "iPad で追加"]);
+  assert.deepEqual(S.itemsOf(m, "2026-12-01").map((x) => x.title), ["PC で追加"]);
+  assert.deepEqual(S.mergeScheduleData(pc, ipad).days, m.days, "どちらから合わせても同じ");
+});
+
+test("同期：同じ項目は新しく変えたほう、消した項目は生き返らない", () => {
+  let base = S.addItem(S.emptyData(), "2026-11-30", { title: "a" });
+  base = S.addItem(base, "2026-11-30", { title: "b" });
+  const [a, b] = S.itemsOf(base, "2026-11-30");
+  const ipad = S.finishItem(base, "2026-11-30", a.id, "done", new Date(2026, 10, 30, 10, 0));
+  const pc = S.removeItem(base, "2026-11-30", b.id);
+  const m = S.mergeScheduleData(ipad, pc);
+  const items = S.itemsOf(m, "2026-11-30");
+  assert.deepEqual(items.map((x) => x.title), ["a"], "消した b は戻らない");
+  assert.equal(items[0].status, "done", "iPad で完了にしたのが残る");
+  // 消したあとにもう一方で直した項目は残す
+  const later = S.updateItem(base, "2026-11-30", b.id, { memo: "あとで直した" });
+  assert.equal(S.itemsOf(S.mergeScheduleData(pc, later), "2026-11-30").length, 2);
+});
+
+test("同期：v1.48.0 の記録（項目の時刻なし）も合わせられる", () => {
+  const old = { version: 1, days: { "2026-11-30": { items: [{ id: "x1", title: "前の版で追加", status: "todo" }] } } };
+  const now = S.addItem(S.emptyData(), "2026-11-30", { title: "新しい版で追加" });
+  const m = S.mergeScheduleData(old, now);
+  assert.equal(S.itemsOf(m, "2026-11-30").length, 2);
+});
+
 console.log(`\n✅ ${passed} 件すべて成功\n`);
