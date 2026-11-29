@@ -48,6 +48,8 @@ export class ErrorBoundary extends React.Component {
   render() {
     const { error } = this.state;
     if (!error) return this.props.children;
+    // 画面の一部（「きょうやること」など）は、こわれたら何も出さずにほかを使えるようにする
+    if (this.props.fallback !== undefined) return this.props.fallback;
     const { onBack } = this.props;
     const chunk = isChunkLoadError(error);
     return (

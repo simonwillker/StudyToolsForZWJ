@@ -15,6 +15,8 @@ const ClaudeCertApp = lazy(() => import("./claudeCert/ClaudeCertApp.jsx"));
 const SapixApp = lazy(() => import("./SapixApp.jsx"));
 const StudyHistory = lazy(() => import("./StudyHistory.jsx"));
 const ScheduleApp = lazy(() => import("./ScheduleApp.jsx"));
+// 「きょうやること」は各アプリの錯題本の形を読むので、最初の読み込みを軽くするため別ファイルに
+const TodayPanel = lazy(() => import("./TodayPanel.jsx"));
 
 /** 同期を待つのはここまで。電波が弱くても勉強を始められるように */
 const SYNC_WAIT_MS = 10000;
@@ -107,6 +109,8 @@ export default function App() {
   // 旧形式から移したときだけ、開いていた科目をそのまま開く（最初の 1 回だけ）
   const [sapixCourse, setSapixCourse] = useState(initial.course);
   const [initialCert, setInitialCert] = useState(initial.cert);
+  // 「きょうやること」から英検の級を開くとき（その級のモード選択＝一番上が今日の復習）
+  const [eikenLevel, setEikenLevel] = useState(null);
   const [learner, setLearnerState] = useState(getLearner);
   // GitHub と同期している端末では、ほかの端末の記録を取り込んでからアプリを開く
   const [syncing, setSyncing] = useState(() => !!getLearner() && !!getSyncConfig());
@@ -143,6 +147,7 @@ export default function App() {
     setActive(id);
     setSapixCourse(null);
     setInitialCert(null);
+    setEikenLevel(null);
     // 勉強履歴は次に開いたときの最初の画面にはしない
     if (id === "history") return;
     try {
@@ -153,6 +158,14 @@ export default function App() {
   };
 
   const backToMenu = () => choose("menu");
+
+  /** 「きょうやること」から、その級・科目・資格の画面を直接開く */
+  const openFromToday = ({ app, level = null, course = null, cert = null }) => {
+    choose(app);
+    if (level) setEikenLevel(level);
+    if (course) setSapixCourse(course);
+    if (cert) setInitialCert(cert);
+  };
 
   if (syncing) return <AppLoading text="☁️ 記録を同期しています…" />;
   // 学習記録は勉強者ごとに分けて保存するので、選ぶまではアプリを開かない
@@ -174,7 +187,7 @@ export default function App() {
     return (
       <ErrorBoundary key="eiken" name="eiken" onBack={backToMenu}>
         <Suspense fallback={<AppLoading />}>
-          <EikenApp onExitApp={backToMenu} />
+          <EikenApp initialLevel={eikenLevel} onExitApp={backToMenu} />
           <LearnerBadge learner={learner} />
         </Suspense>
       </ErrorBoundary>
@@ -248,6 +261,11 @@ export default function App() {
           <span>👤 <b>{learner}</b> さん</span>
           <button onClick={switchLearner}>勉強者を切りかえる</button>
         </div>
+        <ErrorBoundary key={`today-${learner}`} name="today" fallback={null}>
+          <Suspense fallback={<div style={{ minHeight: 120 }} />}>
+            <TodayPanel learner={learner} onOpen={openFromToday} />
+          </Suspense>
+        </ErrorBoundary>
         <div className="app-switcher-grid">
           {show("drill") && (
             <button className="app-switcher-card" style={{ "--c": "#2F5D8A" }} onClick={() => choose("drill")}>

@@ -1404,9 +1404,11 @@ function LevelLoading({ label }) {
    メイン
    ============================================================ */
 
-export default function EikenApp({ onExitApp }) {
-  const [screen, setScreen] = useState("levelSelect"); // levelSelect | modeSelect | quiz | pronunciation | test | vocabTest | progress
-  const [levelId, setLevelId] = useState(null);
+export default function EikenApp({ onExitApp, initialLevel = null }) {
+  // トップの「きょうやること」から級を指定して開いたときは、その級のモード選択（一番上が今日の復習）から
+  const startLevel = initialLevel && LEVEL_META.some((l) => l.level === initialLevel) ? initialLevel : null;
+  const [screen, setScreen] = useState(startLevel ? "modeSelect" : "levelSelect"); // levelSelect | modeSelect | quiz | pronunciation | test | vocabTest | progress
+  const [levelId, setLevelId] = useState(startLevel);
   const [mode, setMode] = useState(null);
   const [vocabDirection, setVocabDirection] = useState("en2ja");
   const [vocabUnit, setVocabUnit] = useState(0);
