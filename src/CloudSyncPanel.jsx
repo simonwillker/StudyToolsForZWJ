@@ -17,10 +17,11 @@ function when(iso) {
   return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 
-export default function CloudSyncPanel() {
+/** startEditing：設定の入力欄を開いた状態で出す（スケジュール画面の「同期の設定を直す」から） */
+export default function CloudSyncPanel({ startEditing = false }) {
   const [cfg, setCfg] = useState(getSyncConfig);
   const [status, setStatus] = useState(getSyncStatus);
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(startEditing);
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState(() => ({ owner: (cfg && cfg.owner) || DEFAULT_OWNER, repo: (cfg && cfg.repo) || DEFAULT_REPO, token: "" }));
 
@@ -63,6 +64,9 @@ export default function CloudSyncPanel() {
         .cloud-sync label { display: block; margin-top: 8px; font-weight: 700; }
         .cloud-sync input { width: 100%; box-sizing: border-box; margin-top: 3px; padding: 7px 9px; border: 1.5px solid #D8DCD3; border-radius: 8px; font-size: 14px; }
         .cloud-sync-help { margin-top: 8px; color: #6B7280; line-height: 1.6; }
+        .cloud-sync-howto { margin-top: 8px; color: #4B5563; line-height: 1.6; font-size: 12.5px; }
+        .cloud-sync-howto summary { cursor: pointer; font-weight: 700; color: #5A3B8A; }
+        .cloud-sync-howto ol { margin: 6px 0; padding-left: 20px; list-style: decimal; }
       `}</style>
       <div className="cloud-sync-title">☁️ 記録の同期（GitHub）</div>
       {cfg ? (
@@ -95,11 +99,22 @@ export default function CloudSyncPanel() {
           </label>
           <label>
             トークン（fine-grained token）
-            <input type="password" value={form.token} placeholder={cfg ? "変えるときだけ入力" : "github_pat_…"} onChange={(e) => setForm({ ...form, token: e.target.value })} autoCapitalize="off" autoCorrect="off" />
+            <input type="password" value={form.token} placeholder={startEditing ? "新しいトークン（github_pat_…）を貼る" : cfg ? "変えるときだけ入力" : "github_pat_…"} onChange={(e) => setForm({ ...form, token: e.target.value })} autoCapitalize="off" autoCorrect="off" />
           </label>
           <div className="cloud-sync-help">
             トークンはこの端末にだけ保存します。権限は「そのリポジトリだけ・Contents の Read and write」にしてください。
           </div>
+          <details className="cloud-sync-howto">
+            <summary>トークンの作り方</summary>
+            <ol>
+              <li>GitHub にサインインし、右上のアイコン →「Settings」→ 左の一番下「Developer settings」→「Personal access tokens」→「Fine-grained tokens」→「Generate new token」</li>
+              <li>Expiration（期限）は長め（例：1年）。期限が切れると「トークンが正しくないか、期限が切れています」になります</li>
+              <li>Repository access は「Only select repositories」で、記録を置くリポジトリ（{form.repo || DEFAULT_REPO}）だけを選ぶ</li>
+              <li>Permissions の「Contents」を「Read and write」にする</li>
+              <li>「Generate token」を押し、出てきた github_pat_… を全部コピーして上の欄に貼る（その画面でしか表示されません）</li>
+            </ol>
+            同じトークンをほかの端末（iPad・iPhone・PC）にも入れてください。
+          </details>
           <div className="cloud-sync-row">
             <button className="primary" disabled={busy || !form.token.trim()} onClick={save}>保存して同期</button>
             <button onClick={() => setEditing(false)}>やめる</button>

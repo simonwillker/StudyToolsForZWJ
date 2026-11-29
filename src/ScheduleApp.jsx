@@ -9,6 +9,7 @@ import {
 } from "./schedule";
 import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./scheduleBackup";
 import { getSyncConfig, getSyncStatus, onSyncStatus, syncNow } from "./cloudSync";
+import CloudSyncPanel from "./CloudSyncPanel";
 
 /* ============================================================
    スケジュール管理：週（月〜日）ごとに毎日の学習内容を決めて、
@@ -176,6 +177,8 @@ export default function ScheduleApp({ learner, onBack }) {
   const fileRef = useRef(null);
   const [sync, setSync] = useState(getSyncStatus);
   const [syncing, setSyncing] = useState(false);
+  // 「同期の設定を直す」で、この画面の中に同期の設定を開く
+  const [showSyncSettings, setShowSyncSettings] = useState(false);
   const syncOn = !!getSyncConfig();
 
   /* 同期（v1.48.1〜）：開いたとき・画面にもどったとき・開いているあいだ 1 分ごとに、
@@ -363,6 +366,9 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-sync { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #6B7280; margin-bottom: 10px; }
         .sc-sync.ng { color: #B42318; }
         .sc-sync button { background: #fff; border: 1.5px solid #D8DCD3; border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: #2B2E28; white-space: nowrap; }
+        .sc-fix-sync { display: block; width: 100%; margin: -2px 0 12px; padding: 10px; border-radius: 10px; border: 1.5px solid #B42318; background: #FEF2F2; color: #B42318; font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; }
+        .sc-sync-settings { margin: -6px 0 12px; }
+        .sc-sync-settings .cloud-sync { margin-top: 0; }
         .sc-note { font-size: 11px; color: #9CA3AF; line-height: 1.6; margin-top: 12px; }
       `}</style>
       <div className="sc-inner">
@@ -387,7 +393,18 @@ export default function ScheduleApp({ learner, onBack }) {
             <button onClick={runSync} disabled={syncing}>今すぐ同期</button>
           </div>
         ) : (
-          <div className="sc-sync">☁️ この端末は同期の設定がありません（アプリ選択画面の「記録の同期（GitHub）」で設定すると、ほかの端末と同じ予定になります）</div>
+          <div className="sc-sync">☁️ この端末は同期の設定がありません。設定すると、ほかの端末と同じ予定になります。</div>
+        )}
+        {(!syncOn || sync.ok === false) && !showSyncSettings && (
+          <button className="sc-fix-sync" onClick={() => setShowSyncSettings(true)}>
+            ⚙️ {syncOn ? "同期の設定を直す" : "同期を設定する"}
+          </button>
+        )}
+        {showSyncSettings && (
+          <div className="sc-sync-settings">
+            <CloudSyncPanel startEditing />
+            <button className="sc-btn link" onClick={() => setShowSyncSettings(false)}>閉じる</button>
+          </div>
         )}
 
         <div className="sc-sum">
