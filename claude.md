@@ -45,7 +45,8 @@
 - 読み取りに自信がない語は PR に書いて確認してもらう
 
 ## 状態
-- 最新バージョン：v1.48.4（2026-11-29）
+- 最新バージョン：v1.49.0（2026-11-29）
+- v1.49.0：同期を項目ごとに合わせる（A1）。英検・Sapix・Claude 認定の学習記録・錯題本・テスト結果・頻出単語・聞いた記録を、キーごとの「新しいほう」でなく中身で合わせる（`src/syncMerge.js`）。各端末が前回そろえた値（base）を IndexedDB に持ち（`src/syncBaseStore.js`）、3 方向で合わせる：回数は 2 台で増えた分を足す、履歴・結果は両方の行、錯題本の 1 問は最後に答えたほう、卒業した問題は生き返らない、片方のリセットはリセット後の分だけ残す。base が無いとき（初回・IndexedDB なし）は消さない側（項目は両方・回数は大きいほう）。途中で止まっても二重に数えないよう base と記録を「世代」で結び（`studyToolsSyncBaseGenV1`）、GitHub のファイルに端末ごとの世代 `pushes` を追加（形は version 1 のまま、古い版も読める）。移行前の控え：端末の記録を IndexedDB に 1 回（同期の設定から書き出し）、GitHub に `progress/before-item-merge/<勉強者>.json` を 1 回。`npm run test:sync-merge`（32 件）・`npm run test:cloud-sync` で確認
 - v1.48.4：保存の保護とエラーの受け止め。起動時に `navigator.storage.persist()`（Safari などが使っていないサイトの記録を消さないように頼む）。localStorage への書き込みが失敗したら（容量がいっぱいなど）画面の上に「⚠️ 記録を保存できませんでした」（例外は今までどおり呼び出し元へ投げ直す。同期の見張りより先に包む）。描画エラーは ErrorBoundary で受け止め「← もどる」「🔄 再読み込み」（アプリごと＋全体、オフラインで画面ファイルが取れないときは別の案内、最後のエラーを端末の `studyToolsLastErrorV1` に残す）。`src/storageGuard.js`・`src/AppGuards.jsx`、`npm run test:storage-guard` で確認
 - v1.48.3：CCAR-F `ar2-045` の重複選択肢（D と E が同じ「Claude stops using tools entirely.」）を直した（D を「Each tool call takes noticeably longer to execute.」に）。全データ共通の選択肢の重複チェック `scripts/validateChoices.mjs`（`src/data` の全 JSON の `choices`、空白・大文字小文字の違いは同じとみなす）を `npm run validate` の最初に追加。単独は `npm run validate:choices`
 - v1.48.2：スケジュール画面で同期が失敗しているとき（トークンの期限切れなど）・同期の設定が無いときに「⚙️ 同期の設定を直す／同期を設定する」ボタン。押すとその画面の中に同期の設定（`CloudSyncPanel` の `startEditing`）が開き、新しいトークンを貼って「保存して同期」で直る。同期の設定に「トークンの作り方」（GitHub での手順、期限は長めに）を追加
