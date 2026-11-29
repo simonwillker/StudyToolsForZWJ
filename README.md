@@ -148,7 +148,7 @@ Claude 認定（CCAO-F）と同じしくみです。「単語・熟語」「常�
 - 正解・不正解にかかわらず、すべての選択肢の解説を毎回表示します（何が正解でどこが間違っていたかが必ずわかる設計）。
 - 学習記録は `localStorage` に保存され、級ごと・モードごとの正答率と最終学習日時をいつでも確認できます（画面右上「学習記録」）。
 - 出題データは分野別ドリルが `src/data/eikenApp/*.json`、模擬テストが `src/data/eikenTest/*.json` に分離されています。スキーマや追加方法はそれぞれの `README.md` を参照してください。
-- データを追加したら `npm run validate` で検証できます（`validate:app` は単語・分野別ドリル、`validate:test` は模擬テスト）。
+- データを追加したら `npm run validate` で検証できます（`validate:app` は単語・分野別ドリル、`validate:test` は模擬テスト）。v1.48.3〜 は最初に全データ共通の「同じ選択肢が 2 つないか」を調べます（`validate:choices`、`scripts/validateChoices.mjs`）。
 
 ## Claude 認定（v1.33.0〜：CCAO-F と CCAR-F、v1.36.0〜 CCDV-F）
 
@@ -372,6 +372,7 @@ StudyToolsForZWJ/
         └── sapix/        ← Sapix の問題データ（g<学年>/<科目>/。README.md に追加手順）
             └── g4/       ← 4年：math（19 単元）・kokugo（12）・rika（15）・shakai（15）・eigo（10）
 └── scripts/
+    ├── validateChoices.mjs   ← 全データ共通：選択肢の重複チェック
     ├── validateEikenApp.mjs  ← 単語・分野別ドリルのデータ検証
     ├── validateEikenTest.mjs ← 模擬テストデータの検証
     ├── validateSapixMath.mjs ← Sapix 算数データの検証（全問の正解を検算）
