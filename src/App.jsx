@@ -4,6 +4,7 @@ import { migrateActiveApp } from "./sapixStorage";
 import { copyClaudeRecordsToZY } from "./learnerCopy";
 import { getSyncConfig, syncNow } from "./cloudSync";
 import CloudSyncPanel from "./CloudSyncPanel";
+import { ErrorBoundary } from "./AppGuards";
 import { migrateClaudeCertApp } from "./claudeCert/certs";
 
 /* アプリ本体は選んだほうだけ読む。
@@ -162,44 +163,56 @@ export default function App() {
 
   if (active === "drill")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <DailyDrill onExitApp={backToMenu} />
-        <LearnerBadge learner={learner} />
-      </Suspense>
+      <ErrorBoundary key="drill" name="drill" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <DailyDrill onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
     );
   if (active === "eiken")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <EikenApp onExitApp={backToMenu} />
-        <LearnerBadge learner={learner} />
-      </Suspense>
+      <ErrorBoundary key="eiken" name="eiken" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <EikenApp onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
     );
   if (active === "claudeCert")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <ClaudeCertApp initialCert={initialCert} onExitApp={backToMenu} />
-        <LearnerBadge learner={learner} />
-      </Suspense>
+      <ErrorBoundary key="claudeCert" name="claudeCert" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <ClaudeCertApp initialCert={initialCert} onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
     );
   if (active === "sapix")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <SapixApp initialCourse={sapixCourse} onExitApp={backToMenu} />
-        <LearnerBadge learner={learner} />
-      </Suspense>
+      <ErrorBoundary key="sapix" name="sapix" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <SapixApp initialCourse={sapixCourse} onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
     );
   if (active === "schedule")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <ScheduleApp key={learner} learner={learner} onBack={backToMenu} />
-        <LearnerBadge learner={learner} />
-      </Suspense>
+      <ErrorBoundary key="schedule" name="schedule" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <ScheduleApp key={learner} learner={learner} onBack={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
     );
   if (active === "history")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <StudyHistory learner={learner} onBack={backToMenu} />
-      </Suspense>
+      <ErrorBoundary key="history" name="history" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <StudyHistory learner={learner} onBack={backToMenu} />
+        </Suspense>
+      </ErrorBoundary>
     );
 
   return (

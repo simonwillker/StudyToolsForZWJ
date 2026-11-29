@@ -45,7 +45,8 @@
 - 読み取りに自信がない語は PR に書いて確認してもらう
 
 ## 状態
-- 最新バージョン：v1.48.3（2026-11-29）
+- 最新バージョン：v1.48.4（2026-11-29）
+- v1.48.4：保存の保護とエラーの受け止め。起動時に `navigator.storage.persist()`（Safari などが使っていないサイトの記録を消さないように頼む）。localStorage への書き込みが失敗したら（容量がいっぱいなど）画面の上に「⚠️ 記録を保存できませんでした」（例外は今までどおり呼び出し元へ投げ直す。同期の見張りより先に包む）。描画エラーは ErrorBoundary で受け止め「← もどる」「🔄 再読み込み」（アプリごと＋全体、オフラインで画面ファイルが取れないときは別の案内、最後のエラーを端末の `studyToolsLastErrorV1` に残す）。`src/storageGuard.js`・`src/AppGuards.jsx`、`npm run test:storage-guard` で確認
 - v1.48.3：CCAR-F `ar2-045` の重複選択肢（D と E が同じ「Claude stops using tools entirely.」）を直した（D を「Each tool call takes noticeably longer to execute.」に）。全データ共通の選択肢の重複チェック `scripts/validateChoices.mjs`（`src/data` の全 JSON の `choices`、空白・大文字小文字の違いは同じとみなす）を `npm run validate` の最初に追加。単独は `npm run validate:choices`
 - v1.48.2：スケジュール画面で同期が失敗しているとき（トークンの期限切れなど）・同期の設定が無いときに「⚙️ 同期の設定を直す／同期を設定する」ボタン。押すとその画面の中に同期の設定（`CloudSyncPanel` の `startEditing`）が開き、新しいトークンを貼って「保存して同期」で直る。同期の設定に「トークンの作り方」（GitHub での手順、期限は長めに）を追加
 - v1.48.1：スケジュール管理の同期を直した。v1.48.0 は勉強者を選んだときにしか取り込まず、開いている画面も読み直さず、スケジュール全体を「新しいほう」で置きかえていたので、iPad で足した予定がほかの端末に出ない・消えることがあった。スケジュールの画面を開いたとき・画面にもどったとき・1 分ごとに同期して読み直し、画面に同期の状態と「今すぐ同期」。合わせ方は項目ごと（各項目に変えた時刻 `u`、消した項目は `removed` に 180 日残す。`schedule.js` の `mergeScheduleData`、`cloudSync.js` の `mergeRecords` から使う）。`npm run test:schedule`・`npm run test:cloud-sync` で確認
