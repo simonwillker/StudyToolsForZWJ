@@ -87,13 +87,18 @@ function UnofficialMark({ field }) {
    問題ごとに同じ説明を出すと長いので、たためるようにしておく。
    ============================================================ */
 
+/** シナリオの呼び名。CCAR-P の scenarios は本番には無い練習用ケースなので「ケース」と呼ぶ */
+function scenarioWord() {
+  return BLUEPRINT && BLUEPRINT.scenarioMode === "practice" ? "ケース" : "シナリオ";
+}
+
 function ScenarioBox({ id, showZh, defaultOpen = true }) {
   const sc = findScenario(id);
   if (!sc) return null;
   return (
     <details className="ccaof-scenario" open={defaultOpen} data-testid="scenario-box">
       <summary>
-        <span className="ccaof-scenario-tag">シナリオ {sc.no}</span> {sc.title}
+        <span className="ccaof-scenario-tag">{scenarioWord()} {sc.no}</span> {sc.title}
         {showZh && sc.titleZh && <span className="ccaof-scenario-zh-title">（{sc.titleZh}）</span>}
       </summary>
       <div className="ccaof-scenario-body">{sc.description}</div>
@@ -408,8 +413,8 @@ function ExamRunner({ questions, answers, onPick, startedAt, onSubmit, onAbandon
         ))}
       </div>
 
-      {q.scenario && (index === 0 || questions[index - 1].scenario !== q.scenario) && (
-        <div className="ccaof-scenario-new">ここから新しいシナリオです</div>
+      {q.scenario && BLUEPRINT.scenarioMode !== "practice" && (index === 0 || questions[index - 1].scenario !== q.scenario) && (
+        <div className="ccaof-scenario-new">ここから新しい{scenarioWord()}です</div>
       )}
       {q.scenario && <ScenarioBox id={q.scenario} showZh={zh} key={q.id} />}
       {q.material && <div className="ccaof-material">{q.material}</div>}
@@ -796,7 +801,7 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
   const withScenarioText = (qs) =>
     qs.map((q, i) => {
       const sc = q.scenario && !q.material && (i === 0 || qs[i - 1].scenario !== q.scenario) ? findScenario(q.scenario) : null;
-      return sc ? { ...q, material: `Scenario: ${sc.title}. ${sc.description}`, materialZh: `场景：${sc.titleZh}。${sc.descriptionZh}` } : q;
+      return sc ? { ...q, material: `${BLUEPRINT.scenarioMode === "practice" ? "Case" : "Scenario"}: ${sc.title}. ${sc.description}`, materialZh: `${BLUEPRINT.scenarioMode === "practice" ? "案例" : "场景"}：${sc.titleZh}。${sc.descriptionZh}` } : q;
     });
 
   const listenQuestions = (picked, title, color, returnTo, exitLabel) =>
@@ -912,9 +917,9 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
     const items = allItems.filter((i) => i.scenario === sc.id);
     const picked = pickPracticeItems(items, loadProgress(), getMistakeSummary().ids, limit, shuffle);
     startCtxQuiz(picked, {
-      label: `シナリオ ${sc.no}`,
+      label: `${scenarioWord()} ${sc.no}`,
       color: "#2F5D8A",
-      studyLabel: `シナリオ ${sc.no} ${sc.title}`,
+      studyLabel: `${scenarioWord()} ${sc.no} ${sc.title}`,
       returnTo: "domainSelect",
       exitLabel: "トップにもどる",
     });
@@ -1566,14 +1571,16 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
 
           {SCENARIOS.length > 0 && (
             <>
-              <div className="ccaof-sub-head">シナリオ別に練習（本番と同じ形式）</div>
+              <div className="ccaof-sub-head">
+                {BLUEPRINT.scenarioMode === "practice" ? "ケース別に練習（練習用のオリジナル事例。本番はシナリオ形式ではない）" : "シナリオ別に練習（本番と同じ形式）"}
+              </div>
               <div className="ccaof-domain-grid" style={{ marginTop: 0 }} data-testid="scenario-list">
                 {SCENARIOS.map((sc) => {
                   const n = allItems ? allItems.filter((i) => i.scenario === sc.id).length : 0;
                   return (
                     <button key={sc.id} className="ccaof-domain-card" style={{ "--c": "#2F5D8A" }} disabled={!allItems || !n} onClick={() => startScenarioPractice(sc, UNIT_SIZE)}>
                       <div className="ccaof-domain-top">
-                        <span className="ccaof-domain-label">シナリオ {sc.no}　{sc.title}</span>
+                        <span className="ccaof-domain-label">{BLUEPRINT.scenarioMode === "practice" ? "ケース" : "シナリオ"} {sc.no}　{sc.title}</span>
                         <span className="ccaof-domain-weight">{allItems ? `${n}問 → ${Math.min(UNIT_SIZE, n)}問出題` : "…"}</span>
                       </div>
                       <div className="ccaof-domain-en">{sc.titleZh}／主なドメイン：{sc.primaryDomains.join("・")}</div>
@@ -1675,6 +1682,11 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
                   </div>
                 ))}
                 {BLUEPRINT.unofficialNote && <div style={{ marginTop: 4 }}>{BLUEPRINT.unofficialNote}</div>}
+                {BLUEPRINT.updateNote && (
+                  <div style={{ marginTop: 4 }} data-testid="blueprint-update-note">
+                    ⚠ 出題範囲の改定予定：{BLUEPRINT.updateNote}
+                  </div>
+                )}
               </div>
             )}
             {cert.links.map((l) => (

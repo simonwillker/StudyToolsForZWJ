@@ -1,0 +1,1564 @@
+{
+  "domain": "D7",
+  "items": [
+    {
+      "id": "ap7-001",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "The platform team needs some Claude Code rules to apply to every engineer and others to be adjustable per repository. How should configuration be layered?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Organization-wide policies in managed settings, which cannot be overridden, team conventions in each repository's shared project settings checked into version control, and personal preferences in user or local settings.",
+          "correct": true,
+          "explain": "正解。組織の方針は上書きできない管理設定、チームの約束はリポジトリの共有設定、個人の好みは利用者・ローカル設定に。",
+          "textZh": "全组织的策略放在不可覆盖的托管设置中，团队约定放在每个仓库纳入版本控制的共享项目设置中，个人偏好放在用户或本地设置中。"
+        },
+        {
+          "text": "Everything in each engineer's user settings, configured by hand.",
+          "correct": false,
+          "explain": "不適。統一も強制もできない。",
+          "textZh": "所有内容都放在每位工程师手动配置的用户设置中。"
+        },
+        {
+          "text": "Everything in one shared project settings file copied to every repository.",
+          "correct": false,
+          "explain": "不適。組織の方針を強制できず、リポジトリの違いも反映できない。",
+          "textZh": "所有内容放在一个共享项目设置文件中，复制到每个仓库。"
+        },
+        {
+          "text": "Only CLAUDE.md files, since they can express any rule.",
+          "correct": false,
+          "explain": "不適。CLAUDE.md は指示で、権限を強制できない。",
+          "textZh": "只用 CLAUDE.md 文件，因为它们能表达任何规则。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/settings",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队需要一些 Claude Code 规则适用于每位工程师，另一些规则可按仓库调整。配置应如何分层？",
+      "commentaryZh": "Claude Code 设置有层级：托管设置（组织强制）> 命令行参数 > 本地项目设置 > 共享项目设置 > 用户设置。按\"必须强制/团队共享/个人\"分层配置。"
+    },
+    {
+      "id": "ap7-002",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "Each repository needs access to the same internal MCP servers, and new engineers should get them automatically. What is the best approach?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Define the servers in a project-scoped MCP configuration file checked into each repository, with credentials supplied through environment variables rather than the file.",
+          "correct": true,
+          "explain": "正解。プロジェクト単位の MCP 設定ファイルをリポジトリに入れ、資格情報はファイルではなく環境変数で渡す。",
+          "textZh": "在每个仓库中纳入一个项目级 MCP 配置文件来定义这些服务器，凭据通过环境变量提供，而不是写在文件里。"
+        },
+        {
+          "text": "Ask each engineer to add the servers manually at user scope, so that stakeholders see results quickly and the project keeps its momentum. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。設定がばらつき、新人が漏れる。",
+          "textZh": "让每位工程师在用户级别手动添加这些服务器，这样干系人能很快看到结果，项目也能保持推进势头。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Commit the servers' API keys into the configuration file.",
+          "correct": false,
+          "explain": "不適。秘密情報をリポジトリに入れてはならない。",
+          "textZh": "把服务器的 API 密钥提交到配置文件中。"
+        },
+        {
+          "text": "Paste the server documentation into CLAUDE.md.",
+          "correct": false,
+          "explain": "不適。文書を置いても接続はされない。",
+          "textZh": "把服务器文档粘贴进 CLAUDE.md。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/mcp",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "每个仓库都需要访问同样的内部 MCP 服务器，新工程师应自动获得这些配置。最好的方法是什么？",
+      "commentaryZh": "项目级 MCP 配置（如 .mcp.json）纳入版本控制，所有人克隆即得；密钥用环境变量注入，不要提交到仓库。"
+    },
+    {
+      "id": "ap7-003",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "The platform team has built a set of custom commands, subagents, hooks, and MCP configurations that many teams want. What is the best way to distribute and update them?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Package them as a plugin in an internal plugin marketplace so teams can install, version, and update them consistently.",
+          "correct": true,
+          "explain": "正解。プラグインとして社内のマーケットプレイスで配布すれば、導入・版管理・更新がそろう。",
+          "textZh": "把它们打包成插件，放在内部插件市场中，让各团队能够一致地安装、版本化和更新。"
+        },
+        {
+          "text": "Email a zip file to each team every time something changes, so that stakeholders see results quickly and the project keeps its momentum.",
+          "correct": false,
+          "explain": "不適。版がばらつき、更新が漏れる。",
+          "textZh": "每次有变化就给每个团队发一个 zip 文件，这样干系人能很快看到结果，项目也能保持推进势头。"
+        },
+        {
+          "text": "Ask teams to copy the files from a shared drive.",
+          "correct": false,
+          "explain": "不適。更新の追跡ができない。",
+          "textZh": "让团队从共享盘复制文件。"
+        },
+        {
+          "text": "Put everything in one giant CLAUDE.md.",
+          "correct": false,
+          "explain": "不適。フックや MCP は CLAUDE.md では配布できない。",
+          "textZh": "把所有内容放进一个巨大的 CLAUDE.md。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/plugins",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队构建了一套很多团队都想要的自定义命令、子智能体、钩子和 MCP 配置。分发和更新它们的最好方式是什么？",
+      "commentaryZh": "插件可以把命令、子智能体、钩子和 MCP 配置打包，通过插件市场分发和更新，适合在组织内统一推广。"
+    },
+    {
+      "id": "ap7-004",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A team wants code to be automatically formatted every time Claude Code edits a file, without relying on Claude to remember. What should they configure?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A hook that runs the formatter after file-editing tool calls.",
+          "correct": true,
+          "explain": "正解。ファイル編集の後に必ず整形を実行するフックを設定する。決定的に動く。",
+          "textZh": "配置一个在文件编辑类工具调用之后运行格式化工具的钩子。"
+        },
+        {
+          "text": "A line in CLAUDE.md asking Claude to format files, since this approach is easy to explain to non-technical stakeholders.",
+          "correct": false,
+          "explain": "不適。指示は忘れられることがあり、確実ではない。",
+          "textZh": "在 CLAUDE.md 中加一行，请 Claude 格式化文件，因为这种做法容易向非技术干系人解释。"
+        },
+        {
+          "text": "A reminder in each prompt.",
+          "correct": false,
+          "explain": "不適。手間がかかり、漏れが出る。",
+          "textZh": "在每个提示词中加提醒。"
+        },
+        {
+          "text": "A weekly cleanup script run by a person.",
+          "correct": false,
+          "explain": "不適。即時に整形されない。",
+          "textZh": "由人每周运行一次清理脚本。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/hooks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队希望每次 Claude Code 编辑文件后都自动格式化代码，而不依赖 Claude 记得去做。他们应该配置什么？",
+      "commentaryZh": "必须每次发生的动作用钩子实现（确定性执行），而不是写在 CLAUDE.md 里靠模型记住。"
+    },
+    {
+      "id": "ap7-005",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "Some teams want to run Claude Code with fewer permission prompts for long autonomous tasks. What environment should the platform team provide?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "An isolated development container with restricted network access and no production credentials, where broader autonomy is acceptable.",
+          "correct": true,
+          "explain": "正解。ネットワークを制限し本番の資格情報を持たない隔離コンテナなら、広い自律性を許容できる。",
+          "textZh": "一个隔离的开发容器，限制网络访问且没有生产凭据，在其中可以接受更大的自主权。"
+        },
+        {
+          "text": "Engineers' laptops with full access to production systems.",
+          "correct": false,
+          "explain": "不適。誤操作や注入の被害が本番に及ぶ。",
+          "textZh": "拥有生产系统完全访问权限的工程师笔记本电脑。"
+        },
+        {
+          "text": "A shared server where all teams run with all permissions.",
+          "correct": false,
+          "explain": "不適。影響範囲が大きく、隔離されていない。",
+          "textZh": "一台所有团队都以全部权限运行的共享服务器。"
+        },
+        {
+          "text": "No environment; permission prompts should never be reduced.",
+          "correct": false,
+          "explain": "不適。隔離すれば安全に自律性を高められる。",
+          "textZh": "不提供环境；永远不应减少权限确认。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/devcontainer",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一些团队希望在长时间自主任务中让 Claude Code 少弹权限确认。平台团队应提供什么样的环境？",
+      "commentaryZh": "需要高自主性时，用隔离环境（如带防火墙的开发容器）降低风险：限制网络、不放生产凭据，再放宽权限确认。"
+    },
+    {
+      "id": "ap7-006",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is the purpose of a project CLAUDE.md file in Claude Code?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "To give Claude project-specific context such as conventions, common commands, and architecture notes at the start of each session.",
+          "correct": true,
+          "explain": "正解。約束・よく使うコマンド・構成のメモなどを、セッション開始時に Claude に伝える。",
+          "textZh": "在每次会话开始时向 Claude 提供项目特定的上下文，例如约定、常用命令和架构说明。"
+        },
+        {
+          "text": "To store API keys.",
+          "correct": false,
+          "explain": "不適。秘密情報を入れてはならない。",
+          "textZh": "存储 API 密钥。"
+        },
+        {
+          "text": "To enforce permissions.",
+          "correct": false,
+          "explain": "不適。権限は設定ファイルで行う。",
+          "textZh": "强制执行权限。"
+        },
+        {
+          "text": "To record billing information.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "记录计费信息。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/memory",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "Claude Code 中项目 CLAUDE.md 文件的作用是什么？",
+      "commentaryZh": "CLAUDE.md 是给 Claude 的项目说明：约定、命令、架构要点。权限和强制规则放在 settings 中。"
+    },
+    {
+      "id": "ap7-007",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "The company wants all Claude Code traffic to pass through a central gateway for usage tracking, budget control, and authentication. Which option fits?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Configure Claude Code to use an LLM gateway, distributed through managed settings so engineers cannot bypass it.",
+          "correct": true,
+          "explain": "正解。LLM ゲートウェイを使う設定を管理設定で配布すれば、迂回されずに集中管理できる。",
+          "textZh": "配置 Claude Code 使用 LLM 网关，并通过托管设置下发，使工程师无法绕过。"
+        },
+        {
+          "text": "Ask engineers to report their usage weekly.",
+          "correct": false,
+          "explain": "不適。不正確で、予算の統制もできない。",
+          "textZh": "让工程师每周报告用量。"
+        },
+        {
+          "text": "Give every engineer their own personal API key, since this approach is easy to explain to non-technical stakeholders.",
+          "correct": false,
+          "explain": "不適。集中管理と統制ができない。",
+          "textZh": "给每位工程师发放个人 API 密钥，因为这种做法容易向非技术干系人解释。"
+        },
+        {
+          "text": "Block Claude Code at the firewall.",
+          "correct": false,
+          "explain": "不適。利用そのものを止めてしまう。",
+          "textZh": "在防火墙上封禁 Claude Code。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/llm-gateway",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "公司希望所有 Claude Code 流量都经过一个中央网关，以便跟踪用量、控制预算和进行认证。哪个选项合适？",
+      "commentaryZh": "Claude Code 支持通过 LLM 网关接入，实现集中认证、用量追踪和预算控制；用托管设置统一下发配置。"
+    },
+    {
+      "id": "ap7-008",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A team wants a reusable \"test-writer\" assistant inside Claude Code with its own instructions and limited tools. What should they create?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A project subagent definition with a focused system prompt and an allowed tool list, checked into the repository.",
+          "correct": true,
+          "explain": "正解。専用の指示と許可ツールを持つサブエージェントの定義をリポジトリに入れる。",
+          "textZh": "一个项目级子智能体定义，带有专注的系统提示词和允许的工具列表，并纳入仓库。"
+        },
+        {
+          "text": "A new CLAUDE.md in a random folder.",
+          "correct": false,
+          "explain": "不適。役割と道具を分けた助手にはならない。",
+          "textZh": "在某个随机文件夹里新建一个 CLAUDE.md。"
+        },
+        {
+          "text": "A separate Claude Code installation.",
+          "correct": false,
+          "explain": "不適。必要ない。設問の課題を解決しない。",
+          "textZh": "单独安装一份 Claude Code。"
+        },
+        {
+          "text": "A longer user prompt each time.",
+          "correct": false,
+          "explain": "不適。再利用も共有もできない。",
+          "textZh": "每次都写更长的用户提示词。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/sub-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队希望在 Claude Code 中有一个可复用的\"测试编写\"助手，它有自己的指令和有限的工具。他们应该创建什么？",
+      "commentaryZh": "子智能体让团队把特定角色（如写测试、代码审查）封装成可复用的配置：专属提示词 + 限定工具 + 独立上下文。"
+    },
+    {
+      "id": "ap7-009",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Engineers report that Claude Code often makes changes that look right but fail in CI. Which workflow change most improves results?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Give Claude a way to verify its work, such as running the relevant tests, linters, or build locally, and ask it to iterate until they pass.",
+          "correct": true,
+          "explain": "正解。テストやビルドで自分の作業を確かめられるようにし、通るまで繰り返させる。",
+          "textZh": "给 Claude 验证自己工作的手段，例如在本地运行相关测试、linter 或构建，并要求它迭代直到通过。"
+        },
+        {
+          "text": "Ask Claude to be more careful.",
+          "correct": false,
+          "explain": "不適。検証手段が無いままでは改善しない。",
+          "textZh": "让 Claude 更仔细一些。"
+        },
+        {
+          "text": "Disable CI checks.",
+          "correct": false,
+          "explain": "不適。品質の問題を隠すだけ。",
+          "textZh": "关闭 CI 检查。"
+        },
+        {
+          "text": "Use shorter prompts.",
+          "correct": false,
+          "explain": "不適。根本原因と無関係。",
+          "textZh": "使用更短的提示词。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "工程师反映 Claude Code 经常做出看起来正确但在 CI 中失败的修改。哪种工作流改动最能改善结果？",
+      "commentaryZh": "让 AI 编程更可靠的关键是\"可验证\"：提供测试、构建、lint 等检查手段，让它自己运行并迭代到通过。"
+    },
+    {
+      "id": "ap7-010",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "For large, unfamiliar changes, engineers find that Claude Code starts editing too quickly and goes in the wrong direction. Which workflow is recommended?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Have Claude explore the relevant code and propose a plan first (for example in plan mode), review and adjust the plan, then implement and verify.",
+          "correct": true,
+          "explain": "正解。まず調査と計画をさせ、人が見直してから実装と検証に進む。",
+          "textZh": "先让 Claude 探索相关代码并提出计划（例如在计划模式下），审阅并调整计划，然后再实施和验证。"
+        },
+        {
+          "text": "Ask Claude to implement immediately and fix problems afterward, because it relies on behavior the model already shows in testing. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。大きな変更では手戻りが大きい。",
+          "textZh": "让 Claude 立即实施，事后再修问题，因为它依赖的是模型在测试中已经表现出的行为。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Split the change into one-line edits done by hand.",
+          "correct": false,
+          "explain": "不適。ツールの利点を失う。",
+          "textZh": "把改动拆成由人手工完成的单行修改。"
+        },
+        {
+          "text": "Avoid using Claude Code for large changes.",
+          "correct": false,
+          "explain": "不適。手順を工夫すれば有効に使える。",
+          "textZh": "大型改动避免使用 Claude Code。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/common-workflows",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于大型、不熟悉的改动，工程师发现 Claude Code 太快开始编辑，结果方向错误。推荐哪种工作流？",
+      "commentaryZh": "推荐工作流：探索 → 计划 → 实施 → 验证（提交）。大型或不熟悉的改动先出计划并由人审阅，能显著减少返工。"
+    },
+    {
+      "id": "ap7-011",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "The team wants Claude to automatically review pull requests and respond when someone mentions it in a PR comment. What integration fits?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The Claude Code GitHub Actions integration, configured with the repository's conventions and appropriate permissions.",
+          "correct": true,
+          "explain": "正解。GitHub Actions との連携で、リポジトリの約束と適切な権限を設定する。",
+          "textZh": "Claude Code 的 GitHub Actions 集成，按仓库约定和适当权限进行配置。"
+        },
+        {
+          "text": "A person copying each PR diff into a chat window, so that stakeholders see results quickly and the project keeps its momentum.",
+          "correct": false,
+          "explain": "不適。自動化されない。設問の課題を解決しない。",
+          "textZh": "由人把每个 PR 的 diff 复制到聊天窗口，这样干系人能很快看到结果，项目也能保持推进势头。"
+        },
+        {
+          "text": "A nightly script that emails diffs to engineers.",
+          "correct": false,
+          "explain": "不適。レビューにも応答にもならない。",
+          "textZh": "每晚把 diff 通过邮件发给工程师的脚本。"
+        },
+        {
+          "text": "Granting Claude admin rights to the organization.",
+          "correct": false,
+          "explain": "不適。必要以上の権限。設問の課題を解決しない。",
+          "textZh": "授予 Claude 组织的管理员权限。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/github-actions",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队希望 Claude 自动审查拉取请求，并在有人在 PR 评论中提到它时作出回应。哪种集成合适？",
+      "commentaryZh": "Claude Code 可以通过 GitHub Actions 集成到 PR 流程中，自动审查并响应 @ 提及；权限要按需最小化。"
+    },
+    {
+      "id": "ap7-012",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A team wants to run Claude Code in a CI pipeline to triage failing tests and produce a machine-readable summary. Which usage mode fits?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Non-interactive (headless) mode with a prompt and structured JSON output, and only the tools the job needs allowed.",
+          "correct": true,
+          "explain": "正解。非対話モードで、JSON の出力と必要なツールだけを許可して実行する。",
+          "textZh": "非交互（无头）模式，传入提示词并输出结构化 JSON，只允许该任务所需的工具。"
+        },
+        {
+          "text": "The interactive terminal session, with a person typing answers, which is what many teams do when they first move a pilot into production.",
+          "correct": false,
+          "explain": "不適。CI では人が操作できない。",
+          "textZh": "交互式终端会话，由人输入回答，很多团队在把试点首次投入生产时都是这么做的。"
+        },
+        {
+          "text": "Copying test logs into a chat app.",
+          "correct": false,
+          "explain": "不適。自動化されない。設問の課題を解決しない。",
+          "textZh": "把测试日志复制到聊天应用中。"
+        },
+        {
+          "text": "Running with every tool and permission allowed.",
+          "correct": false,
+          "explain": "不適。最小権限に反する。",
+          "textZh": "允许所有工具和权限运行。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/headless",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队希望在 CI 流水线中运行 Claude Code，对失败的测试进行分诊并生成机器可读的摘要。哪种使用方式合适？",
+      "commentaryZh": "自动化场景用无头模式（如 claude -p），配合结构化输出和最小工具权限，便于在脚本和 CI 中集成。"
+    },
+    {
+      "id": "ap7-013",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "Leadership asks whether the Claude Code rollout is improving productivity. Which measurement approach is most credible?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Combine usage analytics with delivery outcomes (cycle time, change failure rate, review time) compared with a baseline, plus developer surveys on time saved and friction.",
+          "correct": true,
+          "explain": "正解。利用状況の分析と、基準と比べた開発成果、開発者の調査を組み合わせる。",
+          "textZh": "把用量分析与对照基线的交付结果（周期时间、变更失败率、评审时间）结合起来，再加上关于节省时间和痛点的开发者调查。"
+        },
+        {
+          "text": "Count accepted lines of code only.",
+          "correct": false,
+          "explain": "不適。量は価値を示さず、品質の悪化も見えない。",
+          "textZh": "只统计被接受的代码行数。"
+        },
+        {
+          "text": "Count the number of sessions started, because the model is capable enough to handle the remaining edge cases on its own. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。利用量であって成果ではない。",
+          "textZh": "统计启动的会话数量，因为模型能力足够强，能自行处理其余的边缘情况。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Ask managers for their impression.",
+          "correct": false,
+          "explain": "不適。主観だけで根拠が弱い。",
+          "textZh": "询问经理们的印象。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/analytics",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "管理层询问 Claude Code 推广是否提升了生产力。哪种衡量方法最可信？",
+      "commentaryZh": "衡量开发生产力要组合：使用数据 + 交付结果（相对基线）+ 开发者体验调查。只看代码行数或会话数会误导。"
+    },
+    {
+      "id": "ap7-014",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A team repeats the same multi-step release checklist every week with Claude Code. What is the best way to make this faster and consistent?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Turn the checklist into a project Skill or custom command with the steps and any helper scripts, so anyone can run it the same way.",
+          "correct": true,
+          "explain": "正解。手順と補助スクリプトを Skill やコマンドにまとめれば、誰でも同じ方法で実行できる。",
+          "textZh": "把检查清单做成项目级技能或自定义命令，包含步骤和辅助脚本，让任何人都能以同样的方式运行。"
+        },
+        {
+          "text": "Type the checklist from memory each time, so that stakeholders see results quickly and the project keeps its momentum. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。漏れやばらつきが出る。",
+          "textZh": "每次凭记忆输入检查清单，这样干系人能很快看到结果，项目也能保持推进势头。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Ask a senior engineer to always do it.",
+          "correct": false,
+          "explain": "不適。属人化し、効率も上がらない。",
+          "textZh": "让一位资深工程师每次都来做。"
+        },
+        {
+          "text": "Skip the checklist when busy.",
+          "correct": false,
+          "explain": "不適。品質のリスクが増える。",
+          "textZh": "忙的时候就跳过检查清单。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/skills",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队每周都用 Claude Code 重复执行同一套多步骤发布检查清单。怎样让它更快、更一致？",
+      "commentaryZh": "重复流程应封装为技能或自定义命令，让团队一键复用，减少遗漏和个人差异。"
+    },
+    {
+      "id": "ap7-015",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which practice usually gives better results when asking Claude Code to make a change?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Giving specific instructions with relevant context, such as files, expected behavior, and how to verify.",
+          "correct": true,
+          "explain": "正解。対象ファイル・期待する動作・確認方法など、具体的な指示と文脈を与える。",
+          "textZh": "给出具体指令和相关上下文，例如涉及的文件、期望行为以及如何验证。"
+        },
+        {
+          "text": "Giving a one-word request.",
+          "correct": false,
+          "explain": "不適。意図が伝わらない。",
+          "textZh": "只给一个词的请求。"
+        },
+        {
+          "text": "Asking it to change \"everything that needs changing.\"",
+          "correct": false,
+          "explain": "不適。範囲が曖昧すぎる。",
+          "textZh": "让它修改\"所有需要改的地方\"。"
+        },
+        {
+          "text": "Hiding the test files from it.",
+          "correct": false,
+          "explain": "不適。検証の手段を奪う。",
+          "textZh": "不让它看到测试文件。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "让 Claude Code 做修改时，哪种做法通常效果更好？",
+      "commentaryZh": "具体的需求、相关上下文和验证方式是让 Claude Code 一次做对的关键。"
+    },
+    {
+      "id": "ap7-016",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "Long Claude Code sessions in a large monorepo become slow and lose focus after extensive exploration. Which practice helps most?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Delegate broad exploration to subagents that return summaries, and clear or compact the context between unrelated tasks.",
+          "correct": true,
+          "explain": "正解。広い調査はサブエージェントに任せて要約だけ受け取り、関係のない作業の間で文脈を整理する。",
+          "textZh": "把大范围探索委派给返回摘要的子智能体，并在不相关的任务之间清理或压缩上下文。"
+        },
+        {
+          "text": "Keep one session open all day for every task.",
+          "correct": false,
+          "explain": "不適。無関係な文脈が溜まり続ける。",
+          "textZh": "一整天所有任务都用同一个会话。"
+        },
+        {
+          "text": "Paste the entire monorepo structure at the start, because it handles every case the same way and is therefore easy to audit.",
+          "correct": false,
+          "explain": "不適。文脈をさらに圧迫する。",
+          "textZh": "在开始时粘贴整个单体仓库的结构，因为它以同样的方式处理每种情况，所以便于审计。"
+        },
+        {
+          "text": "Restart the computer frequently.",
+          "correct": false,
+          "explain": "不適。文脈の問題とは無関係。",
+          "textZh": "频繁重启电脑。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/sub-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在大型单体仓库中，长时间的 Claude Code 会话在大量探索后变慢且失去焦点。哪种做法最有帮助？",
+      "commentaryZh": "上下文管理同样适用于编程助手：用子智能体隔离探索、在任务之间清理或压缩上下文，保持会话聚焦。"
+    },
+    {
+      "id": "ap7-017",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "An engineer reports that Claude Code cannot use the tools from an internal MCP server that works for colleagues. What is the best first troubleshooting step?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Check the MCP server status in Claude Code, confirm the server is configured at the expected scope and approved, and verify that the required credentials or environment variables are set.",
+          "correct": true,
+          "explain": "正解。サーバーの状態、設定の範囲と承認、必要な資格情報や環境変数を確かめる。",
+          "textZh": "在 Claude Code 中查看 MCP 服务器状态，确认服务器配置在预期的范围并已批准，并核实所需凭据或环境变量已设置。"
+        },
+        {
+          "text": "Reinstall the operating system.",
+          "correct": false,
+          "explain": "不適。原因の切り分けをしていない。",
+          "textZh": "重装操作系统。"
+        },
+        {
+          "text": "Switch to a different model.",
+          "correct": false,
+          "explain": "不適。接続の問題とは無関係。",
+          "textZh": "换一个模型。"
+        },
+        {
+          "text": "Ask the engineer to stop using MCP.",
+          "correct": false,
+          "explain": "不適。問題の解決にならない。",
+          "textZh": "让这位工程师别再用 MCP。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/mcp",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一位工程师反映 Claude Code 无法使用某个内部 MCP 服务器的工具，而同事那边是正常的。最好的第一步排查是什么？",
+      "commentaryZh": "MCP 问题排查：先看连接状态，再查配置范围（用户/项目）与批准情况，最后查凭据和环境变量。同事正常说明问题多在本地配置。"
+    },
+    {
+      "id": "ap7-018",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Claude Code keeps asking an engineer for permission to run the project's test command, although the team intended it to be pre-approved. What is the most likely cause?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The allow rule is missing or does not match the exact command pattern, or it is defined in a settings file that does not apply to this repository.",
+          "correct": true,
+          "explain": "正解。許可の規則が無い、コマンドの形と合っていない、または別の設定ファイルにあって適用されていない。",
+          "textZh": "允许规则缺失或与确切的命令模式不匹配，或者定义在不适用于该仓库的设置文件中。"
+        },
+        {
+          "text": "The model refuses to run tests.",
+          "correct": false,
+          "explain": "不適。確認は権限設定によるもの。",
+          "textZh": "模型拒绝运行测试。"
+        },
+        {
+          "text": "The test command is too long for the context window, since this needs the fewest changes to the current setup and can ship this week. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "测试命令太长，超出了上下文窗口，因为这对现有配置改动最少，本周就能上线。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "The engineer's keyboard is broken.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "工程师的键盘坏了。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/settings",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "Claude Code 不断请求工程师批准运行项目的测试命令，尽管团队本意是预先批准它。最可能的原因是什么？",
+      "commentaryZh": "权限确认问题多与规则匹配和设置层级有关：检查允许规则的写法是否匹配实际命令，以及规则所在的设置文件是否作用于当前项目。"
+    },
+    {
+      "id": "ap7-019",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "After the platform team added a new hook, engineers report that some file edits are being blocked unexpectedly. What is the best way to resolve this?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Reproduce the blocked case, inspect the hook's matcher and script with debug output, fix the condition, and test the hook against known allowed and blocked cases before redeploying.",
+          "correct": true,
+          "explain": "正解。再現し、フックの条件とスクリプトを調べ、条件を直し、許可と拒否の両方の例で試してから配布し直す。",
+          "textZh": "复现被拦截的情况，借助调试输出检查钩子的匹配器和脚本，修正条件，并在重新部署前用已知应允许和应拦截的情况测试该钩子。"
+        },
+        {
+          "text": "Remove all hooks permanently.",
+          "correct": false,
+          "explain": "不適。必要な統制まで失う。",
+          "textZh": "永久删除所有钩子。"
+        },
+        {
+          "text": "Ask engineers to edit files outside Claude Code.",
+          "correct": false,
+          "explain": "不適。問題を回避しているだけ。",
+          "textZh": "让工程师在 Claude Code 之外编辑文件。"
+        },
+        {
+          "text": "Tell Claude in CLAUDE.md to ignore the hook.",
+          "correct": false,
+          "explain": "不適。フックはモデルの指示では無効にならない。",
+          "textZh": "在 CLAUDE.md 中告诉 Claude 忽略这个钩子。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/hooks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队添加了一个新钩子后，工程师反映一些文件编辑被意外拦截。最好的解决方式是什么？",
+      "commentaryZh": "钩子是确定性的控制，出问题要像调试代码一样：复现、看调试输出、修正匹配条件、用正反用例测试后再发布。"
+    },
+    {
+      "id": "ap7-020",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "An engineer's Claude Code installation behaves strangely after an update. Which built-in step helps diagnose installation and configuration problems?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Running the built-in diagnostic command (/doctor) to check the installation and settings.",
+          "correct": true,
+          "explain": "正解。組み込みの診断コマンドでインストールと設定を確認できる。",
+          "textZh": "运行内置的诊断命令（/doctor）检查安装和设置。"
+        },
+        {
+          "text": "Deleting the repository.",
+          "correct": false,
+          "explain": "不適。原因の調査にならない。",
+          "textZh": "删除代码仓库。"
+        },
+        {
+          "text": "Asking Claude to guess what is wrong, since this approach is easy to explain to non-technical stakeholders.",
+          "correct": false,
+          "explain": "不適。まず診断の情報を集めるべき。",
+          "textZh": "让 Claude 猜哪里出了问题，因为这种做法容易向非技术干系人解释。"
+        },
+        {
+          "text": "Switching to a different editor.",
+          "correct": false,
+          "explain": "不適。根本原因を調べていない。",
+          "textZh": "换用另一个编辑器。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/overview",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一位工程师的 Claude Code 在更新后表现异常。哪个内置步骤有助于诊断安装和配置问题？",
+      "commentaryZh": "Claude Code 提供 /doctor 等诊断命令检查安装与配置，是排查环境问题的第一步。"
+    },
+    {
+      "id": "ap7-021",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "Several engineers report that Claude Code became much slower and more expensive this week. Monitoring shows large increases in input tokens per session. What is the most likely cause to check first?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Recent changes that add context to every session, such as a much larger shared CLAUDE.md, newly added MCP servers with many tools, or large files being read automatically.",
+          "correct": true,
+          "explain": "正解。毎回の文脈を増やす最近の変更（巨大な CLAUDE.md、ツールの多い MCP の追加、大きなファイルの自動読み込み）を疑う。",
+          "textZh": "最近导致每个会话都增加上下文的改动，例如大幅变大的共享 CLAUDE.md、新增的带有大量工具的 MCP 服务器，或大文件被自动读取。"
+        },
+        {
+          "text": "A change in the engineers' typing speed, which gives the team full flexibility to adjust later if problems appear. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "工程师打字速度的变化，这样以后出现问题时，团队有充分的灵活性来调整。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "The model weights becoming larger.",
+          "correct": false,
+          "explain": "不適。根拠がない。設問の課題を解決しない。",
+          "textZh": "模型权重变大了。"
+        },
+        {
+          "text": "The office network being slow.",
+          "correct": false,
+          "explain": "不適。トークン数の増加は説明できない。",
+          "textZh": "办公网络变慢了。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "几位工程师反映 Claude Code 这周明显变慢、变贵。监控显示每个会话的输入 token 大幅增加。首先应检查的最可能原因是什么？",
+      "commentaryZh": "输入 token 突增通常是\"每次会话都加载的内容\"变多了：CLAUDE.md、MCP 工具定义、自动读取的文件。用监控数据结合最近变更定位。"
+    },
+    {
+      "id": "ap7-022",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Claude Code repeatedly fails to fix a bug and keeps trying the same approach. What should the engineer do?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Stop, clear the context, and restart with a better prompt that includes what was learned, such as the reproduction steps, failing test, and approaches that did not work.",
+          "correct": true,
+          "explain": "正解。一度止めて文脈を整理し、再現手順・失敗するテスト・効かなかった方法を含めて仕切り直す。",
+          "textZh": "停下来，清理上下文，并用包含已获得信息（如复现步骤、失败的测试和无效的方法）的更好提示词重新开始。"
+        },
+        {
+          "text": "Keep asking it to try again in the same session, which avoids extra engineering effort while the team gathers more data. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。失敗した試行が文脈に溜まり、同じ方向に固執しやすい。",
+          "textZh": "在同一会话中不停地让它再试一次，这样在团队收集更多数据期间可以避免额外的工程投入。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Give up on using Claude Code for bugs.",
+          "correct": false,
+          "explain": "不適。進め方を変えれば有効に使える。",
+          "textZh": "放弃用 Claude Code 修缺陷。"
+        },
+        {
+          "text": "Increase the number of tools available.",
+          "correct": false,
+          "explain": "不適。原因と無関係。設問の課題を解決しない。",
+          "textZh": "增加可用工具的数量。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "Claude Code 反复修不好一个缺陷，一直在尝试同一种方法。工程师应该怎么做？",
+      "commentaryZh": "多次纠正无效时，与其在被失败尝试污染的上下文里继续，不如清理后用总结了经验的提示词重新开始。"
+    },
+    {
+      "id": "ap7-023",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "An MCP tool call fails with an authentication error. What should be checked first?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Whether the credentials or authorization for that server are present, valid, and not expired.",
+          "correct": true,
+          "explain": "正解。そのサーバーの資格情報や認可があるか、有効か、期限切れでないか。",
+          "textZh": "该服务器的凭据或授权是否存在、有效且未过期。"
+        },
+        {
+          "text": "Whether the prompt is polite.",
+          "correct": false,
+          "explain": "不適。認証とは無関係。設問の課題を解決しない。",
+          "textZh": "提示词是否礼貌。"
+        },
+        {
+          "text": "Whether the model is the newest version.",
+          "correct": false,
+          "explain": "不適。認証とは無関係。設問の課題を解決しない。",
+          "textZh": "模型是否为最新版本。"
+        },
+        {
+          "text": "Whether the screen resolution is high enough.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "屏幕分辨率是否足够高。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/mcp",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一次 MCP 工具调用因认证错误而失败。首先应检查什么？",
+      "commentaryZh": "认证错误先查凭据：是否配置、是否有效、是否过期、权限范围是否正确。"
+    },
+    {
+      "id": "ap7-024",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "A team's custom subagent is never used automatically, even when its task is clearly relevant. What is the most likely fix?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Improve the subagent's description so it clearly states when it should be used, and confirm the definition file is in the correct location and loaded.",
+          "correct": true,
+          "explain": "正解。いつ使うべきかを説明に明確に書き、定義ファイルが正しい場所にあり読み込まれているか確かめる。",
+          "textZh": "改进子智能体的描述，清楚说明何时应使用它，并确认定义文件位于正确位置且已加载。"
+        },
+        {
+          "text": "Make the subagent's system prompt longer, so that stakeholders see results quickly and the project keeps its momentum. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。選ばれるかどうかは主に説明で決まる。",
+          "textZh": "把子智能体的系统提示词写得更长，这样干系人能很快看到结果，项目也能保持推进势头。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Give the subagent every tool.",
+          "correct": false,
+          "explain": "不適。選択とは無関係で、最小権限に反する。",
+          "textZh": "给子智能体所有工具。"
+        },
+        {
+          "text": "Rename the subagent with capital letters.",
+          "correct": false,
+          "explain": "不適。根拠がない。設問の課題を解決しない。",
+          "textZh": "用大写字母重命名子智能体。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/sub-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某团队的自定义子智能体从未被自动使用，即使任务明显相关。最可能的修复是什么？",
+      "commentaryZh": "子智能体是否被自动选用主要取决于其描述是否清楚说明适用场景；同时要确认定义文件位置正确、已被加载。"
+    },
+    {
+      "id": "ap7-025",
+      "domain": "D7",
+      "type": "multi",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "Which TWO settings belong in Claude Code managed settings for the whole organization? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Deny rules that block access to secrets files and dangerous commands.",
+          "correct": true,
+          "explain": "正解。全員に強制すべき安全の規則。",
+          "textZh": "阻止访问密钥文件和危险命令的拒绝规则。"
+        },
+        {
+          "text": "Telemetry configuration that sends usage data to the company's monitoring system.",
+          "correct": true,
+          "explain": "正解。組織全体で一律に必要な監視の設定。",
+          "textZh": "把用量数据发送到公司监控系统的遥测配置。"
+        },
+        {
+          "text": "A single engineer's preferred editor theme.",
+          "correct": false,
+          "explain": "不適。個人の好みは利用者設定に。",
+          "textZh": "某位工程师偏好的编辑器主题。"
+        },
+        {
+          "text": "One repository's test command.",
+          "correct": false,
+          "explain": "不適。リポジトリ固有の情報はプロジェクト設定に。",
+          "textZh": "某个仓库的测试命令。"
+        },
+        {
+          "text": "A temporary personal experiment.",
+          "correct": false,
+          "explain": "不適。組織全体に強制するものではない。",
+          "textZh": "一个临时的个人实验。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/iam",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两项设置应放在面向全组织的 Claude Code 托管设置中？（选择 2 项）",
+      "commentaryZh": "托管设置放\"所有人必须遵守且不可覆盖\"的内容：安全拒绝规则、遥测、网关等。仓库特定和个人偏好放在其他层级。"
+    },
+    {
+      "id": "ap7-026",
+      "domain": "D7",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO practices help Claude Code produce changes that pass review on the first try? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Documenting team conventions and common commands in the repository's CLAUDE.md.",
+          "correct": true,
+          "explain": "正解。チームの約束とコマンドを伝えると、規約に沿った変更になる。",
+          "textZh": "在仓库的 CLAUDE.md 中记录团队约定和常用命令。"
+        },
+        {
+          "text": "Providing tests or other checks that Claude can run to verify its changes.",
+          "correct": true,
+          "explain": "正解。自分で確かめられると誤りが減る。",
+          "textZh": "提供 Claude 可以运行的测试或其他检查，用来验证其修改。"
+        },
+        {
+          "text": "Giving vague requests so Claude can be creative.",
+          "correct": false,
+          "explain": "不適。意図とずれた変更になりやすい。",
+          "textZh": "给出模糊的请求，让 Claude 发挥创造力。"
+        },
+        {
+          "text": "Disabling linters to avoid failures.",
+          "correct": false,
+          "explain": "不適。品質の問題を隠す。",
+          "textZh": "关闭 linter 以避免失败。"
+        },
+        {
+          "text": "Asking for the largest possible change in one step.",
+          "correct": false,
+          "explain": "不適。レビューが難しく、誤りも増える。",
+          "textZh": "要求一步完成尽可能大的修改。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两项做法有助于 Claude Code 一次就产出能通过评审的修改？（选择 2 项）",
+      "commentaryZh": "提高一次通过率：让 Claude 知道团队约定（CLAUDE.md），并让它能自我验证（测试、lint、构建）。"
+    },
+    {
+      "id": "ap7-027",
+      "domain": "D7",
+      "type": "multi",
+      "difficulty": 3,
+      "stem": "Which TWO data sources are most useful when diagnosing why an agent-based developer tool is failing for one team but not others? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "A comparison of that team's configuration (settings, MCP servers, hooks, CLAUDE.md) with a working team's.",
+          "correct": true,
+          "explain": "正解。動いているチームとの設定の違いが原因の手がかりになる。",
+          "textZh": "把该团队的配置（设置、MCP 服务器、钩子、CLAUDE.md）与一个正常团队的配置进行比较。"
+        },
+        {
+          "text": "Session telemetry and debug logs showing errors, tool calls, and context size for the failing team.",
+          "correct": true,
+          "explain": "正解。失敗しているチームのエラー・ツール呼び出し・文脈の大きさが分かる。",
+          "textZh": "显示失败团队错误、工具调用和上下文大小的会话遥测和调试日志。"
+        },
+        {
+          "text": "The company's quarterly revenue report.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "公司的季度营收报告。"
+        },
+        {
+          "text": "The model provider's marketing page.",
+          "correct": false,
+          "explain": "不適。個別の障害の原因は分からない。",
+          "textZh": "模型供应商的营销页面。"
+        },
+        {
+          "text": "A count of how many teams use the tool.",
+          "correct": false,
+          "explain": "不適。原因の特定にならない。",
+          "textZh": "使用该工具的团队数量。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在诊断某个基于智能体的开发工具为什么只对一个团队失败、对其他团队正常时，哪两类数据源最有用？（选择 2 项）",
+      "commentaryZh": "\"只有某个团队有问题\"时，最有效的是对比配置差异并查看该团队的遥测与调试日志。"
+    },
+    {
+      "id": "ap7-028",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is \"plan mode\" useful for in Claude Code?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Letting Claude analyze the code and propose a plan without making changes, so the engineer can review it first.",
+          "correct": true,
+          "explain": "正解。変更せずに分析と計画だけを出させ、先に人が見直せる。",
+          "textZh": "让 Claude 在不做修改的情况下分析代码并提出计划，以便工程师先审阅。"
+        },
+        {
+          "text": "Making Claude run faster.",
+          "correct": false,
+          "explain": "不適。速度のための機能ではない。",
+          "textZh": "让 Claude 运行得更快。"
+        },
+        {
+          "text": "Planning the team's vacation schedule.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "安排团队的休假计划。"
+        },
+        {
+          "text": "Disabling all tools permanently.",
+          "correct": false,
+          "explain": "不適。一時的に変更を控えるだけ。",
+          "textZh": "永久禁用所有工具。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/common-workflows",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "Claude Code 中的\"计划模式（plan mode）\"有什么用？",
+      "commentaryZh": "计划模式先分析、后动手，让工程师在修改前审阅方案，适合复杂或陌生的改动。"
+    },
+    {
+      "id": "ap7-029",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which file should hold team-shared Claude Code permission rules for a repository?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The project's shared settings file checked into the repository.",
+          "correct": true,
+          "explain": "正解。リポジトリに入れたプロジェクトの共有設定ファイル。",
+          "textZh": "纳入仓库的项目共享设置文件。"
+        },
+        {
+          "text": "Each engineer's personal notes.",
+          "correct": false,
+          "explain": "不適。共有されない。設問の課題を解決しない。",
+          "textZh": "每位工程师的个人笔记。"
+        },
+        {
+          "text": "The README only.",
+          "correct": false,
+          "explain": "不適。権限として適用されない。",
+          "textZh": "只写在 README 里。"
+        },
+        {
+          "text": "An email thread.",
+          "correct": false,
+          "explain": "不適。適用されない。設問の課題を解決しない。",
+          "textZh": "一个邮件往来。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/settings",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个仓库中团队共享的 Claude Code 权限规则应放在哪个文件里？",
+      "commentaryZh": "团队共享规则放项目共享设置（如 .claude/settings.json）并纳入版本控制；个人覆盖放本地设置。"
+    },
+    {
+      "id": "ap7-030",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "New engineers get inconsistent results because some repositories have no CLAUDE.md and others have outdated ones. What should the platform team do?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Provide a short CLAUDE.md template with the essentials (build and test commands, conventions, key directories), ask each repository owner to adapt and maintain it in version control, and review it periodically.",
+          "correct": true,
+          "explain": "正解。要点だけの短いテンプレートを用意し、各リポジトリの担当者が調整して版管理し、定期的に見直す。",
+          "textZh": "提供一个只含要点的简短 CLAUDE.md 模板（构建和测试命令、约定、关键目录），请每个仓库的负责人调整并纳入版本控制维护，并定期复查。"
+        },
+        {
+          "text": "Write one long CLAUDE.md centrally and copy it unchanged into every repository.",
+          "correct": false,
+          "explain": "不適。リポジトリごとの違いを反映できず、長すぎる。",
+          "textZh": "集中编写一个很长的 CLAUDE.md，原封不动地复制到每个仓库。"
+        },
+        {
+          "text": "Let each engineer keep personal notes instead.",
+          "correct": false,
+          "explain": "不適。共有されず一貫しない。",
+          "textZh": "让每位工程师改用个人笔记。"
+        },
+        {
+          "text": "Remove CLAUDE.md files to avoid outdated content.",
+          "correct": false,
+          "explain": "不適。必要な文脈を失う。",
+          "textZh": "删除 CLAUDE.md 文件，以免内容过时。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/memory",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "新工程师得到的结果不一致，因为有些仓库没有 CLAUDE.md，另一些则已过时。平台团队应该怎么做？",
+      "commentaryZh": "CLAUDE.md 要简短、具体、按仓库维护：命令、约定、关键目录。提供模板、明确负责人并定期复查。"
+    },
+    {
+      "id": "ap7-031",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "The platform team discovers that one repository's shared settings allow commands that organization policy forbids. What is the most robust prevention for the future?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Enforce the forbidden commands as deny rules in managed settings, which repository and user settings cannot override.",
+          "correct": true,
+          "explain": "正解。管理設定の拒否規則にすれば、リポジトリや利用者の設定で上書きできない。",
+          "textZh": "在托管设置中把被禁止的命令设为拒绝规则，仓库和用户设置都无法覆盖。"
+        },
+        {
+          "text": "Ask repository owners to review their settings once a year, which gives the team full flexibility to adjust later if problems appear.",
+          "correct": false,
+          "explain": "不適。強制力がなく、再発を防げない。",
+          "textZh": "让仓库负责人每年审查一次设置，这样以后出现问题时，团队有充分的灵活性来调整。"
+        },
+        {
+          "text": "Add a comment in each settings file explaining the policy.",
+          "correct": false,
+          "explain": "不適。説明では強制できない。",
+          "textZh": "在每个设置文件中加注释说明该策略。"
+        },
+        {
+          "text": "Delete the repository's settings file.",
+          "correct": false,
+          "explain": "不適。正当な設定まで失い、再発も防げない。",
+          "textZh": "删除该仓库的设置文件。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/settings",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队发现某个仓库的共享设置允许了组织策略禁止的命令。将来最稳健的预防措施是什么？",
+      "commentaryZh": "组织策略必须用托管设置强制执行。项目设置是团队协作工具，不能作为安全边界。"
+    },
+    {
+      "id": "ap7-032",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "The team wants consistent, thorough code reviews from Claude Code before human review. Which setup is best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A project review subagent or command with the team's review criteria and read-only tools, run on each change before requesting human review.",
+          "correct": true,
+          "explain": "正解。チームの基準と読み取り専用ツールを持つレビュー用サブエージェントやコマンドを、人のレビュー前に毎回実行する。",
+          "textZh": "一个包含团队审查标准、只拥有只读工具的项目级审查子智能体或命令，在请求人工评审前对每个变更运行。"
+        },
+        {
+          "text": "Ask Claude \"is this good?\" in whatever words each engineer prefers.",
+          "correct": false,
+          "explain": "不適。基準がばらつき一貫しない。",
+          "textZh": "每位工程师随意用自己的话问 Claude\"这样好吗？\""
+        },
+        {
+          "text": "Give the review agent permission to merge changes automatically, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。レビュー役に不要な権限。",
+          "textZh": "给审查智能体自动合并变更的权限，因为这对现有配置改动最少，本周就能上线。"
+        },
+        {
+          "text": "Replace human review entirely.",
+          "correct": false,
+          "explain": "不適。人のレビューを補うもので、置き換えではない。",
+          "textZh": "完全取代人工评审。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/sub-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队希望在人工评审之前，Claude Code 能提供一致且全面的代码审查。哪种设置最好？",
+      "commentaryZh": "把审查标准封装为子智能体或命令，让每次审查一致；只给只读工具；它是人工评审的前置补充，而不是替代。"
+    },
+    {
+      "id": "ap7-033",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "The team wants Claude Code to update documentation automatically whenever APIs change, as part of CI. Which design is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A CI job that runs Claude Code in headless mode with a scoped prompt and limited tools, opens a pull request with the proposed documentation changes, and leaves merging to a human.",
+          "correct": true,
+          "explain": "正解。非対話モードで範囲を絞り、提案を PR として出し、マージは人が行う。",
+          "textZh": "一个 CI 任务：以无头模式运行 Claude Code，使用限定范围的提示词和有限的工具，以拉取请求的形式提交文档修改建议，由人来合并。"
+        },
+        {
+          "text": "Let Claude Code push documentation changes directly to the main branch, because it handles every case the same way and is therefore easy to audit. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。確認なしで本線を変えるのはリスク。",
+          "textZh": "让 Claude Code 直接把文档修改推送到主分支，因为它以同样的方式处理每种情况，所以便于审计。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Run an interactive session each time someone remembers.",
+          "correct": false,
+          "explain": "不適。自動化されず漏れが出る。",
+          "textZh": "每次有人想起来时运行一次交互式会话。"
+        },
+        {
+          "text": "Grant the job all repository permissions so it never fails.",
+          "correct": false,
+          "explain": "不適。最小権限に反する。",
+          "textZh": "给该任务所有仓库权限，确保它永不失败。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/headless",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队希望在 CI 中每当 API 变更时，Claude Code 都能自动更新文档。哪种设计最恰当？",
+      "commentaryZh": "自动化工作流的模式：无头模式 + 限定提示词和工具 + 以 PR 提交 + 人工合并，在效率和控制之间取得平衡。"
+    },
+    {
+      "id": "ap7-034",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "Engineers using Claude Code through the company's cloud provider suddenly get authentication errors after a credentials rotation. What is the most efficient fix?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Update the credential or authentication configuration centrally (for example, in managed settings or the provider's credential process) and confirm with a test session.",
+          "correct": true,
+          "explain": "正解。資格情報や認証設定を一括で更新し、テスト用のセッションで確認する。",
+          "textZh": "集中更新凭据或认证配置（例如托管设置或云服务商的凭据流程），并用测试会话确认。"
+        },
+        {
+          "text": "Ask each engineer to troubleshoot alone.",
+          "correct": false,
+          "explain": "不適。非効率で、対応がばらつく。",
+          "textZh": "让每位工程师自行排查。"
+        },
+        {
+          "text": "Reinstall Claude Code on every machine.",
+          "correct": false,
+          "explain": "不適。原因は資格情報で、再インストールは不要。",
+          "textZh": "在每台机器上重装 Claude Code。"
+        },
+        {
+          "text": "Switch everyone to personal API keys.",
+          "correct": false,
+          "explain": "不適。統制と監査が失われる。",
+          "textZh": "让所有人改用个人 API 密钥。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/iam",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "通过公司云服务商使用 Claude Code 的工程师在一次凭据轮换后突然出现认证错误。最高效的修复是什么？",
+      "commentaryZh": "组织级认证问题应集中处理：通过托管配置或云服务商的凭据流程统一更新，再验证，而不是让每个人各自排查。"
+    },
+    {
+      "id": "ap7-035",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "Claude Code's changes in one repository keep breaking a convention that is documented in CLAUDE.md. What is the most effective response?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Make the instruction more specific and prominent, and if it must never be broken, enforce it with a hook or a check that runs automatically.",
+          "correct": true,
+          "explain": "正解。指示を具体的で目立つ形にし、絶対に破ってはいけないものはフックや自動チェックで強制する。",
+          "textZh": "让该指令更具体、更醒目；如果它绝不能被违反，就用钩子或自动运行的检查来强制执行。"
+        },
+        {
+          "text": "Delete CLAUDE.md.",
+          "correct": false,
+          "explain": "不適。他の有用な文脈まで失う。",
+          "textZh": "删除 CLAUDE.md。"
+        },
+        {
+          "text": "Repeat the same instruction ten times in CLAUDE.md.",
+          "correct": false,
+          "explain": "不適。繰り返しは効果が薄く、文脈を浪費する。",
+          "textZh": "在 CLAUDE.md 中把同一条指令重复十遍。"
+        },
+        {
+          "text": "Stop using Claude Code in that repository.",
+          "correct": false,
+          "explain": "不適。対処できる問題で利用をやめる必要はない。",
+          "textZh": "在该仓库中停止使用 Claude Code。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在某个仓库中，Claude Code 的修改反复违反 CLAUDE.md 中记录的一条约定。最有效的应对是什么？",
+      "commentaryZh": "CLAUDE.md 是指导而非强制。指令要具体、醒目；必须遵守的规则用钩子或自动检查来强制。"
+    },
+    {
+      "id": "ap7-036",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is one benefit of integrating Claude Code with GitHub Actions?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Claude can respond to pull requests and issues inside the team's existing workflow.",
+          "correct": true,
+          "explain": "正解。既存の流れの中で PR や Issue に対応できる。",
+          "textZh": "Claude 可以在团队现有的工作流中响应拉取请求和问题。"
+        },
+        {
+          "text": "It removes the need for code review.",
+          "correct": false,
+          "explain": "不適。人のレビューは引き続き必要。",
+          "textZh": "它免去了代码评审的需要。"
+        },
+        {
+          "text": "It makes the repository public.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "它会把仓库变成公开的。"
+        },
+        {
+          "text": "It replaces the CI system.",
+          "correct": false,
+          "explain": "不適。CI の中で動くもの。",
+          "textZh": "它取代了 CI 系统。"
+        }
+      ],
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "reference": "https://code.claude.com/docs/en/github-actions",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "将 Claude Code 与 GitHub Actions 集成的一个好处是什么？",
+      "commentaryZh": "GitHub Actions 集成把 Claude 带进团队已有的 PR 和 issue 流程，但人工评审与合并控制仍然保留。"
+    },
+    {
+      "id": "ap7-037",
+      "domain": "D7",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "The platform team wants to find out why some engineers' Claude Code sessions are slow. Which data is most useful?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Telemetry on session duration, token usage, tool calls, and errors, broken down by user, repository, and configuration.",
+          "correct": true,
+          "explain": "正解。会話時間・トークン・ツール呼び出し・エラーを、利用者・リポジトリ・設定ごとに分けて見る。",
+          "textZh": "关于会话时长、token 用量、工具调用和错误的遥测数据，按用户、仓库和配置拆分。"
+        },
+        {
+          "text": "The engineers' job titles.",
+          "correct": false,
+          "explain": "不適。原因の特定にならない。",
+          "textZh": "工程师的职位。"
+        },
+        {
+          "text": "The number of commits per month.",
+          "correct": false,
+          "explain": "不適。遅さの原因とは別。",
+          "textZh": "每月的提交次数。"
+        },
+        {
+          "text": "The vendor's marketing materials, because the model is capable enough to handle the remaining edge cases on its own. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。個別の原因は分からない。",
+          "textZh": "供应商的营销材料，因为模型能力足够强，能自行处理其余的边缘情况。好几家厂商都推荐把这作为合理的起点。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队想找出为什么部分工程师的 Claude Code 会话很慢。哪类数据最有用？",
+      "commentaryZh": "性能问题用遥测拆解：会话时长、token、工具调用、错误，按用户、仓库、配置分组，找出共性（如某个 MCP 服务器或超大的 CLAUDE.md）。"
+    },
+    {
+      "id": "ap7-038",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Where should a team put a reusable procedure that Claude Code should follow only when a specific kind of task comes up?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "In a project Skill, so it loads only when relevant.",
+          "correct": true,
+          "explain": "正解。関係するときだけ読み込まれる Skill に置く。",
+          "textZh": "放在项目级技能中，使其只在相关时加载。"
+        },
+        {
+          "text": "At the top of CLAUDE.md so it is always loaded, so that stakeholders see results quickly and the project keeps its momentum.",
+          "correct": false,
+          "explain": "不適。毎回の文脈を圧迫する。",
+          "textZh": "放在 CLAUDE.md 顶部，让它始终被加载，这样干系人能很快看到结果，项目也能保持推进势头。"
+        },
+        {
+          "text": "In the user's shell history.",
+          "correct": false,
+          "explain": "不適。共有も再利用もできない。",
+          "textZh": "放在用户的 shell 历史中。"
+        },
+        {
+          "text": "In a comment inside the source code.",
+          "correct": false,
+          "explain": "不適。手順として読み込まれない。",
+          "textZh": "放在源代码中的注释里。"
+        }
+      ],
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "reference": "https://code.claude.com/docs/en/skills",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队应把一个只在某类任务出现时才需要 Claude Code 遵循的可复用流程放在哪里？",
+      "commentaryZh": "总是需要的放 CLAUDE.md；特定任务才需要的流程放 Skills，按需加载。"
+    },
+    {
+      "id": "ap7-039",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "An engineer cannot see a project MCP server's tools in Claude Code. What is a likely simple cause?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The project server has not been approved or started in that engineer's session.",
+          "correct": true,
+          "explain": "正解。そのセッションでプロジェクトのサーバーが承認・起動されていない。",
+          "textZh": "该项目服务器尚未在这位工程师的会话中被批准或启动。"
+        },
+        {
+          "text": "The model is too small.",
+          "correct": false,
+          "explain": "不適。モデルの大きさとは無関係。",
+          "textZh": "模型太小。"
+        },
+        {
+          "text": "The engineer's monitor is too small.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "工程师的显示器太小。"
+        },
+        {
+          "text": "The repository has too many commits.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "仓库的提交太多。"
+        }
+      ],
+      "objective": "Support debugging and operational issue resolution",
+      "reference": "https://code.claude.com/docs/en/mcp",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一位工程师在 Claude Code 中看不到某个项目级 MCP 服务器的工具。可能的简单原因是什么？",
+      "commentaryZh": "项目级 MCP 服务器通常需要用户批准后才会启用。先查服务器状态和批准情况。"
+    }
+  ]
+}

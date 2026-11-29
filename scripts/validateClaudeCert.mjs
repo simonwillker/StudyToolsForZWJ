@@ -16,9 +16,12 @@
       ユーザーの指示で、問題は中国語訳つき・解答後に中文注解を出す。
    4. 考点讲义（lessons.json）がすべての objectives にあるか。
       必須項目・本文の長さ・公式ドキュメントへのリンクの形式も見る。
-   5. meta.json に scenarios がある資格（CCAR-F）だけ：
+   5. meta.json に scenarios がある資格（CCAR-F・CCAR-P）だけ：
       各ドメインの問題数・難易度の偏り・シナリオ id・シナリオごとの
       問題数（模擬試験を組めるか）・reference が https か。
+      CCAR-P は本番がシナリオ形式ではなく、scenarios は練習用ケース
+      （meta.json の scenarioMode: "practice"）。抽選の数は見ず、
+      各ドメインに模擬試験 3 回分以上・各ケースに 10 問以上あるかを見る。
    ============================================================ */
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
@@ -144,6 +147,23 @@ for (const file of files) {
   });
 }
 
+/* 正解がいつも一番長い選択肢だと「長いものを選ぶ」だけで解けてしまう。
+   CCAR-P は作成時に 100% だったので、7 割を超えたら知らせる。 */
+{
+  let single = 0;
+  let longest = 0;
+  files.forEach((file) => {
+    (JSON.parse(readFileSync(join(dataDir, file), "utf8")).items || []).forEach((it) => {
+      if ((it.selectCount || 1) !== 1 || !(it.choices || []).length) return;
+      single += 1;
+      const max = it.choices.reduce((m, c) => ((c.text || "").length > (m.text || "").length ? c : m), it.choices[0]);
+      if (max.correct) longest += 1;
+    });
+  });
+  if (single && longest / single > 0.7)
+    warnings.push(`単一選択の ${Math.round((longest / single) * 100)}% で正解が一番長い選択肢（「長いものを選ぶ」で解けてしまう。7割以下に）`);
+}
+
 /* ---------- 考点讲义（lessons.json） ---------- */
 
 /* 讲义から張るリンクは Anthropic の公式サイトだけ */
@@ -256,9 +276,13 @@ if (lessonsDoc) {
 
 /* ---------- シナリオ形式の資格（CCAR-F）だけの検査 ---------- */
 const MIN_PER_DOMAIN = 75;
+const practiceCases = meta.scenarioMode === "practice";
+const MIN_PER_PRACTICE_CASE = 10;
 if (meta.scenarios) {
   const scenarioIds = new Set(meta.scenarios.map((sc) => sc.id));
-  if (meta.scenarios.length !== meta.examFormat.scenarioBank)
+  if (practiceCases && (meta.examFormat.scenariosPerExam || meta.examFormat.scenarioBank))
+    errors.push("meta.json: 練習用ケース（scenarioMode: practice）なのに examFormat に scenariosPerExam / scenarioBank がある（模擬試験がシナリオ抽選になってしまう）");
+  if (!practiceCases && meta.scenarios.length !== meta.examFormat.scenarioBank)
     errors.push(`meta.json: scenarios が ${meta.scenarios.length} 個（scenarioBank は ${meta.examFormat.scenarioBank}）`);
   meta.scenarios.forEach((sc) => {
     ["title", "titleZh", "description", "descriptionZh"].forEach((k) => {
@@ -288,12 +312,14 @@ if (meta.scenarios) {
     });
   }
   meta.domains.forEach((d) => {
-    if ((counts[d.id] || 0) < MIN_PER_DOMAIN) errors.push(`${d.id}: 問題が ${counts[d.id] || 0} 問（${MIN_PER_DOMAIN} 問以上）`);
+    /* 練習用ケースの資格（CCAR-P）は配点どおりの模擬試験 3 回分を下限にする */
+    const min = practiceCases ? Math.max(25, Math.round((meta.examFormat.items * d.weight) / 100) * 3) : MIN_PER_DOMAIN;
+    if ((counts[d.id] || 0) < min) errors.push(`${d.id}: 問題が ${counts[d.id] || 0} 問（${min} 問以上）`);
   });
-  const need = Math.ceil(meta.examFormat.items / meta.examFormat.scenariosPerExam);
+  const need = practiceCases ? MIN_PER_PRACTICE_CASE : Math.ceil(meta.examFormat.items / meta.examFormat.scenariosPerExam) * 2;
   meta.scenarios.forEach((sc) => {
-    if ((perScenario[sc.id] || 0) < need * 2)
-      errors.push(`scenario ${sc.id}: 問題が ${perScenario[sc.id] || 0} 問（模擬試験を何回か組むには ${need * 2} 問以上）`);
+    if ((perScenario[sc.id] || 0) < need)
+      errors.push(`scenario ${sc.id}: 問題が ${perScenario[sc.id] || 0} 問（${practiceCases ? "練習用ケースは" : "模擬試験を何回か組むには"} ${need} 問以上）`);
   });
   [1, 2, 3].forEach((lv) => {
     const share = (diff[lv] || 0) / total;
@@ -314,7 +340,7 @@ console.table(
     配点: `${d.weight}%`,
     "模試1回分": target[d.id],
     収録: counts[d.id] ?? 0,
-    "目標60問まで": Math.max(0, 60 - (counts[d.id] ?? 0)),
+    "模試何回分": target[d.id] ? Math.floor((counts[d.id] ?? 0) / target[d.id]) : "-",
   }))
 );
 console.log(`合計 ${Object.values(counts).reduce((a, b) => a + b, 0)} 問`);

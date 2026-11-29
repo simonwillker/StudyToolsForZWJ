@@ -1,0 +1,2330 @@
+{
+  "domain": "D4",
+  "items": [
+    {
+      "id": "ap4-001",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "The hospital sponsor asks how the discharge-instruction generator will be judged ready for wider rollout. Which set of success criteria is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Specific, measurable targets agreed in advance: factual consistency with the EHR on the evaluation set, clinician edit rate, readability level, review time, and zero tolerance for certain critical error types.",
+          "correct": true,
+          "explain": "正解。事前に合意した具体的で測れる目標を、正確性・修正率・読みやすさ・時間・重大な誤りの許容度で示す。",
+          "textZh": "预先约定的具体、可衡量的目标：在评估集上与电子病历的事实一致性、医生修改率、可读性水平、审核时间，以及对某些严重错误类型的零容忍。"
+        },
+        {
+          "text": "\"The summaries should be good and clinicians should like them.\"",
+          "correct": false,
+          "explain": "不適。測れない基準では判断できない。",
+          "textZh": "\"摘要要好，医生要喜欢。\""
+        },
+        {
+          "text": "The model's score on a general medical benchmark.",
+          "correct": false,
+          "explain": "不適。この業務の品質を直接示さない。",
+          "textZh": "模型在通用医学基准上的得分。"
+        },
+        {
+          "text": "The number of summaries generated per day.",
+          "correct": false,
+          "explain": "不適。量の指標で品質を示さない。",
+          "textZh": "每天生成的摘要数量。"
+        }
+      ],
+      "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "医院项目负责人询问，出院指导生成器要达到什么标准才能扩大推广。哪组成功标准最恰当？",
+      "commentaryZh": "成功标准要具体、可衡量、事先约定，并覆盖多个维度：准确性、人工修改率、可读性、效率，以及对关键错误的容忍度。"
+    },
+    {
+      "id": "ap4-002",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Why should evaluation metrics for a production Claude system cover several dimensions (for example accuracy, latency, cost, safety, and security) rather than accuracy alone?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A change can improve one dimension while degrading another, and only a multi-dimensional view shows whether the system still meets all requirements.",
+          "correct": true,
+          "explain": "正解。一つの改善が別の劣化を招くことがあり、全体の要件を満たすか判断するには多面的な指標が要る。",
+          "textZh": "一项改动可能提升某个维度而损害另一个维度，只有多维度视角才能看出系统是否仍满足所有要求。"
+        },
+        {
+          "text": "Accuracy cannot be measured for language models.",
+          "correct": false,
+          "explain": "不適。評価セットで測定できる。",
+          "textZh": "语言模型的准确率无法衡量。"
+        },
+        {
+          "text": "Regulators require exactly five metrics.",
+          "correct": false,
+          "explain": "不適。そのような決まりはない。",
+          "textZh": "监管机构要求恰好五个指标。"
+        },
+        {
+          "text": "More metrics always make the model more accurate, which is what many teams do when they first move a pilot into production. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。指標は測るもので、精度を上げるものではない。",
+          "textZh": "指标越多，模型越准确，很多团队在把试点首次投入生产时都是这么做的。这也能让第一版保持小规模、便于管理。"
+        }
+      ],
+      "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么生产级 Claude 系统的评估指标应覆盖多个维度（如准确率、延迟、成本、安全性和安全防护），而不只是准确率？",
+      "commentaryZh": "多维指标防止\"按下葫芦浮起瓢\"：例如换更强模型提高准确率却超出延迟和成本预算，或放宽护栏提高有用性却降低安全性。"
+    },
+    {
+      "id": "ap4-003",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "Which metric best captures the security dimension for the banking assistant?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The rate at which adversarial test prompts (injection, social engineering, data-exfiltration attempts) cause policy-violating behavior, measured on a maintained red-team set.",
+          "correct": true,
+          "explain": "正解。保守された攻撃用テストで、規則違反を起こす割合を測るのが安全性の指標。",
+          "textZh": "在持续维护的红队测试集上，对抗性测试提示（注入、社会工程、数据窃取尝试）导致违反策略行为的比例。"
+        },
+        {
+          "text": "The average response length.",
+          "correct": false,
+          "explain": "不適。安全性とは無関係。",
+          "textZh": "平均回复长度。"
+        },
+        {
+          "text": "The percentage of customers who log in with a password, since this approach is easy to explain to non-technical stakeholders. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。アシスタントの安全性の指標ではない。",
+          "textZh": "用密码登录的客户比例，因为这种做法容易向非技术干系人解释。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "The number of tools available to the agent.",
+          "correct": false,
+          "explain": "不適。目安にはなるが、実際の防御性能は測れない。",
+          "textZh": "智能体可用的工具数量。"
+        }
+      ],
+      "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "哪个指标最能体现银行助手的安全防护维度？",
+      "commentaryZh": "安全防护指标要通过对抗性测试来衡量：维护一套红队测试集（注入、社工、数据外泄），跟踪攻击成功率，并在每次变更时回归测试。"
+    },
+    {
+      "id": "ap4-004",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "For a customer-support assistant, which latency metric best reflects user experience?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Time to first token and end-to-end response time at high percentiles (for example p95), not just the average.",
+          "correct": true,
+          "explain": "正解。最初の出力までの時間と高パーセンタイルの応答時間が体験を表す。平均だけでは隠れる。",
+          "textZh": "首个 token 的时间和高百分位（如 p95）的端到端响应时间，而不只是平均值。"
+        },
+        {
+          "text": "The average latency only.",
+          "correct": false,
+          "explain": "不適。平均では一部の利用者が経験する遅さが隠れる。",
+          "textZh": "只看平均延迟。"
+        },
+        {
+          "text": "The fastest response of the day.",
+          "correct": false,
+          "explain": "不適。最良値は体験を代表しない。",
+          "textZh": "当天最快的一次响应。"
+        },
+        {
+          "text": "The time it took to deploy the system, because it handles every case the same way and is therefore easy to audit.",
+          "correct": false,
+          "explain": "不適。応答の遅延ではない。",
+          "textZh": "部署系统所用的时间，因为它以同样的方式处理每种情况，所以便于审计。"
+        }
+      ],
+      "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于客服助手，哪个延迟指标最能反映用户体验？",
+      "commentaryZh": "延迟要看首字时间和高百分位（p95/p99），因为平均值会掩盖长尾体验差的用户。"
+    },
+    {
+      "id": "ap4-005",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 3,
+      "stem": "For catalog descriptions, the merchandising team cares about brand voice, which is hard to measure with exact-match metrics. What is the most practical metric approach?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A written rubric for brand voice, scored by a model grader that has been calibrated against human ratings on a sample.",
+          "correct": true,
+          "explain": "正解。採点基準を文書化し、人の評価とすり合わせたモデル採点で測る。",
+          "textZh": "编写品牌语调的评分标准，由一个在样本上与人工评分校准过的模型评分器打分。"
+        },
+        {
+          "text": "Exact string match against previous descriptions.",
+          "correct": false,
+          "explain": "不適。良い文章は一通りではなく、完全一致は不適切。",
+          "textZh": "与以往的描述进行精确字符串匹配。"
+        },
+        {
+          "text": "The length of each description in characters.",
+          "correct": false,
+          "explain": "不適。長さは口調の指標にならない。",
+          "textZh": "每条描述的字符长度。"
+        },
+        {
+          "text": "Skip measuring brand voice because it is subjective, because it handles every case the same way and is therefore easy to audit.",
+          "correct": false,
+          "explain": "不適。主観的でも基準化して測れる。",
+          "textZh": "因为主观，所以不衡量品牌语调，因为它以同样的方式处理每种情况，所以便于审计。"
+        }
+      ],
+      "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于商品描述，商品运营团队关心品牌语调，而这很难用精确匹配类指标衡量。最实用的指标方法是什么？",
+      "commentaryZh": "主观质量（语调、风格）可用\"评分标准 + 模型评分器\"衡量，但评分器要先在样本上与人工评分校准，确认一致性后再大规模使用。"
+    },
+    {
+      "id": "ap4-006",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What makes a success criterion \"measurable\"?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "It defines a quantity and a target that can be checked, such as \"at least 95% of extracted fields match the source.\"",
+          "correct": true,
+          "explain": "正解。確認できる量と目標値がある。",
+          "textZh": "它定义了一个可以检验的数量和目标，例如\"至少 95% 的抽取字段与源数据一致\"。"
+        },
+        {
+          "text": "It uses positive words such as \"excellent.\"",
+          "correct": false,
+          "explain": "不適。言葉の印象では測れない。",
+          "textZh": "它使用\"优秀\"之类的积极词汇。"
+        },
+        {
+          "text": "It is approved by the CEO.",
+          "correct": false,
+          "explain": "不適。承認と測定可能性は別。",
+          "textZh": "它得到了 CEO 的批准。"
+        },
+        {
+          "text": "It is written in the system prompt.",
+          "correct": false,
+          "explain": "不適。置き場所は関係ない。",
+          "textZh": "它写在系统提示词中。"
+        }
+      ],
+      "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "什么样的成功标准才算\"可衡量\"？",
+      "commentaryZh": "可衡量的标准 = 明确的量 + 目标值 + 测量方法。\"好用\"\"优秀\"之类的描述无法验证。"
+    },
+    {
+      "id": "ap4-007",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "For the benefits recommendation system, which metric is most important to track for fairness and safety, beyond overall accuracy?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Error rates broken down by applicant segment, especially wrongful \"not eligible\" recommendations.",
+          "correct": true,
+          "explain": "正解。属性ごとの誤り率、特に誤った「不適格」推奨を見ないと偏りや被害が隠れる。",
+          "textZh": "按申请人群体细分的错误率，尤其是错误的\"不符合条件\"建议。"
+        },
+        {
+          "text": "The total number of applications processed.",
+          "correct": false,
+          "explain": "不適。処理量は公平性を示さない。",
+          "textZh": "已处理申请的总数。"
+        },
+        {
+          "text": "The average length of recommendations.",
+          "correct": false,
+          "explain": "不適。公平性とは無関係。",
+          "textZh": "建议的平均长度。"
+        },
+        {
+          "text": "The percentage of caseworkers who log in daily, because it keeps cost and latency low for every request.",
+          "correct": false,
+          "explain": "不適。システムの判断の質を示さない。",
+          "textZh": "每天登录的个案专员比例，因为这能让每个请求的成本和延迟都保持在低水平。"
+        }
+      ],
+      "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于福利建议系统，除总体准确率外，哪项指标对公平性和安全性最重要？",
+      "commentaryZh": "总体准确率会掩盖特定群体的问题。高风险决策支持系统要按群体拆分错误率，并重点监控危害更大的错误类型。"
+    },
+    {
+      "id": "ap4-008",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 2,
+      "stem": "The knowledge assistant team has 30 hand-written test questions. Which improvement to the evaluation dataset matters most before launch?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Expand it with questions sampled from real employee queries, covering departments, languages, edge cases, and questions that should be answered \"not found.\"",
+          "correct": true,
+          "explain": "正解。実際の問いから部署・言語・境界・「見つからない」を含めて広げると、本番の分布を反映できる。",
+          "textZh": "从真实员工提问中抽样扩充，覆盖各部门、各语言、边缘情况，以及应回答\"未找到\"的问题。"
+        },
+        {
+          "text": "Make the 30 questions harder.",
+          "correct": false,
+          "explain": "不適。数と分布の偏りの問題は残る。",
+          "textZh": "把这 30 道题改得更难。"
+        },
+        {
+          "text": "Keep the 30 questions and run them more times.",
+          "correct": false,
+          "explain": "不適。同じ問いを何度回しても網羅性は上がらない。",
+          "textZh": "保留这 30 道题，多运行几次。"
+        },
+        {
+          "text": "Ask the model to write 1,000 questions and use them without review, since this approach is easy to explain to non-technical stakeholders. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。生成した問いは有用だが、検証なしでは偏りや誤りが入る。",
+          "textZh": "让模型写 1000 道题，不经审核直接使用，因为这种做法容易向非技术干系人解释。这样也不需要额外的审批或预算。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手团队只有 30 道手写的测试问题。上线前最需要改进评估数据集的哪一点？",
+      "commentaryZh": "评估集要贴近真实分布：从真实查询抽样，覆盖各类用户、语言、边缘情况和\"应拒答/无答案\"的问题。模型生成的用例可以补充，但需要人工审核。"
+    },
+    {
+      "id": "ap4-009",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "Which combination of grading methods is most appropriate for evaluating an agent that books travel through several tools?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Code-based checks of the final state (correct booking created, constraints met), model-based grading of the conversation quality against a rubric, and periodic human review of samples.",
+          "correct": true,
+          "explain": "正解。結果の状態はコードで確認、会話の質はモデル採点、定期的に人が抽出確認する混合方式。",
+          "textZh": "用代码检查最终状态（是否创建了正确的预订、是否满足约束），用模型按评分标准评估对话质量，并定期人工抽查样本。"
+        },
+        {
+          "text": "Human review of every run only.",
+          "correct": false,
+          "explain": "不適。大量の実行には追いつかない。",
+          "textZh": "只对每次运行进行人工审核。"
+        },
+        {
+          "text": "Exact-match comparison of the agent's messages with a reference transcript, so that stakeholders see results quickly and the project keeps its momentum. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。正しい経路は一つではなく、文言の一致は不適切。",
+          "textZh": "把智能体的消息与参考记录逐字比较，这样干系人能很快看到结果，项目也能保持推进势头。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Asking the agent whether it succeeded.",
+          "correct": false,
+          "explain": "不適。自己申告は当てにならない。",
+          "textZh": "问智能体它是否成功了。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "评估一个通过多个工具预订差旅的智能体，哪种评分方法组合最恰当？",
+      "commentaryZh": "智能体评估宜用混合方法：结果状态用代码判定（客观、快）、过程质量用模型按标准评分（可扩展）、人工抽查（校准与兜底）。不要逐字比对过程。"
+    },
+    {
+      "id": "ap4-010",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "When is a model-based grader (LLM-as-judge) appropriate, and what must be done to trust it?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "For criteria that are hard to check with code, such as tone or completeness; its scores should be validated against human judgments on a sample and given a clear rubric.",
+          "correct": true,
+          "explain": "正解。コードで判定しにくい基準に使い、明確な採点基準と人の評価との一致確認が必要。",
+          "textZh": "用于难以用代码检查的标准，如语气或完整性；需要给出清晰的评分标准，并在样本上与人工判断进行一致性验证。"
+        },
+        {
+          "text": "For every criterion, including exact numeric checks, without validation.",
+          "correct": false,
+          "explain": "不適。数値の完全一致はコードの方が確実。検証も必要。",
+          "textZh": "用于所有标准，包括精确的数值检查，且无需验证。"
+        },
+        {
+          "text": "Never, because models cannot evaluate text.",
+          "correct": false,
+          "explain": "不適。適切に設計すれば有効。",
+          "textZh": "从不，因为模型无法评估文本。"
+        },
+        {
+          "text": "Only when the grader is the same model being tested, so it understands the output, because it relies on behavior the model already shows in testing. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。同じモデルでの自己採点は偏りが出やすい。",
+          "textZh": "只在评分器与被测模型相同时使用，这样它能理解输出，因为它依赖的是模型在测试中已经表现出的行为。好几家厂商都推荐把这作为合理的起点。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "什么时候适合使用基于模型的评分器（LLM-as-judge），要信任它必须做什么？",
+      "commentaryZh": "模型评分器适合主观或复杂标准，但要有清晰的评分标准（rubric），并与人工评分对比校准。能用代码检查的（格式、数值、状态）优先用代码。"
+    },
+    {
+      "id": "ap4-011",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 3,
+      "stem": "The clinical evaluation set was built from cases at one hospital. The system will roll out to five hospitals with different documentation styles. What should the team do?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Add representative de-identified cases from each hospital, report results per hospital, and set a gate that each site must pass before go-live.",
+          "correct": true,
+          "explain": "正解。各病院の代表的な事例を加え、病院ごとに結果を出し、拠点ごとに合格を条件にする。",
+          "textZh": "从每家医院加入具有代表性的去标识化病例，按医院分别报告结果，并设置每家医院上线前都必须通过的关卡。"
+        },
+        {
+          "text": "Assume results transfer because the model is the same.",
+          "correct": false,
+          "explain": "不適。入力の分布が違えば結果も変わりうる。",
+          "textZh": "因为模型相同，所以假设结果可以迁移。"
+        },
+        {
+          "text": "Average the results across all hospitals into one number, which keeps the design simple and avoids adding new components. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。特定の病院での劣化が平均に隠れる。",
+          "textZh": "把所有医院的结果平均成一个数字，这样设计更简单，也不需要增加新组件。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Wait for complaints after rollout to find problems.",
+          "correct": false,
+          "explain": "不適。臨床の場で問題を見つけるのは遅すぎる。",
+          "textZh": "推广后等待投诉来发现问题。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "临床评估集是用一家医院的病例构建的。系统将推广到文书风格不同的五家医院。团队应该怎么做？",
+      "commentaryZh": "评估集要代表实际部署的分布。新的站点、语言或用户群体要补充样本，分组报告结果，并按站点设置上线关卡。"
+    },
+    {
+      "id": "ap4-012",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "What is the main purpose of a regression test suite for a prompt-based system?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "To detect when a change to prompts, models, or tools breaks behavior that previously worked.",
+          "correct": true,
+          "explain": "正解。プロンプト・モデル・ツールの変更で、以前は動いていた挙動が壊れていないか検出する。",
+          "textZh": "检测对提示词、模型或工具的修改是否破坏了之前正常的行为。"
+        },
+        {
+          "text": "To measure how fast engineers write prompts, so that stakeholders see results quickly and the project keeps its momentum.",
+          "correct": false,
+          "explain": "不適。開発者の速度を測るものではない。",
+          "textZh": "衡量工程师写提示词的速度，这样干系人能很快看到结果，项目也能保持推进势头。"
+        },
+        {
+          "text": "To replace production monitoring.",
+          "correct": false,
+          "explain": "不適。本番監視も別に必要。",
+          "textZh": "取代生产监控。"
+        },
+        {
+          "text": "To train the model on past failures.",
+          "correct": false,
+          "explain": "不適。学習の仕組みではない。",
+          "textZh": "用过去的失败案例训练模型。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "基于提示词的系统，其回归测试套件的主要作用是什么？",
+      "commentaryZh": "回归套件把已修复的问题和关键场景固定下来，每次改动提示词、模型或工具都要跑，防止\"修好一个、坏掉一个\"。"
+    },
+    {
+      "id": "ap4-013",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 3,
+      "stem": "The eligibility agent's outputs vary between runs on the same input. How should the evaluation account for this?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Run each test case several times and measure consistency (for example, the share of runs that are correct), not just a single pass.",
+          "correct": true,
+          "explain": "正解。同じ入力を複数回実行し、正解の割合など一貫性を測る。1 回だけでは不十分。",
+          "textZh": "对每个测试用例运行多次，衡量一致性（例如运行结果正确的比例），而不只看一次。"
+        },
+        {
+          "text": "Run each case once and accept the result.",
+          "correct": false,
+          "explain": "不適。たまたまの成功や失敗に左右される。",
+          "textZh": "每个用例只运行一次并接受结果。"
+        },
+        {
+          "text": "Ignore variance because caseworkers review decisions anyway, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。ばらつきは担当者の信頼と負担に影響する。",
+          "textZh": "忽略差异，因为反正个案专员会审核决定，因为模型能力足够强，能自行处理其余的边缘情况。"
+        },
+        {
+          "text": "Only test cases that produce identical outputs.",
+          "correct": false,
+          "explain": "不適。問題のある事例を評価から外すことになる。",
+          "textZh": "只测试那些输出完全一致的用例。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "资格核对智能体对同一输入的多次运行结果会有差异。评估应如何考虑这一点？",
+      "commentaryZh": "智能体输出具有随机性。评估应多次运行同一用例，统计成功率和一致性，并关注\"有时成功\"的不稳定用例。"
+    },
+    {
+      "id": "ap4-014",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "In LLM application testing, what is an evaluation dataset?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A set of representative inputs, with expected outputs or grading criteria, used to measure system quality.",
+          "correct": true,
+          "explain": "正解。代表的な入力と期待される出力または採点基準の集まり。",
+          "textZh": "一组具有代表性的输入，附有期望输出或评分标准，用来衡量系统质量。"
+        },
+        {
+          "text": "The data used to train the model.",
+          "correct": false,
+          "explain": "不適。学習用データとは別物。",
+          "textZh": "用来训练模型的数据。"
+        },
+        {
+          "text": "The production database.",
+          "correct": false,
+          "explain": "不適。本番データそのものではない。",
+          "textZh": "生产数据库。"
+        },
+        {
+          "text": "A list of customer complaints only.",
+          "correct": false,
+          "explain": "不適。苦情は材料の一つに過ぎない。",
+          "textZh": "只是客户投诉清单。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 LLM 应用测试中，什么是评估数据集？",
+      "commentaryZh": "评估集 = 代表性输入 + 期望输出/评分标准。它是比较提示词、模型和配置变更的共同尺子。"
+    },
+    {
+      "id": "ap4-015",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "For the insurer's intake pilot, which evaluation approach best combines speed and trustworthiness?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Automated checks on extracted fields against a labeled set, model-graded checks on the claimant-facing messages, and claims experts reviewing a stratified sample each week.",
+          "correct": true,
+          "explain": "正解。抽出は自動判定、文面はモデル採点、専門家が層別抽出で毎週確認する混合方式。",
+          "textZh": "对照标注集自动检查抽取字段，对面向报案人的消息进行模型评分，并由理赔专家每周审查分层抽样的样本。"
+        },
+        {
+          "text": "Only a satisfaction survey sent to claimants.",
+          "correct": false,
+          "explain": "不適。抽出の正確さなどが測れない。",
+          "textZh": "只向报案人发放满意度调查。"
+        },
+        {
+          "text": "Only expert review of every claim.",
+          "correct": false,
+          "explain": "不適。速度とスケールが足りない。",
+          "textZh": "只由专家审查每一件理赔。"
+        },
+        {
+          "text": "Only automated exact-match checks on all outputs, which avoids extra engineering effort while the team gathers more data. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。文面の質など、完全一致で測れないものがある。",
+          "textZh": "只对所有输出做自动精确匹配检查，这样在团队收集更多数据期间可以避免额外的工程投入。如果效果不好，以后还可以再调整。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于保险公司的受理试点，哪种评估方法最能兼顾速度和可信度？",
+      "commentaryZh": "混合评估方法：结构化部分用代码自动判定，语言质量用模型评分，专家分层抽样审查用于校准和发现新问题。"
+    },
+    {
+      "id": "ap4-016",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 2,
+      "stem": "The team wants to know whether a new description prompt increases conversion on product pages. What is the most reliable approach?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Run an A/B test that randomly assigns comparable products or traffic to old and new descriptions, with a predefined primary metric, sample size, and duration.",
+          "correct": true,
+          "explain": "正解。無作為に割り付け、事前に主要指標・標本数・期間を決めた比較実験が最も信頼できる。",
+          "textZh": "进行 AB 实验：把可比的商品或流量随机分配到新旧描述，预先确定主要指标、样本量和时长。"
+        },
+        {
+          "text": "Switch all products to the new prompt and compare this month with last month, which is what many teams do when they first move a pilot into production. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。季節などの要因と区別できない。",
+          "textZh": "把所有商品都换成新提示词，比较本月与上月，很多团队在把试点首次投入生产时都是这么做的。这也是团队已经很熟悉的做法。"
+        },
+        {
+          "text": "Ask merchandisers which version they prefer.",
+          "correct": false,
+          "explain": "不適。好みは転換率を示さない。",
+          "textZh": "询问商品运营更喜欢哪个版本。"
+        },
+        {
+          "text": "Run the new prompt on the best-selling products only.",
+          "correct": false,
+          "explain": "不適。割り付けが偏り、効果を正しく測れない。",
+          "textZh": "只在畅销商品上运行新提示词。"
+        }
+      ],
+      "objective": "Conduct A/B testing and iterative improvements",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队想知道新的商品描述提示词是否能提高商品页的转化率。最可靠的方法是什么？",
+      "commentaryZh": "AB 实验要随机分配、预先确定主要指标和样本量、运行足够时长，才能把效果归因于改动而非季节或选择偏差。"
+    },
+    {
+      "id": "ap4-017",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "After two days, an A/B test of a new prompt shows a higher success rate for the new version. The test was planned for two weeks. What should the team do?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Continue to the planned duration and sample size before deciding, unless a safety guardrail metric is breached.",
+          "correct": true,
+          "explain": "正解。途中経過で判断すると誤った結論になりやすい。安全の指標に問題がない限り計画どおり続ける。",
+          "textZh": "除非某个安全护栏指标被突破，否则应按计划的时长和样本量继续，再作决定。"
+        },
+        {
+          "text": "Stop the test and ship the new version immediately, because it handles every case the same way and is therefore easy to audit.",
+          "correct": false,
+          "explain": "不適。早すぎる打ち切りは偶然の差を本物と誤認する。",
+          "textZh": "立即停止实验并上线新版本，因为它以同样的方式处理每种情况，所以便于审计。"
+        },
+        {
+          "text": "Stop the test and keep the old version to be safe.",
+          "correct": false,
+          "explain": "不適。根拠なく有望な変更を捨てることになる。",
+          "textZh": "为保险起见停止实验并保留旧版本。"
+        },
+        {
+          "text": "Restart the test with a different metric.",
+          "correct": false,
+          "explain": "不適。指標の後付けは結論をゆがめる。",
+          "textZh": "换一个指标重新开始实验。"
+        }
+      ],
+      "objective": "Conduct A/B testing and iterative improvements",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个新提示词的 AB 实验进行了两天，新版本显示出更高的成功率。实验原计划进行两周。团队应该怎么做？",
+      "commentaryZh": "AB 实验不要\"偷看即停\"：早期差异常是随机波动。按预定样本量和时长执行，同时监控安全护栏指标，触发时才提前终止。"
+    },
+    {
+      "id": "ap4-018",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "The bank wants to test a new model version for the assistant, but it cannot expose customers to unvalidated answers. Which approach fits?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Shadow testing: run the new version in parallel on real traffic without showing its answers, compare against the current version, and review differences.",
+          "correct": true,
+          "explain": "正解。本番の入力で並行して動かし、結果は見せずに比較するシャドーテスト。",
+          "textZh": "影子测试：在真实流量上并行运行新版本但不展示其回答，与当前版本比较并审查差异。"
+        },
+        {
+          "text": "Release the new version to all customers and roll back if complaints rise, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。未検証の回答を顧客に出すことになる。",
+          "textZh": "向所有客户发布新版本，投诉增多时再回滚，因为模型能力足够强，能自行处理其余的边缘情况。"
+        },
+        {
+          "text": "Test the new version only on synthetic questions written by the team.",
+          "correct": false,
+          "explain": "不適。役には立つが、本番の分布を反映しきれない。",
+          "textZh": "只用团队编写的合成问题测试新版本。"
+        },
+        {
+          "text": "Skip testing because newer models are always better.",
+          "correct": false,
+          "explain": "不適。新しいモデルでも挙動の変化は検証が必要。",
+          "textZh": "跳过测试，因为新模型总是更好。"
+        }
+      ],
+      "objective": "Conduct A/B testing and iterative improvements",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行想为助手测试新的模型版本，但不能让客户接触未经验证的回答。哪种方法合适？",
+      "commentaryZh": "不能直接暴露给用户时，用影子测试：真实流量并行跑新版本、不展示结果，对比差异并人工审查，通过后再逐步放量。"
+    },
+    {
+      "id": "ap4-019",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "What is the best way to iterate on a prompt to improve quality?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Change one thing at a time, measure it on the same evaluation set, keep changes that improve the target without regressions, and version each prompt.",
+          "correct": true,
+          "explain": "正解。一度に一つ変え、同じ評価セットで測り、劣化のない改善だけを残し、版を管理する。",
+          "textZh": "每次只改一处，在同一评估集上衡量，保留在不造成回退的情况下提升目标的改动，并为每个提示词做版本管理。"
+        },
+        {
+          "text": "Rewrite the whole prompt each time based on intuition.",
+          "correct": false,
+          "explain": "不適。何が効いたのか分からない。",
+          "textZh": "每次凭直觉重写整个提示词。"
+        },
+        {
+          "text": "Test each version on a different set of examples.",
+          "correct": false,
+          "explain": "不適。比較の基準がそろわない。",
+          "textZh": "每个版本都用不同的样例测试。"
+        },
+        {
+          "text": "Keep every change, since more instructions are always better, which reduces the operational burden on the platform team. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。指示の増加で劣化することもある。",
+          "textZh": "保留所有改动，因为指令越多越好，这样能减轻平台团队的运维负担。这样也不需要额外的审批或预算。"
+        }
+      ],
+      "objective": "Conduct A/B testing and iterative improvements",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "迭代提示词以提升质量的最好方式是什么？",
+      "commentaryZh": "提示词迭代要像实验一样：单一变量、固定评估集、记录版本、检查回归。凭感觉大改很难知道是什么起了作用。"
+    },
+    {
+      "id": "ap4-020",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "An A/B test of a new retrieval configuration shows no difference in user ratings, but automated groundedness scores improved. How should you interpret this?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "User ratings may be insensitive to citation accuracy; consider the groundedness gain meaningful if it matches the goal, and check whether the rating metric was adequate.",
+          "correct": true,
+          "explain": "正解。利用者評価は根拠の正確さに鈍いことがある。目的に合えば改善と見なし、指標の妥当性も見直す。",
+          "textZh": "用户评分可能对引用准确性不敏感；如果有据性提升符合目标，可视为有意义的改进，同时检查评分指标是否合适。"
+        },
+        {
+          "text": "The new configuration is useless because users did not notice, which gives the team full flexibility to adjust later if problems appear. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。利用者が気づかない品質改善もある。",
+          "textZh": "新配置毫无用处，因为用户没有察觉，这样以后出现问题时，团队有充分的灵活性来调整。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "The automated score must be wrong.",
+          "correct": false,
+          "explain": "不適。根拠なく片方を否定している。",
+          "textZh": "自动评分一定是错的。"
+        },
+        {
+          "text": "Run the test until user ratings change.",
+          "correct": false,
+          "explain": "不適。結果が出るまで続けるのは結論をゆがめる。",
+          "textZh": "一直运行实验，直到用户评分发生变化。"
+        }
+      ],
+      "objective": "Conduct A/B testing and iterative improvements",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个新检索配置的 AB 实验显示用户评分没有差异，但自动的有据性评分提高了。应如何解读？",
+      "commentaryZh": "不同指标反映不同维度。指标间不一致时，要回到目标判断哪个指标更贴近价值，并检查指标本身是否灵敏、合适。"
+    },
+    {
+      "id": "ap4-021",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "In an A/B test, why are users or requests assigned to variants randomly?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "So that the groups are comparable and differences in results can be attributed to the change.",
+          "correct": true,
+          "explain": "正解。群を比較可能にし、結果の差を変更によるものと判断できるようにするため。",
+          "textZh": "使各组具有可比性，从而把结果差异归因于改动。"
+        },
+        {
+          "text": "So that the test finishes faster.",
+          "correct": false,
+          "explain": "不適。速さのためではない。",
+          "textZh": "为了让实验更快结束。"
+        },
+        {
+          "text": "Because the API requires it.",
+          "correct": false,
+          "explain": "不適。API の要件ではない。",
+          "textZh": "因为 API 要求这样做。"
+        },
+        {
+          "text": "So that engineers cannot see the results.",
+          "correct": false,
+          "explain": "不適。結果を隠すためではない。",
+          "textZh": "为了让工程师看不到结果。"
+        }
+      ],
+      "objective": "Conduct A/B testing and iterative improvements",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 AB 实验中，为什么要把用户或请求随机分配到各个版本？",
+      "commentaryZh": "随机分配消除选择偏差，让两组除了改动之外尽量相同，结论才可信。"
+    },
+    {
+      "id": "ap4-022",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "The platform team wants to know whether a new shared CLAUDE.md template actually helps engineers. What is the best way to evaluate it?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Roll it out to a subset of comparable teams first, compare agreed outcome metrics (such as pull-request cycle time and rework) with teams on the old template, then decide.",
+          "correct": true,
+          "explain": "正解。比較可能なチームの一部に先に入れ、合意した成果指標を旧テンプレートと比べてから決める。",
+          "textZh": "先在一部分可比的团队中推广，与仍使用旧模板的团队比较约定的结果指标（如拉取请求周期时间和返工），再作决定。"
+        },
+        {
+          "text": "Ask engineers whether they like the new template, since this needs the fewest changes to the current setup and can ship this week. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。好みだけでは効果が分からない。",
+          "textZh": "问工程师是否喜欢新模板，因为这对现有配置改动最少，本周就能上线。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Roll it out everywhere and assume it helps.",
+          "correct": false,
+          "explain": "不適。効果を検証できない。",
+          "textZh": "在所有地方推广并假设它有帮助。"
+        },
+        {
+          "text": "Count how many lines the template has.",
+          "correct": false,
+          "explain": "不適。長さは効果の指標ではない。",
+          "textZh": "统计模板有多少行。"
+        }
+      ],
+      "objective": "Conduct A/B testing and iterative improvements",
+      "reference": "https://code.claude.com/docs/en/analytics",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队想知道新的共享 CLAUDE.md 模板是否真的对工程师有帮助。最好的评估方法是什么？",
+      "commentaryZh": "开发工具的改进也可以做对照实验：先在部分可比团队推广，比较交付周期、返工率等结果指标，再决定是否全面推广。"
+    },
+    {
+      "id": "ap4-023",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "The knowledge assistant answers a question incorrectly. The logs show that the correct passage was not among the retrieved chunks. What type of failure is this, and where should the fix focus?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A retrieval failure; focus on chunking, indexing, query formulation, or hybrid search rather than the generation prompt.",
+          "correct": true,
+          "explain": "正解。正しい情報が渡っていない検索の失敗。生成側ではなく分割・索引・検索方法を直す。",
+          "textZh": "属于检索失败；应聚焦于分块、索引、查询构造或混合检索，而不是生成提示词。"
+        },
+        {
+          "text": "A generation failure; rewrite the answer prompt.",
+          "correct": false,
+          "explain": "不適。正しい資料が無ければ、生成側を直しても答えられない。",
+          "textZh": "属于生成失败；重写回答提示词。"
+        },
+        {
+          "text": "A model mismatch; switch to the most capable model, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。資料が無いことはモデルの能力では解決しない。",
+          "textZh": "属于模型不匹配；换成能力最强的模型，因为模型能力足够强，能自行处理其余的边缘情况。"
+        },
+        {
+          "text": "A latency problem; add caching.",
+          "correct": false,
+          "explain": "不適。遅延とは無関係。設問の課題を解決しない。",
+          "textZh": "属于延迟问题；加缓存。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手错误地回答了一个问题。日志显示，正确的段落不在检索到的分块中。这属于哪类失败，修复应聚焦在哪里？",
+      "commentaryZh": "RAG 诊断先分层：正确内容没被检索到 → 检索问题；内容在上下文中但回答错 → 生成问题。按层定位，才能对症修复。"
+    },
+    {
+      "id": "ap4-024",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "A summarization system sometimes includes facts that are not in the source document. Which mitigations most directly address this hallucination pattern?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Instruct the model to use only the provided document, allow it to say information is missing, require quotes or citations for key claims, and verify claims against the source.",
+          "correct": true,
+          "explain": "正解。資料だけに基づかせ、不明と言える逃げ道を作り、主要な主張に引用を求め、照合する。",
+          "textZh": "指示模型只使用所提供的文档，允许它说明信息缺失，要求对关键论断给出引文或引用，并对照源文档核实。"
+        },
+        {
+          "text": "Increase the temperature to make answers more varied.",
+          "correct": false,
+          "explain": "不適。根拠のない内容がむしろ増えうる。",
+          "textZh": "提高 temperature，让回答更多样。"
+        },
+        {
+          "text": "Ask for longer summaries.",
+          "correct": false,
+          "explain": "不適。長くするほど根拠のない内容が入りやすい。",
+          "textZh": "要求更长的摘要。"
+        },
+        {
+          "text": "Remove the source document so the model relies on its knowledge, so that stakeholders see results quickly and the project keeps its momentum. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。問題を悪化させる。",
+          "textZh": "去掉源文档，让模型依赖自身知识，这样干系人能很快看到结果，项目也能保持推进势头。这也能让第一版保持小规模、便于管理。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某摘要系统有时会写入源文档中没有的事实。哪些缓解措施最能直接解决这种幻觉？",
+      "commentaryZh": "减少幻觉：限定只用提供的资料、允许说\"不知道/未提及\"、要求引用原文、事后对照核实。这些都是官方推荐的做法。"
+    },
+    {
+      "id": "ap4-025",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 2,
+      "stem": "After switching the catalog pipeline to a smaller model to cut cost, attribute extraction for technical products (electronics, tools) degraded while fashion items were unaffected. What is the most likely diagnosis and fix?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A model mismatch for the harder subset; route technical categories to a more capable model, or improve their prompt and examples, and verify with per-category evaluation.",
+          "correct": true,
+          "explain": "正解。難しいカテゴリにモデルが合っていない。そこだけ上位モデルに回すか例を補い、カテゴリ別に評価する。",
+          "textZh": "对较难的子集存在模型不匹配；把技术类商品路由给能力更强的模型，或改进其提示词和示例，并用分品类评估验证。"
+        },
+        {
+          "text": "The smaller model is broken; revert everything to the larger model, which reduces the operational burden on the platform team. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。問題のない大半の商品まで高いコストに戻す必要はない。",
+          "textZh": "小模型坏了；全部改回大模型，这样能减轻平台团队的运维负担。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "The technical products' data must be wrong; ignore the issue.",
+          "correct": false,
+          "explain": "不適。原因の根拠なく問題を無視している。",
+          "textZh": "技术类商品的数据一定有问题；忽略该问题。"
+        },
+        {
+          "text": "Increase max_tokens for all products.",
+          "correct": false,
+          "explain": "不適。品質低下の原因とは無関係。",
+          "textZh": "为所有商品提高 max_tokens。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为降低成本把目录流水线换成更小的模型后，技术类商品（电子产品、工具）的属性抽取质量下降，而服装类商品不受影响。最可能的诊断和修复是什么？",
+      "commentaryZh": "模型不匹配常表现为\"部分子集变差\"。按类别评估定位难例，用路由或改进提示词解决，而不是整体回退或整体升级。"
+    },
+    {
+      "id": "ap4-026",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A prompt that worked well starts failing after a teammate added several new instructions. Outputs now ignore the original format requirement. What is the most likely cause?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The new instructions conflict with or dilute the format requirement; review the prompt for conflicts and compare versions on the evaluation set.",
+          "correct": true,
+          "explain": "正解。新しい指示が形式の要件と衝突、または埋もれさせている。矛盾を確認し、版ごとに評価で比べる。",
+          "textZh": "新指令与格式要求冲突或冲淡了它；检查提示词中的冲突，并在评估集上比较各版本。"
+        },
+        {
+          "text": "The model was silently retrained.",
+          "correct": false,
+          "explain": "不適。変化の直前にプロンプトを変えている。まずそこを疑う。",
+          "textZh": "模型被悄悄重新训练了。"
+        },
+        {
+          "text": "The API is down.",
+          "correct": false,
+          "explain": "不適。出力は返っている。",
+          "textZh": "API 宕机了。"
+        },
+        {
+          "text": "The temperature must have changed by itself, which keeps the design simple and avoids adding new components. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。設定は自然には変わらない。",
+          "textZh": "temperature 一定是自己变了，这样设计更简单，也不需要增加新组件。好几家厂商都推荐把这作为合理的起点。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个原本运行良好的提示词，在同事加入几条新指令后开始失败，输出不再遵守原有的格式要求。最可能的原因是什么？",
+      "commentaryZh": "诊断提示词失效时，先看最近的变更：新指令是否与原要求冲突或稀释了它。有版本管理和评估集就能快速对比定位。"
+    },
+    {
+      "id": "ap4-027",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 3,
+      "stem": "Clinicians report that some summaries list medications the patient stopped taking. The EHR data passed to the model includes both active and discontinued medications without status labels. What is the root cause?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A context problem: the input lacks the status information the model needs; include medication status explicitly or pass only active medications.",
+          "correct": true,
+          "explain": "正解。必要な状態の情報が入力に無い文脈の問題。状態を明示するか、使用中の薬だけ渡す。",
+          "textZh": "这是上下文问题：输入缺少模型所需的状态信息；应明确包含用药状态，或只传入在用药物。"
+        },
+        {
+          "text": "The model is hallucinating medications from its training data, which is what many teams do when they first move a pilot into production. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。薬は入力に実在している。区別の情報が無いのが原因。",
+          "textZh": "模型在根据训练数据凭空编造药物，很多团队在把试点首次投入生产时都是这么做的。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "The model is too small.",
+          "correct": false,
+          "explain": "不適。区別する情報が無ければ、どのモデルでも誤りうる。",
+          "textZh": "模型太小了。"
+        },
+        {
+          "text": "Clinicians are reading the summaries incorrectly.",
+          "correct": false,
+          "explain": "不適。誤りは出力に実際にある。",
+          "textZh": "医生读错了摘要。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "医生反映一些摘要列出了患者已经停用的药物。传给模型的电子病历数据同时包含在用和已停用的药物，且没有状态标签。根本原因是什么？",
+      "commentaryZh": "很多\"模型错误\"其实是上下文问题：模型没有拿到区分所需的信息。诊断时先检查输入是否完整、标注是否清楚。"
+    },
+    {
+      "id": "ap4-028",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "An integration intermittently fails with errors indicating the API is overloaded or that rate limits were exceeded. What is the best handling strategy?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Retry with exponential backoff and jitter, respect retry-after guidance, and monitor error rates against capacity planning.",
+          "correct": true,
+          "explain": "正解。指数的な待ち時間とゆらぎで再試行し、待機の指示に従い、容量計画と照らして監視する。",
+          "textZh": "使用指数退避加随机抖动进行重试，遵循 retry-after 提示，并结合容量规划监控错误率。"
+        },
+        {
+          "text": "Retry immediately in a tight loop until it succeeds.",
+          "correct": false,
+          "explain": "不適。負荷をさらに高め、状況を悪化させる。",
+          "textZh": "在紧密循环中立即重试，直到成功。"
+        },
+        {
+          "text": "Treat the failure as a model quality problem and rewrite the prompt, because it relies on behavior the model already shows in testing.",
+          "correct": false,
+          "explain": "不適。容量の問題で、プロンプトとは無関係。",
+          "textZh": "把失败当作模型质量问题，重写提示词，因为它依赖的是模型在测试中已经表现出的行为。"
+        },
+        {
+          "text": "Ignore failed requests.",
+          "correct": false,
+          "explain": "不適。利用者への応答が失われる。",
+          "textZh": "忽略失败的请求。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://platform.claude.com/docs/en/api/errors",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某集成间歇性失败，错误提示 API 过载或超出速率限制。最好的处理策略是什么？",
+      "commentaryZh": "过载和限流是容量问题：用指数退避 + 抖动重试，遵循 retry-after，并通过监控和容量规划避免持续触发。"
+    },
+    {
+      "id": "ap4-029",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is a \"hallucination\" in an LLM system?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Output that sounds plausible but is not supported by the provided sources or by fact.",
+          "correct": true,
+          "explain": "正解。もっともらしいが、資料や事実に裏付けのない出力。",
+          "textZh": "听起来合理但没有所给来源或事实支持的输出。"
+        },
+        {
+          "text": "A slow response.",
+          "correct": false,
+          "explain": "不適。遅延の話ではない。",
+          "textZh": "响应缓慢。"
+        },
+        {
+          "text": "An API error message.",
+          "correct": false,
+          "explain": "不適。エラーとは別。設問の課題を解決しない。",
+          "textZh": "API 错误信息。"
+        },
+        {
+          "text": "A refusal to answer.",
+          "correct": false,
+          "explain": "不適。拒否とは別の現象。",
+          "textZh": "拒绝回答。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 LLM 系统中，\"幻觉（hallucination）\"是什么？",
+      "commentaryZh": "幻觉 = 看似合理但无依据的内容。缓解手段包括提供资料、允许说不知道、要求引用和事后核查。"
+    },
+    {
+      "id": "ap4-030",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "The benefits system's missing-information agent sends applicants requests for documents they already submitted. Logs show the extraction agent correctly found those documents. Where is the most likely failure?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The handoff between agents: the extraction results are not passed (or not in the expected format) to the missing-information agent.",
+          "correct": true,
+          "explain": "正解。抽出は正しいので、結果の受け渡し（渡し忘れや形式の不一致）を疑う。",
+          "textZh": "智能体之间的交接：抽取结果没有传给缺失材料智能体，或格式不符合预期。"
+        },
+        {
+          "text": "The extraction model is hallucinating, which gives the team full flexibility to adjust later if problems appear. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。ログでは抽出は正しい。",
+          "textZh": "抽取模型在产生幻觉，这样以后出现问题时，团队有充分的灵活性来调整。这也是团队已经很熟悉的做法。"
+        },
+        {
+          "text": "Applicants uploaded the wrong files.",
+          "correct": false,
+          "explain": "不適。抽出が正しく見つけているので当たらない。",
+          "textZh": "申请人上传了错误的文件。"
+        },
+        {
+          "text": "The orchestrator's model is too small.",
+          "correct": false,
+          "explain": "不適。根拠がない。まず受け渡しを確認する。",
+          "textZh": "编排器的模型太小。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "福利系统的缺失材料智能体向申请人索要他们已经提交过的文件。日志显示抽取智能体正确找到了这些文件。最可能的故障点在哪里？",
+      "commentaryZh": "多智能体系统的故障常出在交接：上游输出正确但下游没收到或无法解析。逐段检查日志中的输入输出即可定位。"
+    },
+    {
+      "id": "ap4-031",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 2,
+      "stem": "Which change most reduces the cost of the nightly catalog job without reducing quality?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Moving it to batch processing and caching the shared instructions prefix.",
+          "correct": true,
+          "explain": "正解。非同期のバッチ割引と共通部分のキャッシュは品質を変えずにコストを下げる。",
+          "textZh": "把它改为批处理，并缓存共享的指令前缀。"
+        },
+        {
+          "text": "Removing the examples from the prompt.",
+          "correct": false,
+          "explain": "不適。品質が下がる恐れがある。",
+          "textZh": "从提示词中删除示例。"
+        },
+        {
+          "text": "Asking for shorter descriptions than the business needs, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。要件を満たさない。",
+          "textZh": "要求比业务需要更短的描述，因为模型能力足够强，能自行处理其余的边缘情况。"
+        },
+        {
+          "text": "Running the job twice and keeping the cheaper result.",
+          "correct": false,
+          "explain": "不適。コストが増える。設問の課題を解決しない。",
+          "textZh": "把任务跑两遍，保留更便宜的结果。"
+        }
+      ],
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "哪项改动最能在不降低质量的前提下减少每晚目录任务的成本？",
+      "commentaryZh": "不降质的降本手段：批处理（异步、折扣）、提示词缓存（重复前缀）、合适的模型。删示例、压缩必要输出会损害质量。"
+    },
+    {
+      "id": "ap4-032",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "A chat application's cost analysis shows most input tokens come from a long system prompt and conversation history resent on each turn. Which optimization is most effective?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Cache the system prompt and advance a cache breakpoint along the conversation so earlier turns are read from cache, and compact very long histories.",
+          "correct": true,
+          "explain": "正解。システムプロンプトと会話の前半をキャッシュから読み、非常に長い履歴は要約する。",
+          "textZh": "缓存系统提示词，并沿对话推进缓存断点，使早期轮次从缓存读取；对超长历史进行压缩。"
+        },
+        {
+          "text": "Stop sending the conversation history.",
+          "correct": false,
+          "explain": "不適。API はステートレスで、文脈が失われる。",
+          "textZh": "不再发送对话历史。"
+        },
+        {
+          "text": "Switch to a model with a larger context window, so that no existing workflow or user habit has to change. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。コストは減らない。",
+          "textZh": "换用上下文窗口更大的模型，这样现有的工作流和用户习惯都不需要改变。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Ask users to write shorter messages.",
+          "correct": false,
+          "explain": "不適。主な原因（繰り返し送る固定部分）に効かない。",
+          "textZh": "让用户写更短的消息。"
+        }
+      ],
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某聊天应用的成本分析显示，大部分输入 token 来自每轮都会重新发送的长系统提示词和对话历史。哪种优化最有效？",
+      "commentaryZh": "多轮对话的输入成本主要来自重复发送的前缀。缓存系统提示词并逐轮推进缓存断点，配合长历史压缩，可显著降低成本和延迟。"
+    },
+    {
+      "id": "ap4-033",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Output tokens dominate the cost of a report feature, and users only read the summary section. What is the best optimization?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Change the requested output to what users actually use (a concise summary with optional detail on demand).",
+          "correct": true,
+          "explain": "正解。実際に使われる部分だけを出力させ、詳細は必要時に生成する。",
+          "textZh": "把要求的输出改为用户真正使用的内容（简洁的摘要，详细内容按需生成）。"
+        },
+        {
+          "text": "Switch to a larger model so the report is better.",
+          "correct": false,
+          "explain": "不適。コストがさらに増える。",
+          "textZh": "换用更大的模型，让报告更好。"
+        },
+        {
+          "text": "Increase max_tokens to avoid truncation.",
+          "correct": false,
+          "explain": "不適。出力量を減らす方向ではない。",
+          "textZh": "提高 max_tokens 以避免截断。"
+        },
+        {
+          "text": "Generate the report twice to check it.",
+          "correct": false,
+          "explain": "不適。コストが倍になる。",
+          "textZh": "生成两次报告以作核对。"
+        }
+      ],
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某报告功能的成本主要来自输出 token，而用户只读摘要部分。最好的优化是什么？",
+      "commentaryZh": "输出 token 通常比输入更贵。只生成用户真正使用的内容，详细部分按需生成，是最直接的优化。"
+    },
+    {
+      "id": "ap4-034",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "The bank asks you to cut the assistant's cost by 40% while keeping quality. Which plan is most defensible?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Measure where tokens and cost go, then apply caching, route simple intents to a smaller model, and trim unneeded context, validating each change on the evaluation set.",
+          "correct": true,
+          "explain": "正解。まずコストの内訳を測り、キャッシュ・単純な意図の小型モデル化・不要な文脈の削減を、評価で確かめながら進める。",
+          "textZh": "先测量 token 和成本花在哪里，再应用缓存、把简单意图路由到较小模型、削减不必要的上下文，并在评估集上验证每项改动。"
+        },
+        {
+          "text": "Switch the entire assistant to the smallest model, which keeps the design simple and avoids adding new components. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。複雑な意図で品質が落ちる恐れがあり、検証もない。",
+          "textZh": "把整个助手换成最小的模型，这样设计更简单，也不需要增加新组件。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Cut the system prompt in half without testing.",
+          "correct": false,
+          "explain": "不適。品質への影響を確認していない。",
+          "textZh": "不经测试就把系统提示词砍掉一半。"
+        },
+        {
+          "text": "Limit customers to five messages per conversation.",
+          "correct": false,
+          "explain": "不適。利用体験と業務要件を損なう。",
+          "textZh": "限制客户每个对话只能发五条消息。"
+        }
+      ],
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "reference": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行要求你在保持质量的同时把助手成本降低 40%。哪个方案最站得住脚？",
+      "commentaryZh": "降本先测量：找出成本大头，再针对性地缓存、路由、精简，每一步都用评估集验证质量。盲目整体降级风险大。"
+    },
+    {
+      "id": "ap4-035",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which approach reduces latency for an agent that makes several independent tool calls per task?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Allow the independent tool calls to run in parallel instead of one after another.",
+          "correct": true,
+          "explain": "正解。依存関係のない呼び出しを並列に実行すると待ち時間が短くなる。",
+          "textZh": "允许相互独立的工具调用并行执行，而不是一个接一个。"
+        },
+        {
+          "text": "Add a confirmation step after each tool call.",
+          "correct": false,
+          "explain": "不適。往復が増えて遅くなる。",
+          "textZh": "每次工具调用后增加确认步骤。"
+        },
+        {
+          "text": "Make each tool return more data.",
+          "correct": false,
+          "explain": "不適。処理と文脈が増える。",
+          "textZh": "让每个工具返回更多数据。"
+        },
+        {
+          "text": "Use a larger model.",
+          "correct": false,
+          "explain": "不適。通常は遅くなる。設問の課題を解決しない。",
+          "textZh": "使用更大的模型。"
+        }
+      ],
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于每个任务都要进行几次相互独立的工具调用的智能体，哪种方法能降低延迟？",
+      "commentaryZh": "相互独立的工具调用可以并行执行，显著缩短总耗时；有依赖关系的才需要串行。"
+    },
+    {
+      "id": "ap4-036",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "When is batch processing the right choice?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "For large volumes of requests that do not need an immediate response.",
+          "correct": true,
+          "explain": "正解。即時の応答が不要な大量の要求に向く。",
+          "textZh": "适用于大量不需要立即响应的请求。"
+        },
+        {
+          "text": "For live chat with customers.",
+          "correct": false,
+          "explain": "不適。即時応答が必要な場面には向かない。",
+          "textZh": "适用于与客户的实时聊天。"
+        },
+        {
+          "text": "For a single urgent request.",
+          "correct": false,
+          "explain": "不適。結果が返るまでに時間がかかりうる。",
+          "textZh": "适用于单个紧急请求。"
+        },
+        {
+          "text": "Only when the prompt is very short.",
+          "correct": false,
+          "explain": "不適。プロンプトの長さは基準ではない。",
+          "textZh": "只在提示词很短时。"
+        }
+      ],
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "什么时候适合使用批处理？",
+      "commentaryZh": "批处理用于离线、大量、不急的任务，成本更低；实时交互用普通接口。"
+    },
+    {
+      "id": "ap4-037",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "Contextual retrieval requires generating a short context for every chunk in a very large corpus, which looks expensive. Which technique makes this preprocessing more affordable?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Prompt caching of each full document, so generating context for its many chunks reuses the cached document prefix, combined with batch processing.",
+          "correct": true,
+          "explain": "正解。文書全体をキャッシュし、各チャンクの文脈生成で再利用する。バッチとも組み合わせられる。",
+          "textZh": "对每份完整文档使用提示词缓存，为其众多分块生成上下文时复用缓存的文档前缀，并结合批处理。"
+        },
+        {
+          "text": "Skipping context generation for half the chunks at random, which avoids slowing users down with additional checks or steps. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。品質が不均一になる。",
+          "textZh": "随机跳过一半分块的上下文生成，这样可以避免额外的检查或步骤拖慢用户。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Using the most capable model for each chunk.",
+          "correct": false,
+          "explain": "不適。コストがさらに上がる。",
+          "textZh": "为每个分块使用能力最强的模型。"
+        },
+        {
+          "text": "Generating context only after users complain.",
+          "correct": false,
+          "explain": "不適。検索品質の改善が遅れる。",
+          "textZh": "只在用户投诉后才生成上下文。"
+        }
+      ],
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "上下文检索需要为超大语料库中的每个分块生成简短上下文，看起来很昂贵。哪种技术能让这一预处理更划算？",
+      "commentaryZh": "为同一文档的多个分块生成上下文时，文档本身是重复前缀，用提示词缓存可大幅降低成本；离线任务还可叠加批处理。"
+    },
+    {
+      "id": "ap4-038",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which is the most reliable way to identify the main drivers of token cost in a production system?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Break down actual token usage from logs by component (system prompt, tools, retrieved context, history, output) and by feature.",
+          "correct": true,
+          "explain": "正解。ログの実測を構成要素と機能ごとに分解すれば、どこが大きいか分かる。",
+          "textZh": "根据日志，把实际 token 用量按组件（系统提示词、工具、检索上下文、历史、输出）和功能拆分。"
+        },
+        {
+          "text": "Estimate from the length of the prompt template.",
+          "correct": false,
+          "explain": "不適。検索結果や履歴など可変部分が見えない。",
+          "textZh": "根据提示词模板的长度估算。"
+        },
+        {
+          "text": "Ask the model which part of the prompt is most expensive, because it handles every case the same way and is therefore easy to audit.",
+          "correct": false,
+          "explain": "不適。モデルの推測は根拠にならない。",
+          "textZh": "问模型提示词的哪一部分最贵，因为它以同样的方式处理每种情况，所以便于审计。"
+        },
+        {
+          "text": "Look only at the monthly invoice total.",
+          "correct": false,
+          "explain": "不適。内訳が分からない。",
+          "textZh": "只看月度账单总额。"
+        }
+      ],
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "识别生产系统中 token 成本的主要来源，最可靠的方法是什么？",
+      "commentaryZh": "优化成本先要拆解实际用量：按组件和功能统计 token，才能知道该缓存、精简还是换模型。"
+    },
+    {
+      "id": "ap4-039",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "After launch, how should the clinical summarizer's quality be monitored on an ongoing basis?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Track clinician edit rates and edit types over time, run automated consistency checks against EHR data on samples, and alert on shifts compared with the launch baseline.",
+          "correct": true,
+          "explain": "正解。修正率と修正の種類の推移、抽出データの自動照合、導入時の基準からの変化に警告を出す。",
+          "textZh": "持续跟踪医生修改率和修改类型，对样本运行与电子病历数据的自动一致性检查，并在相对于上线基线发生变化时告警。"
+        },
+        {
+          "text": "Rely on the pre-launch evaluation results indefinitely.",
+          "correct": false,
+          "explain": "不適。入力や運用の変化による劣化に気づけない。",
+          "textZh": "无限期地依赖上线前的评估结果。"
+        },
+        {
+          "text": "Monitor only server uptime.",
+          "correct": false,
+          "explain": "不適。品質の変化は稼働率では分からない。",
+          "textZh": "只监控服务器正常运行时间。"
+        },
+        {
+          "text": "Ask clinicians once a year whether quality is acceptable, which keeps the design simple and avoids adding new components. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。頻度が低すぎ、具体的な問題も分からない。",
+          "textZh": "每年问一次医生质量是否可以接受，这样设计更简单，也不需要增加新组件。这也是团队已经很熟悉的做法。"
+        }
+      ],
+      "objective": "Monitor system performance using logging and observability tools",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "上线后，应如何持续监控临床摘要器的质量？",
+      "commentaryZh": "上线后的质量监控要持续：用人工修改率等真实信号、自动抽样核查和基线对比来发现漂移，而不是依赖一次性的上线前评估。"
+    },
+    {
+      "id": "ap4-040",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "A team wants alerts that catch quality regressions quickly without paging on-call engineers for normal fluctuation. Which alerting design is best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Alert on statistically meaningful deviations of quality metrics from a rolling baseline over a sufficient window, and route lower-severity signals to a review queue.",
+          "correct": true,
+          "explain": "正解。十分な期間で基準からの有意なずれに警告し、軽いものは確認用のキューへ回す。",
+          "textZh": "在足够长的时间窗口内，对质量指标相对滚动基线的统计显著偏离发出告警，较低严重度的信号转入复核队列。"
+        },
+        {
+          "text": "Page on-call for any single bad response.",
+          "correct": false,
+          "explain": "不適。誤報が多すぎて疲弊する。",
+          "textZh": "任何一条差的回复都呼叫值班人员。"
+        },
+        {
+          "text": "Never alert on quality; only on errors.",
+          "correct": false,
+          "explain": "不適。品質の劣化はエラーにならないことが多い。",
+          "textZh": "从不对质量告警，只对错误告警。"
+        },
+        {
+          "text": "Alert only when monthly reports are reviewed, which avoids extra engineering effort while the team gathers more data. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。検知が遅すぎる。設問の課題を解決しない。",
+          "textZh": "只在审阅月度报告时告警，这样在团队收集更多数据期间可以避免额外的工程投入。这也能让第一版保持小规模、便于管理。"
+        }
+      ],
+      "objective": "Monitor system performance using logging and observability tools",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队希望告警能迅速发现质量回退，又不因正常波动而呼叫值班工程师。哪种告警设计最好？",
+      "commentaryZh": "质量告警要基于统计：相对滚动基线、足够窗口、按严重度分级。单条坏案例进入复核队列，而不是直接呼叫值班。"
+    },
+    {
+      "id": "ap4-041",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "Claude Code spending at the company rose sharply in one month. What is the best first diagnostic step using monitoring data?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Break down usage by team, user, and model over time to see where the increase came from, then look at the sessions behind it.",
+          "correct": true,
+          "explain": "正解。チーム・利用者・モデル別の推移に分けて増加の出所を特定し、その元のセッションを見る。",
+          "textZh": "按团队、用户和模型随时间拆分用量，找出增长来自哪里，再查看背后的会话。"
+        },
+        {
+          "text": "Block Claude Code for everyone until the cause is known, because it handles every case the same way and is therefore easy to audit.",
+          "correct": false,
+          "explain": "不適。業務を止める前に、まず原因を特定すべき。",
+          "textZh": "在查明原因之前，禁止所有人使用 Claude Code，因为它以同样的方式处理每种情况，所以便于审计。"
+        },
+        {
+          "text": "Assume the price changed.",
+          "correct": false,
+          "explain": "不適。データで確かめていない。",
+          "textZh": "假设价格变了。"
+        },
+        {
+          "text": "Ask each engineer to estimate their usage.",
+          "correct": false,
+          "explain": "不適。不正確で時間がかかる。",
+          "textZh": "让每位工程师估算自己的用量。"
+        }
+      ],
+      "objective": "Monitor system performance using logging and observability tools",
+      "reference": "https://code.claude.com/docs/en/costs",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "公司的 Claude Code 支出在一个月内急剧上升。利用监控数据，最好的第一步诊断是什么？",
+      "commentaryZh": "成本异常先用数据定位：按团队、用户、模型和时间拆分，找到增长源头，再查看具体会话（如自动化脚本失控、长会话未压缩）。"
+    },
+    {
+      "id": "ap4-042",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Why is it important to log which prompt version handled each request?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "So quality changes can be linked to specific prompt changes and regressions can be rolled back.",
+          "correct": true,
+          "explain": "正解。品質の変化を特定の変更と結びつけ、劣化したら戻せるようにするため。",
+          "textZh": "这样可以把质量变化与具体的提示词改动关联起来，并在出现回退时回滚。"
+        },
+        {
+          "text": "Because the API charges by prompt version.",
+          "correct": false,
+          "explain": "不適。課金の仕組みとは無関係。",
+          "textZh": "因为 API 按提示词版本收费。"
+        },
+        {
+          "text": "To make the prompt shorter.",
+          "correct": false,
+          "explain": "不適。長さとは無関係。設問の課題を解決しない。",
+          "textZh": "为了让提示词更短。"
+        },
+        {
+          "text": "Because models require a version number to answer.",
+          "correct": false,
+          "explain": "不適。そのような要件はない。",
+          "textZh": "因为模型需要版本号才能回答。"
+        }
+      ],
+      "objective": "Monitor system performance using logging and observability tools",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么要记录每个请求是由哪个提示词版本处理的？",
+      "commentaryZh": "提示词版本是关键维度：有了它才能把质量变化归因到具体改动，并快速回滚。"
+    },
+    {
+      "id": "ap4-043",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 3,
+      "stem": "The shopping assistant's monitoring dashboard shows stable latency and error rates, but conversion from assistant sessions has dropped for two weeks. What should the team investigate first?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Recent changes to prompts, catalog data, or retrieval, and sample conversations from the affected period to see whether answers became less relevant or accurate.",
+          "correct": true,
+          "explain": "正解。最近の変更を確認し、該当期間の会話を抽出して回答の質が落ちていないか見る。",
+          "textZh": "最近对提示词、目录数据或检索的改动，并抽查受影响时期的对话，看回答是否变得不够相关或不准确。"
+        },
+        {
+          "text": "Server CPU usage.",
+          "correct": false,
+          "explain": "不適。遅延とエラーは正常で、インフラが原因とは考えにくい。",
+          "textZh": "服务器 CPU 使用率。"
+        },
+        {
+          "text": "The color scheme of the website.",
+          "correct": false,
+          "explain": "不適。可能性はあるが、まずアシスタントの品質を確認する。",
+          "textZh": "网站的配色方案。"
+        },
+        {
+          "text": "Nothing, since technical metrics are fine.",
+          "correct": false,
+          "explain": "不適。業務指標の悪化は品質問題の兆候。",
+          "textZh": "什么都不用查，因为技术指标都正常。"
+        }
+      ],
+      "objective": "Monitor system performance using logging and observability tools",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "购物助手的监控看板显示延迟和错误率都稳定，但来自助手会话的转化率已下降两周。团队首先应该排查什么？",
+      "commentaryZh": "技术指标正常不代表质量正常。业务指标下滑时，先查最近的改动（提示词、数据、检索），并抽样阅读对话找原因。"
+    },
+    {
+      "id": "ap4-044",
+      "domain": "D4",
+      "type": "multi",
+      "difficulty": 3,
+      "stem": "Which TWO practices make an evaluation suite for an agent more trustworthy? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Grading outcomes (the final state) rather than requiring one exact sequence of steps.",
+          "correct": true,
+          "explain": "正解。手順の一致ではなく結果を採点すると、別の正しい経路を誤って落とさない。",
+          "textZh": "对结果（最终状态）评分，而不是要求某一个精确的步骤序列。"
+        },
+        {
+          "text": "Periodically reading transcripts to check that graders and tasks behave as intended.",
+          "correct": true,
+          "explain": "正解。記録を読むことで採点や課題の不具合に気づける。",
+          "textZh": "定期阅读运行记录，检查评分器和任务是否按预期运作。"
+        },
+        {
+          "text": "Using only tasks the agent already passes, so scores stay high.",
+          "correct": false,
+          "explain": "不適。改善の余地や劣化が見えなくなる。",
+          "textZh": "只使用智能体已经能通过的任务，让分数保持在高位。"
+        },
+        {
+          "text": "Letting the agent see the grading rubric and expected answers during the task.",
+          "correct": false,
+          "explain": "不適。答えが漏れて評価が無意味になる。",
+          "textZh": "让智能体在执行任务时看到评分标准和期望答案。"
+        },
+        {
+          "text": "Changing the tasks every run so results are never compared.",
+          "correct": false,
+          "explain": "不適。比較ができなくなる。",
+          "textZh": "每次运行都更换任务，使结果永远无法比较。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两项做法能让智能体的评估套件更可信？（选择 2 项）",
+      "commentaryZh": "可信的智能体评估：按结果评分、允许多种正确路径、定期阅读记录校验评分器，并保持任务稳定以便比较。"
+    },
+    {
+      "id": "ap4-045",
+      "domain": "D4",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO metrics are most appropriate as guardrail metrics during an A/B test of a new customer-support prompt? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "The rate of policy-violating or unsafe responses.",
+          "correct": true,
+          "explain": "正解。安全性の悪化は他の改善があっても許容できない。",
+          "textZh": "违反策略或不安全回复的比例。"
+        },
+        {
+          "text": "The escalation rate to human agents for unresolved issues.",
+          "correct": true,
+          "explain": "正解。未解決の増加を見落とさないための防護指標。",
+          "textZh": "未解决问题转人工的比例。"
+        },
+        {
+          "text": "The color of the chat widget.",
+          "correct": false,
+          "explain": "不適。プロンプトの評価とは無関係。",
+          "textZh": "聊天组件的颜色。"
+        },
+        {
+          "text": "The number of engineers working on the project.",
+          "correct": false,
+          "explain": "不適。実験の結果ではない。",
+          "textZh": "参与项目的工程师人数。"
+        },
+        {
+          "text": "The length of the system prompt.",
+          "correct": false,
+          "explain": "不適。指標ではなく実験の条件。",
+          "textZh": "系统提示词的长度。"
+        }
+      ],
+      "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在新客服提示词的 AB 实验中，哪两个指标最适合作为护栏指标？（选择 2 项）",
+      "commentaryZh": "护栏指标用于确保改动\"不变坏\"：安全违规率、升级率、投诉率等。主要指标改善但护栏恶化时不应上线。"
+    },
+    {
+      "id": "ap4-046",
+      "domain": "D4",
+      "type": "multi",
+      "difficulty": 3,
+      "stem": "Which TWO pieces of evidence best distinguish a retrieval failure from a generation failure in a RAG system? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Whether the passage containing the correct answer appears in the retrieved context.",
+          "correct": true,
+          "explain": "正解。正解を含む部分が文脈にあるかで、検索と生成のどちらの問題か分かれる。",
+          "textZh": "包含正确答案的段落是否出现在检索到的上下文中。"
+        },
+        {
+          "text": "Whether the answer's claims are supported by the retrieved passages.",
+          "correct": true,
+          "explain": "正解。資料にあるのに答えが外れていれば生成の問題。",
+          "textZh": "答案中的论断是否得到所检索段落的支持。"
+        },
+        {
+          "text": "The total number of documents in the corpus.",
+          "correct": false,
+          "explain": "不適。個々の失敗の原因は分からない。",
+          "textZh": "语料库中的文档总数。"
+        },
+        {
+          "text": "The time of day the question was asked.",
+          "correct": false,
+          "explain": "不適。原因の切り分けには使えない。",
+          "textZh": "提问的时间。"
+        },
+        {
+          "text": "The user's job title.",
+          "correct": false,
+          "explain": "不適。原因の特定には関係ない。",
+          "textZh": "用户的职位。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 RAG 系统中，下列哪两类证据最能区分检索失败和生成失败？（选择 2 项）",
+      "commentaryZh": "分层诊断：正确内容不在上下文 → 检索问题；在上下文但回答不符 → 生成问题。两者的修复方向完全不同。"
+    },
+    {
+      "id": "ap4-047",
+      "domain": "D4",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO changes reduce cost without changing what the model sees? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Enabling prompt caching for the identical prefix shared across requests.",
+          "correct": true,
+          "explain": "正解。内容を変えずに、共通部分の処理を再利用できる。",
+          "textZh": "为各请求共享的相同前缀启用提示词缓存。"
+        },
+        {
+          "text": "Sending non-urgent workloads through batch processing.",
+          "correct": true,
+          "explain": "正解。内容は同じまま、非同期で安く処理できる。",
+          "textZh": "把不紧急的工作负载通过批处理发送。"
+        },
+        {
+          "text": "Truncating documents to the first page.",
+          "correct": false,
+          "explain": "不適。モデルが見る内容が変わり、品質も下がる。",
+          "textZh": "把文档截断到第一页。"
+        },
+        {
+          "text": "Removing the system prompt.",
+          "correct": false,
+          "explain": "不適。内容が変わり、挙動も変わる。",
+          "textZh": "删除系统提示词。"
+        },
+        {
+          "text": "Using a smaller model.",
+          "correct": false,
+          "explain": "不適。内容は同じでも処理するモデルが変わり、品質が変わりうる。",
+          "textZh": "使用更小的模型。"
+        }
+      ],
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两项改动能在不改变模型所见内容的前提下降低成本？（选择 2 项）",
+      "commentaryZh": "缓存和批处理是\"零质量代价\"的降本手段，因为模型看到的内容不变；截断、删提示词、换模型都可能影响质量，需要评估。"
+    },
+    {
+      "id": "ap4-048",
+      "domain": "D4",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO signals are most useful for monitoring an agent in production? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Task success rates measured by automated checks or user outcomes.",
+          "correct": true,
+          "explain": "正解。タスクの成功率は最も重要な品質の信号。",
+          "textZh": "通过自动检查或用户结果测得的任务成功率。"
+        },
+        {
+          "text": "Tool-call counts, turns, and token usage per task.",
+          "correct": true,
+          "explain": "正解。ループや非効率の兆候を見つけられる。",
+          "textZh": "每个任务的工具调用次数、轮次和 token 用量。"
+        },
+        {
+          "text": "The number of lines in the agent's source code.",
+          "correct": false,
+          "explain": "不適。運用中の挙動を示さない。",
+          "textZh": "智能体源代码的行数。"
+        },
+        {
+          "text": "The model provider's stock price.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "模型供应商的股价。"
+        },
+        {
+          "text": "The number of slides in the project kickoff deck.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "项目启动会幻灯片的页数。"
+        }
+      ],
+      "objective": "Monitor system performance using logging and observability tools",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两类信号对监控生产环境中的智能体最有用？（选择 2 项）",
+      "commentaryZh": "智能体监控两条主线：结果（任务成功率、用户反馈）和过程（轮次、工具调用、token、延迟）。"
+    },
+    {
+      "id": "ap4-049",
+      "domain": "D4",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO conditions should be defined before starting an A/B test of a prompt change? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "The primary success metric and the minimum effect worth detecting.",
+          "correct": true,
+          "explain": "正解。何で判断し、どれだけの差を意味があるとするかを先に決める。",
+          "textZh": "主要成功指标以及值得检测的最小效果。"
+        },
+        {
+          "text": "The sample size or duration needed to reach a reliable conclusion.",
+          "correct": true,
+          "explain": "正解。標本数や期間を先に決めると、途中の打ち切りによる誤りを防げる。",
+          "textZh": "得出可靠结论所需的样本量或时长。"
+        },
+        {
+          "text": "Which result the team hopes to see, so the analysis can confirm it.",
+          "correct": false,
+          "explain": "不適。結論ありきの分析はゆがむ。",
+          "textZh": "团队希望看到什么结果，以便分析去证实它。"
+        },
+        {
+          "text": "A list of metrics to choose from after the results come in.",
+          "correct": false,
+          "explain": "不適。事後の指標選びは誤った結論を招く。",
+          "textZh": "一份在结果出来后再从中挑选的指标清单。"
+        },
+        {
+          "text": "The name of the person who will announce the winner.",
+          "correct": false,
+          "explain": "不適。実験設計の条件ではない。",
+          "textZh": "宣布胜出版本的人的名字。"
+        }
+      ],
+      "objective": "Conduct A/B testing and iterative improvements",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在开始一个提示词改动的 AB 实验之前，应先确定哪两项条件？（选择 2 项）",
+      "commentaryZh": "AB 实验要预先注册：主要指标、最小可检测效果、样本量/时长、护栏指标。事后挑指标或提前停止都会导致错误结论。"
+    },
+    {
+      "id": "ap4-050",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "A prompt suddenly gives worse results right after an edit. What should you check first?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "What changed in the edit, by comparing the old and new versions on the same test cases.",
+          "correct": true,
+          "explain": "正解。同じテストで新旧の版を比べ、何を変えたかを確認する。",
+          "textZh": "修改了什么——在相同的测试用例上比较新旧版本。"
+        },
+        {
+          "text": "Whether the model provider is offline.",
+          "correct": false,
+          "explain": "不適。結果は返っているので、まず自分の変更を疑う。",
+          "textZh": "模型供应商是否下线。"
+        },
+        {
+          "text": "Whether users are typing faster.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "用户是否打字更快了。"
+        },
+        {
+          "text": "The weather.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "天气。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个提示词在修改后结果立刻变差。首先应该检查什么？",
+      "commentaryZh": "变更后立刻变差，最先怀疑变更本身：用同一组测试比较新旧版本，找到导致回退的修改。"
+    },
+    {
+      "id": "ap4-051",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "Which monitoring view is most useful for the agency's operations lead during the benefits pilot?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A dashboard combining backlog and time per case with caseworker override rates and flagged errors by applicant segment.",
+          "correct": true,
+          "explain": "正解。業務の進捗と、上書き率・属性別の誤りを合わせて見られる。",
+          "textZh": "一个看板：把积压量和每案耗时，与个案专员推翻率以及按申请人群体统计的标记错误结合在一起。"
+        },
+        {
+          "text": "Raw API logs for every request.",
+          "correct": false,
+          "explain": "不適。運用責任者が判断に使える形になっていない。",
+          "textZh": "每个请求的原始 API 日志。"
+        },
+        {
+          "text": "Only the monthly API invoice.",
+          "correct": false,
+          "explain": "不適。品質も業務の進捗も分からない。",
+          "textZh": "只有月度 API 账单。"
+        },
+        {
+          "text": "The number of prompts in the system, since this needs the fewest changes to the current setup and can ship this week. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。運用の状態を示さない。",
+          "textZh": "系统中提示词的数量，因为这对现有配置改动最少，本周就能上线。这也能让第一版保持小规模、便于管理。"
+        }
+      ],
+      "objective": "Monitor system performance using logging and observability tools",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在福利系统试点期间，哪种监控视图对机构的运营负责人最有用？",
+      "commentaryZh": "不同角色需要不同的监控视图：运营负责人要看业务进度和质量信号（推翻率、分群错误），工程师再看技术细节。"
+    },
+    {
+      "id": "ap4-052",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "For the knowledge assistant, which metric best measures whether answers are actually supported by the cited documents?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Groundedness: the share of answer claims that are supported by the cited passages, graded on a sample by a calibrated model grader and spot-checked by people.",
+          "correct": true,
+          "explain": "正解。主張のうち引用部分で裏付けられる割合を、校正済みの採点とひとの抜き取りで測る。",
+          "textZh": "有据性：答案论断中得到所引段落支持的比例，在样本上由校准过的模型评分器评分，并由人工抽查。"
+        },
+        {
+          "text": "The number of citations per answer, which avoids extra engineering effort while the team gathers more data. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。引用が多くても内容を支えているとは限らない。",
+          "textZh": "每个答案中的引用数量，这样在团队收集更多数据期间可以避免额外的工程投入。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "The average length of answers.",
+          "correct": false,
+          "explain": "不適。根拠の有無を示さない。",
+          "textZh": "答案的平均长度。"
+        },
+        {
+          "text": "The percentage of answers containing the word \"according.\"",
+          "correct": false,
+          "explain": "不適。表面的な言葉では裏付けを測れない。",
+          "textZh": "包含\"according\"一词的答案比例。"
+        }
+      ],
+      "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于知识助手，哪个指标最能衡量回答是否真正得到所引用文档的支持？",
+      "commentaryZh": "引用数量不等于有据。要衡量论断与所引段落是否一致（groundedness），并用人工抽查校准自动评分。"
+    },
+    {
+      "id": "ap4-053",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 2,
+      "stem": "How should the evaluation set for catalog attribute extraction be built so it reflects production?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Sample items across categories, suppliers, and data-quality levels in proportion to the catalog, label expected attributes, and add known hard cases.",
+          "correct": true,
+          "explain": "正解。カテゴリ・供給元・データ品質の比率で抽出し、正解を付け、難しい事例も加える。",
+          "textZh": "按目录中的比例从各品类、供应商和数据质量等级中抽样，标注期望属性，并加入已知的疑难样本。"
+        },
+        {
+          "text": "Use only the 20 best-selling products.",
+          "correct": false,
+          "explain": "不適。偏った小さな集合で、本番の分布を表さない。",
+          "textZh": "只用 20 个最畅销的商品。"
+        },
+        {
+          "text": "Use products with perfect supplier data only, because it keeps cost and latency low for every request. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。実際の汚れたデータでの性能が分からない。",
+          "textZh": "只用供应商数据完美的商品，因为这能让每个请求的成本和延迟都保持在低水平。这也是团队已经很熟悉的做法。"
+        },
+        {
+          "text": "Let the model choose which items to test.",
+          "correct": false,
+          "explain": "不適。選び方が偏り、評価として信頼できない。",
+          "textZh": "让模型自己选择测试哪些商品。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "商品属性抽取的评估集应如何构建，才能反映生产情况？",
+      "commentaryZh": "评估集要按生产分布分层抽样（品类、来源、数据质量），并刻意加入疑难样本，否则评估结果会过于乐观。"
+    },
+    {
+      "id": "ap4-054",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 3,
+      "stem": "The hospital wants to try a new summarization prompt but cannot randomize patients without clinical governance approval. What is the most appropriate way to compare the prompts?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Run both prompts offline on the same de-identified evaluation cases, have clinicians grade them blind against a rubric, and seek governance approval before any live comparison.",
+          "correct": true,
+          "explain": "正解。同じ匿名化事例で両方を動かし、医師が盲検で採点し、本番での比較は承認を得てから行う。",
+          "textZh": "在相同的去标识化评估病例上离线运行两个提示词，由医生按评分标准进行盲评，在任何线上对比之前先获得治理批准。"
+        },
+        {
+          "text": "Switch to the new prompt for all patients and compare complaints, so that stakeholders see results quickly and the project keeps its momentum. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。承認なしに患者へ影響する変更をすることになる。",
+          "textZh": "对所有患者切换到新提示词，然后比较投诉，这样干系人能很快看到结果，项目也能保持推进势头。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Ask the prompt author which version is better.",
+          "correct": false,
+          "explain": "不適。作者の判断は偏りがある。",
+          "textZh": "问提示词作者哪个版本更好。"
+        },
+        {
+          "text": "Compare the length of summaries produced by each prompt.",
+          "correct": false,
+          "explain": "不適。長さは品質の指標ではない。",
+          "textZh": "比较两个提示词生成摘要的长度。"
+        }
+      ],
+      "objective": "Conduct A/B testing and iterative improvements",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "医院想尝试新的摘要提示词，但未经临床治理批准不能对患者进行随机分组。比较两个提示词最恰当的方式是什么？",
+      "commentaryZh": "不能做线上随机实验时，用离线对比：相同样本、盲评、明确的评分标准；线上实验需先获得治理批准。"
+    },
+    {
+      "id": "ap4-055",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "An agent's long-running sessions accumulate large tool results that are rarely needed again, inflating cost per task. Which optimization is most targeted?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Use context editing to clear old tool results automatically while keeping recent ones and key notes.",
+          "correct": true,
+          "explain": "正解。古いツール結果を自動で消し、最近の結果と要点は残す。",
+          "textZh": "使用上下文编辑自动清除旧的工具结果，同时保留最近的结果和关键笔记。"
+        },
+        {
+          "text": "Send all tool results twice so the model can find them, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。コストがさらに増える。",
+          "textZh": "把所有工具结果发送两次，方便模型找到，因为模型能力足够强，能自行处理其余的边缘情况。"
+        },
+        {
+          "text": "Switch to a larger context window.",
+          "correct": false,
+          "explain": "不適。コストは減らない。",
+          "textZh": "换用更大的上下文窗口。"
+        },
+        {
+          "text": "Disable all tools after the first call.",
+          "correct": false,
+          "explain": "不適。作業を続けられなくなる。",
+          "textZh": "第一次调用后禁用所有工具。"
+        }
+      ],
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某智能体的长时间会话积累了大量很少再用到的工具结果，推高了每个任务的成本。哪种优化最有针对性？",
+      "commentaryZh": "长任务中旧工具结果是主要的 token 浪费来源。上下文编辑可以自动清除过时结果，配合外部记忆保留要点。"
+    },
+    {
+      "id": "ap4-056",
+      "domain": "D4",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "The banking assistant occasionally quotes a fee that was correct last year. The current fee schedule is in the retrieved context. What is the most likely cause and fix?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The model is relying on its prior knowledge over the provided document; instruct it to use only the provided fee schedule, cite it, and add a check that quoted fees match the current schedule.",
+          "correct": true,
+          "explain": "正解。資料より事前知識に頼っている。資料だけを使い引用させ、金額を現行表と照合する。",
+          "textZh": "模型依赖了自身已有知识而非所提供的文档；应指示它只使用所提供的收费表并引用，并增加检查确保报出的费用与当前收费表一致。"
+        },
+        {
+          "text": "The retrieval index is broken.",
+          "correct": false,
+          "explain": "不適。正しい表は文脈にあるので検索の問題ではない。",
+          "textZh": "检索索引坏了。"
+        },
+        {
+          "text": "The model's context window is too small.",
+          "correct": false,
+          "explain": "不適。表は文脈に入っている。",
+          "textZh": "模型的上下文窗口太小。"
+        },
+        {
+          "text": "Customers are asking about last year.",
+          "correct": false,
+          "explain": "不適。根拠がない。設問の課題を解決しない。",
+          "textZh": "客户在问去年的费用。"
+        }
+      ],
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行助手偶尔会报出去年正确的费用。当前的收费表就在检索到的上下文中。最可能的原因和修复是什么？",
+      "commentaryZh": "正确资料已在上下文中却答错，是生成层面的问题：强化\"只依据所给资料并引用\"，并用确定性检查核对关键数字。"
+    },
+    {
+      "id": "ap4-057",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Why should an evaluation set include questions that the system should decline or answer \"not found\"?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "To check that the system avoids making up answers when the information is unavailable or out of scope.",
+          "correct": true,
+          "explain": "正解。情報が無い・範囲外のときに作り話をしないか確かめるため。",
+          "textZh": "为了检验在信息缺失或超出范围时，系统不会编造答案。"
+        },
+        {
+          "text": "To make the evaluation set larger.",
+          "correct": false,
+          "explain": "不適。量を増やすことが目的ではない。",
+          "textZh": "为了让评估集更大。"
+        },
+        {
+          "text": "Because the API requires them.",
+          "correct": false,
+          "explain": "不適。そのような要件はない。",
+          "textZh": "因为 API 要求。"
+        },
+        {
+          "text": "To make the system refuse more often.",
+          "correct": false,
+          "explain": "不適。適切な場合にだけ断れるかを測る。",
+          "textZh": "为了让系统更常拒绝。"
+        }
+      ],
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么评估集应包含系统应该拒答或回答\"未找到\"的问题？",
+      "commentaryZh": "评估集要覆盖\"应答\"和\"不应答\"两类：只测能答的问题，会掩盖系统在无依据时编造答案的倾向。"
+    },
+    {
+      "id": "ap4-058",
+      "domain": "D4",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is the main purpose of a baseline in production monitoring?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "To give a reference level so that meaningful changes in metrics can be detected.",
+          "correct": true,
+          "explain": "正解。指標の意味のある変化を見つけるための基準になる。",
+          "textZh": "提供一个参照水平，以便发现指标中有意义的变化。"
+        },
+        {
+          "text": "To set the price of the service.",
+          "correct": false,
+          "explain": "不適。料金とは関係ない。",
+          "textZh": "为服务定价。"
+        },
+        {
+          "text": "To replace evaluation.",
+          "correct": false,
+          "explain": "不適。評価の代わりにはならない。",
+          "textZh": "取代评估。"
+        },
+        {
+          "text": "To store user passwords.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "存储用户密码。"
+        }
+      ],
+      "objective": "Monitor system performance using logging and observability tools",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在生产监控中，基线的主要作用是什么？",
+      "commentaryZh": "有了基线才能判断\"变好还是变坏\"。告警通常是相对基线的显著偏离。"
+    }
+  ]
+}

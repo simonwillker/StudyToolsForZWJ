@@ -1,0 +1,2556 @@
+{
+  "domain": "D1",
+  "items": [
+    {
+      "id": "ap1-001",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "The insurer's COO asks you to \"put an AI agent on claims\" by next quarter. Before proposing any architecture, what should you establish first?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The specific claim-intake steps that cost the most time or errors today, how success will be measured, and which decisions must stay with people.",
+          "correct": true,
+          "explain": "正解。業務上の痛点・成功指標・人が持つべき判断を先に固めないと、設計の良し悪しを判定できない。",
+          "textZh": "目前在理赔受理中最耗时或最容易出错的具体环节、如何衡量成功，以及哪些决定必须由人来做。"
+        },
+        {
+          "text": "Which Claude model has the largest context window, so the design is not constrained later, which keeps the design simple and avoids adding new components.",
+          "correct": false,
+          "explain": "不適。モデル選定は課題と要件が決まってからの話。最初に決めると手段が目的化する。",
+          "textZh": "哪个 Claude 模型的上下文窗口最大，以免设计日后受限，这样设计更简单，也不需要增加新组件。"
+        },
+        {
+          "text": "Whether the claims team prefers a chat interface or a form-based interface.",
+          "correct": false,
+          "explain": "不適。UI の好みは二次的。何を自動化しどう測るかが先。",
+          "textZh": "理赔团队更喜欢聊天界面还是表单界面。"
+        },
+        {
+          "text": "How many autonomous agents the solution should contain to look innovative to executives.",
+          "correct": false,
+          "explain": "不適。エージェント数は目的ではない。複雑さはコストとリスクを増やす。",
+          "textZh": "方案中应包含多少个自主智能体，才能让高管觉得有创新性。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "保险公司的 COO 要求你在下个季度之前\"给理赔加上 AI 智能体\"。在提出任何架构之前，你首先应该明确什么？",
+      "commentaryZh": "把业务问题转化为方案时，先明确痛点、可衡量的成功标准和人必须保留的决策边界，再选模式和模型。\"上 AI 智能体\"是手段，不是需求。"
+    },
+    {
+      "id": "ap1-002",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "A logistics company wants to \"use Claude\" for invoice processing. Invoices arrive in a few fixed layouts, and the target is to extract ten fields into the ERP. Which framing of the solution is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A single, well-defined extraction step with a schema-constrained output and validation, added to the existing pipeline.",
+          "correct": true,
+          "explain": "正解。入力と出力が明確な定型タスク。最も単純な構成（1 回の呼び出し＋検証）で足りる。",
+          "textZh": "在现有流程中增加一个定义清晰的抽取步骤：输出受 schema 约束，并附带校验。"
+        },
+        {
+          "text": "An autonomous agent that decides on its own which systems to query and when to post to the ERP.",
+          "correct": false,
+          "explain": "不適。手順が固定の問題に自律エージェントは過剰。予測しにくく、コストも増える。",
+          "textZh": "一个自主智能体，自行决定查询哪些系统以及何时写入 ERP。"
+        },
+        {
+          "text": "A multi-agent team in which one agent reads invoices and another reviews every reading.",
+          "correct": false,
+          "explain": "不適。定型抽取に複数エージェントは不要な複雑さ。検証はコードで十分。",
+          "textZh": "一个多智能体团队：一个智能体读取发票，另一个复核每一次读取结果。"
+        },
+        {
+          "text": "A conversational assistant that accounting staff ask about each invoice one at a time.",
+          "correct": false,
+          "explain": "不適。自動化したい処理を人の手作業に戻してしまう。",
+          "textZh": "一个对话式助手，会计人员逐张发票向它提问。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一家物流公司想在发票处理中\"用上 Claude\"。发票只有几种固定版式，目标是把十个字段抽取到 ERP 中。哪种方案定位最合适？",
+      "commentaryZh": "先判断问题形态：输入固定、步骤固定、输出结构化，就用最简单的方案（单次调用 + 结构化输出 + 校验）。只有在简单方案不够时才增加复杂度。"
+    },
+    {
+      "id": "ap1-003",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "The agency's leadership says the goal is \"AI decides benefit applications faster.\" Policy requires a human caseworker to make every final decision. How should you restate the problem for the solution design?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Reduce the time caseworkers spend gathering and checking information per application, while every determination remains a human decision.",
+          "correct": true,
+          "explain": "正解。制約（人が最終判断）を守りつつ、時間がかかっている準備作業を対象にする。",
+          "textZh": "在每项裁定仍由人作出的前提下，减少个案专员在每份申请上收集和核对信息所花的时间。"
+        },
+        {
+          "text": "Automate determinations for simple applications and route only complex ones to caseworkers, because it relies on behavior the model already shows in testing.",
+          "correct": false,
+          "explain": "不適。「最終判断はすべて人」という政策に反する。",
+          "textZh": "对简单申请自动作出裁定，只把复杂申请交给个案专员，因为它依赖的是模型在测试中已经表现出的行为。"
+        },
+        {
+          "text": "Replace the eligibility rules with a model that learns from past decisions.",
+          "correct": false,
+          "explain": "不適。規則の透明性と説明責任を失い、過去の偏りも引き継ぐ。",
+          "textZh": "用一个从历史决定中学习的模型来取代资格规则。"
+        },
+        {
+          "text": "Let the model decide and have caseworkers sample one percent of decisions for audit.",
+          "correct": false,
+          "explain": "不適。抽出監査では「すべての最終判断は人」を満たさない。",
+          "textZh": "让模型作决定，个案专员抽查百分之一的决定作审计。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "机构领导说目标是\"让 AI 更快地决定福利申请\"。但政策要求每一个最终决定都由人工个案专员作出。在方案设计中，你应该如何重新表述这个问题？",
+      "commentaryZh": "业务目标要在约束下重新表述：\"更快\"应落在人仍然作决定、但准备工作被 AI 加速的环节。把约束当作需求的一部分，而不是事后补丁。"
+    },
+    {
+      "id": "ap1-004",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "During discovery a retailer lists five candidate use cases. Which one is the strongest first candidate for a Claude-based solution?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Drafting first-pass replies to customer emails, where agents already review replies and volume and handling time are tracked.",
+          "correct": true,
+          "explain": "正解。言語タスクで価値が大きく、人のレビューが既にあり、効果を測る基準値もある。",
+          "textZh": "起草客户邮件的初稿回复：客服本来就会审核回复，邮件量和处理时长也已有统计。"
+        },
+        {
+          "text": "Computing exact quarterly tax liabilities directly from raw ledgers with no human review.",
+          "correct": false,
+          "explain": "不適。厳密な計算はルールやコードの領域。レビューなしでの高リスク運用は不向き。",
+          "textZh": "直接根据原始账簿计算精确的季度应纳税额，且不经人工审核。"
+        },
+        {
+          "text": "Replacing the inventory database with a model that remembers stock levels.",
+          "correct": false,
+          "explain": "不適。モデルはデータベースの代わりにならない。状態は既存システムに置く。",
+          "textZh": "用一个能\"记住\"库存水平的模型来取代库存数据库。"
+        },
+        {
+          "text": "A use case nobody can describe a success measure for, but that the CEO mentioned in a keynote, since this approach is easy to explain to non-technical stakeholders.",
+          "correct": false,
+          "explain": "不適。成功を測れない案件は効果を示せず、最初の案件に向かない。",
+          "textZh": "一个没人说得出成功标准、但 CEO 在主题演讲中提到过的用例，因为这种做法容易向非技术干系人解释。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在需求调研中，一家零售商列出了五个候选用例。哪一个最适合作为第一个基于 Claude 的方案？",
+      "commentaryZh": "好的首个用例：语言类任务、价值明确、已有人工复核环节、有可对比的基线数据。精确计算、状态存储、无法衡量的用例都不适合打头阵。"
+    },
+    {
+      "id": "ap1-005",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "The bank's product team wants the assistant to \"answer anything a customer asks.\" Compliance insists the assistant must never give personalized investment advice. Which solution framing best reconciles the two?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Define the assistant's scope explicitly (account servicing, product facts, policies), detect out-of-scope requests such as investment advice, and hand them to licensed staff with context.",
+          "correct": true,
+          "explain": "正解。範囲を明示し、範囲外は検知して有資格者へ引き継ぐ。両方の要求を設計で満たせる。",
+          "textZh": "明确界定助手的范围（账户服务、产品信息、政策），识别投资建议等超范围请求，并连同上下文转交持牌员工。"
+        },
+        {
+          "text": "Let the assistant answer everything but append a disclaimer that answers are not financial advice, because it handles every case the same way and is therefore easy to audit. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。免責文を付けても個別助言を出せば規制上の問題は残る。",
+          "textZh": "让助手回答所有问题，但在答案后附上\"不构成理财建议\"的免责声明，因为它以同样的方式处理每种情况，所以便于审计。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Ship with the full scope first and add restrictions only if a regulator complains.",
+          "correct": false,
+          "explain": "不適。既知の規制要件を後回しにするのは設計の失敗。",
+          "textZh": "先按完整范围上线，只有在监管机构投诉后再加限制。"
+        },
+        {
+          "text": "Tell the product team the use case is impossible because of compliance.",
+          "correct": false,
+          "explain": "不適。制約を設計で満たす案を出すのがアーキテクトの役割。",
+          "textZh": "告诉产品团队，由于合规原因这个用例无法实现。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行的产品团队希望助手\"能回答客户的任何问题\"。合规部门坚持助手绝不能给出个性化的投资建议。哪种方案定位最能兼顾两者？",
+      "commentaryZh": "把相互冲突的诉求转化为明确的范围定义：范围内自动处理，范围外识别并带上下文转人工。免责声明不能替代范围控制。"
+    },
+    {
+      "id": "ap1-006",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A legal department wants Claude to \"review contracts.\" Which clarifying question most changes the architecture you would propose?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Whether the output is a risk summary for an attorney to act on, or an automated approve/reject decision on contracts.",
+          "correct": true,
+          "explain": "正解。人の判断を支援するのか、自動で決定するのかで、レビュー・評価・統制の設計が根本から変わる。",
+          "textZh": "输出是供律师参考行动的风险摘要，还是对合同自动作出批准/拒绝的决定。"
+        },
+        {
+          "text": "Whether the contracts are stored as PDF or DOCX.",
+          "correct": false,
+          "explain": "不適。形式は前処理で吸収でき、構成全体への影響は小さい。",
+          "textZh": "合同是以 PDF 还是 DOCX 格式存储。"
+        },
+        {
+          "text": "Which font the generated summary should use.",
+          "correct": false,
+          "explain": "不適。表示の細部でアーキテクチャには影響しない。",
+          "textZh": "生成的摘要应使用哪种字体。"
+        },
+        {
+          "text": "Whether the department has heard of prompt engineering, since this approach is easy to explain to non-technical stakeholders.",
+          "correct": false,
+          "explain": "不適。利用者の知識は導入計画には関わるが、構成を決める問いではない。",
+          "textZh": "该部门是否听说过提示工程，因为这种做法容易向非技术干系人解释。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://platform.claude.com/docs/en/about-claude/use-case-guides/overview",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "法务部门希望 Claude\"审查合同\"。下列哪个澄清问题对你所提出的架构影响最大？",
+      "commentaryZh": "最影响架构的澄清问题是\"决策权在谁\"：辅助人判断与自动决策需要完全不同的人工复核、评估标准和风险控制。"
+    },
+    {
+      "id": "ap1-007",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which statement best describes how an architect should treat a stakeholder's request for \"an AI chatbot\"?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "As a proposed solution to be traced back to the underlying problem, users, and outcome before choosing an interface.",
+          "correct": true,
+          "explain": "正解。依頼された「手段」から本当の課題と成果に遡ってから形を決める。",
+          "textZh": "把它当作一个\"被提出的方案\"，先追溯其背后的问题、用户和期望结果，再决定交互形式。"
+        },
+        {
+          "text": "As a fixed requirement that should be delivered exactly as described.",
+          "correct": false,
+          "explain": "不適。手段をそのまま要件扱いすると、より良い形（自動化・バッチ等）を見落とす。",
+          "textZh": "当作必须按原样交付的固定需求。"
+        },
+        {
+          "text": "As evidence that the stakeholder does not understand AI and should be ignored.",
+          "correct": false,
+          "explain": "不適。依頼の背後には実在の課題がある。無視は信頼を損なう。",
+          "textZh": "当作干系人不懂 AI 的证据，可以不予理会。"
+        },
+        {
+          "text": "As a reason to build the most capable agent possible.",
+          "correct": false,
+          "explain": "不適。能力の最大化は目的ではない。課題に合う最小の構成を選ぶ。",
+          "textZh": "当作打造能力尽可能强的智能体的理由。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于干系人提出的\"做一个 AI 聊天机器人\"的请求，架构师应如何对待？下列哪种说法最恰当？",
+      "commentaryZh": "\"要一个聊天机器人\"是方案而不是问题。架构师要追问：谁在用、解决什么痛点、成功怎么衡量，然后才决定是聊天、批处理还是嵌入现有流程。"
+    },
+    {
+      "id": "ap1-008",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 3,
+      "stem": "The hospital sponsor wants \"less time on documentation.\" Clinicians say the slowest part is reconciling medication lists across systems; the sponsor assumed it was typing narrative notes. What is the best next step?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Measure where time actually goes on a sample of encounters, then prioritize the step with the largest measured burden and acceptable risk.",
+          "correct": true,
+          "explain": "正解。思い込み同士の対立は計測で解く。負担とリスクの両方で優先順位を決める。",
+          "textZh": "在一批就诊样本上实际测量时间花在哪里，再优先处理测得负担最大且风险可接受的环节。"
+        },
+        {
+          "text": "Build the narrative-note feature because the sponsor owns the budget.",
+          "correct": false,
+          "explain": "不適。予算者の推測で作ると、本当の負担を減らせず成果が出ない。",
+          "textZh": "因为预算在负责人手里，所以先做叙述性病历功能。"
+        },
+        {
+          "text": "Build both features at once to avoid choosing.",
+          "correct": false,
+          "explain": "不適。優先順位を付けないと範囲が膨らみ、どちらも評価しにくい。",
+          "textZh": "两个功能同时做，以免作取舍。"
+        },
+        {
+          "text": "Ask Claude which part of documentation is slowest in hospitals generally, which gives the team full flexibility to adjust later if problems appear.",
+          "correct": false,
+          "explain": "不適。この組織の実データの代わりにはならない。",
+          "textZh": "问 Claude 一般医院里文书工作哪个环节最慢，这样以后出现问题时，团队有充分的灵活性来调整。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "医院的项目负责人希望\"减少文书时间\"。临床医生说最慢的环节是跨系统核对用药清单，而负责人以为是撰写叙述性病历。最好的下一步是什么？",
+      "commentaryZh": "当干系人对问题所在有分歧时，用基线测量来定位真正的瓶颈，再结合风险排序。不要凭职位或直觉决定解决哪个问题。"
+    },
+    {
+      "id": "ap1-009",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A business unit asks for an LLM to approve expense reports. Policy rules are deterministic (limits by category and level), but receipts are messy photos. How should responsibilities be split?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Use Claude to read receipts into structured fields, and apply the deterministic policy limits in code.",
+          "correct": true,
+          "explain": "正解。曖昧な入力の解釈は LLM、決まった規則の適用はコード。それぞれ得意な役割に分ける。",
+          "textZh": "用 Claude 把收据读成结构化字段，再用代码执行确定性的政策限额。"
+        },
+        {
+          "text": "Give Claude the full policy and let it approve or reject each report end to end, because it keeps cost and latency low for every request.",
+          "correct": false,
+          "explain": "不適。決定的な規則まで LLM に任せると、再現性と監査性が下がる。",
+          "textZh": "把完整政策交给 Claude，让它端到端地批准或拒绝每份报销单，因为这能让每个请求的成本和延迟都保持在低水平。"
+        },
+        {
+          "text": "Use code for receipt reading and Claude for the limit checks.",
+          "correct": false,
+          "explain": "不適。役割が逆。写真の読み取りこそ LLM の強み。",
+          "textZh": "用代码读取收据，用 Claude 检查限额。"
+        },
+        {
+          "text": "Avoid Claude entirely, because policy rules are deterministic.",
+          "correct": false,
+          "explain": "不適。収据の読み取りという曖昧な部分には LLM が有効。",
+          "textZh": "因为政策规则是确定性的，所以完全不用 Claude。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个业务部门要求用 LLM 审批报销单。报销政策是确定性的（按类别和职级设限额），但收据是杂乱的照片。职责应如何划分？",
+      "commentaryZh": "把问题拆成\"需要理解的部分\"和\"确定性规则部分\"：前者交给模型，后者交给代码。这样结果可重复、可审计。"
+    },
+    {
+      "id": "ap1-010",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 3,
+      "stem": "The retailer wants both catalog enrichment for millions of items and a real-time shopping assistant. How should you frame these in the solution proposal?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "As two workloads with different requirements: an offline, throughput- and cost-oriented batch pipeline, and a latency-sensitive interactive service, which may share prompts and evaluation assets.",
+          "correct": true,
+          "explain": "正解。遅延要件・コスト構造・失敗の影響が違うので別のワークロードとして設計し、資産は共有する。",
+          "textZh": "作为需求不同的两类工作负载：面向吞吐量和成本的离线批处理流水线，以及对延迟敏感的交互式服务；两者可以共享提示词和评估资产。"
+        },
+        {
+          "text": "As one agent that handles both catalog jobs and shoppers through the same endpoint.",
+          "correct": false,
+          "explain": "不適。バッチと対話で同じ経路を使うと、遅延・コストの最適化ができない。",
+          "textZh": "作为一个智能体，通过同一个接口同时处理目录任务和购物者请求。"
+        },
+        {
+          "text": "As a single real-time service, running catalog items through it one by one at night.",
+          "correct": false,
+          "explain": "不適。大量の非同期処理を対話型の経路で回すと割高で非効率。",
+          "textZh": "作为一个实时服务，夜间把商品逐个送入处理。"
+        },
+        {
+          "text": "As a batch pipeline only, since the assistant can read precomputed answers.",
+          "correct": false,
+          "explain": "不適。会話は事前計算できず、対話の要件を満たせない。",
+          "textZh": "只做批处理流水线，因为助手可以读取预先算好的答案。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "零售商既想为数百万商品做目录丰富化，又想要一个实时购物助手。在方案建议中应如何定位这两项？",
+      "commentaryZh": "同一个客户的多个诉求往往是不同形态的工作负载。按延迟、吞吐、成本和失败影响分开设计，再共享可复用的提示词、评估集和规范。"
+    },
+    {
+      "id": "ap1-011",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "Clinicians edit Claude's draft discharge instructions before sending them. How can the architecture turn these edits into a feedback loop?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Capture the draft and the final approved text, categorize the differences, and feed recurring issues into prompt changes and new evaluation cases.",
+          "correct": true,
+          "explain": "正解。下書きと確定版の差分は品質の生データ。分類して改善と評価セットに戻すのが閉ループ。",
+          "textZh": "保存草稿和最终批准的文本，对差异进行分类，并把反复出现的问题反馈到提示词修改和新的评估用例中。"
+        },
+        {
+          "text": "Store only the final text, since that is what reaches the patient.",
+          "correct": false,
+          "explain": "不適。下書きを残さないと何が直されたか分からず、改善につながらない。",
+          "textZh": "只保存最终文本，因为那才是送到患者手里的内容。"
+        },
+        {
+          "text": "Fine-tune the model nightly on every edit without review.",
+          "correct": false,
+          "explain": "不適。未検証のデータで自動更新すると品質や安全性が予測できない。",
+          "textZh": "每晚不经审核地用所有修改去微调模型。"
+        },
+        {
+          "text": "Ask clinicians to rate each draft from one to five and never look at the text, so that stakeholders see results quickly and the project keeps its momentum.",
+          "correct": false,
+          "explain": "不適。点数だけでは何を直すべきか分からない。差分の内容が重要。",
+          "textZh": "让医生给每份草稿打一到五分，而从不查看文本，这样干系人能很快看到结果，项目也能保持推进势头。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "临床医生会在发送前修改 Claude 起草的出院指导。架构如何把这些修改变成反馈闭环？",
+      "commentaryZh": "端到端架构要包含反馈环：记录\"模型输出 → 人工修改 → 最终版本\"，对差异归类，转化为提示词改进和回归评估用例。"
+    },
+    {
+      "id": "ap1-012",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which component is most often missing from a first draft of an \"input → model → output\" architecture for a production Claude system?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A feedback path that captures outcomes and user corrections and routes them into evaluation and improvement.",
+          "correct": true,
+          "explain": "正解。成果と修正を回収して評価・改善に戻す経路が無いと、品質が上がらず劣化にも気づけない。",
+          "textZh": "一条反馈通路：采集结果和用户修正，并把它们送入评估和改进环节。"
+        },
+        {
+          "text": "A second model call that rephrases every output, which avoids slowing users down with additional checks or steps.",
+          "correct": false,
+          "explain": "不適。必須ではなく、コストと遅延を増やすだけのことが多い。",
+          "textZh": "第二次模型调用，用来改写每一个输出，这样可以避免额外的检查或步骤拖慢用户。"
+        },
+        {
+          "text": "A larger context window.",
+          "correct": false,
+          "explain": "不適。構成要素ではなくモデルの属性。不足しがちな要素ではない。",
+          "textZh": "更大的上下文窗口。"
+        },
+        {
+          "text": "A custom-trained embedding model.",
+          "correct": false,
+          "explain": "不適。RAG でも既製の埋め込みで足りることが多い。必須部品ではない。",
+          "textZh": "一个定制训练的嵌入模型。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在生产级 Claude 系统的\"输入 → 模型 → 输出\"架构初稿中，最常缺失的是哪个组件？",
+      "commentaryZh": "生产系统不只是\"输入—处理—输出\"，还要有\"结果回收—评估—改进\"的反馈环，否则无法持续提升，也发现不了质量衰退。"
+    },
+    {
+      "id": "ap1-013",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "The banking assistant's answers feed a downstream workflow that opens service tickets. Occasionally the model's output is missing a required field, and the ticket system rejects it silently. What end-to-end design change addresses this best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Constrain the output to a schema, validate it before handoff, and route failures to a retry or human queue with alerts.",
+          "correct": true,
+          "explain": "正解。出力の形を保証し、受け渡し前に検証し、失敗を見える形で処理する。静かに落ちる箇所を無くす。",
+          "textZh": "用 schema 约束输出，在交接前校验，失败则进入重试或人工队列并发出告警。"
+        },
+        {
+          "text": "Add \"never omit fields\" to the system prompt in capital letters.",
+          "correct": false,
+          "explain": "不適。指示の強調だけでは保証にならず、失敗の検知もできない。",
+          "textZh": "在系统提示词中用大写字母加上\"绝不能遗漏字段\"。"
+        },
+        {
+          "text": "Increase the max_tokens limit.",
+          "correct": false,
+          "explain": "不適。欠落の原因が長さとは限らない。検証と失敗経路が無いまま。",
+          "textZh": "提高 max_tokens 上限。"
+        },
+        {
+          "text": "Let the ticket system keep rejecting silently and count the tickets weekly, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。サイレント失敗は顧客対応の取りこぼしにつながる。",
+          "textZh": "让工单系统继续静默拒收，每周统计一次工单数量，因为模型能力足够强，能自行处理其余的边缘情况。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行助手的输出会进入下游工单系统。偶尔模型输出缺少必填字段，工单系统会静默拒收。哪种端到端设计改动最能解决这个问题？",
+      "commentaryZh": "端到端设计要关注组件之间的交接：输出用 schema 约束，交接前校验，失败要有显式的重试或人工通道和告警，杜绝静默失败。"
+    },
+    {
+      "id": "ap1-014",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "In a document Q&A system, users can mark an answer \"wrong.\" Which way of using that signal gives the most value?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Log the question, retrieved passages, and answer together, triage samples to find whether retrieval or generation failed, and add confirmed cases to the regression set.",
+          "correct": true,
+          "explain": "正解。検索と生成のどちらが原因かを切り分けられる形で残し、確認済みの事例を回帰テストへ。",
+          "textZh": "把问题、检索到的段落和答案一起记录，抽样分诊以判断是检索还是生成出了问题，并把确认的案例加入回归测试集。"
+        },
+        {
+          "text": "Automatically delete answers that receive a \"wrong\" mark.",
+          "correct": false,
+          "explain": "不適。原因を調べず消すだけでは改善しない。",
+          "textZh": "自动删除被标记为\"错误\"的答案。"
+        },
+        {
+          "text": "Show the user a different random answer instead.",
+          "correct": false,
+          "explain": "不適。根本原因を放置し、信頼をさらに下げる。",
+          "textZh": "改为向用户展示另一个随机答案。"
+        },
+        {
+          "text": "Count the marks and report the total to executives monthly, so that stakeholders see results quickly and the project keeps its momentum. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。件数だけでは改善の手がかりにならない。",
+          "textZh": "统计标记数量，每月向高管报告总数，这样干系人能很快看到结果，项目也能保持推进势头。好几家厂商都推荐把这作为合理的起点。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在文档问答系统中，用户可以把答案标记为\"错误\"。如何利用这个信号最有价值？",
+      "commentaryZh": "用户反馈要连同完整上下文（问题、检索结果、答案）一起保存，才能分诊出是检索还是生成的问题，并转化为回归评估用例。"
+    },
+    {
+      "id": "ap1-015",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "Weekly document updates in the knowledge assistant are applied by re-indexing the entire corpus over a weekend, so answers about new policies are wrong for days. What architectural change best fixes the input side of the pipeline?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Incremental ingestion triggered by document changes, with versioning so superseded chunks are removed and freshness can be monitored.",
+          "correct": true,
+          "explain": "正解。変更起点の増分取り込みと版管理で、古いチャンクを残さず鮮度を監視できる。",
+          "textZh": "由文档变更触发的增量摄取，并做版本管理，使被替换的分块被移除，新鲜度可以被监控。"
+        },
+        {
+          "text": "Tell users to add \"use the latest policy\" to every question, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。索引に新しい文書が無ければ指示しても答えられない。",
+          "textZh": "让用户在每个问题里都加上\"请使用最新政策\"，因为这对现有配置改动最少，本周就能上线。"
+        },
+        {
+          "text": "Switch to a model with a larger context window.",
+          "correct": false,
+          "explain": "不適。問題は取り込みの遅れで、モデルでは解決しない。",
+          "textZh": "换用上下文窗口更大的模型。"
+        },
+        {
+          "text": "Re-index the full corpus every night instead.",
+          "correct": false,
+          "explain": "不適。改善はするが重く、版の入れ替え漏れや鮮度監視の問題は残る。",
+          "textZh": "改为每晚对整个语料库重新建索引。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手每周的文档更新是在周末对整个语料库重新建索引，因此关于新政策的回答会有好几天是错的。哪种架构改动最能修复流水线的输入侧？",
+      "commentaryZh": "端到端架构的输入侧同样关键：用变更触发的增量摄取和版本管理替代整体重建，移除被替换的内容，并监控索引新鲜度。"
+    },
+    {
+      "id": "ap1-016",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is the main purpose of defining explicit interfaces (inputs, outputs, error states) between the stages of a Claude-based pipeline?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "So each stage can be tested, monitored, and replaced independently, and failures are contained and visible.",
+          "correct": true,
+          "explain": "正解。段階ごとに検証・監視・交換でき、障害が局所化して見えるようになる。",
+          "textZh": "使每个阶段都能独立测试、监控和替换，故障被隔离且可见。"
+        },
+        {
+          "text": "So the model can skip stages it considers unnecessary.",
+          "correct": false,
+          "explain": "不適。インターフェース定義の目的ではない。",
+          "textZh": "让模型可以跳过它认为不必要的阶段。"
+        },
+        {
+          "text": "So all stages can share one very long prompt.",
+          "correct": false,
+          "explain": "不適。むしろ段階を分けて責務を限定するのが狙い。",
+          "textZh": "让所有阶段共享一个超长提示词。"
+        },
+        {
+          "text": "So no logging is needed between stages.",
+          "correct": false,
+          "explain": "不適。境界こそログと監視の要所になる。",
+          "textZh": "这样各阶段之间就不需要记录日志。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在基于 Claude 的流水线中，为各阶段之间定义明确的接口（输入、输出、错误状态），主要目的是什么？",
+      "commentaryZh": "阶段之间的明确契约让每段可单独测试、监控和替换，也让错误在边界处被发现，而不是悄悄传到下游。"
+    },
+    {
+      "id": "ap1-017",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 2,
+      "stem": "For catalog enrichment, generated descriptions go straight to the live site. Merchandisers occasionally find off-brand copy weeks later. Which end-to-end change best closes the loop?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Add an automated quality gate (schema, banned terms, brand rubric graded by a model) before publishing, sample items for human review, and feed findings into prompt updates.",
+          "correct": true,
+          "explain": "正解。公開前の自動ゲート＋抽出レビュー＋改善への還流で、問題を早く見つけて再発を防ぐ。",
+          "textZh": "在发布前加入自动质量关卡（schema、禁用词、由模型按品牌评分标准打分），抽样人工复核，并把发现反馈到提示词更新中。"
+        },
+        {
+          "text": "Have merchandisers read every description before publishing, because the model is capable enough to handle the remaining edge cases on its own. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。数百万件では人手が回らず、スケールしない。",
+          "textZh": "让商品运营在发布前阅读每一条描述，因为模型能力足够强，能自行处理其余的边缘情况。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Regenerate the whole catalog whenever a complaint arrives.",
+          "correct": false,
+          "explain": "不適。原因を直さず、毎回大きなコストがかかる。",
+          "textZh": "每次收到投诉就重新生成整个目录。"
+        },
+        {
+          "text": "Lower the temperature to zero and remove monitoring.",
+          "correct": false,
+          "explain": "不適。温度だけでは品牌適合を保証できず、監視を外すと発見が遅れる。",
+          "textZh": "把 temperature 调到 0 并取消监控。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "目录丰富化生成的商品描述会直接上线。商品运营有时在几周后才发现不符合品牌风格的文案。哪种端到端改动最能形成闭环？",
+      "commentaryZh": "大规模生成场景需要发布前的自动质量关卡、按比例抽样的人工复核，以及把问题回流到提示词和评估集的机制。"
+    },
+    {
+      "id": "ap1-018",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 3,
+      "stem": "In the benefits system, caseworkers often override the system's recommendation for applicants with irregular income. What should the architecture do with these overrides?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Record each override with the caseworker's reason, analyze patterns by applicant segment, and use them to revise extraction or rule logic and to add evaluation cases.",
+          "correct": true,
+          "explain": "正解。理由付きの上書きはセグメント別の弱点を示す。分析して設計と評価に戻す。",
+          "textZh": "记录每一次推翻及专员给出的理由，按申请人群体分析模式，并据此修正抽取或规则逻辑、补充评估用例。"
+        },
+        {
+          "text": "Hide the recommendation from caseworkers for those applicants.",
+          "correct": false,
+          "explain": "不適。原因を調べずに機能を隠すだけで、改善されない。",
+          "textZh": "对这类申请人不再向专员展示建议。"
+        },
+        {
+          "text": "Require caseworkers to accept the recommendation unless a supervisor approves, which is what many teams do when they first move a pilot into production. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。人の最終判断を弱め、誤った推奨を固定化する。",
+          "textZh": "要求专员必须接受建议，除非主管批准，很多团队在把试点首次投入生产时都是这么做的。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Ignore overrides, since final decisions are human anyway.",
+          "correct": false,
+          "explain": "不適。上書きは最も価値の高い品質シグナル。捨てるのは損失。",
+          "textZh": "忽略推翻记录，因为反正最终决定是人作的。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在福利系统中，对于收入不规律的申请人，个案专员经常推翻系统的建议。架构应如何处理这些推翻记录？",
+      "commentaryZh": "人工推翻是最有价值的质量信号之一。连同理由记录，按人群分析，找到系统性弱点（如不规律收入），并转为改进与评估用例。"
+    },
+    {
+      "id": "ap1-019",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A team's architecture diagram shows \"Claude\" as one box between the UI and the database. What is the most important thing to add to make it a production architecture?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The surrounding components: input validation, context assembly or retrieval, output validation, error handling, logging, and the feedback path.",
+          "correct": true,
+          "explain": "正解。本番の品質と安全はモデル周辺の部品で決まる。入出力検証・文脈構築・障害処理・記録・還流。",
+          "textZh": "周边组件：输入校验、上下文组装或检索、输出校验、错误处理、日志以及反馈通路。"
+        },
+        {
+          "text": "A second Claude box for redundancy.",
+          "correct": false,
+          "explain": "不適。冗長化だけでは検証や監視の欠落は埋まらない。",
+          "textZh": "再画一个 Claude 方框作冗余。"
+        },
+        {
+          "text": "The exact model version string.",
+          "correct": false,
+          "explain": "不適。図の本質ではなく、変わりやすい情報。",
+          "textZh": "精确的模型版本号。"
+        },
+        {
+          "text": "A note that the model will improve over time, because it handles every case the same way and is therefore easy to audit. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。設計要素ではない。",
+          "textZh": "一条注释，说明模型会随时间变好，因为它以同样的方式处理每种情况，所以便于审计。这也是团队已经很熟悉的做法。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某团队的架构图在 UI 和数据库之间只画了一个\"Claude\"方框。要让它成为生产级架构，最重要的是补充什么？",
+      "commentaryZh": "生产架构的价值在模型周边：输入校验、上下文组装、输出校验、错误处理、可观测性和反馈环。只画一个模型框远远不够。"
+    },
+    {
+      "id": "ap1-020",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which situation is the best fit for an autonomous agent rather than a predefined workflow?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Open-ended tasks where the number and order of steps cannot be predicted in advance and the model must adapt to what it finds.",
+          "correct": true,
+          "explain": "正解。手順の数や順序を事前に決められない課題こそエージェント向き。",
+          "textZh": "开放式任务：步骤的数量和顺序无法预先确定，模型需要根据发现随时调整。"
+        },
+        {
+          "text": "Translating product titles into three languages with a fixed format.",
+          "correct": false,
+          "explain": "不適。手順が固定の定型処理はワークフローか単発呼び出しで足りる。",
+          "textZh": "用固定格式把商品标题翻译成三种语言。"
+        },
+        {
+          "text": "Classifying support tickets into five known categories.",
+          "correct": false,
+          "explain": "不適。単純な分類は 1 回の呼び出しで足りる。",
+          "textZh": "把支持工单分成五个已知类别。"
+        },
+        {
+          "text": "Extracting the same ten fields from standardized forms.",
+          "correct": false,
+          "explain": "不適。定型抽出に自律性は不要。",
+          "textZh": "从标准化表单中抽取同样的十个字段。"
+        }
+      ],
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪种情况最适合使用自主智能体，而不是预先定义好的工作流？",
+      "commentaryZh": "工作流：预先定义好的路径编排模型与工具；智能体：模型动态决定步骤与工具调用。步骤不可预知、需要随发现调整的开放任务才值得用智能体。"
+    },
+    {
+      "id": "ap1-021",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A support system must route each incoming request to one of four specialized handlers (billing, technical, account, sales), each with its own prompt and tools. Which pattern fits best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Routing: classify the input first, then send it to the specialized downstream path.",
+          "correct": true,
+          "explain": "正解。入力の種類ごとに最適化した経路へ振り分ける、典型的なルーティング。",
+          "textZh": "路由：先对输入分类，再送到相应的专门下游路径。"
+        },
+        {
+          "text": "Prompt chaining, running all four handlers in sequence on every request, because it keeps cost and latency low for every request.",
+          "correct": false,
+          "explain": "不適。全経路を毎回通すのは無駄で、混乱も招く。",
+          "textZh": "提示链：对每个请求依次运行全部四个处理器，因为这能让每个请求的成本和延迟都保持在低水平。"
+        },
+        {
+          "text": "A single prompt containing all four handlers' instructions and tools.",
+          "correct": false,
+          "explain": "不適。指示とツールが混ざり、どれにも最適化できない。",
+          "textZh": "一个包含四个处理器全部指令和工具的单一提示词。"
+        },
+        {
+          "text": "Parallel voting, where four handlers answer and the majority wins.",
+          "correct": false,
+          "explain": "不適。異なる専門の答えで多数決をする意味がない。",
+          "textZh": "并行投票：四个处理器都作答，按多数结果为准。"
+        }
+      ],
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个支持系统需要把每个请求分派给四个专门处理器之一（账单、技术、账户、销售），每个处理器有自己的提示词和工具。哪种模式最合适？",
+      "commentaryZh": "输入类别明确、各类别最好分开优化时，用路由模式：先分类，再交给专门的提示词和工具。这样各路径互不干扰，也便于单独评估。"
+    },
+    {
+      "id": "ap1-022",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 2,
+      "stem": "For each catalog item, the retailer needs: extract attributes, then write a description from those attributes, then translate it. Each step's output feeds the next, and each can be checked. Which pattern fits best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Prompt chaining with programmatic checks (gates) between steps.",
+          "correct": true,
+          "explain": "正解。固定順の分解可能な処理。段階間にゲートを置けば品質も保てる。",
+          "textZh": "提示链，并在步骤之间设置程序化检查（关卡）。"
+        },
+        {
+          "text": "An autonomous agent that decides the order of steps per item.",
+          "correct": false,
+          "explain": "不適。順序は固定なので自律性は不要。コストと予測不能性が増える。",
+          "textZh": "一个自主智能体，为每个商品自行决定步骤顺序。"
+        },
+        {
+          "text": "A single call that does all three steps at once with no checks, since this approach is easy to explain to non-technical stakeholders.",
+          "correct": false,
+          "explain": "不適。途中の誤りを検知できず、どこで失敗したかも分からない。",
+          "textZh": "一次调用同时完成三步，不做任何检查，因为这种做法容易向非技术干系人解释。"
+        },
+        {
+          "text": "An orchestrator that spawns a new subagent team for every item.",
+          "correct": false,
+          "explain": "不適。数百万件に対して過剰な構成でコストが跳ね上がる。",
+          "textZh": "一个编排器为每个商品生成一支新的子智能体团队。"
+        }
+      ],
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对每个商品，零售商需要：先抽取属性，再根据属性写描述，然后翻译。每一步的输出都是下一步的输入，并且每一步都可以检查。哪种模式最合适？",
+      "commentaryZh": "任务能拆成固定顺序的子步骤时，用提示链：每步更简单、更准，步骤之间可以加程序化关卡，便于定位问题。"
+    },
+    {
+      "id": "ap1-023",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "Most employee questions to the knowledge assistant need one retrieval and an answer with citations, but a minority require comparing many documents across departments. What pattern choice is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Serve the common case with an augmented LLM (one retrieval plus answer), and route only the complex questions to a more agentic research path.",
+          "correct": true,
+          "explain": "正解。大半は単純な構成で速く安く、複雑な少数だけをエージェント経路へ。",
+          "textZh": "常见情况用增强型 LLM（一次检索 + 回答）处理，只把复杂问题路由到更具智能体特征的研究路径。"
+        },
+        {
+          "text": "Use an autonomous research agent for every question to keep one code path, because it handles every case the same way and is therefore easy to audit.",
+          "correct": false,
+          "explain": "不適。大半の質問で遅く高価になり、得られる品質向上も小さい。",
+          "textZh": "为了只保留一条代码路径，所有问题都用自主研究智能体，因为它以同样的方式处理每种情况，所以便于审计。"
+        },
+        {
+          "text": "Answer every question from the model's own knowledge without retrieval.",
+          "correct": false,
+          "explain": "不適。社内文書の内容と出典を示せない。",
+          "textZh": "所有问题都只靠模型自身知识回答，不做检索。"
+        },
+        {
+          "text": "Refuse the complex questions and handle only the simple ones.",
+          "correct": false,
+          "explain": "不適。必要な業務を切り捨てるだけで、設計で対応できる。",
+          "textZh": "拒绝复杂问题，只处理简单问题。"
+        }
+      ],
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "员工向知识助手提出的问题大多只需一次检索并给出带引用的回答，但少数问题需要跨部门比较大量文档。哪种模式选择最恰当？",
+      "commentaryZh": "模式可以组合：常见简单问题用增强型 LLM，复杂问题再路由到智能体路径。按需增加复杂度，而不是让所有请求都承担最高成本。"
+    },
+    {
+      "id": "ap1-024",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "What is an \"augmented LLM\" in the sense used by Anthropic's guidance on building effective agents?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A model call enhanced with capabilities such as retrieval, tools, and memory, used as the basic building block of agentic systems.",
+          "correct": true,
+          "explain": "正解。検索・ツール・メモリを備えたモデル呼び出しが基本の構成単位。",
+          "textZh": "带有检索、工具和记忆等能力的模型调用，是智能体系统的基本构建单元。"
+        },
+        {
+          "text": "A model that has been fine-tuned on company data.",
+          "correct": false,
+          "explain": "不適。拡張とは呼び出し時に機能を付けることで、追加学習のことではない。",
+          "textZh": "在公司数据上微调过的模型。"
+        },
+        {
+          "text": "A system of several models voting on each answer.",
+          "correct": false,
+          "explain": "不適。それは並列化（投票）のパターン。",
+          "textZh": "多个模型对每个答案投票的系统。"
+        },
+        {
+          "text": "A model with the largest available context window, which keeps the design simple and avoids adding new components. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。コンテキストの大きさの話ではない。",
+          "textZh": "上下文窗口最大的模型，这样设计更简单，也不需要增加新组件。这样也不需要额外的审批或预算。"
+        }
+      ],
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 Anthropic 关于构建有效智能体的指南中，\"增强型 LLM（augmented LLM）\"指什么？",
+      "commentaryZh": "增强型 LLM = 模型 + 检索 + 工具 + 记忆，是工作流和智能体的基本积木。很多需求用一个精心设计的增强型 LLM 调用就足够。"
+    },
+    {
+      "id": "ap1-025",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "A team built an autonomous agent for a task with five fixed steps. It works but is slow, expensive, and occasionally skips a step. What is the best recommendation?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Replace it with a workflow that executes the five steps in code-defined order, using model calls only where judgment is needed.",
+          "correct": true,
+          "explain": "正解。固定手順はコードで順序を保証し、判断が要る所だけモデルを使う。速く安く確実。",
+          "textZh": "改为工作流：按代码定义的顺序执行五个步骤，只在需要判断的地方调用模型。"
+        },
+        {
+          "text": "Add a stronger instruction telling the agent never to skip steps, since this approach is easy to explain to non-technical stakeholders.",
+          "correct": false,
+          "explain": "不適。指示では順序を保証できない。構造で保証すべき。",
+          "textZh": "加一条更强的指令，告诉智能体绝不能跳步，因为这种做法容易向非技术干系人解释。"
+        },
+        {
+          "text": "Add a second agent that checks whether the first skipped a step.",
+          "correct": false,
+          "explain": "不適。複雑さとコストがさらに増える。根本は構造の選択ミス。",
+          "textZh": "再加一个智能体检查第一个是否跳步。"
+        },
+        {
+          "text": "Move to the most capable model so it skips less often.",
+          "correct": false,
+          "explain": "不適。高価になるうえ、確実な順序保証にはならない。",
+          "textZh": "换用能力最强的模型，以减少跳步。"
+        }
+      ],
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个团队为一个固定五步的任务构建了自主智能体。它能工作，但慢、贵，偶尔还会跳过某一步。最好的建议是什么？",
+      "commentaryZh": "步骤固定时，用代码保证流程比用提示词\"要求\"模型更可靠、更便宜、更快。智能体的自主性只在路径不可预知时才是优势。"
+    },
+    {
+      "id": "ap1-026",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "For a high-stakes summary, you want several independent drafts and then the most consistent result. Which pattern is this?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Parallelization by voting.",
+          "correct": true,
+          "explain": "正解。同じ課題を複数回解かせて合意や一致を取るのが投票型の並列化。",
+          "textZh": "并行化中的投票（voting）。"
+        },
+        {
+          "text": "Routing.",
+          "correct": false,
+          "explain": "不適。ルーティングは入力の種類で経路を分けるもの。",
+          "textZh": "路由。"
+        },
+        {
+          "text": "Prompt chaining.",
+          "correct": false,
+          "explain": "不適。チェーンは段階を順に処理するもの。",
+          "textZh": "提示链。"
+        },
+        {
+          "text": "Orchestrator-workers, so that stakeholders see results quickly and the project keeps its momentum.",
+          "correct": false,
+          "explain": "不適。それは動的にサブタスクを分けて配るパターン。",
+          "textZh": "编排器—工作者，这样干系人能很快看到结果，项目也能保持推进势头。"
+        }
+      ],
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于一个高风险的摘要任务，你希望生成多份独立草稿，再选出最一致的结果。这是哪种模式？",
+      "commentaryZh": "并行化有两种：分段（sectioning，把任务拆成独立部分并行做）和投票（voting，同一任务多次运行取一致结果）。高风险判断常用投票提高可信度。"
+    },
+    {
+      "id": "ap1-027",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "The bank wants the assistant to draft responses to complaint letters. Quality matters, and there are clear criteria (accuracy, tone, regulatory phrasing) that a reviewer can check. Which pattern adds the most value over a single call?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Evaluator-optimizer: one call drafts, another evaluates against the explicit criteria, and the draft is revised until it passes or a limit is reached.",
+          "correct": true,
+          "explain": "正解。明確な評価基準があり、指摘で改善できる課題に向く。上限付きで回す。",
+          "textZh": "评估者—优化者：一次调用起草，另一次按明确标准评估，修改直到通过或达到次数上限。"
+        },
+        {
+          "text": "Routing letters to a random handler.",
+          "correct": false,
+          "explain": "不適。ランダムな振り分けは品質を上げない。",
+          "textZh": "把信件随机分派给某个处理器。"
+        },
+        {
+          "text": "An autonomous agent that decides whether to answer the complaint at all.",
+          "correct": false,
+          "explain": "不適。回答するか否かは業務ルールで決めるべき。",
+          "textZh": "一个自主智能体，自行决定是否回复投诉。"
+        },
+        {
+          "text": "Sending the draft directly with no review because the model is capable.",
+          "correct": false,
+          "explain": "不適。規制文書で検証を省くのはリスク。",
+          "textZh": "因为模型能力强，所以不经审核直接发送草稿。"
+        }
+      ],
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行希望助手为投诉信起草回复。质量很重要，而且有审阅者可以检查的明确标准（准确性、语气、监管措辞）。相比单次调用，哪种模式最能增加价值？",
+      "commentaryZh": "评估者—优化者适用于：评价标准清晰、反馈能带来可衡量改进的任务。要设置迭代上限，并让最终输出仍按风险接受人工审核。"
+    },
+    {
+      "id": "ap1-028",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "When should a team move from a single augmented-LLM call to a multi-step workflow?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "When evaluation shows the single call cannot meet quality targets and the task decomposes into steps that can each be done and checked more reliably.",
+          "correct": true,
+          "explain": "正解。評価で単発の限界が示され、分解すると各段が確実になる場合に複雑さを足す。",
+          "textZh": "当评估表明单次调用达不到质量目标，并且任务能分解成每一步都能更可靠地完成和检查的步骤时。"
+        },
+        {
+          "text": "As soon as the project starts, because workflows are always more accurate, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。常に優れているわけではない。複雑さは必要になってから足す。",
+          "textZh": "项目一开始就转，因为工作流总是更准确，因为这对现有配置改动最少，本周就能上线。"
+        },
+        {
+          "text": "When executives ask for a more advanced-looking system.",
+          "correct": false,
+          "explain": "不適。見た目は技術的な理由にならない。",
+          "textZh": "当高管希望系统看起来更先进时。"
+        },
+        {
+          "text": "When the prompt exceeds a few sentences.",
+          "correct": false,
+          "explain": "不適。プロンプトの長さは分解の基準ではない。",
+          "textZh": "当提示词超过几句话时。"
+        }
+      ],
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "团队什么时候应该从单次增强型 LLM 调用转向多步工作流？",
+      "commentaryZh": "原则是从最简单的方案开始，用评估结果驱动复杂度的增加：单次调用不达标、且分解后每步更可靠时，才转为工作流。"
+    },
+    {
+      "id": "ap1-029",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "In the benefits system, an orchestrator delegates document extraction, eligibility checking, and missing-information requests to subagents. What should the orchestrator pass to each subagent?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A clear objective, the specific inputs it needs, the expected output format, and the boundaries of its task.",
+          "correct": true,
+          "explain": "正解。目的・必要な入力・出力形式・範囲を明示しないと、重複作業や抜け漏れが起きる。",
+          "textZh": "明确的目标、所需的具体输入、期望的输出格式以及任务边界。"
+        },
+        {
+          "text": "The orchestrator's entire conversation history, so nothing is missed, so that stakeholders see results quickly and the project keeps its momentum.",
+          "correct": false,
+          "explain": "不適。不要な情報で文脈が膨らみ、焦点がぼやける。必要な分だけ渡す。",
+          "textZh": "编排器的全部对话历史，以免遗漏任何信息，这样干系人能很快看到结果，项目也能保持推进势头。"
+        },
+        {
+          "text": "Only a one-line task name, so the subagent can interpret it freely.",
+          "correct": false,
+          "explain": "不適。曖昧な委任は重複・誤解・範囲逸脱を招く。",
+          "textZh": "只给一行任务名称，让子智能体自由理解。"
+        },
+        {
+          "text": "Access to every tool available in the system.",
+          "correct": false,
+          "explain": "不適。最小権限に反し、誤用のリスクが増える。",
+          "textZh": "系统中所有可用工具的访问权限。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在福利系统中，编排器把文档抽取、资格核对和缺失材料索取分派给子智能体。编排器应该给每个子智能体传递什么？",
+      "commentaryZh": "多智能体系统中，委派质量决定结果：给子智能体明确的目标、所需输入、输出格式和边界。模糊的委派会导致重复劳动和遗漏。"
+    },
+    {
+      "id": "ap1-030",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "Anthropic's multi-agent research system used substantially more tokens than single-agent chat. What does this imply for architecture decisions?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Multi-agent designs suit high-value tasks that benefit from heavy parallel exploration; for many tasks the cost is not justified.",
+          "correct": true,
+          "explain": "正解。トークン消費が大きいので、並列探索で価値が出る高価値タスクに限るべき。",
+          "textZh": "多智能体设计适用于能从大量并行探索中受益的高价值任务；对许多任务来说，这样的成本并不划算。"
+        },
+        {
+          "text": "Multi-agent designs should be the default because they are always more accurate, because it keeps cost and latency low for every request.",
+          "correct": false,
+          "explain": "不適。常に優れているわけではなく、コストに見合う場面は限られる。",
+          "textZh": "多智能体设计应作为默认选择，因为它总是更准确，因为这能让每个请求的成本和延迟都保持在低水平。"
+        },
+        {
+          "text": "Token usage does not matter for architecture decisions.",
+          "correct": false,
+          "explain": "不適。コストと遅延は重要な設計制約。",
+          "textZh": "token 用量与架构决策无关。"
+        },
+        {
+          "text": "Multi-agent systems are only suitable for coding tasks.",
+          "correct": false,
+          "explain": "不適。むしろ依存の多いコーディングは並列化しにくいとされる。",
+          "textZh": "多智能体系统只适合编程任务。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "Anthropic 的多智能体研究系统消耗的 token 远多于单智能体对话。这对架构决策意味着什么？",
+      "commentaryZh": "多智能体用 token 换取广度和并行度。只有当任务价值足以覆盖成本、且能拆成可并行的独立方向时才值得。"
+    },
+    {
+      "id": "ap1-031",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which kind of task benefits least from a parallel multi-agent architecture?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Tasks where every step depends tightly on the previous one and all agents need the same shared context.",
+          "correct": true,
+          "explain": "正解。強い依存と共有文脈が必要な課題は並列化できず、調整コストだけが増える。",
+          "textZh": "每一步都紧密依赖前一步、且所有智能体都需要同一份共享上下文的任务。"
+        },
+        {
+          "text": "Broad research that can be split into independent directions, which is what many teams do when they first move a pilot into production.",
+          "correct": false,
+          "explain": "不適。独立した方向に分けられる探索は並列化の効果が大きい。",
+          "textZh": "可以拆分成多个独立方向的广泛研究，很多团队在把试点首次投入生产时都是这么做的。"
+        },
+        {
+          "text": "Gathering information from many separate sources at once.",
+          "correct": false,
+          "explain": "不適。独立した情報源の並列収集は典型的な好例。",
+          "textZh": "同时从多个独立来源收集信息。"
+        },
+        {
+          "text": "Tasks whose information exceeds a single context window.",
+          "correct": false,
+          "explain": "不適。文脈を分割できるのは多エージェントの利点の一つ。",
+          "textZh": "信息量超出单个上下文窗口的任务。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "哪类任务从并行多智能体架构中获益最少？",
+      "commentaryZh": "多智能体擅长\"宽而可分\"的任务。步骤强依赖、需要共享完整上下文的任务并行化收益小，协调开销反而更大。"
+    },
+    {
+      "id": "ap1-032",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 3,
+      "stem": "Two subagents in the benefits system each produce a summary of the applicant's income, and the summaries disagree. What design best handles this?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Have subagents return structured findings with source references, let the orchestrator detect conflicts, and surface unresolved conflicts to the caseworker with both sources.",
+          "correct": true,
+          "explain": "正解。出典付きの構造化結果なら矛盾を機械的に検知でき、解けないものは根拠ごと人へ渡せる。",
+          "textZh": "让子智能体返回带来源引用的结构化结果，由编排器检测冲突，无法解决的冲突连同两个来源一起呈现给个案专员。"
+        },
+        {
+          "text": "Keep whichever summary arrived first.",
+          "correct": false,
+          "explain": "不適。到着順は正しさと無関係。",
+          "textZh": "保留先到达的那份摘要。"
+        },
+        {
+          "text": "Average the two income figures.",
+          "correct": false,
+          "explain": "不適。誤りを混ぜた値を作るだけで、根拠も失われる。",
+          "textZh": "取两个收入数字的平均值。"
+        },
+        {
+          "text": "Ask a third subagent to choose and hide the disagreement from the caseworker, which reduces the operational burden on the platform team. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。不一致を隠すと最終判断者が根拠を検証できない。",
+          "textZh": "让第三个子智能体来选择，并对专员隐瞒这一分歧，这样能减轻平台团队的运维负担。这样也不需要额外的审批或预算。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "福利系统中两个子智能体各自生成了申请人收入摘要，而且两份摘要不一致。哪种设计最能处理这种情况？",
+      "commentaryZh": "多智能体输出可能冲突。要求结构化结果并附来源，让编排器检测冲突；无法自动消解的，带着证据交给人决定，不要掩盖。"
+    },
+    {
+      "id": "ap1-033",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Why do multi-agent designs often give each subagent its own context window rather than sharing one?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Isolated contexts let each subagent explore deeply while returning only a condensed result, which keeps the orchestrator's context focused.",
+          "correct": true,
+          "explain": "正解。各自の文脈で深く探索し、要約だけを返すので、指揮役の文脈が汚れない。",
+          "textZh": "独立上下文让每个子智能体可以深入探索，只返回浓缩的结果，从而让编排器的上下文保持聚焦。"
+        },
+        {
+          "text": "Shared contexts are not technically possible with Claude.",
+          "correct": false,
+          "explain": "不適。技術的に不可能だからではなく、設計上の利点のため。",
+          "textZh": "在 Claude 中共享上下文在技术上不可能。"
+        },
+        {
+          "text": "Separate contexts guarantee the subagents never make mistakes, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。誤りは防げない。文脈の焦点化が目的。",
+          "textZh": "独立上下文能保证子智能体永不出错，因为这对现有配置改动最少，本周就能上线。"
+        },
+        {
+          "text": "Separate contexts remove the need for an orchestrator.",
+          "correct": false,
+          "explain": "不適。統合する役は依然として必要。",
+          "textZh": "独立上下文使得不再需要编排器。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么多智能体设计通常给每个子智能体独立的上下文窗口，而不是共用一个？",
+      "commentaryZh": "子智能体的价值之一是上下文隔离：各自在独立窗口里探索大量信息，只把精炼结果交回，编排器的上下文保持干净、聚焦。"
+    },
+    {
+      "id": "ap1-034",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "An orchestrator spawns many subagents for simple questions, wasting tokens and time. What is the most effective fix?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Give the orchestrator explicit guidance for scaling effort to query complexity, such as how many subagents and tool calls fit simple versus complex requests.",
+          "correct": true,
+          "explain": "正解。問いの複雑さに応じた規模の目安を与えると、単純な質問での過剰な展開が減る。",
+          "textZh": "给编排器明确的指引，说明如何按问题复杂度调整投入，例如简单与复杂请求分别适合多少个子智能体和工具调用。"
+        },
+        {
+          "text": "Remove subagents from the system entirely.",
+          "correct": false,
+          "explain": "不適。複雑な問いでの利点まで失う。",
+          "textZh": "彻底从系统中移除子智能体。"
+        },
+        {
+          "text": "Set a hard limit of exactly one subagent for every query.",
+          "correct": false,
+          "explain": "不適。複雑な問いに対応できなくなる。",
+          "textZh": "对所有问题硬性限制为只用一个子智能体。"
+        },
+        {
+          "text": "Use a faster model for the orchestrator without changing its instructions, since this needs the fewest changes to the current setup and can ship this week. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。判断基準が無いままでは過剰な展開は続く。",
+          "textZh": "不改指令，只把编排器换成更快的模型，因为这对现有配置改动最少，本周就能上线。这样也不需要额外的审批或预算。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个编排器对简单问题也生成大量子智能体，浪费 token 和时间。最有效的修正是什么？",
+      "commentaryZh": "编排器不擅长自行判断\"该投入多少\"。在提示词中写明按复杂度分级的投入规则（子智能体数量、工具调用次数），能显著减少过度展开。"
+    },
+    {
+      "id": "ap1-035",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "The insurer's IT team proposes six agents for claim intake: greeter, classifier, extractor, validator, summarizer, and router. The intake flow is linear and well understood. What is your recommendation?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Implement the linear flow as a workflow of steps, many of which can be code or single model calls, and introduce agents only where open-ended judgment is needed.",
+          "correct": true,
+          "explain": "正解。手順が線形で既知なら多エージェントは過剰。コードと単発呼び出しを組み合わせる。",
+          "textZh": "把线性流程实现为步骤化的工作流，其中很多步骤可以用代码或单次模型调用完成，只在需要开放式判断的地方引入智能体。"
+        },
+        {
+          "text": "Approve all six agents, since more specialization always improves accuracy, which reduces the operational burden on the platform team. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。専門化を増やすほど調整コストと障害点も増える。",
+          "textZh": "批准全部六个智能体，因为专业分工越细准确率总是越高，这样能减轻平台团队的运维负担。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Merge everything into one agent with all tools and no defined steps.",
+          "correct": false,
+          "explain": "不適。手順が明確なのに自律性に任せるのは予測可能性を下げる。",
+          "textZh": "把一切合并为一个拥有全部工具、没有固定步骤的智能体。"
+        },
+        {
+          "text": "Postpone the design until a framework with more agent types is available.",
+          "correct": false,
+          "explain": "不適。課題は既存の単純な構成で解ける。",
+          "textZh": "推迟设计，直到出现支持更多智能体类型的框架。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "保险公司的 IT 团队为报案受理提出六个智能体：接待、分类、抽取、校验、摘要和路由。受理流程是线性的且已被充分理解。你的建议是什么？",
+      "commentaryZh": "不要用智能体数量体现\"先进\"。线性、已知的流程用工作流实现；每多一个智能体就多一份协调成本和故障点。"
+    },
+    {
+      "id": "ap1-036",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "In a long-running multi-agent research task, an orchestrator loses track of its plan after many rounds of subagent results. Which technique best addresses this?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Have the orchestrator save its plan and key findings to external memory and reload them, rather than relying only on the growing context.",
+          "correct": true,
+          "explain": "正解。計画や要点を外部に保存し読み直せば、文脈が長くなっても方向を失わない。",
+          "textZh": "让编排器把计划和关键发现保存到外部记忆中并重新加载，而不是只依赖不断增长的上下文。"
+        },
+        {
+          "text": "Restart the entire task from the beginning whenever the context grows large.",
+          "correct": false,
+          "explain": "不適。それまでの成果を捨てることになり無駄が大きい。",
+          "textZh": "每当上下文变大就从头重启整个任务。"
+        },
+        {
+          "text": "Ask subagents to return their full raw transcripts.",
+          "correct": false,
+          "explain": "不適。文脈がさらに膨らみ、問題を悪化させる。",
+          "textZh": "要求子智能体返回完整的原始记录。"
+        },
+        {
+          "text": "Increase temperature so the orchestrator explores more.",
+          "correct": false,
+          "explain": "不適。計画の喪失とは関係がない。",
+          "textZh": "提高 temperature，让编排器探索更多。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在一个长时间运行的多智能体研究任务中，编排器在多轮子智能体结果返回后丢失了自己的计划。哪种技术最能解决这个问题？",
+      "commentaryZh": "长任务中，上下文会被大量中间结果挤占。把计划和关键发现写入外部记忆、需要时读取，可保持方向；子智能体也应返回精炼结果。"
+    },
+    {
+      "id": "ap1-037",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A subagent's job is to review code for security issues only. Which configuration best reflects good multi-agent design?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A focused system prompt for security review and a restricted, read-only tool set.",
+          "correct": true,
+          "explain": "正解。専門化した指示と必要最小限の読み取り専用ツールで、焦点と安全性を両立。",
+          "textZh": "专注于安全审查的系统提示词，以及受限的只读工具集。"
+        },
+        {
+          "text": "The same general prompt and full tool set as the main agent.",
+          "correct": false,
+          "explain": "不適。専門化の利点が無く、不要な書き込み権限も持つ。",
+          "textZh": "与主智能体相同的通用提示词和全套工具。"
+        },
+        {
+          "text": "Write access to the repository so it can fix issues immediately.",
+          "correct": false,
+          "explain": "不適。レビュー役に書き込み権限は不要で、最小権限に反する。",
+          "textZh": "拥有仓库写权限，以便立即修复问题。"
+        },
+        {
+          "text": "No tools, with the entire repository pasted into its prompt.",
+          "correct": false,
+          "explain": "不適。大規模な貼り付けは文脈を浪費し、必要な探索もできない。",
+          "textZh": "不给工具，把整个仓库粘贴进它的提示词。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某个子智能体的职责只是审查代码中的安全问题。哪种配置最能体现良好的多智能体设计？",
+      "commentaryZh": "子智能体应\"专人专职\"：专门的系统提示词 + 最小必要工具。审查类角色只需只读工具，既聚焦又安全。"
+    },
+    {
+      "id": "ap1-038",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A single prompt asks Claude to read a 60-page RFP, extract requirements, map them to product capabilities, identify gaps, and draft a response. Results are inconsistent. What decomposition is most effective?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Separate steps: extract requirements into a structured list, map each to capabilities, compute gaps, then draft the response from the verified mapping.",
+          "correct": true,
+          "explain": "正解。段階ごとに出力を固定し検証できるようにすると、誤りの箇所が分かり安定する。",
+          "textZh": "分成独立步骤：把需求抽取为结构化清单，逐条映射到能力，计算差距，再根据校验过的映射起草回复。"
+        },
+        {
+          "text": "Add \"think carefully\" to the existing single prompt.",
+          "correct": false,
+          "explain": "不適。課題の構造が変わらず、不安定さの原因は残る。",
+          "textZh": "在现有的单一提示词里加上\"请仔细思考\"。"
+        },
+        {
+          "text": "Split the RFP into random 10-page pieces and concatenate the outputs, because the model is capable enough to handle the remaining edge cases on its own. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。論理的な単位で分けないと、要件の対応関係が壊れる。",
+          "textZh": "把 RFP 随机切成 10 页一段，再把输出拼接起来，因为模型能力足够强，能自行处理其余的边缘情况。这也是团队已经很熟悉的做法。"
+        },
+        {
+          "text": "Ask for the whole response in a single bullet list to shorten it.",
+          "correct": false,
+          "explain": "不適。形式を変えても複数の思考段階を 1 回でこなす問題は残る。",
+          "textZh": "要求整份回复用一个项目符号列表给出，以缩短篇幅。"
+        }
+      ],
+      "objective": "Apply decomposition techniques for complex problem solving",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个提示词要求 Claude 阅读 60 页的招标书（RFP），抽取需求、映射到产品能力、识别差距并起草回复。结果很不稳定。哪种拆解最有效？",
+      "commentaryZh": "复杂任务按\"认知步骤\"拆解：每步只做一件事，输出结构化、可校验，再作为下一步输入。这样能定位问题并提升稳定性。"
+    },
+    {
+      "id": "ap1-039",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "An employee asks: \"How did our safety incident rates change across plants after the 2022 policy update?\" What decomposition should the knowledge assistant use?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Identify the policy change and its date, retrieve incident data per plant before and after, compute comparisons in a tool or code, then summarize with citations.",
+          "correct": true,
+          "explain": "正解。事実の特定・データ取得・計算・要約に分け、数値計算はツールに任せ、出典を付ける。",
+          "textZh": "确定政策变化及其日期，分别检索各工厂变化前后的事故数据，用工具或代码计算对比，再带引用进行总结。"
+        },
+        {
+          "text": "Retrieve the top five chunks for the whole question and let the model answer directly, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。複数工場・前後比較の情報が上位数件に揃う保証がない。",
+          "textZh": "对整个问题检索前五个分块，让模型直接回答，因为这对现有配置改动最少，本周就能上线。"
+        },
+        {
+          "text": "Ask the model to estimate the rates from its general knowledge.",
+          "correct": false,
+          "explain": "不適。社内データの代わりにならず、根拠も示せない。",
+          "textZh": "让模型根据通用知识估算事故率。"
+        },
+        {
+          "text": "Return a list of all incident reports and let the employee work it out.",
+          "correct": false,
+          "explain": "不適。質問に答えておらず、アシスタントの価値が無い。",
+          "textZh": "返回所有事故报告清单，让员工自己分析。"
+        }
+      ],
+      "objective": "Apply decomposition techniques for complex problem solving",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一位员工问：\"2022 年政策更新后，各工厂的安全事故率有什么变化？\" 知识助手应采用怎样的拆解？",
+      "commentaryZh": "多跳问题要拆成：确定事实 → 分别取数 → 用工具计算 → 汇总并引用。数值比较交给代码，别让模型心算。"
+    },
+    {
+      "id": "ap1-040",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which is the main benefit of decomposing a complex task into subtasks with intermediate outputs?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Each subtask is simpler, so accuracy improves, and intermediate outputs can be validated, logged, and debugged.",
+          "correct": true,
+          "explain": "正解。各段が単純になり精度が上がり、途中結果を検証・記録・調査できる。",
+          "textZh": "每个子任务更简单，准确率提高，中间输出也可以被校验、记录和调试。"
+        },
+        {
+          "text": "The total number of model calls always goes down.",
+          "correct": false,
+          "explain": "不適。呼び出し回数はむしろ増えることが多い。",
+          "textZh": "模型调用的总次数总是会减少。"
+        },
+        {
+          "text": "It removes the need for evaluation.",
+          "correct": false,
+          "explain": "不適。評価は引き続き必要。むしろ段階ごとに評価できる。",
+          "textZh": "它消除了评估的必要。"
+        },
+        {
+          "text": "It guarantees the model will never hallucinate.",
+          "correct": false,
+          "explain": "不適。軽減はできても保証はできない。",
+          "textZh": "它保证模型永远不会产生幻觉。"
+        }
+      ],
+      "objective": "Apply decomposition techniques for complex problem solving",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "把复杂任务拆成带中间输出的子任务，主要好处是什么？",
+      "commentaryZh": "拆解用更多调用换取每步的准确性和可观测性。中间产物可以校验和记录，出错时能精确定位到哪一步。"
+    },
+    {
+      "id": "ap1-041",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 3,
+      "stem": "Applications arrive as bundles of 5 to 40 scanned documents of unknown type. How should the extraction stage be decomposed?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "First classify each document by type, then apply a type-specific extraction prompt and schema, then reconcile fields across documents.",
+          "correct": true,
+          "explain": "正解。種類の判定→種類別の抽出→書類間の突合。各段が単純で検証しやすい。",
+          "textZh": "先按类型对每份文件分类，再套用该类型专用的抽取提示词和 schema，最后在文件之间核对字段。"
+        },
+        {
+          "text": "Send the whole bundle in one request with a single generic schema.",
+          "correct": false,
+          "explain": "不適。種類の違う書類を一つの汎用スキーマで扱うと精度が落ち、失敗箇所も分からない。",
+          "textZh": "把整包材料放进一次请求，用一个通用 schema 抽取。"
+        },
+        {
+          "text": "Extract only from the first document, since it is usually the application form, which reduces the operational burden on the platform team.",
+          "correct": false,
+          "explain": "不適。他の書類の情報が抜け落ちる。",
+          "textZh": "只从第一份文件抽取，因为它通常是申请表，这样能减轻平台团队的运维负担。"
+        },
+        {
+          "text": "Let caseworkers manually type every field instead.",
+          "correct": false,
+          "explain": "不適。目的である作業時間の削減に反する。",
+          "textZh": "改为让个案专员手动录入每个字段。"
+        }
+      ],
+      "objective": "Apply decomposition techniques for complex problem solving",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "申请材料以 5 到 40 份类型未知的扫描文件为一包提交。抽取阶段应如何拆解？",
+      "commentaryZh": "面对异构输入，先分类再按类型处理，最后汇总核对。这是\"按数据形态拆解\"的典型做法。"
+    },
+    {
+      "id": "ap1-042",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "When chaining prompts, why is it useful to have each step return structured output (for example, tagged sections or JSON)?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The next step and the code between steps can parse it reliably and check it before passing it on.",
+          "correct": true,
+          "explain": "正解。次の段とつなぎのコードが確実に読み取り、受け渡し前に検証できる。",
+          "textZh": "下一步以及步骤之间的代码可以可靠地解析它，并在传递前进行检查。"
+        },
+        {
+          "text": "Structured output makes each call cheaper than plain text.",
+          "correct": false,
+          "explain": "不適。安くなるとは限らない。目的は受け渡しの確実さ。",
+          "textZh": "结构化输出让每次调用都比纯文本更便宜。"
+        },
+        {
+          "text": "It allows skipping the system prompt.",
+          "correct": false,
+          "explain": "不適。システムプロンプトとは無関係。",
+          "textZh": "它允许省略系统提示词。"
+        },
+        {
+          "text": "Claude cannot read plain text from a previous step.",
+          "correct": false,
+          "explain": "不適。読めるが、構造化した方が確実で検証しやすい。",
+          "textZh": "Claude 无法读取上一步的纯文本。"
+        }
+      ],
+      "objective": "Apply decomposition techniques for complex problem solving",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在提示链中，为什么让每一步返回结构化输出（如带标签的段落或 JSON）很有用？",
+      "commentaryZh": "步骤之间的交接用结构化格式，让程序能可靠解析、校验并传递，减少\"上一步格式漂移导致下一步失败\"。"
+    },
+    {
+      "id": "ap1-043",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "A research agent tends to stop after finding the first plausible answer. Which decomposition strategy most improves thoroughness?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Start with a planning step that lists the sub-questions and sources to cover, then work through them and check coverage before answering.",
+          "correct": true,
+          "explain": "正解。先に網羅すべき問いと情報源を計画し、回答前に網羅性を確認させる。",
+          "textZh": "先做规划：列出需要覆盖的子问题和信息来源，再逐一处理，回答前检查覆盖情况。"
+        },
+        {
+          "text": "Lower max_tokens so the agent writes less.",
+          "correct": false,
+          "explain": "不適。徹底さとは無関係で、むしろ途中で切れる。",
+          "textZh": "降低 max_tokens，让智能体写得少一点。"
+        },
+        {
+          "text": "Tell the agent its first answer is always wrong.",
+          "correct": false,
+          "explain": "不適。根拠のない指示は混乱を招き、網羅性の基準も示さない。",
+          "textZh": "告诉智能体它的第一个答案总是错的。"
+        },
+        {
+          "text": "Run the same agent twice and take the longer answer, which keeps the design simple and avoids adding new components. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。長さは網羅性の指標ではない。",
+          "textZh": "把同一个智能体运行两次，取较长的答案，这样设计更简单，也不需要增加新组件。这也是团队已经很熟悉的做法。"
+        }
+      ],
+      "objective": "Apply decomposition techniques for complex problem solving",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某研究智能体往往找到第一个看似合理的答案就停止。哪种拆解策略最能提高全面性？",
+      "commentaryZh": "用\"先规划后执行\"的拆解：显式列出子问题和信息源，执行完再核对覆盖度，可以减少过早收敛。"
+    },
+    {
+      "id": "ap1-044",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "For discharge instructions, the team wants Claude to produce a medication schedule, warning signs, and follow-up appointments. Errors are most common in the medication schedule. What decomposition best targets the problem?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Generate the medication schedule as its own step from structured EHR medication data, validate it against the source in code, then compose the full instructions.",
+          "correct": true,
+          "explain": "正解。誤りの多い部分を独立させ、構造化データから作りコードで照合してから全体を組み立てる。",
+          "textZh": "把用药时间表作为单独步骤，基于结构化电子病历用药数据生成，用代码对照源数据校验，再组合成完整的出院指导。"
+        },
+        {
+          "text": "Keep one call but add more examples of good discharge instructions, which gives the team full flexibility to adjust later if problems appear. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。例を増やしても誤りの多い部分を個別に検証できない。",
+          "textZh": "保持一次调用，但增加更多优秀出院指导的示例，这样以后出现问题时，团队有充分的灵活性来调整。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Remove the medication schedule from the output entirely.",
+          "correct": false,
+          "explain": "不適。必要な情報を削るのは問題の回避であって解決ではない。",
+          "textZh": "把用药时间表从输出中完全删除。"
+        },
+        {
+          "text": "Ask clinicians to write the schedule from scratch each time.",
+          "correct": false,
+          "explain": "不適。最も時間のかかる部分を手作業に戻すことになる。",
+          "textZh": "让医生每次从头写用药时间表。"
+        }
+      ],
+      "objective": "Apply decomposition techniques for complex problem solving",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于出院指导，团队希望 Claude 生成用药时间表、警示症状和复诊安排。错误最常出现在用药时间表。哪种拆解最能对症？",
+      "commentaryZh": "拆解要对准错误高发处：把易错部分独立出来，用结构化源数据生成，并用代码对照校验，再与其他部分组合。"
+    },
+    {
+      "id": "ap1-045",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is the \"orchestrator-workers\" pattern best suited for?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Tasks where the subtasks cannot be known in advance and must be determined dynamically from the input.",
+          "correct": true,
+          "explain": "正解。サブタスクが事前に決まらず、入力に応じて動的に分ける課題向け。",
+          "textZh": "子任务无法预先确定、必须根据输入动态决定的任务。"
+        },
+        {
+          "text": "Tasks with a fixed, known sequence of steps.",
+          "correct": false,
+          "explain": "不適。それはプロンプトチェーンの領域。",
+          "textZh": "步骤顺序固定且已知的任务。"
+        },
+        {
+          "text": "Simple classification into known categories.",
+          "correct": false,
+          "explain": "不適。単発の呼び出しかルーティングで足りる。",
+          "textZh": "按已知类别进行简单分类。"
+        },
+        {
+          "text": "Tasks that must never use more than one model call.",
+          "correct": false,
+          "explain": "不適。このパターンは複数の呼び出しを前提とする。",
+          "textZh": "绝不能使用超过一次模型调用的任务。"
+        }
+      ],
+      "objective": "Apply decomposition techniques for complex problem solving",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "\"编排器—工作者（orchestrator-workers）\"模式最适合什么情况？",
+      "commentaryZh": "编排器—工作者与并行化的区别：并行化的子任务是预先定义的；编排器—工作者的子任务由编排器根据输入动态拆分。"
+    },
+    {
+      "id": "ap1-046",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "The insurer's COO asks for the business case. Which set of measures best captures value for claim-intake automation?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Handling time per claim, cost per claim, intake error rate, staff hours redeployed, and customer wait time, each against a measured baseline.",
+          "correct": true,
+          "explain": "正解。効率・コスト・品質・生産性・顧客体験を基準値と比べて示す。価値の柱と対応している。",
+          "textZh": "每件理赔的处理时长、每件成本、受理错误率、被重新分配的员工工时以及客户等待时间，并且都与测得的基线对比。"
+        },
+        {
+          "text": "The number of prompts written and the number of agents deployed, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。作業量の指標で、業務価値を示さない。",
+          "textZh": "编写的提示词数量和部署的智能体数量，因为这对现有配置改动最少，本周就能上线。"
+        },
+        {
+          "text": "Model benchmark scores published by the vendor.",
+          "correct": false,
+          "explain": "不適。一般的なベンチマークはこの業務の価値を示さない。",
+          "textZh": "厂商公布的模型基准测试分数。"
+        },
+        {
+          "text": "The total tokens consumed per month.",
+          "correct": false,
+          "explain": "不適。コストの一部でしかなく、価値の指標ではない。",
+          "textZh": "每月消耗的 token 总量。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "保险公司的 COO 要求提供商业论证。下列哪组指标最能体现报案受理自动化的价值？",
+      "commentaryZh": "商业价值要用业务指标表达：效率（时长）、成本（每件成本）、质量（错误率）、生产力（释放工时）、体验（等待时间），并且必须有基线对比。"
+    },
+    {
+      "id": "ap1-047",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Why is a baseline measurement essential before deploying a Claude solution intended to improve productivity?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Without it, improvements cannot be demonstrated or attributed to the solution, and the business case cannot be verified.",
+          "correct": true,
+          "explain": "正解。導入前の値が無いと効果を示せず、投資判断の検証もできない。",
+          "textZh": "没有基线，就无法证明改进，也无法把改进归因于方案，商业论证无法验证。"
+        },
+        {
+          "text": "Baselines are required to obtain an API key.",
+          "correct": false,
+          "explain": "不適。API の利用とは無関係。",
+          "textZh": "获取 API 密钥需要基线。"
+        },
+        {
+          "text": "Baselines tell you which model version to choose.",
+          "correct": false,
+          "explain": "不適。モデル選定の直接の材料ではない。",
+          "textZh": "基线会告诉你选哪个模型版本。"
+        },
+        {
+          "text": "Baselines are only needed for safety evaluations, not productivity, so that no existing workflow or user habit has to change.",
+          "correct": false,
+          "explain": "不適。生産性の効果測定にこそ必要。",
+          "textZh": "基线只在安全评估中需要，与生产力无关，这样现有的工作流和用户习惯都不需要改变。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在部署旨在提升生产力的 Claude 方案之前，为什么必须先做基线测量？",
+      "commentaryZh": "没有\"之前\"就没有\"提升\"。上线前测量处理时长、错误率、成本等基线，才能证明价值并让后续投资决策有依据。"
+    },
+    {
+      "id": "ap1-048",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 3,
+      "stem": "Finance wants catalog enrichment to have a predictable monthly cost. Which design choices most directly support that goal?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Running the bulk work asynchronously through batch processing, caching shared prompt prefixes, choosing the smallest model that meets the quality bar, and budgeting by items processed.",
+          "correct": true,
+          "explain": "正解。非同期バッチ・共通部分のキャッシュ・品質を満たす最小のモデル・処理件数での予算化で、コストが安定し予測できる。",
+          "textZh": "通过批处理异步运行大批量工作、缓存共享的提示词前缀、选择满足质量门槛的最小模型，并按处理件数做预算。"
+        },
+        {
+          "text": "Using the most capable model for every item so rework is never needed, since this needs the fewest changes to the current setup and can ship this week. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。必要以上の品質に高いコストを払うことになる。",
+          "textZh": "每个商品都用能力最强的模型，这样就永远不需要返工，因为这对现有配置改动最少，本周就能上线。这也是团队已经很熟悉的做法。"
+        },
+        {
+          "text": "Sending items through the real-time endpoint whenever staff have time.",
+          "correct": false,
+          "explain": "不適。不定期な処理ではコストも計画も読めない。",
+          "textZh": "在员工有空时把商品送入实时接口处理。"
+        },
+        {
+          "text": "Removing quality checks to save tokens.",
+          "correct": false,
+          "explain": "不適。返工や品牌毀損でかえって高くつく。",
+          "textZh": "去掉质量检查以节省 token。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "财务部门希望目录丰富化的月度成本可预测。哪些设计选择最直接地支持这个目标？",
+      "commentaryZh": "成本可预测来自：离线工作走批处理、复用缓存前缀、按质量门槛选最小可用模型、按处理量编制预算。不必要的高配模型和无计划的实时调用都会让成本失控。"
+    },
+    {
+      "id": "ap1-049",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A stakeholder wants a guaranteed 99.9% \"accuracy SLA\" for an open-ended question-answering assistant. How should you respond?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Propose SLAs on measurable service properties (availability, latency, escalation time) and quality targets defined on an agreed evaluation set, with monitoring and a review process.",
+          "correct": true,
+          "explain": "正解。測れる運用指標を SLA にし、品質は合意した評価セット上の目標値として監視する。",
+          "textZh": "对可测量的服务属性（可用性、延迟、转人工时间）设定 SLA，对质量则在约定的评估集上设定目标，并配合监控和审查流程。"
+        },
+        {
+          "text": "Accept the 99.9% figure to win the deal and adjust later.",
+          "correct": false,
+          "explain": "不適。守れない約束は信頼を失い、契約上のリスクにもなる。",
+          "textZh": "为了拿下项目先接受 99.9%，以后再调整。"
+        },
+        {
+          "text": "Refuse to provide any quality commitment because LLMs are probabilistic.",
+          "correct": false,
+          "explain": "不適。測定可能な形で目標を示すことはできる。",
+          "textZh": "因为 LLM 是概率性的，所以拒绝作出任何质量承诺。"
+        },
+        {
+          "text": "Promise 100% accuracy if a larger model is used.",
+          "correct": false,
+          "explain": "不適。どのモデルでも保証できない。",
+          "textZh": "承诺如果使用更大的模型就能达到 100% 准确率。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一位干系人要求为开放式问答助手提供保证 99.9% 的\"准确率 SLA\"。你应如何回应？",
+      "commentaryZh": "SLA 要建立在可测量、可控制的指标上：可用性、延迟、升级时间等；质量用约定评估集上的目标值加监控来管理，而不是一个无法定义的\"准确率保证\"。"
+    },
+    {
+      "id": "ap1-050",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "Which business value pillar is the hardest to measure right after launch and therefore needs a longer-term measurement plan?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Transformation, such as new services or business models enabled by the solution.",
+          "correct": true,
+          "explain": "正解。新しいサービスや業務の変革は効果が出るまで時間がかかり、長期の計測計画が要る。",
+          "textZh": "转型，例如方案催生的新服务或新商业模式。"
+        },
+        {
+          "text": "Cost per transaction.",
+          "correct": false,
+          "explain": "不適。導入直後から計測しやすい。",
+          "textZh": "每笔交易的成本。"
+        },
+        {
+          "text": "Response latency.",
+          "correct": false,
+          "explain": "不適。運用開始時点からすぐ測れる。",
+          "textZh": "响应延迟。"
+        },
+        {
+          "text": "Handling time per case, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。基準値と比べればすぐ測れる。",
+          "textZh": "每个案件的处理时长，因为这对现有配置改动最少，本周就能上线。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "哪个商业价值支柱在上线后最难立刻衡量，因此需要更长期的衡量计划？",
+      "commentaryZh": "效率、成本、延迟可以很快测出来；\"转型\"类价值（新服务、新模式）见效慢，需要事先约定长期衡量方法和里程碑。"
+    },
+    {
+      "id": "ap1-051",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "The bank's executives approve the assistant if it reduces call-center volume. Six weeks after launch, call volume is unchanged, but chat satisfaction is high. What is the best interpretation and next step?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Analyze whether chat contacts are deflecting calls or are additional demand, review which call reasons remain, and adjust scope or routing toward the reasons that drive calls.",
+          "correct": true,
+          "explain": "正解。指標の関係を分析し、電話理由とずれている範囲を直す。満足度だけで成功とは言えない。",
+          "textZh": "分析聊天接触是在分流来电还是新增需求，查看仍然打电话的原因，并把范围或路由调整到驱动来电的那些原因上。"
+        },
+        {
+          "text": "Declare success because satisfaction is high.",
+          "correct": false,
+          "explain": "不適。合意した価値指標（入電量）が改善していない。",
+          "textZh": "因为满意度高，宣布成功。"
+        },
+        {
+          "text": "Shut down the assistant immediately.",
+          "correct": false,
+          "explain": "不適。原因を調べずに止めるのは早計。",
+          "textZh": "立即关闭助手。"
+        },
+        {
+          "text": "Change the success metric to chat satisfaction without discussing it with executives, since this approach is easy to explain to non-technical stakeholders. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。合意した指標を一方的に変えると信頼を失う。",
+          "textZh": "不与高管讨论，直接把成功指标改为聊天满意度，因为这种做法容易向非技术干系人解释。好几家厂商都推荐把这作为合理的起点。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行高管批准助手的前提是它能降低呼叫中心来电量。上线六周后，来电量没变，但聊天满意度很高。最好的解读和下一步是什么？",
+      "commentaryZh": "价值指标未达成时，要分析原因（是分流还是新增需求、哪些来电原因没被覆盖），据此调整范围；不能用其他好看的指标替代约定的目标。"
+    },
+    {
+      "id": "ap1-052",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "When aligning a solution to a \"performance SLA\" for an interactive assistant, which design levers matter most?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Model choice for the latency budget, prompt caching of stable prefixes, streaming the response, and limiting unnecessary tool round trips.",
+          "correct": true,
+          "explain": "正解。遅延予算に合うモデル、固定部分のキャッシュ、ストリーミング、不要な往復の削減が効く。",
+          "textZh": "按延迟预算选择模型、缓存稳定前缀、流式输出响应，以及减少不必要的工具往返。"
+        },
+        {
+          "text": "Adding more examples to every prompt.",
+          "correct": false,
+          "explain": "不適。入力が増えて遅くなることが多い。",
+          "textZh": "在每个提示词中加入更多示例。"
+        },
+        {
+          "text": "Using batch processing for all user requests.",
+          "correct": false,
+          "explain": "不適。バッチは非同期向けで、対話の遅延要件に合わない。",
+          "textZh": "所有用户请求都用批处理。"
+        },
+        {
+          "text": "Running every request through an evaluator-optimizer loop, because it relies on behavior the model already shows in testing. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。往復が増え遅延が大きくなる。",
+          "textZh": "每个请求都经过评估者—优化者循环，因为它依赖的是模型在测试中已经表现出的行为。这也是团队已经很熟悉的做法。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为交互式助手对齐\"性能 SLA\"时，哪些设计杠杆最重要？",
+      "commentaryZh": "交互场景的性能 SLA 主要靠：合适的模型、缓存稳定前缀、流式输出、减少工具往返次数。批处理和多轮迭代适合离线场景。"
+    },
+    {
+      "id": "ap1-053",
+      "domain": "D1",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 3,
+      "stem": "The hospital pilot shows clinicians save time per note, but they now spend more time checking drafts for one specific section. How should the value be reported to the sponsor?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Report net time saved including review time, the error rate compared with baseline, and a plan to improve the section that requires extra checking.",
+          "correct": true,
+          "explain": "正解。レビュー時間を含めた正味の効果と品質を示し、課題部分の改善計画を添える。",
+          "textZh": "汇报包含审核时间在内的净节省时间、与基线相比的错误率，以及改进需要额外检查的那个部分的计划。"
+        },
+        {
+          "text": "Report only the drafting time saved, since review is the clinicians' job, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。レビュー時間を除くと効果を過大に見せることになる。",
+          "textZh": "只汇报起草节省的时间，因为审核是医生的工作，因为这对现有配置改动最少，本周就能上线。"
+        },
+        {
+          "text": "Report that the pilot failed because one section needs checking.",
+          "correct": false,
+          "explain": "不適。全体の効果を無視した結論は不正確。",
+          "textZh": "因为有一个部分需要检查，就汇报试点失败。"
+        },
+        {
+          "text": "Wait until every section is perfect before reporting anything.",
+          "correct": false,
+          "explain": "不適。途中経過を共有しないと期待調整ができない。",
+          "textZh": "等所有部分都完美后再汇报。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "医院试点显示医生每份病历节省了时间，但他们现在需要花更多时间检查草稿中的某个特定部分。应如何向项目负责人汇报价值？",
+      "commentaryZh": "汇报价值要算\"净效果\"：节省的时间要扣掉新增的审核时间，并同时报告质量指标和改进计划，既诚实又可行动。"
+    },
+    {
+      "id": "ap1-054",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which statement about aligning Claude solutions to business value is most accurate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The value pillar a solution targets (efficiency, cost, productivity, transformation, or performance) should determine its success metrics and design priorities.",
+          "correct": true,
+          "explain": "正解。狙う価値の柱が評価指標と設計の優先順位を決める。",
+          "textZh": "方案所针对的价值支柱（效率、成本、生产力、转型或性能）应决定其成功指标和设计优先级。"
+        },
+        {
+          "text": "All solutions should optimize for the lowest token cost above everything else.",
+          "correct": false,
+          "explain": "不適。価値の柱によっては品質や速度が優先される。",
+          "textZh": "所有方案都应把最低 token 成本放在首位。"
+        },
+        {
+          "text": "Business value is determined only after deployment, so it need not influence design.",
+          "correct": false,
+          "explain": "不適。価値の目標は設計段階から指標と優先順位を決める。",
+          "textZh": "商业价值只能在部署后确定，所以不必影响设计。"
+        },
+        {
+          "text": "Technical accuracy is the only value that matters to stakeholders.",
+          "correct": false,
+          "explain": "不適。コスト・速度・生産性なども重要な価値。",
+          "textZh": "技术准确率是干系人唯一关心的价值。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "关于让 Claude 方案与商业价值对齐，下列哪种说法最准确？",
+      "commentaryZh": "先确定方案瞄准哪个价值支柱，再据此确定成功指标和设计取舍；例如效率导向重延迟和吞吐，成本导向重模型选择和批处理。"
+    },
+    {
+      "id": "ap1-055",
+      "domain": "D1",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO signals indicate that a predefined workflow is a better choice than an autonomous agent? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "The steps and their order are known in advance and rarely change.",
+          "correct": true,
+          "explain": "正解。手順が既知で安定していれば、コードで流れを固定できる。",
+          "textZh": "步骤及其顺序是预先已知的，而且很少变化。"
+        },
+        {
+          "text": "The business requires predictable cost, latency, and auditable behavior for each run.",
+          "correct": true,
+          "explain": "正解。予測可能性と監査性が必要なら、流れを固定するワークフローが向く。",
+          "textZh": "业务要求每次运行的成本、延迟可预测，行为可审计。"
+        },
+        {
+          "text": "The task requires exploring an unknown number of sources depending on what is found.",
+          "correct": false,
+          "explain": "不適。それは発見に応じて手順が変わる、エージェント向きの課題。",
+          "textZh": "任务需要根据发现去探索数量不定的信息来源。"
+        },
+        {
+          "text": "The model must choose tools dynamically based on intermediate results.",
+          "correct": false,
+          "explain": "不適。動的なツール選択はエージェントの特徴。",
+          "textZh": "模型必须根据中间结果动态选择工具。"
+        },
+        {
+          "text": "The problem cannot be broken into predictable steps.",
+          "correct": false,
+          "explain": "不適。予測可能な手順に分けられないならエージェントが候補。",
+          "textZh": "问题无法拆成可预测的步骤。"
+        }
+      ],
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两个信号表明预先定义的工作流比自主智能体更合适？（选择 2 项）",
+      "commentaryZh": "选择工作流的信号：步骤已知且稳定、需要可预测的成本和延迟、需要可审计。选择智能体的信号：步骤不可预知、需要根据中间结果动态选工具。"
+    },
+    {
+      "id": "ap1-056",
+      "domain": "D1",
+      "type": "multi",
+      "difficulty": 3,
+      "stem": "Which TWO practices most improve reliability in an orchestrator-subagent system? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Giving each subagent a specific objective, output format, and clear task boundaries.",
+          "correct": true,
+          "explain": "正解。明確な委任は重複と抜け漏れを防ぐ。",
+          "textZh": "给每个子智能体明确的目标、输出格式和清晰的任务边界。"
+        },
+        {
+          "text": "Having subagents return condensed, structured results with sources instead of raw transcripts.",
+          "correct": true,
+          "explain": "正解。要約された構造化結果は統合しやすく、指揮役の文脈を守る。",
+          "textZh": "让子智能体返回精炼的、带来源的结构化结果，而不是原始记录。"
+        },
+        {
+          "text": "Letting subagents freely call one another without the orchestrator's knowledge.",
+          "correct": false,
+          "explain": "不適。流れが追えなくなり、ループや重複が起きる。",
+          "textZh": "允许子智能体在编排器不知情的情况下随意互相调用。"
+        },
+        {
+          "text": "Giving every subagent the full tool set \"just in case.\"",
+          "correct": false,
+          "explain": "不適。最小権限に反し、誤用の余地を広げる。",
+          "textZh": "\"以防万一\"给每个子智能体全套工具。"
+        },
+        {
+          "text": "Removing logging from subagents to reduce overhead.",
+          "correct": false,
+          "explain": "不適。障害の追跡ができなくなる。",
+          "textZh": "为了减少开销，去掉子智能体的日志。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两项做法最能提升编排器—子智能体系统的可靠性？（选择 2 项）",
+      "commentaryZh": "多智能体可靠性的关键：委派要具体（目标、格式、边界），结果要精炼且结构化并附来源。自由互调、全量工具和取消日志都会降低可控性。"
+    },
+    {
+      "id": "ap1-057",
+      "domain": "D1",
+      "type": "multi",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "Which TWO questions are most important to answer during the first workshop on the insurer's claim-intake project? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "What does a successful outcome look like, and how will it be measured against today's baseline?",
+          "correct": true,
+          "explain": "正解。成功の定義と測り方が無いと、設計も評価もできない。",
+          "textZh": "成功的结果是什么样子，以及如何对照当前基线来衡量？"
+        },
+        {
+          "text": "Which intake decisions carry regulatory or customer harm risk and must stay with people?",
+          "correct": true,
+          "explain": "正解。人が持つべき判断の境界は、構成と統制を大きく左右する。",
+          "textZh": "哪些受理决定涉及监管或客户损害风险，必须由人来作？"
+        },
+        {
+          "text": "Which programming language the agents should be written in.",
+          "correct": false,
+          "explain": "不適。初回の議題ではない。実装の詳細。",
+          "textZh": "智能体应该用哪种编程语言编写。"
+        },
+        {
+          "text": "How many agents the final system will contain.",
+          "correct": false,
+          "explain": "不適。エージェント数は課題を理解した後で決まる結果。",
+          "textZh": "最终系统将包含多少个智能体。"
+        },
+        {
+          "text": "Which vendor demo the executives liked best.",
+          "correct": false,
+          "explain": "不適。期待の把握には役立つが、要件の中心ではない。",
+          "textZh": "高管最喜欢哪个厂商的演示。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在保险公司报案受理项目的第一次研讨会上，最需要回答哪两个问题？（选择 2 项）",
+      "commentaryZh": "首次研讨会要先锁定\"成功如何衡量\"和\"哪些决定必须留给人\"。语言、智能体数量等实现细节应在问题被理解之后再定。"
+    },
+    {
+      "id": "ap1-058",
+      "domain": "D1",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO metrics best demonstrate the \"productivity\" value pillar for an internal coding assistant? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Lead time from ticket start to merged change, compared with a baseline period.",
+          "correct": true,
+          "explain": "正解。成果が出るまでの時間を基準期間と比べると生産性を示せる。",
+          "textZh": "从开始处理工单到变更合并的前置时间，并与基线期对比。"
+        },
+        {
+          "text": "Share of engineer time shifted from routine tasks to higher-value work, measured by survey and activity data.",
+          "correct": true,
+          "explain": "正解。定型作業から高付加価値作業への時間の移動は生産性の本質。",
+          "textZh": "工程师时间从例行工作转向更高价值工作的比例，通过调查和活动数据衡量。"
+        },
+        {
+          "text": "Number of lines of code generated by the assistant.",
+          "correct": false,
+          "explain": "不適。行数は価値と比例しない。多いほど保守負担が増えることも。",
+          "textZh": "助手生成的代码行数。"
+        },
+        {
+          "text": "Number of prompts sent per engineer per day.",
+          "correct": false,
+          "explain": "不適。利用量であって生産性の成果ではない。",
+          "textZh": "每位工程师每天发送的提示词数量。"
+        },
+        {
+          "text": "The model's score on a public coding benchmark.",
+          "correct": false,
+          "explain": "不適。この組織の生産性とは別物。",
+          "textZh": "模型在公开编程基准上的得分。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于内部编程助手，哪两个指标最能体现\"生产力\"价值支柱？（选择 2 项）",
+      "commentaryZh": "生产力要用成果衡量：交付前置时间、时间向高价值工作的转移。代码行数、提示词数量和公开基准分数都不是业务成果。"
+    },
+    {
+      "id": "ap1-059",
+      "domain": "D1",
+      "type": "multi",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "Which TWO components should the knowledge assistant's architecture include so that answers can be trusted and improved over time? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Citations that link each claim in the answer to the retrieved source passage.",
+          "correct": true,
+          "explain": "正解。出典で利用者が検証でき、誤りの原因調査もできる。",
+          "textZh": "引用：把答案中的每个论断链接到被检索的源段落。"
+        },
+        {
+          "text": "Logging of queries, retrieved chunks, answers, and user feedback for evaluation.",
+          "correct": true,
+          "explain": "正解。問い・検索結果・回答・反応を残すことで評価と改善が回る。",
+          "textZh": "记录查询、检索到的分块、答案和用户反馈，以供评估。"
+        },
+        {
+          "text": "A rule that the assistant must answer every question, even without relevant sources.",
+          "correct": false,
+          "explain": "不適。根拠が無いときに答えさせると幻覚を招く。",
+          "textZh": "一条规则：即使没有相关来源，助手也必须回答每个问题。"
+        },
+        {
+          "text": "Caching final answers forever so they never change after document updates.",
+          "correct": false,
+          "explain": "不適。文書の更新で古い回答が残り、誤りの原因になる。",
+          "textZh": "永久缓存最终答案，即使文档更新也不变。"
+        },
+        {
+          "text": "Hiding source documents from users to keep answers concise.",
+          "correct": false,
+          "explain": "不適。検証できず信頼性が下がる。",
+          "textZh": "为保持答案简洁，对用户隐藏源文档。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手的架构应包含哪两个组件，才能让回答可信并能持续改进？（选择 2 项）",
+      "commentaryZh": "可信 = 可验证（引用到源段落）；可改进 = 可回溯（记录查询、检索结果、答案和反馈）。没有来源时应说明无法回答，而不是强行作答。"
+    },
+    {
+      "id": "ap1-060",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What does \"prompt chaining\" mean?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Breaking a task into sequential steps, where each model call uses the output of the previous one.",
+          "correct": true,
+          "explain": "正解。課題を順序立てた段階に分け、前の出力を次の入力にする。",
+          "textZh": "把任务拆成依次进行的步骤，每次模型调用使用上一步的输出。"
+        },
+        {
+          "text": "Sending the same prompt to several models at once.",
+          "correct": false,
+          "explain": "不適。それは並列化。設問の課題を解決しない。",
+          "textZh": "把同一个提示词同时发给多个模型。"
+        },
+        {
+          "text": "Making one very long prompt that contains every instruction.",
+          "correct": false,
+          "explain": "不適。チェーンはむしろ一つの巨大なプロンプトを避ける手法。",
+          "textZh": "写一个包含所有指令的超长提示词。"
+        },
+        {
+          "text": "Linking prompts to a blockchain for auditing.",
+          "correct": false,
+          "explain": "不適。用語の意味とは無関係。",
+          "textZh": "把提示词链接到区块链上以便审计。"
+        }
+      ],
+      "objective": "Apply decomposition techniques for complex problem solving",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "\"提示链（prompt chaining）\"是什么意思？",
+      "commentaryZh": "提示链 = 按顺序拆分任务，上一步输出作为下一步输入。每一步更简单，中间结果可以检查。"
+    },
+    {
+      "id": "ap1-061",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "In an orchestrator-subagent design, what is the orchestrator's main responsibility?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Planning the work, delegating subtasks, and combining the subagents' results into the final output.",
+          "correct": true,
+          "explain": "正解。計画・委任・統合が指揮役の仕事。",
+          "textZh": "规划工作、委派子任务，并把子智能体的结果整合成最终输出。"
+        },
+        {
+          "text": "Executing every tool call itself so subagents stay idle.",
+          "correct": false,
+          "explain": "不適。それでは委任の意味が無い。",
+          "textZh": "自己执行所有工具调用，让子智能体闲着。"
+        },
+        {
+          "text": "Storing the company database.",
+          "correct": false,
+          "explain": "不適。データは既存システムに置く。",
+          "textZh": "存储公司数据库。"
+        },
+        {
+          "text": "Generating random tasks to keep subagents busy.",
+          "correct": false,
+          "explain": "不適。目的と関係のない作業はコストの無駄。",
+          "textZh": "生成随机任务让子智能体保持忙碌。"
+        }
+      ],
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在编排器—子智能体设计中，编排器的主要职责是什么？",
+      "commentaryZh": "编排器负责\"想清楚、分出去、收回来\"：规划、委派、整合。具体执行由专门的子智能体在各自的上下文中完成。"
+    },
+    {
+      "id": "ap1-062",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which of these is an example of the \"cost\" value pillar?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Reducing the cost per processed claim compared with the current manual process.",
+          "correct": true,
+          "explain": "正解。現状の手作業と比べた 1 件あたりのコスト削減。",
+          "textZh": "与当前人工流程相比，降低每件理赔的处理成本。"
+        },
+        {
+          "text": "Launching a new product line enabled by AI.",
+          "correct": false,
+          "explain": "不適。それは変革（transformation）の柱。",
+          "textZh": "推出由 AI 支撑的新产品线。"
+        },
+        {
+          "text": "Reducing response latency for customers.",
+          "correct": false,
+          "explain": "不適。それは性能や体験の柱。",
+          "textZh": "降低客户的响应延迟。"
+        },
+        {
+          "text": "Increasing the number of AI features shown in demos.",
+          "correct": false,
+          "explain": "不適。業務価値ではない。",
+          "textZh": "增加演示中展示的 AI 功能数量。"
+        }
+      ],
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪项属于\"成本\"价值支柱的例子？",
+      "commentaryZh": "价值支柱各有对应指标：成本看单位成本，效率看时长，生产力看产出，转型看新业务，性能看 SLA。"
+    },
+    {
+      "id": "ap1-063",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "In an end-to-end architecture, what does the \"feedback loop\" stage do?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "It collects outcomes and corrections from production and uses them to evaluate and improve the system.",
+          "correct": true,
+          "explain": "正解。本番の結果と修正を集め、評価と改善に使う。",
+          "textZh": "从生产环境收集结果和修正，并用来评估和改进系统。"
+        },
+        {
+          "text": "It sends the model's output back into the same request until it stops changing.",
+          "correct": false,
+          "explain": "不適。フィードバックループの意味ではない。",
+          "textZh": "把模型输出反复送回同一个请求，直到不再变化。"
+        },
+        {
+          "text": "It retries failed API calls.",
+          "correct": false,
+          "explain": "不適。それは障害処理で、改善のループではない。",
+          "textZh": "重试失败的 API 调用。"
+        },
+        {
+          "text": "It encrypts the output before storage.",
+          "correct": false,
+          "explain": "不適。セキュリティ対策であり、別の段階。",
+          "textZh": "在存储之前加密输出。"
+        }
+      ],
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在端到端架构中，\"反馈环\"阶段的作用是什么？",
+      "commentaryZh": "反馈环 = 从生产中收集结果、用户修正和失败案例，转化为评估用例和改进措施，让系统持续变好。"
+    },
+    {
+      "id": "ap1-064",
+      "domain": "D1",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is usually the best first step when a business asks for a Claude-based solution?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Understand the business problem, the users, and how success will be measured.",
+          "correct": true,
+          "explain": "正解。課題・利用者・成功の測り方から始める。",
+          "textZh": "理解业务问题、用户以及如何衡量成功。"
+        },
+        {
+          "text": "Choose the most capable model.",
+          "correct": false,
+          "explain": "不適。モデル選定は課題を理解した後。",
+          "textZh": "选择能力最强的模型。"
+        },
+        {
+          "text": "Write a long system prompt.",
+          "correct": false,
+          "explain": "不適。何を解くか分からないまま書くことになる。",
+          "textZh": "写一个很长的系统提示词。"
+        },
+        {
+          "text": "Build a multi-agent prototype.",
+          "correct": false,
+          "explain": "不適。複雑な構成から始めるべきではない。",
+          "textZh": "构建一个多智能体原型。"
+        }
+      ],
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "当业务部门要求一个基于 Claude 的方案时，通常最好的第一步是什么？",
+      "commentaryZh": "先理解问题、用户和成功标准，再选模式和模型。从技术出发往往会做出\"能跑但没价值\"的系统。"
+    }
+  ]
+}

@@ -1,0 +1,1025 @@
+{
+  "_note": "CCAR-P 頻出単語の意味（手で書く元データ）。出現回数・例文・出現問題は scripts/buildClaudeCertVocab.mjs が問題データから数えて vocab.json に書き出す。forms は自動で作れない活用形（不規則変化など）だけ書く。",
+  "words": [
+    {
+      "word": "model",
+      "pos": "名詞",
+      "ja": "モデル（AIモデル）",
+      "zh": "模型"
+    },
+    {
+      "word": "prompt",
+      "pos": "名詞",
+      "ja": "プロンプト（指示文）",
+      "zh": "提示词"
+    },
+    {
+      "word": "system",
+      "pos": "名詞",
+      "ja": "システム",
+      "zh": "系统"
+    },
+    {
+      "word": "assistant",
+      "pos": "名詞",
+      "ja": "アシスタント",
+      "zh": "助手"
+    },
+    {
+      "word": "evaluation",
+      "pos": "名詞",
+      "ja": "評価",
+      "zh": "评估"
+    },
+    {
+      "word": "agent",
+      "pos": "名詞",
+      "ja": "エージェント",
+      "zh": "智能体"
+    },
+    {
+      "word": "tool",
+      "pos": "名詞",
+      "ja": "ツール",
+      "zh": "工具"
+    },
+    {
+      "word": "context",
+      "pos": "名詞",
+      "ja": "コンテキスト（文脈）",
+      "zh": "上下文"
+    },
+    {
+      "word": "review",
+      "pos": "名詞",
+      "ja": "レビュー、審査",
+      "zh": "审核"
+    },
+    {
+      "word": "output",
+      "pos": "名詞",
+      "ja": "出力",
+      "zh": "输出"
+    },
+    {
+      "word": "request",
+      "pos": "名詞",
+      "ja": "リクエスト、要求",
+      "zh": "请求"
+    },
+    {
+      "word": "latency",
+      "pos": "名詞",
+      "ja": "遅延（応答までの時間）",
+      "zh": "延迟"
+    },
+    {
+      "word": "cost",
+      "pos": "名詞",
+      "ja": "コスト、費用",
+      "zh": "成本"
+    },
+    {
+      "word": "step",
+      "pos": "名詞",
+      "ja": "手順、段階",
+      "zh": "步骤"
+    },
+    {
+      "word": "knowledge",
+      "pos": "名詞",
+      "ja": "知識",
+      "zh": "知识"
+    },
+    {
+      "word": "answer",
+      "pos": "名詞",
+      "ja": "回答",
+      "zh": "回答"
+    },
+    {
+      "word": "result",
+      "pos": "名詞",
+      "ja": "結果",
+      "zh": "结果"
+    },
+    {
+      "word": "instruction",
+      "pos": "名詞",
+      "ja": "指示",
+      "zh": "指令"
+    },
+    {
+      "word": "quality",
+      "pos": "名詞",
+      "ja": "品質",
+      "zh": "质量"
+    },
+    {
+      "word": "design",
+      "pos": "動詞",
+      "ja": "設計する",
+      "zh": "设计"
+    },
+    {
+      "word": "remove",
+      "pos": "動詞",
+      "ja": "取り除く",
+      "zh": "移除"
+    },
+    {
+      "word": "retrieval",
+      "pos": "名詞",
+      "ja": "検索（情報の取り出し）",
+      "zh": "检索"
+    },
+    {
+      "word": "document",
+      "pos": "名詞",
+      "ja": "文書",
+      "zh": "文档"
+    },
+    {
+      "word": "production",
+      "pos": "名詞",
+      "ja": "本番環境",
+      "zh": "生产环境"
+    },
+    {
+      "word": "version",
+      "pos": "名詞",
+      "ja": "バージョン、版",
+      "zh": "版本"
+    },
+    {
+      "word": "access",
+      "pos": "名詞",
+      "ja": "アクセス",
+      "zh": "访问"
+    },
+    {
+      "word": "error",
+      "pos": "名詞",
+      "ja": "エラー、誤り",
+      "zh": "错误"
+    },
+    {
+      "word": "customer",
+      "pos": "名詞",
+      "ja": "顧客",
+      "zh": "客户"
+    },
+    {
+      "word": "usage",
+      "pos": "名詞",
+      "ja": "使用量",
+      "zh": "用量"
+    },
+    {
+      "word": "monitoring",
+      "pos": "名詞",
+      "ja": "監視",
+      "zh": "监控"
+    },
+    {
+      "word": "relevant",
+      "pos": "形容詞",
+      "ja": "関連のある",
+      "zh": "相关的"
+    },
+    {
+      "word": "token",
+      "pos": "名詞",
+      "ja": "トークン（テキストの単位）",
+      "zh": "token（文本单位）"
+    },
+    {
+      "word": "source",
+      "pos": "名詞",
+      "ja": "出典、情報源",
+      "zh": "来源"
+    },
+    {
+      "word": "server",
+      "pos": "名詞",
+      "ja": "サーバー",
+      "zh": "服务器"
+    },
+    {
+      "word": "solution",
+      "pos": "名詞",
+      "ja": "ソリューション、解決策",
+      "zh": "方案"
+    },
+    {
+      "word": "input",
+      "pos": "名詞",
+      "ja": "入力",
+      "zh": "输入"
+    },
+    {
+      "word": "engineer",
+      "pos": "名詞",
+      "ja": "エンジニア",
+      "zh": "工程师"
+    },
+    {
+      "word": "risk",
+      "pos": "名詞",
+      "ja": "リスク",
+      "zh": "风险"
+    },
+    {
+      "word": "repository",
+      "pos": "名詞",
+      "ja": "リポジトリ（コードの保管場所）",
+      "zh": "代码仓库"
+    },
+    {
+      "word": "accuracy",
+      "pos": "名詞",
+      "ja": "正確さ、精度",
+      "zh": "准确率"
+    },
+    {
+      "word": "configuration",
+      "pos": "名詞",
+      "ja": "設定、構成",
+      "zh": "配置"
+    },
+    {
+      "word": "structured",
+      "pos": "形容詞",
+      "ja": "構造化された",
+      "zh": "结构化的"
+    },
+    {
+      "word": "response",
+      "pos": "名詞",
+      "ja": "応答",
+      "zh": "回复"
+    },
+    {
+      "word": "architecture",
+      "pos": "名詞",
+      "ja": "アーキテクチャ（全体構成）",
+      "zh": "架构"
+    },
+    {
+      "word": "policy",
+      "pos": "名詞",
+      "ja": "方針、規定",
+      "zh": "政策"
+    },
+    {
+      "word": "capable",
+      "pos": "形容詞",
+      "ja": "能力の高い",
+      "zh": "能力强的"
+    },
+    {
+      "word": "report",
+      "pos": "名詞",
+      "ja": "報告",
+      "zh": "报告"
+    },
+    {
+      "word": "catalog",
+      "pos": "名詞",
+      "ja": "カタログ（商品一覧）",
+      "zh": "商品目录"
+    },
+    {
+      "word": "metric",
+      "pos": "名詞",
+      "ja": "指標",
+      "zh": "指标"
+    },
+    {
+      "word": "internal",
+      "pos": "形容詞",
+      "ja": "社内の、内部の",
+      "zh": "内部的"
+    },
+    {
+      "word": "measure",
+      "pos": "動詞",
+      "ja": "測る",
+      "zh": "衡量"
+    },
+    {
+      "word": "decision",
+      "pos": "名詞",
+      "ja": "決定、判断",
+      "zh": "决定"
+    },
+    {
+      "word": "discovery",
+      "pos": "名詞",
+      "ja": "要件の調査（ディスカバリー）",
+      "zh": "需求调研"
+    },
+    {
+      "word": "application",
+      "pos": "名詞",
+      "ja": "アプリケーション",
+      "zh": "应用"
+    },
+    {
+      "word": "retrieve",
+      "pos": "動詞",
+      "ja": "（情報を）取り出す",
+      "zh": "检索获取"
+    },
+    {
+      "word": "session",
+      "pos": "名詞",
+      "ja": "セッション（一続きのやり取り）",
+      "zh": "会话"
+    },
+    {
+      "word": "success",
+      "pos": "名詞",
+      "ja": "成功",
+      "zh": "成功"
+    },
+    {
+      "word": "criteria",
+      "pos": "名詞",
+      "ja": "基準（criterion の複数形）",
+      "zh": "标准"
+    },
+    {
+      "word": "subagent",
+      "pos": "名詞",
+      "ja": "サブエージェント（委任先のエージェント）",
+      "zh": "子智能体"
+    },
+    {
+      "word": "history",
+      "pos": "名詞",
+      "ja": "履歴",
+      "zh": "历史记录"
+    },
+    {
+      "word": "plan",
+      "pos": "名詞",
+      "ja": "計画",
+      "zh": "计划"
+    },
+    {
+      "word": "caching",
+      "pos": "名詞",
+      "ja": "キャッシュ（再利用のための一時保存）",
+      "zh": "缓存"
+    },
+    {
+      "word": "log",
+      "pos": "名詞",
+      "ja": "ログ（記録）",
+      "zh": "日志"
+    },
+    {
+      "word": "intake",
+      "pos": "名詞",
+      "ja": "受付、受理",
+      "zh": "受理"
+    },
+    {
+      "word": "pipeline",
+      "pos": "名詞",
+      "ja": "パイプライン（処理の流れ）",
+      "zh": "流水线"
+    },
+    {
+      "word": "sample",
+      "pos": "名詞",
+      "ja": "サンプル、標本",
+      "zh": "样本"
+    },
+    {
+      "word": "clinician",
+      "pos": "名詞",
+      "ja": "臨床医",
+      "zh": "临床医生"
+    },
+    {
+      "word": "requirement",
+      "pos": "名詞",
+      "ja": "要件",
+      "zh": "需求"
+    },
+    {
+      "word": "rate",
+      "pos": "名詞",
+      "ja": "割合、率",
+      "zh": "比率"
+    },
+    {
+      "word": "workflow",
+      "pos": "名詞",
+      "ja": "ワークフロー（決まった作業の流れ）",
+      "zh": "工作流"
+    },
+    {
+      "word": "accurate",
+      "pos": "形容詞",
+      "ja": "正確な",
+      "zh": "准确的"
+    },
+    {
+      "word": "conversation",
+      "pos": "名詞",
+      "ja": "会話",
+      "zh": "对话"
+    },
+    {
+      "word": "security",
+      "pos": "名詞",
+      "ja": "セキュリティ",
+      "zh": "安全防护"
+    },
+    {
+      "word": "pilot",
+      "pos": "名詞",
+      "ja": "試験導入（パイロット）",
+      "zh": "试点"
+    },
+    {
+      "word": "correct",
+      "pos": "形容詞",
+      "ja": "正しい",
+      "zh": "正确的"
+    },
+    {
+      "word": "claim",
+      "pos": "名詞",
+      "ja": "（保険金の）請求",
+      "zh": "理赔"
+    },
+    {
+      "word": "caseworker",
+      "pos": "名詞",
+      "ja": "担当職員（ケースワーカー）",
+      "zh": "个案专员"
+    },
+    {
+      "word": "database",
+      "pos": "名詞",
+      "ja": "データベース",
+      "zh": "数据库"
+    },
+    {
+      "word": "account",
+      "pos": "名詞",
+      "ja": "口座、アカウント",
+      "zh": "账户"
+    },
+    {
+      "word": "batch",
+      "pos": "名詞",
+      "ja": "バッチ（まとめて処理すること）",
+      "zh": "批处理"
+    },
+    {
+      "word": "feedback",
+      "pos": "名詞",
+      "ja": "フィードバック、意見",
+      "zh": "反馈"
+    },
+    {
+      "word": "orchestrator",
+      "pos": "名詞",
+      "ja": "オーケストレーター（指揮役）",
+      "zh": "编排器"
+    },
+    {
+      "word": "evaluate",
+      "pos": "動詞",
+      "ja": "評価する",
+      "zh": "评估（动词）"
+    },
+    {
+      "word": "clinical",
+      "pos": "形容詞",
+      "ja": "臨床の",
+      "zh": "临床的"
+    },
+    {
+      "word": "autonomous",
+      "pos": "形容詞",
+      "ja": "自律的な",
+      "zh": "自主的"
+    },
+    {
+      "word": "field",
+      "pos": "名詞",
+      "ja": "フィールド、項目",
+      "zh": "字段"
+    },
+    {
+      "word": "route",
+      "pos": "動詞",
+      "ja": "振り分ける",
+      "zh": "路由"
+    },
+    {
+      "word": "reduce",
+      "pos": "動詞",
+      "ja": "減らす",
+      "zh": "减少"
+    },
+    {
+      "word": "scope",
+      "pos": "名詞",
+      "ja": "範囲",
+      "zh": "范围"
+    },
+    {
+      "word": "evidence",
+      "pos": "名詞",
+      "ja": "証拠、根拠",
+      "zh": "证据"
+    },
+    {
+      "word": "chunk",
+      "pos": "名詞",
+      "ja": "チャンク（文書の断片）",
+      "zh": "分块"
+    },
+    {
+      "word": "pattern",
+      "pos": "名詞",
+      "ja": "パターン、型",
+      "zh": "模式"
+    },
+    {
+      "word": "credential",
+      "pos": "名詞",
+      "ja": "認証情報",
+      "zh": "凭据"
+    },
+    {
+      "word": "permission",
+      "pos": "名詞",
+      "ja": "権限",
+      "zh": "权限"
+    },
+    {
+      "word": "failure",
+      "pos": "名詞",
+      "ja": "失敗、障害",
+      "zh": "失败"
+    },
+    {
+      "word": "verify",
+      "pos": "動詞",
+      "ja": "確かめる",
+      "zh": "核实"
+    },
+    {
+      "word": "hospital",
+      "pos": "名詞",
+      "ja": "病院",
+      "zh": "医院"
+    },
+    {
+      "word": "loop",
+      "pos": "名詞",
+      "ja": "ループ（繰り返し）",
+      "zh": "循环"
+    },
+    {
+      "word": "embedding",
+      "pos": "名詞",
+      "ja": "埋め込み（意味のベクトル表現）",
+      "zh": "嵌入"
+    },
+    {
+      "word": "index",
+      "pos": "名詞",
+      "ja": "索引（インデックス）",
+      "zh": "索引"
+    },
+    {
+      "word": "temperature",
+      "pos": "名詞",
+      "ja": "温度（出力のばらつきの設定）",
+      "zh": "温度参数"
+    },
+    {
+      "word": "description",
+      "pos": "名詞",
+      "ja": "説明",
+      "zh": "描述"
+    },
+    {
+      "word": "recommendation",
+      "pos": "名詞",
+      "ja": "推奨、勧告",
+      "zh": "建议"
+    },
+    {
+      "word": "format",
+      "pos": "名詞",
+      "ja": "形式",
+      "zh": "格式"
+    },
+    {
+      "word": "baseline",
+      "pos": "名詞",
+      "ja": "基準値（ベースライン）",
+      "zh": "基线"
+    },
+    {
+      "word": "provider",
+      "pos": "名詞",
+      "ja": "提供事業者",
+      "zh": "供应商"
+    },
+    {
+      "word": "managed",
+      "pos": "形容詞",
+      "ja": "一括管理された",
+      "zh": "托管的"
+    },
+    {
+      "word": "executive",
+      "pos": "名詞",
+      "ja": "経営幹部",
+      "zh": "高管"
+    },
+    {
+      "word": "extraction",
+      "pos": "名詞",
+      "ja": "抽出",
+      "zh": "抽取"
+    },
+    {
+      "word": "complex",
+      "pos": "形容詞",
+      "ja": "複雑な",
+      "zh": "复杂的"
+    },
+    {
+      "word": "automated",
+      "pos": "形容詞",
+      "ja": "自動化された",
+      "zh": "自动化的"
+    },
+    {
+      "word": "summary",
+      "pos": "名詞",
+      "ja": "要約",
+      "zh": "摘要"
+    },
+    {
+      "word": "draft",
+      "pos": "名詞",
+      "ja": "下書き",
+      "zh": "草稿"
+    },
+    {
+      "word": "patient",
+      "pos": "名詞",
+      "ja": "患者",
+      "zh": "患者"
+    },
+    {
+      "word": "outcome",
+      "pos": "名詞",
+      "ja": "成果（最終的な結果）",
+      "zh": "成果"
+    },
+    {
+      "word": "citation",
+      "pos": "名詞",
+      "ja": "引用（出典の明示）",
+      "zh": "引用"
+    },
+    {
+      "word": "memory",
+      "pos": "名詞",
+      "ja": "メモリ、記憶",
+      "zh": "记忆"
+    },
+    {
+      "word": "stakeholder",
+      "pos": "名詞",
+      "ja": "ステークホルダー（利害関係者）",
+      "zh": "干系人"
+    },
+    {
+      "word": "behavior",
+      "pos": "名詞",
+      "ja": "振る舞い",
+      "zh": "行为"
+    },
+    {
+      "word": "analysis",
+      "pos": "名詞",
+      "ja": "分析",
+      "zh": "分析"
+    },
+    {
+      "word": "message",
+      "pos": "名詞",
+      "ja": "メッセージ",
+      "zh": "消息"
+    },
+    {
+      "word": "explain",
+      "pos": "動詞",
+      "ja": "説明する",
+      "zh": "解释"
+    },
+    {
+      "word": "training",
+      "pos": "名詞",
+      "ja": "学習（訓練）",
+      "zh": "训练"
+    },
+    {
+      "word": "prefix",
+      "pos": "名詞",
+      "ja": "接頭部分（プレフィックス）",
+      "zh": "前缀"
+    },
+    {
+      "word": "authorization",
+      "pos": "名詞",
+      "ja": "認可（何をしてよいかの許可）",
+      "zh": "授权"
+    },
+    {
+      "word": "command",
+      "pos": "名詞",
+      "ja": "コマンド",
+      "zh": "命令"
+    },
+    {
+      "word": "query",
+      "pos": "名詞",
+      "ja": "問い合わせ（クエリ）",
+      "zh": "查询"
+    },
+    {
+      "word": "compliance",
+      "pos": "名詞",
+      "ja": "法令遵守（コンプライアンス）",
+      "zh": "合规"
+    },
+    {
+      "word": "budget",
+      "pos": "名詞",
+      "ja": "予算",
+      "zh": "预算"
+    },
+    {
+      "word": "limit",
+      "pos": "名詞",
+      "ja": "上限、制限",
+      "zh": "限制"
+    },
+    {
+      "word": "sensitive",
+      "pos": "形容詞",
+      "ja": "機密性の高い",
+      "zh": "敏感的"
+    },
+    {
+      "word": "approve",
+      "pos": "動詞",
+      "ja": "承認する",
+      "zh": "批准"
+    },
+    {
+      "word": "generation",
+      "pos": "名詞",
+      "ja": "生成",
+      "zh": "生成"
+    },
+    {
+      "word": "refuse",
+      "pos": "動詞",
+      "ja": "拒否する",
+      "zh": "拒绝"
+    },
+    {
+      "word": "guidance",
+      "pos": "名詞",
+      "ja": "指針、手引き",
+      "zh": "指引"
+    },
+    {
+      "word": "safety",
+      "pos": "名詞",
+      "ja": "安全性",
+      "zh": "安全性"
+    },
+    {
+      "word": "strategy",
+      "pos": "名詞",
+      "ja": "戦略",
+      "zh": "策略"
+    },
+    {
+      "word": "guardrail",
+      "pos": "名詞",
+      "ja": "ガードレール（安全のための制限）",
+      "zh": "护栏"
+    },
+    {
+      "word": "injection",
+      "pos": "名詞",
+      "ja": "注入（インジェクション）",
+      "zh": "注入"
+    },
+    {
+      "word": "escalation",
+      "pos": "名詞",
+      "ja": "エスカレーション（上位への引き継ぎ）",
+      "zh": "升级处理"
+    },
+    {
+      "word": "threshold",
+      "pos": "名詞",
+      "ja": "閾値",
+      "zh": "阈值"
+    },
+    {
+      "word": "rubric",
+      "pos": "名詞",
+      "ja": "採点基準（ルーブリック）",
+      "zh": "评分标准"
+    },
+    {
+      "word": "grader",
+      "pos": "名詞",
+      "ja": "採点者（採点する仕組み）",
+      "zh": "评分器"
+    },
+    {
+      "word": "regression",
+      "pos": "名詞",
+      "ja": "回帰（直したはずの不具合の再発）",
+      "zh": "回归"
+    },
+    {
+      "word": "override",
+      "pos": "名詞",
+      "ja": "上書き（判断を覆すこと）",
+      "zh": "推翻"
+    },
+    {
+      "word": "handoff",
+      "pos": "名詞",
+      "ja": "引き継ぎ",
+      "zh": "交接"
+    },
+    {
+      "word": "runbook",
+      "pos": "名詞",
+      "ja": "運用手順書（ランブック）",
+      "zh": "运行手册"
+    },
+    {
+      "word": "hook",
+      "pos": "名詞",
+      "ja": "フック（決まった時点で自動で動く処理）",
+      "zh": "钩子"
+    },
+    {
+      "word": "skill",
+      "pos": "名詞",
+      "ja": "スキル（再利用できる手順のまとまり）",
+      "zh": "技能"
+    },
+    {
+      "word": "trace",
+      "pos": "名詞",
+      "ja": "トレース（処理の追跡記録）",
+      "zh": "追踪"
+    },
+    {
+      "word": "schema",
+      "pos": "名詞",
+      "ja": "スキーマ（データ構造の定義）",
+      "zh": "数据结构定义"
+    },
+    {
+      "word": "streaming",
+      "pos": "名詞",
+      "ja": "ストリーミング（逐次送信）",
+      "zh": "流式输出"
+    },
+    {
+      "word": "transparency",
+      "pos": "名詞",
+      "ja": "透明性",
+      "zh": "透明度"
+    },
+    {
+      "word": "retention",
+      "pos": "名詞",
+      "ja": "保持（データの保存期間）",
+      "zh": "数据保留"
+    },
+    {
+      "word": "applicant",
+      "pos": "名詞",
+      "ja": "申請者",
+      "zh": "申请人"
+    },
+    {
+      "word": "eligibility",
+      "pos": "名詞",
+      "ja": "受給資格、適格性",
+      "zh": "资格"
+    },
+    {
+      "word": "expectation",
+      "pos": "名詞",
+      "ja": "期待",
+      "zh": "期望"
+    },
+    {
+      "word": "rollout",
+      "pos": "名詞",
+      "ja": "段階的な展開",
+      "zh": "推广"
+    },
+    {
+      "word": "brand",
+      "pos": "名詞",
+      "ja": "ブランド",
+      "zh": "品牌"
+    },
+    {
+      "word": "fee",
+      "pos": "名詞",
+      "ja": "手数料",
+      "zh": "费用"
+    },
+    {
+      "word": "transaction",
+      "pos": "名詞",
+      "ja": "取引",
+      "zh": "交易"
+    },
+    {
+      "word": "consistent",
+      "pos": "形容詞",
+      "ja": "一貫した",
+      "zh": "一致的"
+    },
+    {
+      "word": "deterministic",
+      "pos": "形容詞",
+      "ja": "決定的な（毎回同じ結果になる）",
+      "zh": "确定性的"
+    },
+    {
+      "word": "interactive",
+      "pos": "形容詞",
+      "ja": "対話型の",
+      "zh": "交互式的"
+    },
+    {
+      "word": "parallel",
+      "pos": "形容詞",
+      "ja": "並列の",
+      "zh": "并行的"
+    },
+    {
+      "word": "audit",
+      "pos": "名詞",
+      "ja": "監査",
+      "zh": "审计"
+    },
+    {
+      "word": "regulator",
+      "pos": "名詞",
+      "ja": "規制当局",
+      "zh": "监管机构"
+    },
+    {
+      "word": "confidential",
+      "pos": "形容詞",
+      "ja": "機密の",
+      "zh": "机密的"
+    },
+    {
+      "word": "delegate",
+      "pos": "動詞",
+      "ja": "委任する",
+      "zh": "委派"
+    },
+    {
+      "word": "segment",
+      "pos": "名詞",
+      "ja": "区分（セグメント）",
+      "zh": "群体细分"
+    }
+  ]
+}

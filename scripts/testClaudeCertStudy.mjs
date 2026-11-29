@@ -518,4 +518,50 @@ test("合格予測：小数の配点でも「配点の何%ぶん」は小数第 
   assert.equal(p.coveredWeight, 64.6);
 });
 
+/* ---------- CCAR-P（7 ドメイン・63 問。scenarios は練習用ケースで、模試は配点どおり） ---------- */
+const apDir = join(certRoot, "ccarp");
+const apMeta = JSON.parse(readFileSync(join(apDir, "meta.json"), "utf8"));
+const apItems = readdirSync(apDir)
+  .filter((f) => /^d\d+-.*\.json$/.test(f))
+  .flatMap((f) => JSON.parse(readFileSync(join(apDir, f), "utf8")).items);
+
+test("CCAR-P：63 問の内訳が配点どおり合計 63 になり、各ドメインに模試 3 回分以上の問題がある", () => {
+  const c = core.blueprintCounts(apMeta.domains, apMeta.examFormat.items);
+  assert.equal(Object.values(c).reduce((a, b) => a + b, 0), 63);
+  assert.deepEqual(c, { D1: 11, D2: 8, D3: 12, D4: 10, D5: 9, D6: 9, D7: 4 });
+  apMeta.domains.forEach((d) => {
+    const n = apItems.filter((i) => i.domain === d.id).length;
+    assert.ok(n >= c[d.id] * 3, `${d.id}: ${n} 問（模試 3 回分 ${c[d.id] * 3} 問以上ほしい）`);
+  });
+});
+
+test("CCAR-P の練習用ケースは模擬試験をシナリオ抽選にしない（scenariosPerExam が無い）", () => {
+  assert.equal(apMeta.scenarioMode, "practice");
+  assert.equal(apMeta.examFormat.scenariosPerExam, undefined);
+  assert.equal(apMeta.examFormat.scenarioBank, undefined);
+  const ids = new Set(apMeta.scenarios.map((sc) => sc.id));
+  apItems.filter((i) => i.scenario).forEach((i) => assert.ok(ids.has(i.scenario), `${i.id}: 不明なケース ${i.scenario}`));
+});
+
+test("CCAR-P は選べる資格になっていて、記録は ccarp* の別キーに入る（他の資格の記録は変わらない）", () => {
+  resetAll();
+  ls.setItem("ccarfMistakesV1", JSON.stringify({ items: { "ar1-001": { wrong: 1 } } }));
+  const cert = certs.findCert("ccarp");
+  assert.equal(cert.status, "ready");
+  assert.equal(cert.backupFormat, "ccarp-study-backup");
+  certState.setActiveCertState("ccarp");
+  mistakes.recordMistakeAnswer({ id: "ap1-001", domain: "D1" }, false);
+  assert.ok(JSON.parse(ls.getItem("ccarpMistakesV1")).items["ap1-001"]);
+  assert.equal(ls.getItem("ccaofMistakesV1"), null);
+  assert.deepEqual(JSON.parse(ls.getItem("ccarfMistakesV1")), { items: { "ar1-001": { wrong: 1 } } });
+  certState.setActiveCertState("ccaof");
+});
+
+test("CCAR-P の考点は 38 個で、id は D1-1〜D7-3", () => {
+  const objectives = core.buildObjectives(apMeta);
+  assert.equal(objectives.length, 38);
+  assert.equal(objectives[0].id, "D1-1");
+  assert.equal(objectives[objectives.length - 1].id, "D7-3");
+});
+
 console.log(`\n✅ ${passed} 件すべて成功\n`);
