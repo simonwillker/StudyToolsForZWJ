@@ -408,4 +408,6 @@ StudyToolsForZWJ/
 - 公開URL：`https://simonwillker.github.io/StudyToolsForZWJ/`
 - **初回のみ**、リポジトリの `Settings → Pages → Build and deployment → Source` を「**GitHub Actions**」に設定してください（この設定はGitHub上のWeb画面から行う必要があります）。
 - 以降は `main` にpushするたびに自動で再デプロイされます（Actionsタブでビルド状況を確認できます）。
+- **公開の前に検証**（v1.50.1〜）：`npm ci` → `npm run validate`（データの検証とテスト）→ `npm run build` の順で、検証が失敗したら公開しません。PR ごとにも同じ検証を走らせます（`.github/workflows/ci.yml`、公開はしない）。
+- **オフライン用のキャッシュの掃除**（v1.50.1〜）：`public/sw.js` は、ページを開いて新しい index.html が取れたとき（1 時間に 1 回まで）に今の `asset-manifest.json` を読み、そこに無い古い版の `/assets/` のファイルを端末のキャッシュから消します（デプロイのたびに古いファイルが溜まらないように）。manifest と index.html が食いちがうとき・オフラインのときは消しません。sw.js を更新したときも、すでに持っているファイルは取り直しません。
 - ローカルのVite設定（`vite.config.js`）には、GitHub Pagesのプロジェクトページ用に `base: "/StudyToolsForZWJ/"` を設定済みです。リポジトリ名を変更した場合はここも合わせて変更してください。
