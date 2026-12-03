@@ -357,3 +357,49 @@ export function saveSchedule(data, learner) {
     return false;
   }
 }
+
+/* ---------- 日ごとの折りたたみ（v1.52.0〜） ----------
+   画面を短くするため、各日の学習内容を折りたためる。
+   既定は「今日だけ開く」。手で開いた・閉じた日はこの端末に覚える（同期しない端末の表示設定）。
+   キーは studyTools… で始めるので同期の対象（schedule… で始まる記録）にならない。 */
+
+export const FOLD_KEY = "studyToolsScheduleFoldV1";
+const MAX_FOLD_DATES = 60;
+
+/** その日を開いて表示するか。folds は { 日付: true（開く）/ false（閉じる） } */
+export function isDayOpen(date, today, folds = {}) {
+  if (folds && Object.prototype.hasOwnProperty.call(folds, date)) return !!folds[date];
+  return date === today;
+}
+
+/** 1 日の開閉を変えた folds を返す。既定と同じになったら覚えない。古い日付から捨てて最大 60 日 */
+export function setDayOpen(folds, date, open, today) {
+  const next = { ...(folds || {}) };
+  if (open === (date === today)) delete next[date];
+  else next[date] = !!open;
+  const dates = Object.keys(next).sort();
+  while (dates.length > MAX_FOLD_DATES) delete next[dates.shift()];
+  return next;
+}
+
+/** 週の 7 日をまとめて開く・閉じる */
+export function setWeekOpen(folds, days, open, today) {
+  return days.reduce((f, d) => setDayOpen(f, d, open, today), folds || {});
+}
+
+export function loadFolds(learner) {
+  try {
+    const v = JSON.parse(window.localStorage.getItem(learnerKey(FOLD_KEY, learner)) || "{}");
+    return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+export function saveFolds(folds, learner) {
+  try {
+    window.localStorage.setItem(learnerKey(FOLD_KEY, learner), JSON.stringify(folds));
+  } catch (e) {
+    // 覚えられなくても表示は変わる（次に開いたときは既定にもどるだけ）
+  }
+}

@@ -218,4 +218,42 @@ test("同期：v1.48.0 の記録（項目の時刻なし）も合わせられる
   assert.equal(S.itemsOf(m, "2026-11-30").length, 2);
 });
 
+test("折りたたみ：既定は今日だけ開く。手で変えた日だけ覚え、既定にもどしたら忘れる", () => {
+  const today = "2026-12-03";
+  assert.equal(S.isDayOpen(today, today, {}), true);
+  assert.equal(S.isDayOpen("2026-12-02", today, {}), false);
+  let f = S.setDayOpen({}, "2026-12-02", true, today);
+  assert.deepEqual(f, { "2026-12-02": true });
+  assert.equal(S.isDayOpen("2026-12-02", today, f), true);
+  f = S.setDayOpen(f, today, false, today);
+  assert.equal(S.isDayOpen(today, today, f), false, "今日も閉じられる");
+  f = S.setDayOpen(f, "2026-12-02", false, today);
+  assert.deepEqual(f, { [today]: false }, "既定と同じになった日は覚えない");
+  // 日付が変わると、覚えていない日は新しい「今日」だけが開く
+  assert.equal(S.isDayOpen("2026-12-04", "2026-12-04", f), true);
+});
+
+test("折りたたみ：週をまとめて開く・閉じる、覚えるのは最大 60 日（古い日から捨てる）", () => {
+  const today = "2026-12-03";
+  const days = S.weekDays(S.weekStart(today));
+  const open = S.setWeekOpen({}, days, true, today);
+  assert.ok(days.every((d) => S.isDayOpen(d, today, open)));
+  const closed = S.setWeekOpen(open, days, false, today);
+  assert.ok(days.every((d) => !S.isDayOpen(d, today, closed)));
+  assert.deepEqual(closed, { [today]: false });
+  let f = {};
+  for (let i = 0; i < 70; i += 1) f = S.setDayOpen(f, S.addDays("2026-09-01", i), true, today);
+  assert.equal(Object.keys(f).length, 60);
+  assert.equal(f["2026-09-01"], undefined);
+});
+
+const { parseRecordKey } = await import("../src/cloudSync.js");
+test("折りたたみ：勉強者ごとに端末に覚え、同期の対象にしない", () => {
+  S.saveFolds({ "2026-12-02": true }, "ZY");
+  assert.deepEqual(S.loadFolds("ZY"), { "2026-12-02": true });
+  assert.deepEqual(S.loadFolds("ZWJ"), {});
+  assert.equal(parseRecordKey(S.FOLD_KEY), null);
+  assert.equal(parseRecordKey(`${S.FOLD_KEY}::ZY`), null);
+});
+
 console.log(`\n✅ ${passed} 件すべて成功\n`);
