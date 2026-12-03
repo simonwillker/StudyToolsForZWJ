@@ -45,7 +45,8 @@
 - 読み取りに自信がない語は PR に書いて確認してもらう
 
 ## 状態
-- 最新バージョン：v1.51.1（2026-11-29）
+- 最新バージョン：v1.52.0（2026-11-29）
+- v1.52.0：スケジュール管理で日ごとの学習内容を折りたためるように。日の見出しを押すと開く／閉じる（▾／▸）。既定は今日だけ開き、閉じた日は見出しに「完了 N／M・合計時間」と状態の色の小さな四角（予定なしの日は「予定なし」）。週の上に「すべて開く」「すべて閉じる」。手で変えた開け閉めは勉強者ごとにこの端末に覚える（`studyToolsScheduleFoldV1`、最大 60 日、同期しない）。`schedule.js` の `isDayOpen`・`setDayOpen`・`setWeekOpen`、`npm run test:schedule` で確認
 - v1.51.1：CI とオフライン用キャッシュの掃除（A6＋A7）。公開（`deploy.yml`）を `npm ci` → `npm run validate` → `npm run build` にし、検証が失敗したら公開しない。PR ごとに同じ検証（`.github/workflows/ci.yml`）。Service Worker は新しい index.html が取れたとき（1 時間に 1 回まで）と activate のときに、今の `asset-manifest.json` に無い `/assets/` をキャッシュから消す（manifest と index.html が食いちがうとき・オフラインのときは消さない）。install ではすでに持っているファイルを取り直さない
 - v1.51.0：トップ（アプリ選択画面）の一番上に「✅ きょうやること」（B1）。その勉強者が使えるアプリの今日の復習（錯題本で期限が来た問題の数：英検は級ごと、Sapix は学年×科目ごと、Claude 認定は資格ごと）と、スケジュール管理のきょうの予定（件数・完了・進行中・項目名）を 1 画面に。ワンタップで英検はその級の学習モード（一番上が今日の復習）、Sapix はその科目、Claude 認定はその資格、予定はスケジュールを開く（`EikenApp` に `initialLevel`）。読むだけで錯題本の移行などの書きこみはしない。同期のあと・画面にもどったときに数え直す。別ファイルで遅延読み込み（こわれても ErrorBoundary で消えるだけ）。`src/todayPlan.js`・`src/TodayPanel.jsx`、`npm run test:today-plan` で確認
 - v1.50.0：同期を項目ごとに合わせる（A1）。英検・Sapix・Claude 認定の学習記録・錯題本・テスト結果・頻出単語・聞いた記録を、キーごとの「新しいほう」でなく中身で合わせる（`src/syncMerge.js`）。各端末が前回そろえた値（base）を IndexedDB に持ち（`src/syncBaseStore.js`）、3 方向で合わせる：回数は 2 台で増えた分を足す、履歴・結果は両方の行、錯題本の 1 問は最後に答えたほう、卒業した問題は生き返らない、片方のリセットはリセット後の分だけ残す。base が無いとき（初回・IndexedDB なし）は消さない側（項目は両方・回数は大きいほう）。途中で止まっても二重に数えないよう base と記録を「世代」で結び（`studyToolsSyncBaseGenV1`）、GitHub のファイルに端末ごとの世代 `pushes` を追加（形は version 1 のまま、古い版も読める）。移行前の控え：端末の記録を IndexedDB に 1 回（同期の設定から書き出し）、GitHub に `progress/before-item-merge/<勉強者>.json` を 1 回。`npm run test:sync-merge`（32 件）・`npm run test:cloud-sync` で確認

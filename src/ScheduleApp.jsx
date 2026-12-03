@@ -6,6 +6,7 @@ import {
   durationMinutes, formatMinutes, daySummary, weekSummary,
   itemsOf, addItem, updateItem, removeItem, moveItem, startItem, finishItem, copyPreviousWeek,
   loadSchedule, saveSchedule,
+  isDayOpen, setDayOpen, setWeekOpen, loadFolds, saveFolds,
 } from "./schedule";
 import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./scheduleBackup";
 import { getSyncConfig, getSyncStatus, onSyncStatus, syncNow } from "./cloudSync";
@@ -174,6 +175,12 @@ export default function ScheduleApp({ learner, onBack }) {
   const [editing, setEditing] = useState(null); // "date|id"
   const [finishing, setFinishing] = useState(null); // "date|id"
   const [msg, setMsg] = useState(null);
+  // 日ごとの折りたたみ（v1.52.0〜）。既定は今日だけ開く。開け閉めはこの端末に覚える
+  const [folds, setFolds] = useState(() => loadFolds(learner));
+  const changeFolds = (next) => {
+    setFolds(next);
+    saveFolds(next, learner);
+  };
   const fileRef = useRef(null);
   const [sync, setSync] = useState(getSyncStatus);
   const [syncing, setSyncing] = useState(false);
@@ -326,7 +333,14 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-msg button { background: none; border: none; cursor: pointer; color: inherit; }
         .sc-day { background: #fff; border: 1px solid #E4E2DA; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
         .sc-day.today { border: 2px solid var(--c); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-        .sc-day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; padding-bottom: 6px; }
+        .sc-day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; padding: 0 0 6px; width: 100%; min-height: 44px; background: none; border: none; text-align: left; cursor: pointer; font-family: inherit; color: inherit; }
+        .sc-day.closed { padding: 4px 14px; }
+        .sc-day.closed .sc-day-head { padding: 6px 0; align-items: center; }
+        .sc-fold-mark { display: inline-block; width: 18px; color: #9AA093; font-size: 13px; }
+        .sc-day-dots { flex-basis: 100%; display: flex; gap: 4px; padding-left: 18px; }
+        .sc-day-dots i { width: 10px; height: 10px; border-radius: 3px; }
+        .sc-fold-all { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+        .sc-fold-all button { min-height: 36px; background: #fff; border: 1.5px solid #D8DCD3; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #4B5563; cursor: pointer; font-family: inherit; }
         .sc-day-date { font-weight: 800; font-size: 16px; }
         .sc-day-date.sat { color: #2F5D8A; }
         .sc-day-date.sun { color: #B5452F; }
@@ -436,22 +450,44 @@ export default function ScheduleApp({ learner, onBack }) {
           </div>
         )}
 
+        <div className="sc-fold-all">
+          <button onClick={() => changeFolds(setWeekOpen(folds, days, true, today))}>▾ すべて開く</button>
+          <button onClick={() => changeFolds(setWeekOpen(folds, days, false, today))}>▸ すべて閉じる</button>
+        </div>
+
         {days.map((date) => {
           const items = itemsOf(data, date);
           const sum = daySummary(items);
           const dow = parseYmd(date).getDay();
           const actions = actionsFor(date);
+          const open = isDayOpen(date, today, folds);
           return (
-            <div key={date} className={`sc-day ${date === today ? "today" : ""}`}>
-              <div className="sc-day-head">
+            <div key={date} className={`sc-day ${date === today ? "today" : ""} ${open ? "open" : "closed"}`}>
+              <button
+                type="button"
+                className="sc-day-head"
+                aria-expanded={open}
+                onClick={() => changeFolds(setDayOpen(folds, date, !open, today))}
+              >
                 <div className={`sc-day-date ${dow === 6 ? "sat" : dow === 0 ? "sun" : ""}`}>
+                  <span className="sc-fold-mark" aria-hidden="true">{open ? "▾" : "▸"}</span>
                   {dayLabel(date)}
                   {date === today && <span className="sc-today-badge">今日</span>}
                 </div>
-                {sum.total > 0 && (
+                {sum.total > 0 ? (
                   <div className="sc-day-total">完了 <b>{sum.done}</b>／{sum.total}　合計 <b>{formatMinutes(sum.minutes)}</b></div>
+                ) : (
+                  !open && <div className="sc-day-total">予定なし</div>
                 )}
-              </div>
+                {!open && sum.total > 0 && (
+                  <div className="sc-day-dots" aria-hidden="true">
+                    {items.map((it) => (
+                      <i key={it.id} title={it.title} style={{ background: statusOf(it.status).color }} />
+                    ))}
+                  </div>
+                )}
+              </button>
+              {open && <>
               {items.length === 0 && <div className="sc-empty">まだ予定がありません。</div>}
               {items.map((it, i) => (
                 <ItemRow
@@ -465,6 +501,7 @@ export default function ScheduleApp({ learner, onBack }) {
                 />
               ))}
               <AddForm onAdd={(f) => commit(addItem(data, date, f))} />
+              </>}
             </div>
           );
         })}
