@@ -277,11 +277,12 @@ export default function ScheduleApp({ learner, onBack }) {
   }, [learner]); // eslint-disable-line react-hooks/exhaustive-deps
   const color = (LEARNERS.find((l) => l.id === learner) || LEARNERS[0]).color;
 
-  // 開いたときは今日の欄まで動かす（日曜は一番下になるので）
-  useEffect(() => {
+  /* v1.53.1〜：開いたときに今日の欄まで自動で動かすのはやめた（一番上の公示版が見えなくなるため）。
+     ほかの日は折りたたまれているので今日の欄は近く、「↓ 今日へ」でも動ける。 */
+  const scrollToToday = () => {
     const el = document.querySelector(".sc-day.today");
-    if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) el.scrollIntoView({ block: "start" });
-  }, []);
+    if (el) el.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
 
   // 日付が変わったら「今日」を動かす（開きっぱなしの iPad でも）
   useEffect(() => {
@@ -402,6 +403,7 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-day-dots { flex-basis: 100%; display: flex; gap: 4px; padding-left: 18px; }
         .sc-day-dots i { width: 10px; height: 10px; border-radius: 3px; }
         .sc-fold-all { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+        .sc-fold-all .sc-to-today { margin-right: auto; }
         .sc-fold-all button { min-height: 36px; background: #fff; border: 1.5px solid #D8DCD3; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #4B5563; cursor: pointer; font-family: inherit; }
         .sc-day-date { font-weight: 800; font-size: 16px; }
         .sc-day-date.sat { color: #2F5D8A; }
@@ -536,6 +538,7 @@ export default function ScheduleApp({ learner, onBack }) {
         )}
 
         <div className="sc-fold-all">
+          {isThisWeek && <button className="sc-to-today" onClick={scrollToToday}>↓ 今日へ</button>}
           <button onClick={() => changeFolds(setWeekOpen(folds, days, true, today))}>▾ すべて開く</button>
           <button onClick={() => changeFolds(setWeekOpen(folds, days, false, today))}>▸ すべて閉じる</button>
         </div>

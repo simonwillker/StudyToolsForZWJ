@@ -45,7 +45,8 @@
 - 読み取りに自信がない語は PR に書いて確認してもらう
 
 ## 状態
-- 最新バージョン：v1.53.0（2026-11-29）
+- 最新バージョン：v1.53.1（2026-11-29）
+- v1.53.1：スケジュール管理を開いたときに今日の欄まで自動で動かすのをやめた（iPhone では一番上の公示版が画面の外に流れて見えなかった）。開くと一番上（公示版）から表示し、「すべて開く／閉じる」の左に「↓ 今日へ」（今週のとき）
 - v1.53.0：スケジュール管理の一番上に「📌 公示版（勉強のルール）」。「✎ 書く／書きかえる」で自由に書き（最大 4000 字、改行そのまま）、更新した日時を表示。勉強者ごとに `scheduleBoardV1`（GitHub 同期の対象なので iPad・iPhone で同じルール。両方で書きかえたら新しく書いたほう）。予定のバックアップにも入る（古いバックアップを戻しても公示版は消えない）。`schedule.js` の `loadBoard`・`saveBoard`・`normalizeBoard`、`npm run test:schedule` で確認
 - v1.52.0：スケジュール管理で日ごとの学習内容を折りたためるように。日の見出しを押すと開く／閉じる（▾／▸）。既定は今日だけ開き、閉じた日は見出しに「完了 N／M・合計時間」と状態の色の小さな四角（予定なしの日は「予定なし」）。週の上に「すべて開く」「すべて閉じる」。手で変えた開け閉めは勉強者ごとにこの端末に覚える（`studyToolsScheduleFoldV1`、最大 60 日、同期しない）。`schedule.js` の `isDayOpen`・`setDayOpen`・`setWeekOpen`、`npm run test:schedule` で確認
 - v1.51.1：CI とオフライン用キャッシュの掃除（A6＋A7）。公開（`deploy.yml`）を `npm ci` → `npm run validate` → `npm run build` にし、検証が失敗したら公開しない。PR ごとに同じ検証（`.github/workflows/ci.yml`）。Service Worker は新しい index.html が取れたとき（1 時間に 1 回まで）と activate のときに、今の `asset-manifest.json` に無い `/assets/` をキャッシュから消す（manifest と index.html が食いちがうとき・オフラインのときは消さない）。install ではすでに持っているファイルを取り直さない
