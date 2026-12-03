@@ -7,6 +7,7 @@ import {
   itemsOf, addItem, updateItem, removeItem, moveItem, startItem, finishItem, copyPreviousWeek,
   loadSchedule, saveSchedule,
   isDayOpen, setDayOpen, setWeekOpen, loadFolds, saveFolds,
+  loadBoard, saveBoard, BOARD_MAX_LENGTH,
 } from "./schedule";
 import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./scheduleBackup";
 import { getSyncConfig, getSyncStatus, onSyncStatus, syncNow } from "./cloudSync";
@@ -168,8 +169,65 @@ function AddForm({ onAdd }) {
   );
 }
 
+/**
+ * 公示版（v1.53.0〜）：スケジュールの一番上に出す、勉強のルールなどの掲示板。
+ * 「✎ 書く」で書きかえ、勉強者ごとに保存（同期の対象）。
+ */
+function BulletinBoard({ board, onSave }) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  const start = () => {
+    setDraft(board.text);
+    setEditing(true);
+  };
+  const save = () => {
+    if (onSave(draft)) setEditing(false);
+  };
+  const updated = board.updatedAt ? new Date(board.updatedAt) : null;
+  return (
+    <section className="sc-board" aria-label="公示版">
+      <div className="sc-board-head">
+        <div className="sc-board-title">📌 公示版<small>勉強のルール</small></div>
+        {!editing && (
+          <button className="sc-btn" onClick={start}>✎ {board.text ? "書きかえる" : "書く"}</button>
+        )}
+      </div>
+      {editing ? (
+        <div>
+          <textarea
+            className="sc-board-input"
+            value={draft}
+            maxLength={BOARD_MAX_LENGTH}
+            rows={Math.min(14, Math.max(5, draft.split("\n").length + 1))}
+            placeholder={"例）\n・平日は 19:00 までに宿題を終わらせる\n・英検の単語は毎日 35 語\n・まちがえた問題は「今日の復習」でその日のうちに\n・ゲームは勉強が全部終わってから 30 分"}
+            onChange={(e) => setDraft(e.target.value)}
+            autoFocus
+          />
+          <div className="sc-board-actions">
+            <button className="sc-btn primary" onClick={save}>保存</button>
+            <button className="sc-btn" onClick={() => setEditing(false)}>やめる</button>
+            <span className="sc-board-count">{draft.length}／{BOARD_MAX_LENGTH}</span>
+          </div>
+        </div>
+      ) : board.text ? (
+        <>
+          <div className="sc-board-text">{board.text}</div>
+          {updated && (
+            <div className="sc-board-when">
+              {updated.getMonth() + 1}/{updated.getDate()} {clockOf(updated)} に更新
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="sc-board-empty">まだルールが書かれていません。「✎ 書く」で、勉強の決まりごとを書いておけます。</div>
+      )}
+    </section>
+  );
+}
+
 export default function ScheduleApp({ learner, onBack }) {
   const [data, setData] = useState(() => loadSchedule(learner));
+  const [board, setBoard] = useState(() => loadBoard(learner));
   const [monday, setMonday] = useState(() => weekStart(todayStr()));
   const [today, setToday] = useState(todayStr);
   const [editing, setEditing] = useState(null); // "date|id"
@@ -200,6 +258,7 @@ export default function ScheduleApp({ learner, onBack }) {
     const off = onSyncStatus((s) => {
       setSync(s);
       setData(loadSchedule(learner));
+      setBoard(loadBoard(learner));
     });
     if (!getSyncConfig()) return off;
     runSync();
@@ -293,12 +352,15 @@ export default function ScheduleApp({ learner, onBack }) {
     const ok = window.confirm(
       `${when} のバックアップです。\n\n` +
         `・予定のある日　${d.days}日${d.from ? `（${d.from}〜${d.to}）` : ""}\n` +
-        `・学習項目　${d.items}項目（完了 ${d.done}）\n\n` +
+        `・学習項目　${d.items}項目（完了 ${d.done}）\n` +
+        (d.hasBoard ? `・公示版（勉強のルール）あり\n` : "") +
+        `\n` +
         `今この端末にある ${learner} さんのスケジュールは、これで置き換えられます。よろしいですか？`
     );
     if (!ok) return;
     applyBackup(r.backup, learner);
     setData(loadSchedule(learner));
+    setBoard(loadBoard(learner));
     setMsg({ kind: "ok", text: "スケジュールを戻しました。" });
   };
 
@@ -383,12 +445,35 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-fix-sync { display: block; width: 100%; margin: -2px 0 12px; padding: 10px; border-radius: 10px; border: 1.5px solid #B42318; background: #FEF2F2; color: #B42318; font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; }
         .sc-sync-settings { margin: -6px 0 12px; }
         .sc-sync-settings .cloud-sync { margin-top: 0; }
+        .sc-board { background: #FFFBEA; border: 2px solid #E8C96A; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; box-shadow: 0 1px 0 rgba(0,0,0,0.04); }
+        .sc-board-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .sc-board-title { font-weight: 800; font-size: 16px; color: #7A5A00; }
+        .sc-board-title small { margin-left: 8px; font-size: 12px; font-weight: 700; color: #A08840; }
+        .sc-board-text { margin-top: 8px; white-space: pre-wrap; word-break: break-word; font-size: 15px; line-height: 1.75; color: #2B2E28; }
+        .sc-board-when { margin-top: 6px; font-size: 11px; color: #A08840; text-align: right; }
+        .sc-board-empty { margin-top: 6px; font-size: 13px; color: #8A7A50; line-height: 1.6; }
+        .sc-board-input { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 10px; border: 1.5px solid #E8C96A; border-radius: 8px; font-size: 16px; line-height: 1.6; font-family: inherit; background: #fff; resize: vertical; }
+        .sc-board-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+        .sc-board-count { margin-left: auto; font-size: 11px; color: #A08840; }
         .sc-note { font-size: 11px; color: #9CA3AF; line-height: 1.6; margin-top: 12px; }
       `}</style>
       <div className="sc-inner">
         <button className="sc-back" onClick={onBack}>← アプリの選択にもどる</button>
         <h1 className="sc-title">🗓 スケジュール管理</h1>
         <div className="sc-who">勉強者：<b>👤 {learner}</b></div>
+
+        <BulletinBoard
+          board={board}
+          onSave={(text) => {
+            const b = saveBoard(text, learner);
+            if (!b) {
+              setMsg({ kind: "ng", text: "公示版を保存できませんでした（端末の容量がいっぱいかもしれません）。" });
+              return false;
+            }
+            setBoard(b);
+            return true;
+          }}
+        />
 
         <div className="sc-nav">
           <button onClick={() => setMonday(addDays(monday, -7))}>‹ 前の週</button>
