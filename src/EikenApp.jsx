@@ -11,7 +11,7 @@ import {
   wordsInNumberRange,
 } from "./eikenVocabTest";
 import { newStudySession } from "./studyLog";
-import { LEVEL_META, findLevelMeta, peekLevel, peekTest, loadLevel, loadTest } from "./eikenLevels";
+import { LEVEL_META, findLevelMeta, peekLevel, peekTest, loadLevel, loadTest, testSetsOf } from "./eikenLevels";
 import {
   recordAnswer,
   getDailySeries,
@@ -1325,7 +1325,7 @@ function ProgressDashboard({ onBack }) {
                 <ScoreTrend
                   results={list.slice(0, 20).reverse()}
                   color={lv.color}
-                  describe={(r) => `${r.examMode === "honban" ? "本番" : "練習"}モード　`}
+                  describe={(r) => `${r.setLabel ? `${r.setLabel}　` : ""}${r.examMode === "honban" ? "本番" : "練習"}モード　`}
                 />
               </div>
             );
@@ -1404,6 +1404,35 @@ function LevelLoading({ label }) {
    メイン
    ============================================================ */
 
+/** 模擬テストの回をえらぶ（回が複数ある級だけ）。各回の受験回数と最高点を出す */
+function TestSetPicker({ level, sets, onPick, onBack }) {
+  const results = getTestResults(level.level);
+  return (
+    <div>
+      <button className="eiken-back-link" style={{ marginBottom: 12 }} onClick={onBack}>← モード選択にもどる</button>
+      <div className="eiken-set-head">📝 {level.levelLabel} 模擬テスト — 回をえらぶ</div>
+      <div className="eiken-set-note">
+        2026年度の一次試験と同じ大問構成・問題数・制限時間でつくったオリジナルの問題です（本物の過去問ではありません）。
+      </div>
+      <div className="eiken-set-list">
+        {sets.map((st) => {
+          const mine = results.filter((r) => (r.setId || level.level) === st.id);
+          const best = mine.reduce((b, r) => (b == null || r.percent > b ? r.percent : b), null);
+          return (
+            <button key={st.id} className="eiken-set-card" style={{ "--c": level.color }} onClick={() => onPick(st.id)}>
+              <div className="eiken-set-label">{st.label}</div>
+              {st.sub && <div className="eiken-set-sub">{st.sub}</div>}
+              <div className="eiken-set-score">
+                {mine.length ? `受験 ${mine.length}回・最高 ${best}%（前回 ${mine[0].percent}%）` : "まだ受けていません"}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function EikenApp({ onExitApp, initialLevel = null }) {
   // トップの「きょうやること」から級を指定して開いたときは、その級のモード選択（一番上が今日の復習）から
   const startLevel = initialLevel && LEVEL_META.some((l) => l.level === initialLevel) ? initialLevel : null;
@@ -1457,13 +1486,17 @@ export default function EikenApp({ onExitApp, initialLevel = null }) {
     };
   }, [levelId, loadNonce]);
 
-  /* 模擬テストは別ファイル。模試を開いたときだけ読む */
+  /* 模擬テストは別ファイル。模試を開いたときだけ読む。
+     回（セット）が複数ある級（準2級）は、先に回をえらぶ（testSetId）。1 回分だけの級は級の id のまま */
   const [test, setTest] = useState(null);
   const [testError, setTestError] = useState(false);
+  const [testSetId, setTestSetId] = useState(null);
+  const testSets = levelId ? testSetsOf(levelId) : [];
+  const activeTestId = testSets.length > 1 ? testSetId : levelId;
 
   useEffect(() => {
-    if (screen !== "test" || !levelId) return undefined;
-    const cached = peekTest(levelId);
+    if (screen !== "test" || !activeTestId) return undefined;
+    const cached = peekTest(activeTestId);
     if (cached) {
       setTest(cached);
       setTestError(false);
@@ -1472,7 +1505,7 @@ export default function EikenApp({ onExitApp, initialLevel = null }) {
     let alive = true;
     setTest(null);
     setTestError(false);
-    loadTest(levelId)
+    loadTest(activeTestId)
       .then((data) => {
         if (alive) setTest(data);
       })
@@ -1482,7 +1515,7 @@ export default function EikenApp({ onExitApp, initialLevel = null }) {
     return () => {
       alive = false;
     };
-  }, [screen, levelId, loadNonce]);
+  }, [screen, activeTestId, loadNonce]);
 
   // { total：錯題本の件数, due：きょう出す件数, next：次の期限 }
   const review = useMemo(
@@ -1544,7 +1577,10 @@ export default function EikenApp({ onExitApp, initialLevel = null }) {
     stopSpeaking();
     setMode(m);
     if (m === "pronunciation") setScreen("pronunciation");
-    else if (m === "test") setScreen("test");
+    else if (m === "test") {
+      setTestSetId(null);
+      setScreen("test");
+    }
     else if (m === "vocabTest") setScreen("vocabTest");
     else setScreen("quiz");
   }, []);
@@ -1626,6 +1662,13 @@ export default function EikenApp({ onExitApp, initialLevel = null }) {
         .eiken-review-card.idle { background: #fff; border-color: #E4E2DA; cursor: default; }
         .eiken-review-card.idle .label { color: #6B7280; }
         .eiken-review-card.idle .desc { color: #6B7280; }
+        .eiken-set-head { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+        .eiken-set-note { font-size: 12.5px; color: #6B7280; line-height: 1.6; margin-bottom: 12px; }
+        .eiken-set-list { display: flex; flex-direction: column; gap: 10px; }
+        .eiken-set-card { text-align: left; background: #fff; border: 2px solid var(--c); border-radius: 12px; padding: 14px 16px; cursor: pointer; font-family: inherit; min-height: 44px; }
+        .eiken-set-label { font-size: 17px; font-weight: 800; color: var(--c); }
+        .eiken-set-sub { font-size: 12px; color: #6B7280; margin-top: 2px; }
+        .eiken-set-score { font-size: 13px; color: #2B2E28; margin-top: 6px; font-variant-numeric: tabular-nums; }
         .eiken-level-card .lv-due { color: #C8323D; font-weight: 700; }
 
         .eiken-quiz, .eiken-pronounce, .eiken-progress { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #E4E2DA; border-radius: 12px; padding: 22px; }
@@ -2099,11 +2142,19 @@ export default function EikenApp({ onExitApp, initialLevel = null }) {
         </>
       )}
 
-      {screen === "test" && level && (
+      {screen === "test" && level && !activeTestId && (
+        <TestSetPicker level={level} sets={testSets} onPick={setTestSetId} onBack={backToModeSelect} />
+      )}
+
+      {screen === "test" && level && activeTestId && (
         <>
-          <button className="eiken-back-link" style={{ marginBottom: 12 }} onClick={backToModeSelect}>← モード選択にもどる</button>
-          {test ? (
-            <EikenTest test={test} onExit={backToModeSelect} />
+          {testSets.length > 1 ? (
+            <button className="eiken-back-link" style={{ marginBottom: 12 }} onClick={() => { stopSpeaking(); setTestSetId(null); }}>← 回をえらびなおす</button>
+          ) : (
+            <button className="eiken-back-link" style={{ marginBottom: 12 }} onClick={backToModeSelect}>← モード選択にもどる</button>
+          )}
+          {test && (test.setId || test.level) === activeTestId ? (
+            <EikenTest key={activeTestId} test={test} onExit={testSets.length > 1 ? () => setTestSetId(null) : backToModeSelect} />
           ) : testError ? (
             <div className="eiken-empty">
               模擬テストの読み込みに失敗しました。通信を確認して、もう一度ためしてください。

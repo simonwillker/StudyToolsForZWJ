@@ -506,7 +506,9 @@ function QuestionBody(props) {
    ============================================================ */
 
 function IntroScreen({ test, items, examMode, setExamMode, onStart, onExit }) {
-  const history = useMemo(() => getTestResults(test.level), [test.level]);
+  // 回（セット）が複数ある級では、その回の履歴だけを出す（以前の結果は setId なし＝級と同じ id の回）
+  const setId = test.setId || test.level;
+  const history = useMemo(() => getTestResults(test.level).filter((r) => (r.setId || test.level) === setId), [test.level, setId]);
   const written = test.sections.filter((s) => s.phase === "written");
   const listening = test.sections.filter((s) => s.phase === "listening");
   const countOf = (sec) =>
@@ -530,7 +532,7 @@ function IntroScreen({ test, items, examMode, setExamMode, onStart, onExit }) {
   return (
     <div className="et-card">
       <div className="et-intro-head">
-        <div className="et-intro-eyebrow">英検{test.levelLabel} 一次試験 模擬テスト</div>
+        <div className="et-intro-eyebrow">英検{test.levelLabel} 一次試験 模擬テスト{test.setLabel ? `｜${test.setLabel}` : ""}</div>
         <h2 className="et-intro-title">{test.exam.title || `${test.levelLabel} 模擬テスト`}</h2>
         <div className="et-intro-sub">{test.exam.note}</div>
       </div>
@@ -607,7 +609,7 @@ function ResultScreen({ test, result, onReview, onRetry, onExit }) {
   return (
     <div className="et-card">
       <div className="et-result-head">
-        <div className="et-intro-eyebrow">{test.levelLabel} 模擬テスト 結果</div>
+        <div className="et-intro-eyebrow">{test.levelLabel} 模擬テスト{test.setLabel ? `（${test.setLabel}）` : ""} 結果</div>
         <div className="et-result-big">{result.correct} / {result.total}</div>
         <div className="et-result-pct">正答率 {result.percent}%</div>
         <div className={`et-judge ${passed ? "pass" : "fail"}`}>
@@ -863,6 +865,7 @@ export default function EikenTest({ test, onExit }) {
     stopSpeaking();
     const r = grade();
     saveTestResult(test.level, {
+      ...(test.setId ? { setId: test.setId, setLabel: test.setLabel } : {}),
       examMode: r.examMode,
       correct: r.correct,
       total: r.total,
@@ -872,7 +875,7 @@ export default function EikenTest({ test, onExit }) {
     });
     setResult(r);
     setStage("result");
-  }, [grade, test.level]);
+  }, [grade, test.level, test.setId, test.setLabel]);
 
   const goNextPhase = useCallback(() => {
     stopSpeaking();
