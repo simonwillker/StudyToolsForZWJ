@@ -403,3 +403,41 @@ export function saveFolds(folds, learner) {
     // 覚えられなくても表示は変わる（次に開いたときは既定にもどるだけ）
   }
 }
+
+/* ---------- 公示版（勉強のルール、v1.53.0〜） ----------
+   スケジュール管理の一番上に出す掲示板。勉強のルールなどを自由に書く。
+   勉強者ごとに scheduleBoardV1（schedule… で始まるので GitHub 同期の対象。ほかの端末にも同じルールが出る）。 */
+
+export const BOARD_KEY = "scheduleBoardV1";
+export const BOARD_MAX_LENGTH = 4000;
+
+export function emptyBoard() {
+  return { text: "", updatedAt: null };
+}
+
+/** 壊れたデータ・長すぎる文は直して読む */
+export function normalizeBoard(raw) {
+  if (!raw || typeof raw !== "object") return emptyBoard();
+  const text = typeof raw.text === "string" ? raw.text.replace(/\r\n?/g, "\n").slice(0, BOARD_MAX_LENGTH) : "";
+  return { text, updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : null };
+}
+
+export function loadBoard(learner) {
+  try {
+    const raw = window.localStorage.getItem(learnerKey(BOARD_KEY, learner));
+    return normalizeBoard(raw ? JSON.parse(raw) : null);
+  } catch (e) {
+    return emptyBoard();
+  }
+}
+
+/** 書いた内容を保存する。前後の空行は落とす。保存できたら新しい中身、できなければ null */
+export function saveBoard(text, learner, now = new Date()) {
+  const board = normalizeBoard({ text: String(text || "").replace(/^\s*\n|\s+$/g, ""), updatedAt: now.toISOString() });
+  try {
+    window.localStorage.setItem(learnerKey(BOARD_KEY, learner), JSON.stringify(board));
+    return board;
+  } catch (e) {
+    return null;
+  }
+}

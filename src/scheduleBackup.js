@@ -7,12 +7,14 @@
    ============================================================ */
 
 import { learnerKey } from "./learner.js";
-import { STORAGE_KEY, normalize } from "./schedule.js";
+import { STORAGE_KEY, normalize, BOARD_KEY, normalizeBoard } from "./schedule.js";
 
 const FORMAT = "schedule-backup";
 const FORMAT_VERSION = 1;
 
-export const BACKUP_KEYS = [STORAGE_KEY];
+// v1.53.0〜 公示版（勉強のルール）もいっしょに書き出す。古いバックアップ（予定だけ）もそのまま読める
+export const BACKUP_KEYS = [STORAGE_KEY, BOARD_KEY];
+const NORMALIZERS = { [STORAGE_KEY]: normalize, [BOARD_KEY]: normalizeBoard };
 
 const OTHER_FORMATS = {
   "eiken-study-backup": "これは英検マスターのバックアップです。英検の画面から読み込んでください。",
@@ -57,6 +59,7 @@ export function describeBackup(backup) {
     from: dates[0] || null,
     to: dates[dates.length - 1] || null,
     exportedAt: (backup && backup.exportedAt) || null,
+    hasBoard: !!normalizeBoard(backup && backup.data && backup.data[BOARD_KEY]).text,
   };
 }
 
@@ -86,7 +89,7 @@ export function applyBackup(backup, learner) {
     const v = backup.data[k];
     if (v === undefined) return;
     try {
-      window.localStorage.setItem(learnerKey(k, learner), JSON.stringify(normalize(v)));
+      window.localStorage.setItem(learnerKey(k, learner), JSON.stringify(NORMALIZERS[k](v)));
       restored.push(k);
     } catch (e) {
       // 容量超過など

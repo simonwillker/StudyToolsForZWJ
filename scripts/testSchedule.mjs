@@ -247,13 +247,48 @@ test("折りたたみ：週をまとめて開く・閉じる、覚えるのは�
   assert.equal(f["2026-09-01"], undefined);
 });
 
-const { parseRecordKey } = await import("../src/cloudSync.js");
+const { parseRecordKey, mergeRecords } = await import("../src/cloudSync.js");
 test("折りたたみ：勉強者ごとに端末に覚え、同期の対象にしない", () => {
   S.saveFolds({ "2026-12-02": true }, "ZY");
   assert.deepEqual(S.loadFolds("ZY"), { "2026-12-02": true });
   assert.deepEqual(S.loadFolds("ZWJ"), {});
   assert.equal(parseRecordKey(S.FOLD_KEY), null);
   assert.equal(parseRecordKey(`${S.FOLD_KEY}::ZY`), null);
+});
+
+test("公示版：勉強者ごとに保存・読み直し、壊れたデータ・長すぎる文は直す", () => {
+  assert.deepEqual(S.loadBoard("ZWJ"), { text: "", updatedAt: null });
+  const b = S.saveBoard("\n・宿題は 19:00 まで\r\n・英検 35 語\n\n", "ZWJ", new Date("2026-12-03T10:00:00Z"));
+  assert.equal(b.text, "・宿題は 19:00 まで\n・英検 35 語");
+  assert.deepEqual(S.loadBoard("ZWJ"), b);
+  assert.equal(S.loadBoard("ZY").text, "", "ほかの勉強者とは別");
+  assert.equal(S.normalizeBoard({ text: "x".repeat(5000) }).text.length, S.BOARD_MAX_LENGTH);
+  assert.deepEqual(S.normalizeBoard("oops"), { text: "", updatedAt: null });
+  assert.deepEqual(S.normalizeBoard({ text: 5 }), { text: "", updatedAt: null });
+});
+
+test("公示版：同期の対象（ほかの端末にも同じルール）、新しく書いたほうが残る", () => {
+  assert.deepEqual(parseRecordKey(S.BOARD_KEY), { base: "scheduleBoardV1", learner: "ZWJ" });
+  assert.deepEqual(parseRecordKey(`${S.BOARD_KEY}::ZY`), { base: "scheduleBoardV1", learner: "ZY" });
+  const base = JSON.stringify({ text: "A", updatedAt: "2026-12-01T00:00:00.000Z" });
+  const ipad = JSON.stringify({ text: "A（iPad で書きかえ）", updatedAt: "2026-12-03T09:00:00.000Z" });
+  const m = mergeRecords({ scheduleBoardV1: { t: 100, v: base } }, { scheduleBoardV1: { t: 200, v: ipad } }, { scheduleBoardV1: base });
+  assert.equal(JSON.parse(m.scheduleBoardV1.v).text, "A（iPad で書きかえ）");
+});
+
+test("公示版：バックアップに入り、戻せる。古いバックアップ（予定だけ）でも公示版は消えない", () => {
+  S.saveBoard("ルール1", "Guest");
+  const backup = B.buildBackup("Guest");
+  assert.equal(backup.data.scheduleBoardV1.text, "ルール1");
+  assert.equal(B.describeBackup(backup).hasBoard, true);
+  S.saveBoard("べつのルール", "Guest");
+  B.applyBackup(B.parseBackup(JSON.stringify(backup)).backup, "Guest");
+  assert.equal(S.loadBoard("Guest").text, "ルール1");
+  const old = { format: "schedule-backup", version: 1, data: { scheduleV1: { version: 1, days: {} } } };
+  assert.equal(B.parseBackup(JSON.stringify(old)).ok, true);
+  B.applyBackup(old, "Guest");
+  assert.equal(S.loadBoard("Guest").text, "ルール1");
+  assert.equal(B.describeBackup(old).hasBoard, false);
 });
 
 console.log(`\n✅ ${passed} 件すべて成功\n`);
