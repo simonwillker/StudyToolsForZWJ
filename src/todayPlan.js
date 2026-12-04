@@ -73,7 +73,7 @@ export function kanjiDue(read, learner, today) {
   const byGrade = {};
   Object.entries((store && store.items) || {}).forEach(([key, e]) => {
     if (!e || typeof e.due !== "string" || e.due > today) return;
-    const m = /^k(\d)-/.exec(key);
+    const m = /^[kp](\d)-/.exec(key);
     if (m) byGrade[m[1]] = (byGrade[m[1]] || 0) + 1;
   });
   return Object.keys(byGrade).sort().map((g) => ({ grade: Number(g), label: `${g}年`, due: byGrade[g] }));
