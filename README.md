@@ -2,7 +2,7 @@
 
 2つの学習アプリをまとめたリポジトリです。起動すると最初にアプリ選択画面が表示されます（選んだアプリは `localStorage` に記憶され、次回はそのまま開きます）。
 
-- **きょうのドリル（Daily Drill）**：小学生向けの日常学習ドリル
+- **きょうのドリル（Daily Drill）**：小学生向けの日常学習ドリル（v1.60.0〜 アプリ選択画面には出していない。`src/learner.js` の `HIDDEN_APPS` から外せば戻る）
 - **英検マスター（EIKEN Master）**：英検5級〜1級対応の総合学習アプリ
 - **Claude 認定**：Claude 認定資格の対策。中で資格を選ぶ（CCAO-F：Associate – Foundations／CCAR-F：Architect – Foundations／CCDV-F：Developer – Foundations／CCAR-P：Architect – Professional）
 - **Sapix**：学年 → 科目（算数・国語・理科・社会・英語）→ 単元の順に選ぶ。いまは4年（算数・国語・社会・理科は小4 冬期講習相当、英語は英検5級〜4級程度）。算数 19 単元・国語 12 単元・社会 15 単元・理科 15 単元・英語 10 単元（各 20 問、計 1,420 問、オリジナル問題）
