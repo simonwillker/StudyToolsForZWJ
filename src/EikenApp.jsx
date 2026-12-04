@@ -2,6 +2,7 @@ import React, { useMemo, useState, useCallback, useEffect, useRef } from "react"
 import EikenTest from "./EikenTest.jsx";
 import EikenVocabTest, { VocabTestTrend, NumberRangePicker } from "./EikenVocabTest.jsx";
 import EikenPastPapers from "./EikenPastPapers.jsx";
+import EikenWriting, { WRITING_LEVELS } from "./EikenWriting.jsx";
 import {
   VOCAB_TEST_LEVELS,
   hasVocabTest,
@@ -71,6 +72,8 @@ const MODES = [
   { id: "listening", label: "リスニング", desc: "音声を聞いて内容を答える", icon: "🎧" },
   { id: "dialogue", label: "会話文", desc: "会話の流れを聞いて応答を選ぶ", icon: "💬" },
   { id: "pronunciation", label: "発音練習", desc: "単語をまねして発音する", icon: "🎤" },
+  // v1.57.0〜：Eメール・意見論述のオリジナル問題（いまは準2級）
+  { id: "writing", label: "ライティング", desc: "Eメール・意見論述を書いて、自動チェックと解答例で見直す", icon: "✍️", levels: WRITING_LEVELS },
   { id: "test", label: "模擬テスト", desc: "過去問の構成どおりに1回分を通しで受験する", icon: "📝", wide: true },
   // v1.55.0〜：自分で用意した過去問（PDF・音声はこの端末だけに保存）＋解答用紙で採点
   { id: "past", label: "過去問（自分で用意）", desc: "公式サイトの過去問 PDF・音声をこの端末に保存し、解答用紙で答えて採点", icon: "📂", wide: true },
@@ -1586,6 +1589,7 @@ export default function EikenApp({ onExitApp, initialLevel = null }) {
     }
     else if (m === "vocabTest") setScreen("vocabTest");
     else if (m === "past") setScreen("past");
+    else if (m === "writing") setScreen("writing");
     else setScreen("quiz");
   }, []);
 
@@ -2173,6 +2177,7 @@ export default function EikenApp({ onExitApp, initialLevel = null }) {
       )}
 
       {screen === "past" && level && <EikenPastPapers key={level.level} level={level} onExit={backToModeSelect} />}
+      {screen === "writing" && level && <EikenWriting key={level.level} level={level} onExit={backToModeSelect} />}
 
       {screen === "vocabTest" && level && hasVocabTest(level.level) && (
         <>
