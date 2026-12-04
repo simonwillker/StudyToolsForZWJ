@@ -41,6 +41,7 @@ export default function TodayPanel({ learner, onOpen }) {
   const dateLabel = `${d.getMonth() + 1}/${d.getDate()}（${WEEKDAY[d.getDay()]}）`;
   const { review, schedule } = p;
   const chips = [
+    ...review.kanji.map((x) => ({ key: `k${x.grade}`, app: "漢字", label: x.label, due: x.due, color: "#B5452F", open: { app: "kanji" } })),
     ...review.eiken.map((x) => ({ key: `e${x.level}`, app: "英検", label: x.label, due: x.due, color: "#8A3B2F", open: { app: "eiken", level: x.level } })),
     ...review.sapix.map((x) => ({ key: `s${x.grade}${x.subject}`, app: "Sapix", label: x.label, due: x.due, color: "#2F7A8A", open: { app: "sapix", course: { grade: x.grade, subject: x.subject } } })),
     ...review.claudeCert.map((x) => ({ key: `c${x.cert}`, app: "Claude 認定", label: x.label, due: x.due, color: "#C8743D", open: { app: "claudeCert", cert: x.cert } })),

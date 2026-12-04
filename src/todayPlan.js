@@ -67,6 +67,18 @@ export function certDue(read, learner, certs, today) {
     .filter((x) => x.due > 0);
 }
 
+/** 小学漢字：今日の復習の数（kanjiMistakesV1、学年ごと）[{ grade, label, due }] */
+export function kanjiDue(read, learner, today) {
+  const store = readJson(read, learnerKey("kanjiMistakesV1", learner));
+  const byGrade = {};
+  Object.entries((store && store.items) || {}).forEach(([key, e]) => {
+    if (!e || typeof e.due !== "string" || e.due > today) return;
+    const m = /^k(\d)-/.exec(key);
+    if (m) byGrade[m[1]] = (byGrade[m[1]] || 0) + 1;
+  });
+  return Object.keys(byGrade).sort().map((g) => ({ grade: Number(g), label: `${g}年`, due: byGrade[g] }));
+}
+
 /** きょうの予定 { total, done, doing, items: [{ title, status, subject }] } */
 export function scheduleToday(read, learner, today) {
   const data = normalizeSchedule(readJson(read, learnerKey(SCHEDULE_KEY, learner)));
@@ -88,8 +100,9 @@ export function buildTodayPlan({ learner, read, today, eikenLevels = [], sapixCo
     eiken: canUseApp(learner, "eiken") ? eikenDue(read, learner, eikenLevels, today) : [],
     sapix: canUseApp(learner, "sapix") ? sapixDue(read, learner, sapixCourses, today) : [],
     claudeCert: canUseApp(learner, "claudeCert") ? certDue(read, learner, certs, today) : [],
+    kanji: canUseApp(learner, "kanji") ? kanjiDue(read, learner, today) : [],
   };
-  const reviewTotal = [...review.eiken, ...review.sapix, ...review.claudeCert].reduce((n, x) => n + x.due, 0);
+  const reviewTotal = [...review.eiken, ...review.sapix, ...review.claudeCert, ...review.kanji].reduce((n, x) => n + x.due, 0);
   const schedule = canUseApp(learner, "schedule") ? scheduleToday(read, learner, today) : { total: 0, done: 0, doing: 0, items: [] };
   return { today, review, reviewTotal, schedule, empty: reviewTotal === 0 && schedule.total === 0 };
 }
