@@ -59,6 +59,21 @@ test("6年のデータ：配当漢字 191 字すべて・重複なし・言葉�
   assert.equal(data.units.flatMap((u) => u.items).length, 191);
 });
 
+test("学校のプリントの範囲：5 単元・60 語、例文に【言葉】、読みはひらがな、id は p6-、配当表とは別", () => {
+  assert.equal(data.printUnits.length, 5);
+  assert.equal(data.printItems.length, 60);
+  assert.equal(data.printUnits.flatMap((u) => u.items).length, 60);
+  assert.equal(new Set(data.printItems.map((x) => x.id)).size, 60);
+  data.printItems.forEach((x) => {
+    assert.match(x.id, /^p6-\d{3}$/);
+    assert.equal(K.splitSentence(x.sentence).target, x.word, x.id);
+    assert.match(x.reading, /^[ぁ-ゖー]+$/, x.id);
+    assert.ok(x.word.includes(x.kanji), x.id);
+  });
+  const ids = new Set(data.printItems.map((x) => x.id));
+  data.items.forEach((x) => assert.ok(!ids.has(x.id)));
+});
+
 test("問題の形：書き取りは―線がひらがな・答えは漢字、読みはその逆、まぜるは交互", () => {
   const it = data.items.find((x) => x.word === "捨てる");
   const w = K.makeQuestion(it, "write");
@@ -116,6 +131,12 @@ test("同期の対象・使える人・きょうやることに漢字の復習",
   const p = buildTodayPlan({ learner: "ZWJ", read: (k) => store[k] ?? null, today: "2026-12-04" });
   assert.deepEqual(p.review.kanji, [{ grade: 6, label: "6年", due: 1 }]);
   assert.equal(p.reviewTotal, 1);
+  const store2 = { kanjiMistakesV1: JSON.stringify({ version: 1, items: { "k6-001:write": { due: "2026-12-04" }, "p6-003:read": { due: "2026-12-01" } } }) };
+  const p2 = buildTodayPlan({ learner: "ZWJ", read: (k) => store2[k] ?? null, today: "2026-12-04" });
+  assert.deepEqual(p2.review.kanji, [{ grade: 6, label: "6年", due: 2 }], "プリントの範囲の復習も数える");
+  const pq = K.makeQuestion(data.printItems[2], "read");
+  K.recordMistake(pq, false, "ZY", undefined, "2026-12-04");
+  assert.deepEqual(K.dueQuestions([...data.items, ...data.printItems], "ZY", undefined, "2026-12-05").map((q) => q.key), [pq.key]);
 });
 
 console.log(`\n✅ ${passed} 件すべて成功\n`);

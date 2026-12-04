@@ -261,11 +261,13 @@ export default function KanjiApp({ onExitApp }) {
     ld().then((m) => setData(m.default || m)).catch(() => setErr(true));
   }, [grade]);
 
-  const itemsById = useMemo(() => new Map(((data && data.items) || []).map((it) => [it.id, it])), [data]);
+  // 配当表の漢字＋学校のプリントで出た言葉（v1.62.0〜、printItems）
+  const allItems = useMemo(() => (data ? [...data.items, ...(data.printItems || [])] : []), [data]);
+  const itemsById = useMemo(() => new Map(allItems.map((it) => [it.id, it])), [allItems]);
   const results = useMemo(() => loadResults(learner), [learner, nonce]); // eslint-disable-line react-hooks/exhaustive-deps
   const summary = useMemo(() => unitSummary(results, grade), [results, grade]);
-  const due = useMemo(() => (data ? dueQuestions(data.items, learner) : []), [data, learner, nonce]); // eslint-disable-line react-hooks/exhaustive-deps
-  const mistakeTotal = useMemo(() => Object.keys(loadMistakes(learner).items).filter((k) => k.startsWith(`k${grade}-`)).length, [learner, grade, nonce]); // eslint-disable-line react-hooks/exhaustive-deps
+  const due = useMemo(() => (data ? dueQuestions(allItems, learner) : []), [data, allItems, learner, nonce]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mistakeTotal = useMemo(() => Object.keys(loadMistakes(learner).items).filter((k) => k.startsWith(`k${grade}-`) || k.startsWith(`p${grade}-`)).length, [learner, grade, nonce]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const start = (title, items, unit = null) => {
     newStudySession();
@@ -344,6 +346,24 @@ export default function KanjiApp({ onExitApp }) {
                     ))}
                   </div>
                 </div>
+                {data.printUnits && data.printUnits.length > 0 && (
+                  <>
+                    <div className="kj-sec">📄 学校のプリントの範囲<small>{data.printNote}</small></div>
+                    <div className="kj-units">
+                      {data.printUnits.map((u) => {
+                        const s = summary[u.id];
+                        return (
+                          <button key={u.id} className={`kj-unit print ${s ? "done" : ""}`} onClick={() => start(`${data.label} ${u.label}`, u.items.map((id) => itemsById.get(id)), u.id)}>
+                            <div className="kj-unit-label">{u.label}（{u.items.length}語）</div>
+                            <div className="kj-unit-words">{u.items.slice(0, 6).map((id) => itemsById.get(id).word).join("・")}…</div>
+                            <div className="kj-unit-score">{s ? `前回 ${s.last}%・最高 ${s.best}%` : "まだ"}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="kj-sec">📘 {data.label}の漢字（配当表 {data.items.length}字）</div>
+                  </>
+                )}
                 <button className="kj-random" onClick={() => start(`${data.label} 全範囲`, data.items)}>🎲 全範囲からテスト</button>
                 <div className="kj-units">
                   {data.units.map((u) => {
@@ -431,6 +451,10 @@ const CSS = `
 .kj-unit.done { border-color: #B5452F; }
 .kj-unit-label { font-size: 12.5px; font-weight: 800; color: #6B7280; }
 .kj-unit-kanji { font-size: 19px; letter-spacing: 1px; margin: 2px 0; color: #1F2937; word-break: break-all; }
+.kj-sec { font-size: 15px; font-weight: 800; margin: 14px 0 8px; }
+.kj-sec small { display: block; font-size: 11.5px; color: #6B7280; font-weight: 700; }
+.kj-unit.print { background: #FFFDF5; }
+.kj-unit-words { font-size: 13px; margin: 2px 0; color: #1F2937; line-height: 1.5; }
 .kj-unit-score { font-size: 11.5px; color: #B5452F; font-weight: 700; }
 .kj-unit:not(.done) .kj-unit-score { color: #9AA093; }
 .kj-hist { background: #fff; border: 1px solid #E4E2DA; border-radius: 12px; padding: 8px 12px; margin-top: 12px; }
