@@ -125,4 +125,22 @@ test("壊れた記録でも止まらない", () => {
   assert.deepEqual(P.answerFormat(null), []);
 });
 
+test("まとめ入力：番号の並びを順に当てはめる（(1)・No.1 などは読みとばす、第1部は 1〜3）", () => {
+  const w = P.parseAnswerString(fmt, "written", "2 3 1 4\n(5) 2 (6) 1");
+  assert.deepEqual(w.entries, { w1: 2, w2: 3, w3: 1, w4: 4, w5: 2, w6: 1 });
+  assert.equal(w.count, 6);
+  assert.equal(w.expected, 29);
+  assert.deepEqual(P.parseAnswerString(fmt, "written", "2314").entries, { w1: 2, w2: 3, w3: 1, w4: 4 });
+  assert.deepEqual(P.parseAnswerString(fmt, "written", "1. 3, 2. 4、３").entries, { w1: 3, w2: 4, w3: 3 }, "1. などの番号と全角数字");
+  const l = P.parseAnswerString(fmt, "listening", "No.1 3 No.2 4 No.3 1");
+  assert.deepEqual(l.entries, { l1: 3, l3: 1 });
+  assert.equal(l.errors.length, 1, "第1部に 4 は入らない");
+  assert.match(l.errors[0], /No\.2/);
+  const many = P.parseAnswerString(fmt, "listening", "1".repeat(31));
+  assert.equal(many.count, 30);
+  assert.match(many.errors[0], /31 個/);
+  P.setKeyBulk("pre2", "2024-3", { ...w.entries, ...l.entries }, "ZY");
+  assert.equal(P.keyCount(fmt, P.getRound(P.loadStore("ZY"), "pre2", "2024-3").key), 8);
+});
+
 console.log(`\n✅ ${passed} 件すべて成功\n`);

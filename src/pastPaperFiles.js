@@ -11,8 +11,9 @@ const DB_NAME = "studyToolsPastPapers";
 const STORE = "files";
 
 export const KINDS = [
-  { id: "question", label: "問題", icon: "📄", accept: "application/pdf,.pdf", multiple: false },
-  { id: "answer", label: "解答", icon: "✅", accept: "application/pdf,.pdf", multiple: false },
+  // v1.56.0〜：PDF のほか、写真・スキャンの画像（JPG・PNG など）も。複数ページの写真は何枚でも
+  { id: "question", label: "問題", icon: "📄", accept: "application/pdf,.pdf,image/*", multiple: true },
+  { id: "answer", label: "解答", icon: "✅", accept: "application/pdf,.pdf,image/*", multiple: true },
   { id: "listening", label: "リスニング音声", icon: "🎧", accept: "audio/*,.mp3,.m4a,.wav,.aac", multiple: true },
 ];
 
@@ -52,7 +53,12 @@ function newId() {
   return `pp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-/** ファイルを足す。kind が問題・解答（1 つだけ）のときは、前のファイルを置きかえる */
+/** 画像のファイルか */
+export function isImage(f) {
+  return /^image\//.test(f.type || "") || /\.(jpe?g|png|gif|webp|heic|heif)$/i.test(f.name || "");
+}
+
+/** ファイルを足す。multiple でない種類は、前のファイルを置きかえる */
 export async function addFiles(level, round, kind, files) {
   const list = [...files];
   if (!list.length) return [];
