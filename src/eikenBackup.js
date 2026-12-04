@@ -22,6 +22,7 @@ export const BACKUP_KEYS = [
   "eikenMistakesV1", // 錯題本（今日の復習、v1.41.0〜）
   "eikenTestResultsV1", // 模擬テストの結果
   "eikenVocabTestResultsV1", // 単語テスト（3級・準2級・2級）の結果
+  "eikenPastPaperV1", // 過去問の正解の登録と採点の記録（v1.55.0〜。PDF・音声は入らない）
 ];
 
 function readKey(key) {

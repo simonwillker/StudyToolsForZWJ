@@ -1,0 +1,209 @@
+/* ============================================================
+   英検の過去問（自分で用意した問題）の答案と採点（v1.55.0〜）
+
+   問題そのもの（PDF・音声）は英検協会に著作権があるので、アプリやリポジトリには入れない。
+   ・PDF・音声：勉強者が公式サイトなどから自分で入手し、この端末だけに保存する（pastPaperFiles.js）
+   ・ここで扱うのは「答案」だけ：正解の番号（自分で 1 回入力）と、解答した番号・採点結果
+     → 記録 eikenPastPaperV1（勉強者ごと、GitHub 同期・バックアップの対象）
+
+   答案の形（大問ごとの問題数・選択肢の数）は、その級の模擬テストのデータ（eikenTest/<級>.json）の
+   officialCount（本番の問題数）から作る。番号は本番の解答用紙と同じく、筆記・リスニングそれぞれ通し番号。
+   ============================================================ */
+
+import { learnerKey } from "./learner.js";
+
+export const STORAGE_KEY = "eikenPastPaperV1";
+/** 解答中の下書き（この端末だけ。同期しない） */
+export const DRAFT_KEY = "studyToolsPastPaperDraftV1";
+const MAX_ATTEMPTS = 20;
+
+export const OFFICIAL_PAST_URL = "https://www.eiken.or.jp/eiken/exam/exam_past/";
+
+/** 過去問の回の一覧（新しい順）。年度ごとに第1〜3回 */
+export function roundList(fromYear = 2022, toYear = 2026) {
+  const out = [];
+  for (let y = toYear; y >= fromYear; y -= 1) {
+    for (let n = 1; n <= 3; n += 1) out.push({ id: `${y}-${n}`, year: y, n, label: `${y}年度 第${n}回` });
+  }
+  return out;
+}
+
+export function roundLabel(roundId) {
+  const m = /^(\d{4})-(\d)$/.exec(String(roundId));
+  return m ? `${m[1]}年度 第${m[2]}回` : String(roundId);
+}
+
+/**
+ * 模擬テストのデータから答案の形を作る。ライティングは採点しないので入れない。
+ * 返り値 [{ id, phase, part, title, count, choices, start, qids: ["w1", ...] }]
+ * 番号（start〜）は筆記・リスニングそれぞれの通し番号。
+ */
+export function answerFormat(test) {
+  const counters = { written: 0, listening: 0 };
+  return ((test && test.sections) || [])
+    .filter((s) => s.type !== "writing" && Number(s.officialCount) > 0)
+    .map((s) => {
+      const phase = s.phase === "listening" ? "listening" : "written";
+      const start = counters[phase] + 1;
+      counters[phase] += Number(s.officialCount);
+      const prefix = phase === "listening" ? "l" : "w";
+      const qids = Array.from({ length: Number(s.officialCount) }, (_, i) => `${prefix}${start + i}`);
+      return {
+        id: s.id,
+        phase,
+        part: s.part,
+        title: s.title,
+        count: Number(s.officialCount),
+        choices: phase === "listening" && s.listeningStyle === "response" ? 3 : 4,
+        start,
+        qids,
+      };
+    });
+}
+
+/** 問題 id → 画面の番号（筆記は (1)、リスニングは No.1） */
+export function qLabel(qid) {
+  const n = String(qid).slice(1);
+  return qid[0] === "l" ? `No.${n}` : `(${n})`;
+}
+
+export function allQids(format) {
+  return format.flatMap((s) => s.qids);
+}
+
+/** 正解が何問ぶん登録されているか */
+export function keyCount(format, key) {
+  return allQids(format).filter((q) => validChoice(key && key[q])).length;
+}
+
+function validChoice(v) {
+  return Number.isInteger(v) && v >= 1 && v <= 4;
+}
+
+/**
+ * 採点。正解が登録されている問題だけを数える。
+ * 返り値 { correct, total, answered, percent, sections: [{ id, part, title, correct, total }], wrong: [qid], unanswered: [qid] }
+ */
+export function grade(format, key, answers) {
+  const sections = [];
+  const wrong = [];
+  const unanswered = [];
+  let correct = 0;
+  let total = 0;
+  let answered = 0;
+  format.forEach((s) => {
+    let c = 0;
+    let t = 0;
+    s.qids.forEach((q) => {
+      if (!validChoice(key && key[q])) return;
+      t += 1;
+      const a = answers && answers[q];
+      if (!validChoice(a)) unanswered.push(q);
+      else answered += 1;
+      if (a === key[q]) c += 1;
+      else wrong.push(q);
+    });
+    if (t) sections.push({ id: s.id, part: s.part, title: s.title, correct: c, total: t });
+    correct += c;
+    total += t;
+  });
+  return { correct, total, answered, percent: total ? Math.round((correct / total) * 100) : 0, sections, wrong, unanswered };
+}
+
+/* ---------- 保存（勉強者ごと） ---------- */
+
+function emptyStore() {
+  return { version: 1, rounds: {}, updatedAt: null };
+}
+
+export function roundKey(level, roundId) {
+  return `${level}:${roundId}`;
+}
+
+function read(storage, key) {
+  try {
+    const raw = storage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function ls() {
+  return window.localStorage;
+}
+
+export function loadStore(learner, storage = ls()) {
+  const v = read(storage, learnerKey(STORAGE_KEY, learner));
+  if (!v || typeof v !== "object" || !v.rounds || typeof v.rounds !== "object") return emptyStore();
+  return { version: 1, rounds: v.rounds, updatedAt: v.updatedAt || null };
+}
+
+function saveStore(store, learner, storage = ls()) {
+  try {
+    storage.setItem(learnerKey(STORAGE_KEY, learner), JSON.stringify({ ...store, updatedAt: new Date().toISOString() }));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+export function getRound(store, level, roundId) {
+  const r = store.rounds[roundKey(level, roundId)] || {};
+  return { key: r.key && typeof r.key === "object" ? r.key : {}, attempts: Array.isArray(r.attempts) ? r.attempts : [] };
+}
+
+/** 正解の番号を 1 つ登録・変更・消去（choice が null なら消す） */
+export function setKeyAnswer(level, roundId, qid, choice, learner, storage = ls()) {
+  const store = loadStore(learner, storage);
+  const k = roundKey(level, roundId);
+  const r = { ...(store.rounds[k] || {}) };
+  const key = { ...(r.key || {}) };
+  if (validChoice(choice)) key[qid] = choice;
+  else delete key[qid];
+  r.key = key;
+  store.rounds = { ...store.rounds, [k]: r };
+  saveStore(store, learner, storage);
+  return key;
+}
+
+/** 採点した 1 回ぶんを残す（新しい順、20 回まで） */
+export function saveAttempt(level, roundId, answers, result, learner, storage = ls(), now = new Date()) {
+  const store = loadStore(learner, storage);
+  const k = roundKey(level, roundId);
+  const r = { ...(store.rounds[k] || {}) };
+  const attempt = {
+    at: now.toISOString(),
+    answers: { ...answers },
+    correct: result.correct,
+    total: result.total,
+    percent: result.percent,
+    sections: result.sections,
+    wrong: result.wrong,
+  };
+  r.attempts = [attempt, ...(Array.isArray(r.attempts) ? r.attempts : [])].slice(0, MAX_ATTEMPTS);
+  store.rounds = { ...store.rounds, [k]: r };
+  saveStore(store, learner, storage);
+  return attempt;
+}
+
+/* ---------- 解答中の下書き（この端末だけ） ---------- */
+
+export function loadDraft(level, roundId, learner, storage = ls()) {
+  const all = read(storage, learnerKey(DRAFT_KEY, learner)) || {};
+  const d = all[roundKey(level, roundId)];
+  return d && typeof d === "object" ? d : {};
+}
+
+export function saveDraft(level, roundId, answers, learner, storage = ls()) {
+  try {
+    const key = learnerKey(DRAFT_KEY, learner);
+    const all = read(storage, key) || {};
+    const k = roundKey(level, roundId);
+    if (answers && Object.keys(answers).length) all[k] = answers;
+    else delete all[k];
+    storage.setItem(key, JSON.stringify(all));
+  } catch (e) {
+    // 下書きが残せなくても解答はできる
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "daily-drill",
   "private": true,
-  "version": "1.54.0",
+  "version": "1.55.0",
   "type": "module",
   "description": "小学生向け日常学習ドリル（算数・国語・理科・社会＋カスタム単語／漢字テスト）、英検マスター（5級〜1級）、Sapix（学年→科目→単元。いまは4年の算数・国語・社会・理科・英語）、Claude 認定（CCAO-F・CCAR-F・CCDV-F・CCAR-P）、スケジュール管理（週ごとの学習予定と時間の記録）",
   "scripts": {
@@ -11,7 +11,7 @@
     "validate:choices": "node scripts/validateChoices.mjs",
     "validate:test": "node scripts/validateEikenTest.mjs",
     "validate:app": "node scripts/validateEikenApp.mjs",
-    "validate": "node scripts/validateChoices.mjs && node scripts/validateEikenApp.mjs && node scripts/validateEikenTest.mjs && node scripts/validateClaudeCert.mjs && node scripts/buildClaudeCertVocab.mjs --check && node scripts/validateSapixMath.mjs && node scripts/validateSapixSubjects.mjs && node scripts/testSapixStorage.mjs && node scripts/testLearnerApps.mjs && node scripts/testCloudSync.mjs && node scripts/testClaudeCertStudy.mjs && node scripts/testClaudeCertAudio.mjs && node scripts/testEikenVocabTest.mjs && node scripts/testSapixStudy.mjs && node scripts/testEikenReview.mjs && node scripts/testSchedule.mjs && node scripts/testStorageGuard.mjs && node scripts/testSyncMerge.mjs && node scripts/testTodayPlan.mjs",
+    "validate": "node scripts/validateChoices.mjs && node scripts/validateEikenApp.mjs && node scripts/validateEikenTest.mjs && node scripts/validateClaudeCert.mjs && node scripts/buildClaudeCertVocab.mjs --check && node scripts/validateSapixMath.mjs && node scripts/validateSapixSubjects.mjs && node scripts/testSapixStorage.mjs && node scripts/testLearnerApps.mjs && node scripts/testCloudSync.mjs && node scripts/testClaudeCertStudy.mjs && node scripts/testClaudeCertAudio.mjs && node scripts/testEikenVocabTest.mjs && node scripts/testSapixStudy.mjs && node scripts/testEikenReview.mjs && node scripts/testSchedule.mjs && node scripts/testStorageGuard.mjs && node scripts/testSyncMerge.mjs && node scripts/testTodayPlan.mjs && node scripts/testEikenPastPaper.mjs",
     "validate:claude-cert": "node scripts/validateClaudeCert.mjs",
     "validate:ccaof": "node scripts/validateClaudeCert.mjs ccaof",
     "validate:ccarf": "node scripts/validateClaudeCert.mjs ccarf",
@@ -33,7 +33,8 @@
     "test:schedule": "node scripts/testSchedule.mjs",
     "test:storage-guard": "node scripts/testStorageGuard.mjs",
     "test:sync-merge": "node scripts/testSyncMerge.mjs",
-    "test:today-plan": "node scripts/testTodayPlan.mjs"
+    "test:today-plan": "node scripts/testTodayPlan.mjs",
+    "test:eiken-past-paper": "node scripts/testEikenPastPaper.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
