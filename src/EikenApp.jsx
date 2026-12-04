@@ -4,6 +4,7 @@ import EikenVocabTest, { VocabTestTrend, NumberRangePicker } from "./EikenVocabT
 import EikenPastPapers from "./EikenPastPapers.jsx";
 import EikenWriting, { WRITING_LEVELS } from "./EikenWriting.jsx";
 import EikenInterview, { INTERVIEW_LEVELS } from "./EikenInterview.jsx";
+import EikenWeakness from "./EikenWeakness.jsx";
 import {
   VOCAB_TEST_LEVELS,
   hasVocabTest,
@@ -79,6 +80,8 @@ const MODES = [
   { id: "interview", label: "面接練習", desc: "二次試験と同じ流れ（黙読→音読→No.1〜5）で、声に出して答える", icon: "🗣", levels: INTERVIEW_LEVELS },
   { id: "test", label: "模擬テスト", desc: "過去問の構成どおりに1回分を通しで受験する", icon: "📝", wide: true },
   // v1.55.0〜：自分で用意した過去問（PDF・音声はこの端末だけに保存）＋解答用紙で採点
+  // v1.59.0〜：分野ごとの正答率をまとめ、弱い分野の練習へ
+  { id: "weakness", label: "弱点チェック", desc: "練習・模試・過去問・ライティング・面接の記録を分野ごとにまとめる", icon: "📊", wide: true },
   { id: "past", label: "過去問（自分で用意）", desc: "公式サイトの過去問 PDF・音声をこの端末に保存し、解答用紙で答えて採点", icon: "📂", wide: true },
 ];
 
@@ -1594,6 +1597,7 @@ export default function EikenApp({ onExitApp, initialLevel = null }) {
     else if (m === "past") setScreen("past");
     else if (m === "writing") setScreen("writing");
     else if (m === "interview") setScreen("interview");
+    else if (m === "weakness") setScreen("weakness");
     else setScreen("quiz");
   }, []);
 
@@ -2183,6 +2187,15 @@ export default function EikenApp({ onExitApp, initialLevel = null }) {
       {screen === "past" && level && <EikenPastPapers key={level.level} level={level} onExit={backToModeSelect} />}
       {screen === "writing" && level && <EikenWriting key={level.level} level={level} onExit={backToModeSelect} />}
       {screen === "interview" && level && <EikenInterview key={level.level} level={level} onExit={backToModeSelect} />}
+      {screen === "weakness" && level && (
+        <EikenWeakness
+          key={level.level}
+          level={level}
+          availableModes={MODES.filter((m) => !m.levels || m.levels.includes(level.level)).map((m) => m.id)}
+          onGo={goMode}
+          onExit={backToModeSelect}
+        />
+      )}
 
       {screen === "vocabTest" && level && hasVocabTest(level.level) && (
         <>
