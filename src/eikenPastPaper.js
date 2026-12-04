@@ -207,3 +207,43 @@ export function saveDraft(level, roundId, answers, learner, storage = ls()) {
     // 下書きが残せなくても解答はできる
   }
 }
+
+/* ---------- 正解のまとめ入力（v1.56.0〜） ---------- */
+
+/**
+ * 「2 3 1 4 …」のような正解の番号の並びを、筆記またはリスニングの問題に順に当てはめる。
+ * (1)・No.1・1. のような番号の書きこみは取りのぞき、残った 1 けたの数字を順に読む。
+ * 返り値 { entries: { qid: 番号 }, count, expected, errors: [文] }
+ */
+export function parseAnswerString(format, phase, text) {
+  const secs = format.filter((s) => s.phase === phase);
+  const slots = secs.flatMap((s) => s.qids.map((q) => ({ q, max: s.choices })));
+  const cleaned = String(text || "")
+    .normalize("NFKC")
+    .replace(/No\.?\s*\d+/gi, " ")
+    .replace(/\(\s*\d+\s*\)/g, " ")
+    .replace(/\b\d+\s*[.:：)](?=\s|$)/g, " ");
+  const digits = cleaned.match(/\d/g) || [];
+  const errors = [];
+  const entries = {};
+  digits.forEach((d, i) => {
+    const slot = slots[i];
+    if (!slot) return;
+    const v = Number(d);
+    if (v < 1 || v > slot.max) errors.push(`${qLabel(slot.q)} の「${d}」は 1〜${slot.max} ではありません`);
+    else entries[slot.q] = v;
+  });
+  if (digits.length > slots.length) errors.push(`数字が ${digits.length} 個あります（${slots.length} 問ぶんだけ使います）`);
+  return { entries, count: Math.min(digits.length, slots.length), expected: slots.length, errors };
+}
+
+/** まとめて正解を登録する（entries の問題だけを上書き） */
+export function setKeyBulk(level, roundId, entries, learner, storage = ls()) {
+  const store = loadStore(learner, storage);
+  const k = roundKey(level, roundId);
+  const r = { ...(store.rounds[k] || {}) };
+  r.key = { ...(r.key || {}), ...entries };
+  store.rounds = { ...store.rounds, [k]: r };
+  saveStore(store, learner, storage);
+  return r.key;
+}

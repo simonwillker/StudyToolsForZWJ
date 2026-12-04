@@ -4,9 +4,9 @@ import { getLearner } from "./learner";
 import { recordStudy, newStudySession } from "./studyLog";
 import {
   OFFICIAL_PAST_URL, roundList, roundLabel, answerFormat, qLabel, allQids, keyCount, grade,
-  loadStore, getRound, setKeyAnswer, saveAttempt, loadDraft, saveDraft,
+  loadStore, getRound, setKeyAnswer, saveAttempt, loadDraft, saveDraft, parseAnswerString, setKeyBulk,
 } from "./eikenPastPaper";
-import { KINDS, addFiles, listFiles, deleteFile, countByRound, storageUsage, formatBytes } from "./pastPaperFiles";
+import { KINDS, addFiles, listFiles, deleteFile, countByRound, storageUsage, formatBytes, isImage } from "./pastPaperFiles";
 
 /* ============================================================
    英検の過去問（v1.55.0〜）：自分で用意した PDF・音声をこの端末に保存して開き、
@@ -29,6 +29,31 @@ function openBlob(file) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60 * 1000);
+}
+
+/** 写真・スキャンの画像（v1.56.0〜）。押すと大きく（新しいタブ）、ページ順に並べる */
+function ImageList({ files, onDelete }) {
+  const [urls, setUrls] = useState({});
+  useEffect(() => {
+    const m = {};
+    files.forEach((f) => (m[f.id] = URL.createObjectURL(f.blob)));
+    setUrls(m);
+    return () => Object.values(m).forEach((u) => URL.revokeObjectURL(u));
+  }, [files]);
+  if (!files.length) return null;
+  return (
+    <div className="pp-images">
+      {files.map((f, i) => (
+        <figure key={f.id} className="pp-image">
+          {urls[f.id] && <img src={urls[f.id]} alt={`${i + 1}枚目 ${f.name}`} loading="lazy" onClick={() => openBlob(f)} />}
+          <figcaption>
+            <span>{i + 1}. {f.name} <small>{formatBytes(f.size)}</small></span>
+            <button className="pp-mini danger" onClick={() => onDelete(f)}>削除</button>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
 }
 
 function AudioRow({ file, onDelete }) {
@@ -96,7 +121,7 @@ function FilesPanel({ level, round, onChanged }) {
             <div className="pp-kind-head">
               <span>{k.icon} {k.label}</span>
               <button className="pp-mini" disabled={busy} onClick={() => inputs.current[k.id] && inputs.current[k.id].click()}>
-                {mine.length && !k.multiple ? "入れかえる" : "＋ 追加"}
+                {mine.length && !k.multiple ? "入れかえる" : k.id === "listening" ? "＋ 追加" : "＋ PDF・写真"}
               </button>
               <input
                 ref={(el) => (inputs.current[k.id] = el)}
@@ -111,15 +136,20 @@ function FilesPanel({ level, round, onChanged }) {
               />
             </div>
             {mine.length === 0 && <div className="pp-none">まだありません</div>}
-            {k.id === "listening"
-              ? mine.map((f) => <AudioRow key={f.id} file={f} onDelete={() => remove(f)} />)
-              : mine.map((f) => (
+            {k.id === "listening" ? (
+              mine.map((f) => <AudioRow key={f.id} file={f} onDelete={() => remove(f)} />)
+            ) : (
+              <>
+                {mine.filter((f) => !isImage(f)).map((f) => (
                   <div key={f.id} className="pp-file">
                     <button className="pp-open" onClick={() => openBlob(f)}>開く</button>
                     <span className="pp-file-name">{f.name} <small>{formatBytes(f.size)}</small></span>
                     <button className="pp-mini danger" onClick={() => remove(f)}>削除</button>
                   </div>
                 ))}
+                <ImageList files={mine.filter(isImage)} onDelete={remove} />
+              </>
+            )}
           </div>
         );
       })}
@@ -160,6 +190,70 @@ function AnswerSheet({ format, values, keyMap, reveal, onPick }) {
           })}
         </div>
       ))}
+    </div>
+  );
+}
+
+/** 正解のまとめ入力（v1.56.0〜）：「2 3 1 4 …」を貼りつけて、筆記・リスニングごとに一度に登録 */
+function BulkKeyInput({ format, onApply }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState({ written: "", listening: "" });
+  const [done, setDone] = useState(null);
+  const phases = [
+    ["written", "筆記", "(1)"],
+    ["listening", "リスニング", "No.1"],
+  ].filter(([ph]) => format.some((s) => s.phase === ph));
+  if (!open) {
+    return (
+      <button className="pp-mini" style={{ marginBottom: 10 }} onClick={() => setOpen(true)}>
+        📋 まとめて入力（番号を貼りつける）
+      </button>
+    );
+  }
+  return (
+    <div className="pp-bulk">
+      <div className="pp-help">
+        正解の番号を順に入力・貼りつけてください（例：<code>2 3 1 4 2 …</code>、<code>2314 2…</code> でも可）。「(1)」「No.1」などの番号が混ざっていても読みとばします。
+      </div>
+      {phases.map(([ph, label, first]) => {
+        const p = parseAnswerString(format, ph, text[ph]);
+        return (
+          <div key={ph} className="pp-bulk-row">
+            <label>
+              {label}の正解（{first} から順に・{p.expected}問）
+              <textarea
+                rows={2}
+                value={text[ph]}
+                inputMode="numeric"
+                onChange={(e) => {
+                  setText({ ...text, [ph]: e.target.value });
+                  setDone(null);
+                }}
+              />
+            </label>
+            <div className={`pp-bulk-count ${p.errors.length ? "ng" : ""}`}>
+              読みとり {p.count}／{p.expected}問{p.errors.length ? `　⚠ ${p.errors.slice(0, 3).join("／")}` : ""}
+            </div>
+          </div>
+        );
+      })}
+      <div style={{ display: "flex", gap: 8 }}>
+        <button
+          className="pp-open"
+          style={{ padding: "0 14px" }}
+          onClick={() => {
+            const entries = Object.assign({}, ...phases.map(([ph]) => parseAnswerString(format, ph, text[ph]).entries));
+            const n = Object.keys(entries).length;
+            if (!n) return setDone("番号が読みとれませんでした。");
+            onApply(entries);
+            setDone(`${n} 問の正解を登録しました。下の表で確かめてください。`);
+          }}
+        >
+          登録する
+        </button>
+        <button className="pp-mini" onClick={() => setOpen(false)}>閉じる</button>
+      </div>
+      {done && <div className="pp-msg" style={{ marginTop: 8 }}>{done}</div>}
     </div>
   );
 }
@@ -231,6 +325,14 @@ function RoundView({ level, round, format, onBack, onChanged }) {
           <div className="pp-help">
             公式サイトの「解答」（または問題集の解答）を見て、正解の番号を押してください。1 回入れれば、次からは入れなくてよいです。押し直すと消えます。
           </div>
+          <BulkKeyInput
+            format={format}
+            onApply={(entries) => {
+              setKeyBulk(level.level, round.id, entries, learner);
+              setStore(loadStore(learner));
+              onChanged && onChanged();
+            }}
+          />
           <AnswerSheet format={format} values={r.key} onPick={pickKey} />
         </div>
       )}
@@ -380,6 +482,16 @@ const CSS = `
 .pp-mini { min-height: 36px; border: 1.5px solid #D8DCD3; background: #fff; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; color: #2B2E28; }
 .pp-mini.danger { color: #991B1B; border-color: #E3B3AA; }
 .pp-mini:disabled { opacity: 0.5; }
+.pp-images { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.pp-image { margin: 0; border: 1px solid #E4E2DA; border-radius: 8px; overflow: hidden; background: #FAFAF7; }
+.pp-image img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.pp-image figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 8px; font-size: 12px; }
+.pp-bulk { background: #fff; border: 1.5px dashed var(--c); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+.pp-bulk-row { margin-bottom: 8px; }
+.pp-bulk-row label { display: block; font-size: 13px; font-weight: 800; }
+.pp-bulk-row textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px; border: 1.5px solid #D8DCD3; border-radius: 8px; font-size: 16px; letter-spacing: 2px; font-family: inherit; }
+.pp-bulk-count { font-size: 12px; color: #166534; margin-top: 2px; }
+.pp-bulk-count.ng { color: #991B1B; }
 .pp-audio { border-top: 1px dashed #E4E2DA; padding: 8px 0; }
 .pp-audio audio { width: 100%; margin: 6px 0; }
 .pp-audio-tools { display: flex; gap: 6px; flex-wrap: wrap; }
