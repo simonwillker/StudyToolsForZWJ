@@ -39,12 +39,16 @@ test("ZY は Claude 認定だけ", () => {
   assert.deepEqual(allowed("ZY"), ["claudeCert"]);
 });
 
-test("ZWJ は Claude 認定以外", () => {
-  assert.deepEqual(allowed("ZWJ"), ["drill", "eiken", "sapix"]);
+test("ZWJ は英検・Sapix（きょうのドリルは v1.60.0 から出さない）", () => {
+  assert.deepEqual(allowed("ZWJ"), ["eiken", "sapix"]);
 });
 
-test("Guest は全部", () => {
-  assert.deepEqual(allowed("Guest"), APPS);
+test("Guest はきょうのドリル以外の全部", () => {
+  assert.deepEqual(allowed("Guest"), ["eiken", "claudeCert", "sapix"]);
+});
+
+test("きょうのドリルはだれにも出さない（HIDDEN_APPS）", () => {
+  LEARNERS.forEach((l) => assert.equal(canUseApp(l.id, "drill"), false, l.id));
 });
 
 test("スケジュール管理はだれでも使える", () => {

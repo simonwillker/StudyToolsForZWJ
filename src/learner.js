@@ -10,10 +10,13 @@
    ============================================================ */
 
 /* apps：その人のアプリ選択画面に出すアプリ（勉強履歴はだれでも見られる）。
-   ZY は Claude 認定だけ、ZWJ は Claude 認定以外、Guest はおためしなので全部。
-   スケジュール管理（schedule、v1.48.0〜）は全員。 */
+   ZY は Claude 認定だけ、ZWJ は英検・Sapix、Guest はおためしなので全部。
+   スケジュール管理（schedule、v1.48.0〜）は全員。
+   v1.60.0〜：「きょうのドリル」（drill）はだれのアプリ選択画面にも出さない（コードと記録は残す。
+   HIDDEN_APPS から外せば戻る）。最後に開いたアプリがドリルだった人はアプリ選択画面から始まる。 */
+export const HIDDEN_APPS = ["drill"];
 export const LEARNERS = [
-  { id: "ZWJ", label: "ZWJ", color: "#2F7A4F", apps: ["drill", "eiken", "sapix", "schedule"], note: "ドリル・英検・Sapix" },
+  { id: "ZWJ", label: "ZWJ", color: "#2F7A4F", apps: ["drill", "eiken", "sapix", "schedule"], note: "英検・Sapix" },
   { id: "ZY", label: "ZY", color: "#2F5D8A", apps: ["claudeCert", "schedule"], note: "Claude 認定" },
   { id: "Guest", label: "Guest", color: "#6B7280", apps: ["drill", "eiken", "claudeCert", "sapix", "schedule"], note: "すべて（おためし）" },
 ];
@@ -31,6 +34,7 @@ function isLearner(id) {
 /** その人が開けるアプリか。メニューと勉強履歴はだれでも開ける */
 export function canUseApp(learner, app) {
   if (app === "menu" || app === "history") return true;
+  if (HIDDEN_APPS.includes(app)) return false;
   const l = LEARNERS.find((x) => x.id === learner);
   return !!l && l.apps.includes(app);
 }
