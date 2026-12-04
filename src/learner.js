@@ -11,14 +11,14 @@
 
 /* apps：その人のアプリ選択画面に出すアプリ（勉強履歴はだれでも見られる）。
    ZY は Claude 認定だけ、ZWJ は小学漢字（kanji、v1.61.0〜）・英検・Sapix、Guest はおためしなので全部。
-   スケジュール管理（schedule、v1.48.0〜）は全員。
+   スケジュール管理（schedule、v1.48.0〜）と家族の伝言板（board、v1.63.0〜）は全員。
    v1.60.0〜：「きょうのドリル」（drill）はだれのアプリ選択画面にも出さない（コードと記録は残す。
    HIDDEN_APPS から外せば戻る）。最後に開いたアプリがドリルだった人はアプリ選択画面から始まる。 */
 export const HIDDEN_APPS = ["drill"];
 export const LEARNERS = [
-  { id: "ZWJ", label: "ZWJ", color: "#2F7A4F", apps: ["drill", "kanji", "eiken", "sapix", "schedule"], note: "漢字・英検・Sapix" },
-  { id: "ZY", label: "ZY", color: "#2F5D8A", apps: ["claudeCert", "schedule"], note: "Claude 認定" },
-  { id: "Guest", label: "Guest", color: "#6B7280", apps: ["drill", "kanji", "eiken", "claudeCert", "sapix", "schedule"], note: "すべて（おためし）" },
+  { id: "ZWJ", label: "ZWJ", color: "#2F7A4F", apps: ["drill", "kanji", "eiken", "sapix", "schedule", "board"], note: "漢字・英検・Sapix" },
+  { id: "ZY", label: "ZY", color: "#2F5D8A", apps: ["claudeCert", "schedule", "board"], note: "Claude 認定" },
+  { id: "Guest", label: "Guest", color: "#6B7280", apps: ["drill", "kanji", "eiken", "claudeCert", "sapix", "schedule", "board"], note: "すべて（おためし）" },
 ];
 
 /** これまでの記録の持ち主。この人だけはキーに名前をつけない */

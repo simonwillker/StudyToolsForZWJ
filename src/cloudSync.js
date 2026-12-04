@@ -277,6 +277,44 @@ function explain(res) {
   return `GitHub が ${res.status} を返しました`;
 }
 
+/* ---------- 共有ファイル（家族の伝言板など、勉強者に関係ない 1 ファイル、v1.63.0〜） ---------- */
+
+/** リポジトリの path（例 "board/messages.json"）を読む。{ sha, data }（無ければ sha: null, data: null）。設定がなければ null */
+export async function githubReadJson(path) {
+  const cfg = getSyncConfig();
+  if (!cfg) return null;
+  const p = `/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
+  const res = await api(cfg, p);
+  if (res.status === 404) {
+    const repo = await api(cfg, "");
+    if (!repo.ok) throw new SyncError(explain(repo));
+    return { sha: null, data: null };
+  }
+  if (!res.ok) throw new SyncError(explain(res));
+  const meta = await res.json();
+  let text = meta.content ? b64decode(meta.content) : "";
+  if (!text && meta.size > 0) {
+    const raw = await api(cfg, p, { headers: { Accept: "application/vnd.github.raw+json" } });
+    if (!raw.ok) throw new SyncError(explain(raw));
+    text = await raw.text();
+  }
+  return { sha: meta.sha, data: parseJson(text) };
+}
+
+/** path に JSON を書く。ほかの端末が先に書いていたら false（読み直して合わせる） */
+export async function githubWriteJson(path, data, sha, message) {
+  const cfg = getSyncConfig();
+  if (!cfg) return false;
+  const res = await api(cfg, `/contents/${path.split("/").map(encodeURIComponent).join("/")}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message, content: b64encode(JSON.stringify(data)), ...(sha ? { sha } : {}) }),
+  });
+  if (res.status === 409 || res.status === 422) return false;
+  if (!res.ok) throw new SyncError(explain(res));
+  return true;
+}
+
 /** progress/<learner>.json を読む。無ければ { sha: null, keys: {} } */
 async function readRemote(cfg, learner) {
   const path = `/contents/progress/${encodeURIComponent(learner)}.json`;

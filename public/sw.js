@@ -210,6 +210,25 @@ async function staleWhileRevalidate(request) {
   return cached || (await updating) || Response.error();
 }
 
+/* 家族の伝言板の通知を押したら、アプリ（伝言板）を開く（v1.63.0〜） */
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "./?app=board";
+  event.waitUntil(
+    (async () => {
+      const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const c of all) {
+        if ("focus" in c) {
+          await c.focus();
+          if ("navigate" in c) await c.navigate(url).catch(() => null);
+          return;
+        }
+      }
+      if (self.clients.openWindow) await self.clients.openWindow(url);
+    })()
+  );
+});
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
 

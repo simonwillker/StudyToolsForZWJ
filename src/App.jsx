@@ -5,12 +5,14 @@ import { copyClaudeRecordsToZY } from "./learnerCopy";
 import { getSyncConfig, syncNow } from "./cloudSync";
 import CloudSyncPanel from "./CloudSyncPanel";
 import { ErrorBoundary } from "./AppGuards";
+import { getMe as getBoardMe, loadLocal as loadBoard, unreadFor, onBoardChange } from "./familyBoard";
 import { migrateClaudeCertApp } from "./claudeCert/certs";
 
 /* アプリ本体は選んだほうだけ読む。
    きょうのドリルを使う日に英検の問題まで読み込む必要はない。 */
 const DailyDrill = lazy(() => import("./DailyDrill.jsx"));
 const KanjiApp = lazy(() => import("./KanjiApp.jsx"));
+const FamilyBoard = lazy(() => import("./FamilyBoard.jsx"));
 const EikenApp = lazy(() => import("./EikenApp.jsx"));
 const ClaudeCertApp = lazy(() => import("./claudeCert/ClaudeCertApp.jsx"));
 const SapixApp = lazy(() => import("./SapixApp.jsx"));
@@ -105,7 +107,14 @@ function LearnerPicker({ onPick }) {
 }
 
 export default function App() {
-  const [initial] = useState(() => loadInitialApp(getLearner()));
+  // 伝言板の通知から開いたとき（?app=board）は伝言板から
+  const [initial] = useState(() => {
+    const fromUrl = typeof location !== "undefined" && new URLSearchParams(location.search).get("app") === "board";
+    return fromUrl ? { app: "board", course: null, cert: null } : loadInitialApp(getLearner());
+  });
+  // 伝言板の未読（この端末の人あて）。アプリ選択画面のしるしに使う
+  const [boardUnread, setBoardUnread] = useState(() => (getBoardMe() ? unreadFor(loadBoard(), getBoardMe()).length : 0));
+  useEffect(() => onBoardChange((b) => setBoardUnread(getBoardMe() ? unreadFor(b, getBoardMe()).length : 0)), []);
   const [activeApp, setActive] = useState(initial.app);
   // 旧形式から移したときだけ、開いていた科目をそのまま開く（最初の 1 回だけ）
   const [sapixCourse, setSapixCourse] = useState(initial.course);
@@ -181,6 +190,14 @@ export default function App() {
         <Suspense fallback={<AppLoading />}>
           <DailyDrill onExitApp={backToMenu} />
           <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  if (active === "board")
+    return (
+      <ErrorBoundary key="board" name="board" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <FamilyBoard onExitApp={backToMenu} />
         </Suspense>
       </ErrorBoundary>
     );
@@ -260,6 +277,7 @@ export default function App() {
         }
         .app-switcher-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
         .app-switcher-card .label { font-size: 19px; font-weight: 800; color: var(--c); }
+        .app-badge { display: inline-block; margin-left: 8px; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: #DC2626; color: #fff; font-size: 13px; text-align: center; vertical-align: 2px; }
         .app-switcher-learner { display: flex; align-items: center; justify-content: center; gap: 12px; margin: -10px 0 20px; font-size: 15px; color: #2B2E28; }
         .app-switcher-learner button { background: none; border: none; color: #6B7280; text-decoration: underline; cursor: pointer; font-size: 13px; }
         .app-switcher-card .desc { font-size: 13px; color: #6B7280; margin-top: 6px; line-height: 1.6; }
@@ -281,6 +299,15 @@ export default function App() {
             <button className="app-switcher-card" style={{ "--c": "#2F5D8A" }} onClick={() => choose("drill")}>
               <div className="label">きょうのドリル</div>
               <div className="desc">小学生向けの算数・国語・理科・社会ドリル、カスタム単語・漢字テスト</div>
+            </button>
+          )}
+          {show("board") && (
+            <button className="app-switcher-card" style={{ "--c": "#1F2937" }} onClick={() => choose("board")}>
+              <div className="label">
+                💬 家族の伝言板
+                {boardUnread > 0 && <span className="app-badge">{boardUnread}</span>}
+              </div>
+              <div className="desc">こども・パパ・ママで、送る人と受け取る人をえらんでメッセージ。受け取る人の端末に知らせる</div>
             </button>
           )}
           {show("kanji") && (
