@@ -10,6 +10,7 @@ import { migrateClaudeCertApp } from "./claudeCert/certs";
 /* アプリ本体は選んだほうだけ読む。
    きょうのドリルを使う日に英検の問題まで読み込む必要はない。 */
 const DailyDrill = lazy(() => import("./DailyDrill.jsx"));
+const KanjiApp = lazy(() => import("./KanjiApp.jsx"));
 const EikenApp = lazy(() => import("./EikenApp.jsx"));
 const ClaudeCertApp = lazy(() => import("./claudeCert/ClaudeCertApp.jsx"));
 const SapixApp = lazy(() => import("./SapixApp.jsx"));
@@ -183,6 +184,15 @@ export default function App() {
         </Suspense>
       </ErrorBoundary>
     );
+  if (active === "kanji")
+    return (
+      <ErrorBoundary key="kanji" name="kanji" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <KanjiApp onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
+    );
   if (active === "eiken")
     return (
       <ErrorBoundary key="eiken" name="eiken" onBack={backToMenu}>
@@ -271,6 +281,12 @@ export default function App() {
             <button className="app-switcher-card" style={{ "--c": "#2F5D8A" }} onClick={() => choose("drill")}>
               <div className="label">きょうのドリル</div>
               <div className="desc">小学生向けの算数・国語・理科・社会ドリル、カスタム単語・漢字テスト</div>
+            </button>
+          )}
+          {show("kanji") && (
+            <button className="app-switcher-card" style={{ "--c": "#B5452F" }} onClick={() => choose("kanji")}>
+              <div className="label">✏️ 小学漢字テスト</div>
+              <div className="desc">学校の漢字プリントと同じ形（縦書き・―線）で、書き取り（手書き）と読みのテスト。まちがえた漢字は今日の復習に。いまは6年</div>
             </button>
           )}
           {show("eiken") && (
