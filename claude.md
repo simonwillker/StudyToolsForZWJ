@@ -45,7 +45,8 @@
 - 読み取りに自信がない語は PR に書いて確認してもらう
 
 ## 状態
-- 最新バージョン：v1.66.0（2026-12-05）
+- 最新バージョン：v1.67.0（2026-12-05）
+- v1.67.0：CCAO-F を 2026-12-07 発効の公式 Exam Guide v1.1 に合わせた。6 ドメイン（D1 15%・D2 20%・D3 15%・D4 18%・D5 15%・D6 17%）・21 skill、模擬試験は 70 問・120 分。v1.0 の 560 問は新しいドメインと skill に振り分け直し（id は変えない。旧 D7 の 80 問は D1・D4 へ）、v1.1 で増えた内容（Skills・コード実行での分析と文件作成・メモリーの確認と削除・インコグニートチャット・effort の選択・委任の判断・設定の劣化・三分類・4D の Diligence など）の新問 49 問（id `n<ドメイン>-NNN`）で計 609 問。讲义は 21 篇に書き直し。ドメインが変わった問題の学習記録・復習リスト・錯題本は `meta.json` の `movedItems` に従って新しいドメインへ移す（`studyCore.js` の `moveProgressItems` など、開いたときに 1 回）。`npm run validate:ccaof`・`npm run test:ccaof-study` で確認
 - v1.66.0：過去問（自分で用意）の回の一覧を使う回だけに：2026年度 第2回・第1回、2025年度 第3回（`ROUND_IDS`）。2022〜2024 年度、2025 年度 第1・2回、2026 年度 第3回は出さない。ただし外した回でも正解・解答の記録やこの端末のファイルが残っていれば消さずに出す（`roundsWithRecords`）
 - v1.65.0：英検の模擬テストを部分ごとにも受けられる：最初の画面の「受ける範囲」で、ぜんぶ（本番どおり）・筆記だけ・リスニングだけ・大問をえらぶ（チェック）。一部だけのときの制限時間は問題数の割合（ライティング 1 題 = 8 問ぶん）、結果は partial・scopeLabel・sectionIds つきで残し、得点推移・最高点は「ぜんぶ」の回だけ（`src/eikenTestScope.js`、`npm run test:eiken-test-scope`）
 - v1.64.0：勉強履歴に「まちがえた問題」：各回の何問目・問題・❌ 自分の答え → ⭕ 正しい答えを出す（5 問をこえたら開く）。`recordStudy(app, label, ok, detail)` の detail { q, a, c } を回の `misses` に残す（1 回 100 問、120 字まで。同期の足し合わせでもそのまま残る）。英検（練習・単語テスト・模擬テスト・過去問・発音）、Sapix（練習・まとめテスト、`sapixStudy.js` の missDetail）、小学漢字（手書きは「（手書き）」、`kanjiStudy.js`）、Claude 認定（`claudeCert/missDetail.js`・頻出単語）。`npm run test:study-log-misses`
@@ -88,7 +89,7 @@
 - v1.31.0：CCAO-F に 4 機能。考点讲义（30 objectives、中国語、`src/data/ccaof/lessons.json`）→ その考点だけの練習／考点別の成績と「弱い 3 考点だけ練習」／錯題本（1日→3日→7日、2回連続正解で外れる、`ccaofMistakesV1`）と今日の復習／合格予測（模試＋考点別正答率を配点で加重）。計算は `src/ccaofStudyCore.js`、`npm run test:ccaof-study` で確認
 - v1.30.0：4年に追加 16 単元（算数：速さ・グラフの読み取り・水そうとグラフ・数のせいしつ／理科：太陽高度・蒸散と光合成・食物連鎖・動物の分類と骨格・回路／社会：森林と林業・自然災害と防災・伝統工業・工業地域と太平洋ベルト・日本の地名と地形／国語：敬語・擬態語と擬音語）。教材（41B-33 など）の範囲に合わせたオリジナル問題
 - Sapix は v1.29.0 からトップのカード 1 枚に統合し、中で 学年 → 科目 → 単元 を選ぶ。データは `src/data/sapix/g<学年>/<科目>/`（追加手順は同じ場所の README.md、meta.json を置けば自動で出る）。4年の学習記録キーは以前のまま（`src/sapixStorage.js`、`npm run test:sapix-storage` で確認）
-- CCAO-F 対策：全7ドメイン 560問＋頻出単語 291語（勉強・復習・テスト）。単語データは `scripts/buildCcaofVocab.mjs` で問題から生成
+- CCAO-F 対策：Exam Guide v1.1 の 6 ドメイン・21 skill、609問＋頻出単語 291語（勉強・復習・テスト）。単語データは `scripts/buildCcaofVocab.mjs` で問題から生成
 - Sapix 算数（小4 冬期講習相当）：19単元×20問＝380問（すべてオリジナル）。データは `src/data/sapix/g4/math/`、`npm run validate:sapix-math` で全問の正解を検算
 - Sapix 国語・社会・理科（小4 冬期講習相当）：国語12・社会15・理科15単元×20問＝840問（すべてオリジナル）。4教科とも `src/SapixApp.jsx` を共用、データは `src/data/sapix/g4/kokugo|shakai|rika/`、`npm run validate:sapix-subjects` で検証
 - Sapix 英語（英検5級〜4級程度）：10単元×20問＝200問（すべてオリジナル）。`src/SapixApp.jsx` を共用、データは `src/data/sapix/g4/eigo/`、`npm run validate:sapix-subjects` で検証
