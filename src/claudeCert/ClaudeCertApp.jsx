@@ -5,6 +5,7 @@
    資格を選んだら activateCert() でデータと保存キーを切り替えてから
    共通の画面（CertApp.jsx）を開く。CCAO-F の保存キーは v1.31.0 までと
    同じなので、これまでの学習記録はそのまま出る。
+   一覧の上に「考前准备」「动手练习」（中国語、CertPrep.jsx）の入口。
    ============================================================ */
 
 import React, { useState } from "react";
@@ -12,6 +13,10 @@ import { learnerKey } from "../learner";
 import { CERTS, findCert } from "./certs";
 import { activateCert, getCertMeta } from "./domains";
 import CertApp from "./CertApp";
+import CertPrep from "./CertPrep";
+import PREP from "../data/claudeCert/prep.json";
+import LABS from "../data/claudeCert/labs.json";
+import { loadPrepState, prepProgress, labsProgress } from "./prep";
 
 const LAST_CERT_KEY = "claudeCertLastCert";
 
@@ -53,6 +58,7 @@ export default function ClaudeCertApp({ onExitApp, initialCert = null }) {
     }
     return null;
   });
+  const [prepTab, setPrepTab] = useState(null);
   const last = loadLastCert();
 
   const open = (id) => {
@@ -69,6 +75,26 @@ export default function ClaudeCertApp({ onExitApp, initialCert = null }) {
   if (certId) {
     return <CertApp key={certId} onExitApp={onExitApp} onBackToCerts={() => setCertId(null)} />;
   }
+
+  if (prepTab) {
+    return (
+      <CertPrep
+        initialTab={prepTab}
+        onBack={() => {
+          setPrepTab(null);
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
+  }
+
+  const prepState = loadPrepState();
+  const pp = prepProgress(PREP, prepState);
+  const lp = labsProgress(LABS, prepState);
+  const openPrep = (tab) => {
+    setPrepTab(tab);
+    window.scrollTo(0, 0);
+  };
 
   return (
     <div className="cc-picker">
@@ -91,6 +117,12 @@ export default function ClaudeCertApp({ onExitApp, initialCert = null }) {
         .cc-name { font-size: 12.5px; color: #4B5563; margin-top: 2px; }
         .cc-desc { font-size: 12px; color: #6B7280; margin-top: 6px; line-height: 1.6; }
         .cc-stat { font-size: 11.5px; color: #6B7280; margin-top: 6px; }
+        .cc-prep { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+        .cc-prep-card { border: 2px solid #C8743D; border-radius: 12px; padding: 12px 14px; background: #FFF8F1; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+        .cc-prep-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .cc-prep-title { font-size: 15px; font-weight: 800; color: #9A4F1E; }
+        .cc-prep-desc { font-size: 11.5px; color: #6B7280; margin-top: 4px; line-height: 1.6; }
+        @media (max-width: 480px) { .cc-prep { grid-template-columns: 1fr; } }
       `}</style>
       <div className="cc-inner">
         <button className="cc-back" onClick={onExitApp}>他のアプリへ</button>
@@ -102,6 +134,16 @@ export default function ClaudeCertApp({ onExitApp, initialCert = null }) {
             資格を選んでください。どの資格も、ドメイン別練習・模擬試験・考点讲义・考点別の成績と弱点練習・
             錯題本（今日の復習）・合格予測・頻出単語が使えます。学習記録は資格ごとに別に保存されます。
           </div>
+        </div>
+        <div className="cc-prep">
+          <button className="cc-prep-card" onClick={() => openPrep("prep")} data-testid="open-prep">
+            <div className="cc-prep-title">📋 考前准备</div>
+            <div className="cc-prep-desc">报名条件（Partner Network・公司邮箱）、考试规则、账号与工具、环境搭建、官方资料 ／ 已完成 {pp.done}/{pp.total}</div>
+          </button>
+          <button className="cc-prep-card" onClick={() => openPrep("labs")} data-testid="open-labs">
+            <div className="cc-prep-title">🛠 动手练习</div>
+            <div className="cc-prep-desc">CCDV-F：API・结构化输出・工具调用・缓存・Claude Code・Hooks・MCP ／ 已完成 {lp.done}/{lp.total}</div>
+          </button>
         </div>
         <div className="cc-grid">
           {CERTS.map((c) => {
