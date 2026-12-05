@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect, useRef, useCallback } from "react"
 import { recordAnswer } from "./eikenProgress";
 import { newStudySession } from "./studyLog";
 import { saveTestResult, getTestResults, formatDateTime } from "./eikenTestResults";
+import { SCOPES, sectionCount, scopeSectionIds, scopeMinutes, scopeLabel, isFullScope, isFullResult } from "./eikenTestScope";
 import { isSpeechSynthesisSupported, speak, stopSpeaking } from "./eikenSpeech";
 import ScoreTrend from "./ScoreTrend.jsx";
 
@@ -524,24 +525,33 @@ function QuestionBody(props) {
    受験前の説明画面
    ============================================================ */
 
-function IntroScreen({ test, items, examMode, setExamMode, onStart, onExit }) {
+function IntroScreen({ test, items, examMode, setExamMode, scope, setScope, picked, setPicked, onStart, onExit }) {
   // 回（セット）が複数ある級では、その回の履歴だけを出す（以前の結果は setId なし＝級と同じ id の回）
   const setId = test.setId || test.level;
   const history = useMemo(() => getTestResults(test.level).filter((r) => (r.setId || test.level) === setId), [test.level, setId]);
   const written = test.sections.filter((s) => s.phase === "written");
   const listening = test.sections.filter((s) => s.phase === "listening");
-  const countOf = (sec) =>
-    sec.type === "reading" || sec.type === "cloze"
-      ? (sec.passages || []).reduce((n, p) => n + p.questions.length, 0)
-      : sec.type === "writing"
-      ? (sec.prompts || []).length
-      : (sec.questions || []).length;
+  const countOf = sectionCount;
   const graded = items.filter((i) => i.type !== "writing").length;
+  const ids = scopeSectionIds(test, scope, picked);
+  const minutes = scopeMinutes(test, ids);
+  const full = isFullScope(test, ids);
+  const fullHistory = history.filter(isFullResult);
+  const togglePick = (id) => setPicked(picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id]);
 
   const renderRows = (secs) =>
     secs.map((sec) => (
-      <tr key={sec.id}>
-        <td className="et-part">{sec.part}</td>
+      <tr key={sec.id} className={ids.includes(sec.id) ? "" : "et-row-off"}>
+        <td className="et-part">
+          {scope === "custom" ? (
+            <label className="et-pick">
+              <input type="checkbox" checked={picked.includes(sec.id)} onChange={() => togglePick(sec.id)} />
+              {sec.part}
+            </label>
+          ) : (
+            sec.part
+          )}
+        </td>
         <td>{sec.title}</td>
         <td className="et-num">{countOf(sec)}問</td>
         <td className="et-num official">本番 {sec.officialCount}問</td>
@@ -554,6 +564,37 @@ function IntroScreen({ test, items, examMode, setExamMode, onStart, onExit }) {
         <div className="et-intro-eyebrow">英検{test.levelLabel} 一次試験 模擬テスト{test.setLabel ? `｜${test.setLabel}` : ""}</div>
         <h2 className="et-intro-title">{test.exam.title || `${test.levelLabel} 模擬テスト`}</h2>
         <div className="et-intro-sub">{test.exam.note}</div>
+      </div>
+
+      <div className="et-scope">
+        <div className="et-scope-title">受ける範囲</div>
+        <div className="et-scope-chips">
+          {SCOPES.map((sc) => (
+            <button key={sc.id} className={`et-scope-chip ${scope === sc.id ? "active" : ""}`} onClick={() => setScope(sc.id)}>
+              {sc.label}
+            </button>
+          ))}
+        </div>
+        {scope === "custom" && <div className="et-scope-help">下の表で、受ける大問にチェックを入れてください。</div>}
+        <div className="et-scope-now">
+          {ids.length ? (
+            <>
+              <b>{scopeLabel(test, ids)}</b>：{items.length}問
+              {minutes.written != null && `　筆記 ${minutes.written}分`}
+              {minutes.listening != null && `　リスニング 約${minutes.listening}分`}
+              {!full && (
+                <span className="et-scope-note">
+                  （{(minutes.written != null && minutes.written < test.exam.writtenMinutes) || (minutes.listening != null && minutes.listening < test.exam.listeningMinutes)
+                    ? "時間は問題数の割合で短くしています。"
+                    : ""}
+                  得点推移には入れず、大問ごとの記録に残します）
+                </span>
+              )}
+            </>
+          ) : (
+            "大問を 1 つ以上えらんでください"
+          )}
+        </div>
       </div>
 
       <table className="et-structure">
@@ -594,9 +635,9 @@ function IntroScreen({ test, items, examMode, setExamMode, onStart, onExit }) {
 
       {history.length > 0 && (
         <div className="et-history">
-          <div className="et-history-title">得点推移（直近20回）</div>
+          {fullHistory.length > 0 && <div className="et-history-title">得点推移（ぜんぶ受けた回・直近20回）</div>}
           <ScoreTrend
-            results={history.slice(0, 20).reverse()}
+            results={fullHistory.slice(0, 20).reverse()}
             color={test.color || "#2F5D8A"}
             describe={(r) => `${r.examMode === "honban" ? "本番" : "練習"}モード　`}
           />
@@ -604,7 +645,7 @@ function IntroScreen({ test, items, examMode, setExamMode, onStart, onExit }) {
           {history.slice(0, 5).map((h, i) => (
             <div className="et-history-row" key={i}>
               <span>{formatDateTime(h.at)}</span>
-              <span className="et-history-mode">{h.examMode === "honban" ? "本番" : "練習"}</span>
+              <span className="et-history-mode">{h.examMode === "honban" ? "本番" : "練習"}{h.partial ? `・${h.scopeLabel || "一部"}` : ""}</span>
               <span className="et-history-score">{h.correct} / {h.total}（{h.percent}%）</span>
             </div>
           ))}
@@ -612,7 +653,7 @@ function IntroScreen({ test, items, examMode, setExamMode, onStart, onExit }) {
       )}
 
       <div className="et-actions">
-        <button className="et-btn" onClick={onStart}>テストを始める</button>
+        <button className="et-btn" onClick={onStart} disabled={!ids.length}>{full ? "テストを始める" : `${scopeLabel(test, ids)}を始める`}</button>
         <button className="et-btn-ghost" onClick={onExit}>もどる</button>
       </div>
     </div>
@@ -628,7 +669,7 @@ function ResultScreen({ test, result, onReview, onRetry, onExit }) {
   return (
     <div className="et-card">
       <div className="et-result-head">
-        <div className="et-intro-eyebrow">{test.levelLabel} 模擬テスト{test.setLabel ? `（${test.setLabel}）` : ""} 結果</div>
+        <div className="et-intro-eyebrow">{test.levelLabel} 模擬テスト{test.setLabel ? `（${test.setLabel}）` : ""} 結果{result.partial ? `｜${result.scopeLabel}` : ""}</div>
         <div className="et-result-big">{result.correct} / {result.total}</div>
         <div className="et-result-pct">正答率 {result.percent}%</div>
         <div className={`et-judge ${passed ? "pass" : "fail"}`}>
@@ -779,21 +820,35 @@ function AnswerSheet({ items, answers, flags, index, phase, examMode, onJump, on
    ============================================================ */
 
 export default function EikenTest({ test, onExit }) {
-  const items = useMemo(() => {
+  // 受ける範囲（ぜんぶ・筆記だけ・リスニングだけ・大問をえらぶ）
+  const [scope, setScope] = useState("all");
+  const [picked, setPicked] = useState(() => (test.sections || []).map((s) => s.id));
+  const sectionIds = useMemo(() => scopeSectionIds(test, scope, picked), [test, scope, picked]);
+
+  const allItems = useMemo(() => {
     const flat = flattenExam(test);
-    const secCounter = {};
-    const phaseCounter = {};
     return flat.map((it) => {
-      secCounter[it.section.id] = (secCounter[it.section.id] || 0) + 1;
-      phaseCounter[it.phase] = (phaseCounter[it.phase] || 0) + 1;
       // 解答は選択肢の添字で保持するため、シャッフルはここで1回だけ行う
       const q =
         it.type !== "ordering" && it.q && Array.isArray(it.q.choices) && it.q.choices.length > 1
           ? { ...it.q, choices: shuffleChoices(it.q.choices) }
           : it.q;
-      return { ...it, q, sectionNo: secCounter[it.section.id], phaseNo: phaseCounter[it.phase] };
+      return { ...it, q };
     });
   }, [test]);
+
+  // 受ける大問だけにして、大問ごと・試験ごとの番号をつけ直す
+  const items = useMemo(() => {
+    const secCounter = {};
+    const phaseCounter = {};
+    return allItems
+      .filter((it) => sectionIds.includes(it.section.id))
+      .map((it) => {
+        secCounter[it.section.id] = (secCounter[it.section.id] || 0) + 1;
+        phaseCounter[it.phase] = (phaseCounter[it.phase] || 0) + 1;
+        return { ...it, sectionNo: secCounter[it.section.id], phaseNo: phaseCounter[it.phase] };
+      });
+  }, [allItems, sectionIds]);
 
   const phases = useMemo(() => {
     const seen = [];
@@ -818,15 +873,12 @@ export default function EikenTest({ test, onExit }) {
   const phaseItems = items.filter((it) => it.phase === phase);
   const firstIndexOfPhase = (p) => items.findIndex((it) => it.phase === p);
 
-  const phaseMinutes = useCallback(
-    (p) => (p === "listening" ? test.exam.listeningMinutes : test.exam.writtenMinutes),
-    [test]
-  );
-
   const startExam = () => {
+    if (!items.length) return;
     stopSpeaking();
+    const mins = scopeMinutes(test, sectionIds);
     const init = {};
-    phases.forEach((p) => { init[p] = phaseMinutes(p) * 60; });
+    phases.forEach((p) => { init[p] = (mins[p] || 1) * 60; });
     setRemaining(init);
     setAnswers({});
     setFlags({});
@@ -883,8 +935,10 @@ export default function EikenTest({ test, onExit }) {
   const submit = useCallback(() => {
     stopSpeaking();
     const r = grade();
+    const partial = !isFullScope(test, sectionIds);
     saveTestResult(test.level, {
       ...(test.setId ? { setId: test.setId, setLabel: test.setLabel } : {}),
+      ...(partial ? { partial: true, scopeLabel: scopeLabel(test, sectionIds), sectionIds } : {}),
       examMode: r.examMode,
       correct: r.correct,
       total: r.total,
@@ -892,9 +946,9 @@ export default function EikenTest({ test, onExit }) {
       elapsedSec: r.elapsedSec,
       sections: r.sections.map((s) => ({ id: s.id, part: s.part, title: s.title, correct: s.correct, total: s.total })),
     });
-    setResult(r);
+    setResult(partial ? { ...r, partial, scopeLabel: scopeLabel(test, sectionIds) } : r);
     setStage("result");
-  }, [grade, test.level, test.setId, test.setLabel]);
+  }, [grade, test, sectionIds]);
 
   const goNextPhase = useCallback(() => {
     stopSpeaking();
@@ -958,6 +1012,10 @@ export default function EikenTest({ test, onExit }) {
           items={items}
           examMode={examMode}
           setExamMode={setExamMode}
+          scope={scope}
+          setScope={setScope}
+          picked={picked}
+          setPicked={setPicked}
           onStart={startExam}
           onExit={onExit}
         />
@@ -1086,6 +1144,19 @@ const STYLES = `
 .et-history-title { font-size: 12px; font-weight: 700; color: #555F52; margin-bottom: 6px; }
 .et-history-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: #6B7280; padding: 3px 0; }
 .et-history-mode { color: #9AA093; }
+.et-scope { background: #FBFAF6; border: 1px solid #E4E2DA; border-radius: 10px; padding: 12px 14px; margin: 14px 0; }
+.et-scope-title { font-weight: 800; font-size: 14px; margin-bottom: 8px; }
+.et-scope-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.et-scope-chip { border: 2px solid var(--c); background: #fff; color: var(--c); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+.et-scope-chip.active { background: var(--c); color: #fff; }
+.et-scope-help { margin-top: 8px; font-size: 12.5px; color: #6B7280; }
+.et-scope-now { margin-top: 10px; font-size: 13.5px; line-height: 1.6; }
+.et-scope-note { display: block; font-size: 12px; color: #6B7280; }
+.et-row-off td { color: #B8BCB2; }
+.et-row-off .et-part { color: #B8BCB2; }
+.et-pick { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+.et-pick input { width: 18px; height: 18px; accent-color: var(--c); }
+.et-btn:disabled { opacity: .45; cursor: not-allowed; }
 .et-history-score { font-weight: 700; color: #2A2E27; }
 
 .et-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
