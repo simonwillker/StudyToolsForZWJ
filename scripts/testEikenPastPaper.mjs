@@ -71,11 +71,14 @@ test("番号は筆記・リスニングそれぞれ通し番号（筆記 (1)〜(
   assert.equal(P.allQids(fmt).length, 59);
 });
 
-test("回の一覧：2026〜2022 年度の第1〜3回（新しい順）", () => {
-  const r = P.roundList();
-  assert.equal(r.length, 15);
-  assert.equal(r[0].id, "2026-1");
-  assert.equal(r.at(-1).id, "2022-3");
+test("回の一覧：使う回だけ（2026-2・2026-1・2025-3）、記録の残る回は消さない", () => {
+  assert.deepEqual(P.roundList().map((r) => r.id), ["2026-2", "2026-1", "2025-3"]);
+  assert.equal(P.roundList()[0].label, "2026年度 第2回");
+  // 外した回でも記録・ファイルがあれば、新しい順にまぜて出す（重複なし、変な id は出さない）
+  assert.deepEqual(P.roundList(["2023-1", "2026-1", "x"]).map((r) => r.id), ["2026-2", "2026-1", "2025-3", "2023-1"]);
+  const store = { rounds: { "pre2:2024-2": { key: { w1: 1 } }, "pre2:2022-1": { key: {}, attempts: [] }, "3:2023-3": { attempts: [{ percent: 50 }] } } };
+  assert.deepEqual(P.roundsWithRecords(store, "pre2"), ["2024-2"]);
+  assert.deepEqual(P.roundsWithRecords(store, "3"), ["2023-3"]);
   assert.equal(P.roundLabel("2025-2"), "2025年度 第2回");
 });
 

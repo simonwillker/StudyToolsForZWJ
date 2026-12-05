@@ -19,13 +19,29 @@ const MAX_ATTEMPTS = 20;
 
 export const OFFICIAL_PAST_URL = "https://www.eiken.or.jp/eiken/exam/exam_past/";
 
-/** 過去問の回の一覧（新しい順）。年度ごとに第1〜3回 */
-export function roundList(fromYear = 2022, toYear = 2026) {
-  const out = [];
-  for (let y = toYear; y >= fromYear; y -= 1) {
-    for (let n = 1; n <= 3; n += 1) out.push({ id: `${y}-${n}`, year: y, n, label: `${y}年度 第${n}回` });
-  }
-  return out;
+/** 一覧に出す回（新しい順）。v1.66.0〜 使う回だけ（2026年度 第2回・第1回、2025年度 第3回） */
+export const ROUND_IDS = ["2026-2", "2026-1", "2025-3"];
+
+function roundOf(id) {
+  const m = /^(\d{4})-(\d)$/.exec(String(id));
+  return m ? { id, year: Number(m[1]), n: Number(m[2]), label: `${m[1]}年度 第${m[2]}回` } : null;
+}
+
+/**
+ * 過去問の回の一覧（新しい順）。ROUND_IDS に加えて、一覧から外した回でも
+ * 記録やファイルが残っている回（extraIds）は消えないように出す
+ */
+export function roundList(extraIds = []) {
+  const ids = [...new Set([...ROUND_IDS, ...extraIds.filter((id) => roundOf(id))])];
+  return ids.map(roundOf).sort((a, b) => b.year - a.year || b.n - a.n);
+}
+
+/** その級で記録（正解・解答）が残っている回の id */
+export function roundsWithRecords(store, level) {
+  const prefix = `${level}:`;
+  return Object.entries((store && store.rounds) || {})
+    .filter(([k, r]) => k.startsWith(prefix) && r && ((Array.isArray(r.attempts) && r.attempts.length) || (r.key && Object.keys(r.key).length)))
+    .map(([k]) => k.slice(prefix.length));
 }
 
 export function roundLabel(roundId) {
