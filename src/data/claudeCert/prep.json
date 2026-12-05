@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-05",
+  "note": "考前准备清单（中文）。报名条件、费用、考试规则以 Anthropic Partner Academy 的 FAQ / Eligibility 页面和各资格的 Exam Guide 为准，内容可能变化，考前请再看一次官方页面。",
+  "sections": [
+    {
+      "id": "register",
+      "icon": "🪪",
+      "title": "报名条件（先确认这一项）",
+      "lead": "Claude 认定考试只对 Claude Partner Network（合作伙伴网络）成员企业的员工开放。个人、普通客户目前不能报名。",
+      "items": [
+        { "id": "reg-partner", "text": "确认自己的公司已加入 Claude Partner Network", "detail": "不确定时，问公司里负责和 Anthropic 合作的人（partnership manager），或发邮件到 partner-support@anthropic.com 询问。" },
+        { "id": "reg-email", "text": "用公司邮箱登录 Anthropic Partner Academy", "detail": "必须是公司合作伙伴记录里登记过的域名（例如 @company.com）。个人邮箱（Gmail 等）不行。登录或结账时邮箱不被识别，说明域名还没登记，联系 partner-support@anthropic.com 添加，一般要 7〜10 天，所以要提前做。" },
+        { "id": "reg-id", "text": "准备好政府签发的身份证件（年满 18 岁）", "detail": "护照、在留卡、驾照等。证件上的姓名要和报名时的姓名一致，具体以 Pearson VUE 的要求为准。" },
+        { "id": "reg-pay", "text": "在 Partner Academy 选择考试并用信用卡付款", "detail": "付款后 Anthropic 会发邮件，里面有 Pearson VUE 的预约链接。合作伙伴等级为 Select / Preferred / Global Premier 的企业，结账时自动打 5 折；Registered 等级是原价。" },
+        { "id": "reg-book", "text": "用 Pearson VUE 链接预约考试时间（线上监考或考试中心）", "detail": "提前 24 小时以上改期或取消免费；24 小时以内改期、取消或缺考，考试费不退。" },
+        { "id": "reg-onvue", "text": "线上考试的话，考前用自己要用的电脑跑一次 Pearson 的系统测试", "detail": "公司电脑或公司网络可能拦截 OnVUE，测试不通过就请 IT 放行 Pearson 公布的域名，或改去考试中心。考试时手机、手表、耳机、笔记都不能放在身边。" }
+      ]
+    },
+    {
+      "id": "rules",
+      "icon": "📏",
+      "title": "考试规则（四个资格共通）",
+      "lead": "数字以各资格的 Exam Guide 为准。下面的题数是 2026-12-07 生效的新大纲。",
+      "facts": [
+        { "label": "时间", "text": "答题 120 分钟。加上说明和确认，整体按约 135 分钟安排。" },
+        { "label": "题数", "text": "CCAO-F、CCDV-F、CCAR-P：70 题（其中 10 题不计分，看不出是哪 10 题）。CCAR-F：60 题，从 6 个场景里抽 4 个，每个场景约 15 题。" },
+        { "label": "题型", "text": "单选和多选（题目会写明选几个）。闭卷，不能看笔记、文档，也不能用 AI 助手或浏览器翻译。" },
+        { "label": "语言", "text": "考试和官方备考资料只有英文。官方没有为非英语母语者延长时间的说明，需要特殊照顾（accommodations）时，至少在考前 10 天向 Pearson 申请。" },
+        { "label": "合格线", "text": "换算分 720 分（满分 1000，100〜1000 分制）。成绩单会显示各领域的正确率（仅供参考）。" },
+        { "label": "有效期", "text": "取得后 12 个月。按时续期是免费的线上测验（不监考）；过期就要全价重考。" },
+        { "label": "重考", "text": "第 1 次没过要等 14 天，第 2 次后等 30 天，第 3 次后等 90 天。同一考试在任意 12 个月内最多考 4 次，每次都要付全额考试费（合作伙伴折扣照用）。" }
+      ]
+    },
+    {
+      "id": "tools",
+      "icon": "🧰",
+      "title": "账号与工具",
+      "lead": "考题问的是“实际怎么用”。每个功能最好亲手用过一次。",
+      "items": [
+        { "id": "tool-claude", "text": "Claude 付费账号（Pro 或 Max）", "detail": "用来练 Chat、Projects（指示和知识库）、Artifacts、连接器、Skills、记忆、Research 等，CCAO-F 主要考这些。免费账号不能用 Claude Code。", "certs": ["ccaof", "ccdvf", "ccarf", "ccarp"] },
+        { "id": "tool-code", "text": "安装 Claude Code（命令行、桌面版或 VS Code 插件都可以）", "detail": "CCDV-F、CCAR-F 会考 CLAUDE.md、斜杠命令、Skills、Hooks、MCP、权限模式、计划模式、无头模式（claude -p）。安装步骤见下面的“环境搭建”。", "certs": ["ccdvf", "ccarf", "ccarp"] },
+        { "id": "tool-console", "text": "注册 Claude Console（platform.claude.com），能调用 API", "detail": "Console 是和 claude.ai 分开的账号，API 按用量另外计费，需要先充值少量额度。登录方式二选一：① 安装 ant 命令行后运行 ant auth login（用浏览器登录，不需要自己保管密钥）；② 在 Console 的 Settings → API Keys 创建密钥，设置成环境变量 ANTHROPIC_API_KEY。密钥不要写进代码、不要传到 GitHub。", "certs": ["ccdvf", "ccarf", "ccarp"] },
+        { "id": "tool-github", "text": "GitHub 账号（可选）", "detail": "练习 Claude Code 和 CI 集成、保存练习代码时方便。", "certs": ["ccdvf", "ccarf"] }
+      ]
+    },
+    {
+      "id": "env",
+      "icon": "💻",
+      "title": "环境搭建（开发类考试需要）",
+      "lead": "一台 Windows 或 Mac 电脑即可。每装好一个，运行“确认命令”看到版本号就算完成。",
+      "items": [
+        { "id": "env-git", "text": "安装 Git", "detail": "Windows：从 git-scm.com 下载 Git for Windows（装好后 Claude Code 可以用 Git Bash）。Mac：终端运行 xcode-select --install。", "check": "git --version" },
+        { "id": "env-node", "text": "安装 Node.js 22 以上（LTS 版）", "detail": "从 nodejs.org 下载 LTS 安装包。JavaScript/TypeScript 版 SDK 和很多 MCP 服务器（npx 启动）要用。", "check": "node --version" },
+        { "id": "env-python", "text": "安装 Python 3.10 以上", "detail": "Windows：python.org 下载，安装时勾选 Add python.exe to PATH。Mac：python.org 或 brew install python。动手练习的示例代码用 Python。", "check": "python --version（Mac 是 python3 --version）" },
+        { "id": "env-venv", "text": "建一个练习文件夹，并创建 Python 虚拟环境", "detail": "mkdir claude-labs && cd claude-labs → python -m venv .venv → Windows：.venv\\Scripts\\activate，Mac：source .venv/bin/activate → pip install anthropic \"mcp[cli]\"", "check": "pip show anthropic" },
+        { "id": "env-claude-code", "text": "安装 Claude Code", "detail": "Mac / Linux / WSL：curl -fsSL https://claude.ai/install.sh | bash；Windows PowerShell：irm https://claude.ai/install.ps1 | iex；也可以 npm install -g @anthropic-ai/claude-code@latest（需 Node.js 22+）。装好后在项目文件夹里运行 claude，按浏览器提示登录。", "check": "claude --version，有问题时运行 claude doctor" },
+        { "id": "env-editor", "text": "安装代码编辑器（推荐 VS Code）", "detail": "VS Code 有 Claude Code 插件，看代码和改文件更方便。", "check": "" }
+      ]
+    },
+    {
+      "id": "official",
+      "icon": "📚",
+      "title": "官方资料",
+      "lead": "先读自己要考的资格的 Exam Guide（考试大纲），再按大纲看官方文档。读英文原文，顺便练英语。",
+      "links": [
+        { "label": "CCAO-F Exam Guide v1.1（2026-12-07 生效，PDF）", "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf", "certs": ["ccaof"] },
+        { "label": "CCDV-F Exam Guide v1.1（2026-12-07 生效，PDF）", "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf", "certs": ["ccdvf"] },
+        { "label": "CCAR-F Exam Guide v1.0（PDF）", "url": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1783542750/Claude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf", "certs": ["ccarf"] },
+        { "label": "CCAR-P Exam Guide v1.1（2026-12-07 生效，PDF）", "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf", "certs": ["ccarp"] },
+        { "label": "报名资格（Partner Academy：Certification eligibility）", "url": "https://anthropic-partners.skilljar.com/page/certification-eligibility" },
+        { "label": "考试 FAQ（费用・规则・重考・续期）", "url": "https://anthropic-partners.skilljar.com/page/faq-certifications" },
+        { "label": "Pearson VUE 的 Anthropic 考试页面（预约・改期）", "url": "https://www.pearsonvue.com/us/en/anthropic.html" },
+        { "label": "四个资格的介绍（claude.com）", "url": "https://claude.com/resources/articles/four-role-based-claude-certifications" },
+        { "label": "Claude 使用帮助（claude.ai 的功能）", "url": "https://support.claude.com/", "certs": ["ccaof"] },
+        { "label": "Claude API 文档（platform.claude.com）", "url": "https://platform.claude.com/docs/en/home", "certs": ["ccdvf", "ccarf", "ccarp"] },
+        { "label": "Claude Code 文档", "url": "https://code.claude.com/docs/en/overview", "certs": ["ccdvf", "ccarf", "ccarp"] },
+        { "label": "Model Context Protocol（MCP）官方网站", "url": "https://modelcontextprotocol.io/", "certs": ["ccdvf", "ccarf", "ccarp"] },
+        { "label": "Building effective agents（Anthropic 工程博客）", "url": "https://www.anthropic.com/engineering/building-effective-agents", "certs": ["ccdvf", "ccarf", "ccarp"] }
+      ]
+    },
+    {
+      "id": "academy",
+      "icon": "🎓",
+      "title": "Anthropic Academy 免费课程",
+      "lead": "anthropic.skilljar.com 上的免费课程，学完有结业证书（不是认定资格）。按要考的资格挑着学。",
+      "items": [
+        { "id": "ac-claude101", "text": "Claude 101", "detail": "Claude 的基本用法。", "certs": ["ccaof"] },
+        { "id": "ac-fluency", "text": "AI Fluency: Framework & Foundations", "detail": "4D 框架（Delegation、Description、Discernment、Diligence），CCAO-F 会考。", "certs": ["ccaof"] },
+        { "id": "ac-capabilities", "text": "AI Capabilities and Limitations", "detail": "能力与局限、幻觉、何时需要人工复核。", "certs": ["ccaof"] },
+        { "id": "ac-skills", "text": "Introduction to agent skills", "detail": "Skills 的结构和用法。", "certs": ["ccaof", "ccdvf", "ccarf", "ccarp"] },
+        { "id": "ac-code101", "text": "Claude Code 101", "detail": "Claude Code 入门。", "certs": ["ccdvf", "ccarf"] },
+        { "id": "ac-code-action", "text": "Claude Code in Action", "detail": "CLAUDE.md、命令、Hooks、GitHub 集成等实际操作。", "certs": ["ccdvf", "ccarf", "ccarp"] },
+        { "id": "ac-subagents", "text": "Introduction to subagents", "detail": "子智能体的定义和分工。", "certs": ["ccdvf", "ccarf", "ccarp"] },
+        { "id": "ac-api", "text": "Building with the Claude API", "detail": "API、工具调用、RAG、提示工程、评估。开发和架构考试的核心课程。", "certs": ["ccdvf", "ccarf", "ccarp"] },
+        { "id": "ac-mcp", "text": "Introduction to Model Context Protocol", "detail": "用 Python 写 MCP 服务器和客户端。", "certs": ["ccdvf", "ccarf", "ccarp"] },
+        { "id": "ac-mcp-adv", "text": "Model Context Protocol: Advanced Topics", "detail": "传输方式、采样、通知等进阶内容。", "certs": ["ccarf", "ccarp"] },
+        { "id": "ac-cloud", "text": "Claude with Amazon Bedrock / Claude on Google Cloud", "detail": "云平台上的部署差异，CCAR-P 的“部署平台选择”会用到。", "certs": ["ccarp"] }
+      ],
+      "links": [
+        { "label": "Anthropic Academy（课程一览）", "url": "https://anthropic.skilljar.com/" }
+      ]
+    },
+    {
+      "id": "english",
+      "icon": "🔤",
+      "title": "英语准备",
+      "lead": "考试是英文，而且不能用浏览器翻译。平时就用英文读题、读文档。",
+      "items": [
+        { "id": "en-vocab", "text": "每个资格的“頻出単語”（中英对照、例句、发音）先过一遍", "detail": "在本 APP 各资格里打开“頻出単語”，不会的词加入复习。" },
+        { "id": "en-mock", "text": "做一次“英語のみ”的模拟考试", "detail": "模拟考试可以关掉中文翻译，体验和正式考试一样的阅读量和时间。" },
+        { "id": "en-docs", "text": "官方文档和 Exam Guide 用英文原文读", "detail": "看不懂的句子再查，不要整页翻译。常见词（latency、throughput、least privilege、idempotent、grounding 等）记熟。" },
+        { "id": "en-pace", "text": "确认自己的答题速度：120 分钟 70 题，平均约 1.7 分钟一题", "detail": "模拟考试结束后看“1 题平均时间”，太慢的话先练读题速度。" }
+      ]
+    }
+  ]
+}

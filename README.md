@@ -287,6 +287,14 @@ Claude 認定（CCAO-F）と同じしくみです。「単語・熟語」「常�
 - **讲义**：39 skill すべて（中国語、用語は英語併記）。**頻出単語**：272 語。
 - 問題の元データは CCAR-F と同じ JSON。正解が一番長い選択肢に偏らないよう（「長いものを選ぶ」で解けないよう）、検証で単一選択の正解＝最長の割合を見ている（7 割超で警告）。
 
+### 考前准备・动手练习（v1.70.0〜）
+
+資格を選ぶ画面の上の 2 枚のカードから開く、中国語の画面（`src/claudeCert/CertPrep.jsx`）。上の「全部／CCAO-F／…」で資格ごとに絞れる。
+
+- **📋 考前准备**（`src/data/claudeCert/prep.json`）：报名条件（Claude Partner Network の企業だけ・公司邮箱のドメイン・身分証・Partner Academy で支払い → Pearson VUE で予約・OnVUE のシステムテスト）、考试规则（120 分・70 問／CCAR-F 60 問・英語のみ・閉卷・720 点・有効 12 か月・重考の待ち期間）、账号与工具（Claude Pro/Max・Claude Code・Claude Console）、环境搭建（Git・Node.js 22+・Python 3.10+・仮想環境・Claude Code・エディタ、確認コマンドつき）、官方资料（4 資格の Exam Guide・Partner Academy の FAQ と Eligibility・Pearson・各ドキュメント）、Anthropic Academy の無料コース、英语准备。各項目にチェック（完成）をつけられる。出典は Partner Academy の FAQ・Eligibility ページ（2026-12-05 確認）。
+- **🛠 动手练习**（`src/data/claudeCert/labs.json`）：CCDV-F（v1.1）の 8 ドメインに対応する 10 本。Messages API の初回呼び出し・system と多輪対話・構造化出力・ツール呼び出しのループ・token 計算とキャッシュ・エラー処理と鍵の管理・Claude Code と CLAUDE.md・PreToolUse Hook・MCP サーバー（Python）を Claude Code に接続・プロンプトインジェクション。手順（コードはコピーできる）、「做完要能说清楚」、常见错误、公式リンク、完成のチェック。
+- 記録は勉強者ごとの `claudeCertPrepV1`（`src/claudeCert/prep.js`、GitHub 同期の対象）。`npm run test:cert-prep` でデータ（id の重複・https・CCDV-F の domains と skill）と記録を確認。
+
 ## 音声読み上げと音声モード（v1.32.0〜、v1.33.0 から CCAR-F でも）
 
 疲れて読みたくないときに、耳だけで学習を続けるための機能です。ブラウザ標準の Web Speech API（`speechSynthesis`）だけを使い、外部サービス・API キーは使いません（声は端末に入っているもの。多くの端末はオフラインでも読めます）。
