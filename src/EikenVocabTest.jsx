@@ -26,6 +26,7 @@ import {
   saveVocabTestResult,
   getVocabTestResults,
   getVocabTestTrend,
+  vocabMissDetail,
 } from "./eikenVocabTest";
 
 /* ============================================================
@@ -569,7 +570,7 @@ export default function EikenVocabTest({ level, onExit }) {
     // 採点してから記録する（回答中は記録しない）。勉強履歴では1回のテストを1回として残す
     newStudySession();
     test.questions.forEach((q, i) => {
-      recordAnswer(level.level, "vocabTest", q.wordId, g.marks[i]);
+      recordAnswer(level.level, "vocabTest", q.wordId, g.marks[i], g.marks[i] ? null : vocabMissDetail(q, answers[i], test.byId.get(q.wordId)));
       // まちがえた単語は「単語・熟語」の復習リストに入れる（buildReviewItems が単語の id で引く）
       recordReviewResult(level.level, "vocab", q.wordId, g.marks[i]);
     });

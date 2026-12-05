@@ -80,6 +80,25 @@ export function judge(item, answer) {
   return !!(item.q.choices && item.q.choices[answer] && item.q.choices[answer].correct);
 }
 
+/** 勉強履歴に出す、まちがえた問題の中身 { q: 問題, a: 自分の答え, c: 正しい答え } */
+export function missDetail(item, answer) {
+  const q = item.q || {};
+  let prompt = q.q || q.question || q.sentence || "";
+  if (item.type === "dialogue" && Array.isArray(q.lines)) prompt = q.lines.map((x, i) => (i === q.blankIndex ? "（　）" : x.text)).join(" / ");
+  if (item.type === "cloze") prompt = `${(item.passage && item.passage.title) || "長文"}（${q.blank || ""}）`;
+  if (item.type === "ordering") {
+    const chunks = q.chunks || [];
+    return {
+      q: q.ja || "",
+      a: Array.isArray(answer) && answer.length ? answer.map((i) => chunks[i]).join(" ") : "（未回答）",
+      c: q.sentence || "",
+    };
+  }
+  const choices = q.choices || [];
+  const right = choices.find((c) => c.correct);
+  return { q: prompt, a: typeof answer === "number" && choices[answer] ? choices[answer].text : "（未回答）", c: right ? right.text : "" };
+}
+
 function correctIndex(q) {
   return (q.choices || []).findIndex((c) => c.correct);
 }
@@ -842,7 +861,7 @@ export default function EikenTest({ test, onExit }) {
         s.correct += 1;
         correct += 1;
       }
-      recordAnswer(test.level, "test", it.key, ok);
+      recordAnswer(test.level, "test", it.key, ok, ok ? null : missDetail(it, answers[it.key]));
     });
     const sections = [...perSection.values()];
     const scored = sections.filter((s) => !s.writing && s.total > 0);

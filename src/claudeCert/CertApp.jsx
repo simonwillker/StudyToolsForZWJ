@@ -55,6 +55,7 @@ import {
   remainingMs,
   formatClock,
 } from "./exam";
+import { missDetail } from "./missDetail";
 import {
   recordAnswer,
   recordReviewResult,
@@ -191,7 +192,7 @@ function Quiz({ domain, questions, onExit, showZh, onToggleZh, studyLabel, exitL
     /* 重点演習では複数ドメインが混ざる。記録先は画面のドメインではなく
        問題自身のドメインにする（そうしないと弱点判定の材料が壊れる） */
     const recordDomain = q.domain || domain.id;
-    recordAnswer(recordDomain, q.id, ok, studyLabel);
+    recordAnswer(recordDomain, q.id, ok, studyLabel, ok ? null : missDetail(q, picked));
     recordReviewResult(recordDomain, q.id, ok);
     /* 錯題本：どの練習でまちがえても登録し、期限の来た問題の正解は復習の進み具合に数える */
     recordMistakeAnswer({ id: q.id, domain: recordDomain }, ok);
@@ -993,7 +994,7 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
       newStudySession();
       prev.questions.forEach((q, i) => {
         const ok = isCorrect(q, prev.answers[i]);
-        recordAnswer(q.domain, q.id, ok, "模擬試験");
+        recordAnswer(q.domain, q.id, ok, "模擬試験", ok ? null : missDetail(q, prev.answers[i]));
         recordReviewResult(q.domain, q.id, ok);
         recordMistakeAnswer({ id: q.id, domain: q.domain }, ok);
       });

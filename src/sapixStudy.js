@@ -207,3 +207,45 @@ export function formatClock(sec) {
   const s = Math.max(0, Math.round(sec));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
+
+/** 分数の答え "19/12" を文字で（帯分数なら「1と7/12」） */
+function fractionText(str) {
+  const m = /^(\d+)\/(\d+)$/.exec(String(str ?? ""));
+  if (!m) return String(str ?? "");
+  const n = Number(m[1]);
+  const d = Number(m[2]);
+  const whole = Math.floor(n / d);
+  return whole === 0 ? `${n}/${d}` : n % d === 0 ? String(whole) : `${whole}と${n % d}/${d}`;
+}
+
+/** 入力の数字をそろえる（全角→半角、空白を取る） */
+function plainNumber(text) {
+  return String(text ?? "")
+    .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(/[,，\s]/g, "");
+}
+
+/** 勉強履歴に出す、まちがえた問題の中身 { q: 問題, a: 自分の答え, c: 正しい答え }（v1.64.0〜） */
+export function missDetail(q, input) {
+  const empty = "（未回答）";
+  const unit = q.unit ? ` ${q.unit}` : "";
+  let given = empty;
+  let right = "";
+  if (q.type === "choice") {
+    given = input && q.choices[input.choice] != null ? q.choices[input.choice] : empty;
+    right = q.choices[q.answer];
+  } else if (q.type === "text") {
+    given = input && String(input.value || "").trim() ? String(input.value).trim() : empty;
+    right = (q.accepted || [])[0] || "";
+  } else if (q.type === "number") {
+    given = input && String(input.value || "").trim() ? `${String(input.value).trim()}${unit}` : empty;
+    right = `${q.answer}${unit}`;
+  } else {
+    const w = input ? plainNumber(input.whole) : "";
+    const n = input ? plainNumber(input.n) : "";
+    const d = input ? plainNumber(input.d) : "";
+    if (w || n || d) given = `${w ? (n || d ? `${w}と` : w) : ""}${n || d ? `${n || "?"}/${d || "?"}` : ""}`;
+    right = fractionText(q.answer);
+  }
+  return { q: q.q || "", a: given, c: right };
+}

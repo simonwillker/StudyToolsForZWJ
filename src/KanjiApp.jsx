@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { getLearner } from "./learner";
 import { recordStudy, newStudySession } from "./studyLog";
 import {
-  MODES, splitSentence, buildQuestions, checkTyped, recordMistake, dueQuestions, loadMistakes,
+  MODES, splitSentence, buildQuestions, checkTyped, recordMistake, missDetail, dueQuestions, loadMistakes,
   loadResults, saveResult, unitSummary, todayKey,
 } from "./kanjiStudy";
 import { dueMistakeIds } from "./claudeCert/studyCore";
@@ -287,7 +287,7 @@ export default function KanjiApp({ onExitApp }) {
     qs.forEach((q) => {
       const ok = !!marks[q.key];
       recordMistake(q, ok, learner, undefined, today);
-      recordStudy("小学漢字", run.title, ok);
+      recordStudy("小学漢字", run.title, ok, ok ? null : missDetail(q, answers[q.key]));
     });
     const correct = qs.filter((q) => marks[q.key]).length;
     const rec = saveResult(

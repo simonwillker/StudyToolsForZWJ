@@ -45,6 +45,15 @@ export function makeQuestion(item, type) {
   };
 }
 
+/** 勉強履歴に出す、まちがえた問題の中身 { q: 問題（線の部分は［ ］）, a: 自分の答え, c: 正しい答え }（v1.64.0〜）。
+    手書きの絵は大きいので残さない */
+export function missDetail(q, answer) {
+  const { before, after } = splitSentence(q.item.sentence);
+  const a = answer || {};
+  const given = a.text && a.text.trim() ? a.text.trim() : a.image ? "（手書き）" : "（答えなし）";
+  return { q: `${q.type === "write" ? "書き" : "読み"}：${before}［${q.shown}］${after}`, a: given, c: q.answer };
+}
+
 /** 出題：items から count 問（0 なら全部）。mode が mix なら書き・読みを交互に */
 export function buildQuestions(items, mode, count = 0, rand = Math.random) {
   const pool = [...items];
