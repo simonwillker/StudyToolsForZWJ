@@ -27,6 +27,12 @@ export function hasVocabTest(level) {
 /** 単語・熟語と同じ 20 語ずつの組（EikenApp.jsx の VOCAB_UNIT_SIZE と同じ） */
 export const UNIT_SIZE = 20;
 
+/** その級の1組の語数。級のデータに vocabUnitSize があればそれ（準2級は単語帳に合わせて 35） */
+export function unitSizeOf(level) {
+  const n = level && Number(level.vocabUnitSize);
+  return Number.isInteger(n) && n > 0 ? n : UNIT_SIZE;
+}
+
 export const QUESTION_COUNTS = [10, 20, 50];
 
 export const FORMATS = [
@@ -56,29 +62,74 @@ function shuffle(arr, rand = Math.random) {
   return a;
 }
 
-export function unitCount(vocab) {
-  return Math.ceil(vocab.length / UNIT_SIZE);
+export function unitCount(vocab, size = UNIT_SIZE) {
+  return Math.ceil(vocab.length / size);
 }
+
+/** 組の名前。単語帳の番号つきの級（準2級）は「1組（No.0001〜0020）」のように番号を添える */
+export function unitLabel(vocab, u, size = UNIT_SIZE) {
+  const first = vocab[u * size];
+  const last = vocab[Math.min((u + 1) * size, vocab.length) - 1];
+  if (first && last && first.number != null && last.number != null) {
+    const n4 = (n) => String(n).padStart(4, "0");
+    return `${u + 1}組（No.${n4(first.number)}〜${n4(last.number)}）`;
+  }
+  return `${u + 1}組`;
+}
+
+/* ---------- 番号で範囲を指定（単語帳の番号つきの級：準2級） ---------- */
+
+/** 単語帳の番号つきの級か（各語に number がある） */
+export function hasBookNumbers(vocab) {
+  return vocab.length > 0 && vocab.every((w) => Number.isInteger(w.number));
+}
+
+/** いちばん小さい番号・大きい番号 */
+export function numberBounds(vocab) {
+  const nums = vocab.map((w) => w.number).filter(Number.isInteger);
+  return nums.length ? { min: Math.min(...nums), max: Math.max(...nums) } : { min: 1, max: 1 };
+}
+
+/** 入力された番号の範囲を、収録されている番号の中におさめる。前後が逆なら入れかえる */
+export function clampNumberRange(vocab, from, to) {
+  const { min, max } = numberBounds(vocab);
+  const fix = (n, d) => (Number.isFinite(Number(n)) && String(n).trim() !== "" ? Math.min(max, Math.max(min, Math.round(Number(n)))) : d);
+  let a = fix(from, min);
+  let b = fix(to, max);
+  if (a > b) [a, b] = [b, a];
+  return { from: a, to: b };
+}
+
+/** 番号が from〜to（両端を含む）の単語 */
+export function wordsInNumberRange(vocab, from, to) {
+  const r = clampNumberRange(vocab, from, to);
+  return vocab.filter((w) => w.number >= r.from && w.number <= r.to);
+}
+
+export const formatNo = (n) => `No.${String(n).padStart(4, "0")}`;
 
 /**
  * 出題範囲の単語。
  * range: { type: "units", from, to }（0始まり、両端を含む）／{ type: "all" }／{ type: "weak" }
+ *        ／{ type: "numbers", from, to }（単語帳の番号。両端を含む）
  * （結果画面の「まちがえた単語をもう一度」は { type: "retry" } で、単語を直接わたす）
  * weakIds: 苦手な単語の id（復習リストの単語）
  */
-export function wordsInRange(vocab, range, weakIds = new Set()) {
+export function wordsInRange(vocab, range, weakIds = new Set(), size = UNIT_SIZE) {
   if (!range || range.type === "all") return vocab;
   if (range.type === "weak") return vocab.filter((w) => weakIds.has(w.id));
-  const last = unitCount(vocab) - 1;
+  if (range.type === "numbers") return wordsInNumberRange(vocab, range.from, range.to);
+  const last = unitCount(vocab, size) - 1;
   const from = Math.max(0, Math.min(range.from ?? 0, last));
   const to = Math.max(from, Math.min(range.to ?? from, last));
-  return vocab.slice(from * UNIT_SIZE, (to + 1) * UNIT_SIZE);
+  return vocab.slice(from * size, (to + 1) * size);
 }
 
 export function rangeLabel(range) {
   if (!range || range.type === "all") return "すべて";
   if (range.type === "weak") return "苦手な単語";
   if (range.type === "retry") return "まちがえた単語";
+  if (range.type === "numbers") return range.from === range.to ? formatNo(range.from) : `${formatNo(range.from)}〜${String(range.to).padStart(4, "0")}`;
   const from = range.from + 1;
   const to = range.to + 1;
   return from === to ? `${from}組` : `${from}〜${to}組`;
@@ -179,6 +230,19 @@ export function buildVocabTest(vocab, words, { format = "en2ja", count = 20 } = 
     q.choices = shuffle([w, ...wrongs], rand).map((x) => ({ text: x[field], wordId: x.id, correct: x.id === w.id }));
     return q;
   });
+}
+
+/** 勉強履歴に出す、まちがえた問題の中身 { q: 問題, a: 自分の答え, c: 正しい答え }。word はその問題の単語 */
+export function vocabMissDetail(q, answer, word) {
+  if (!word) return null;
+  const toJa = q.kind === "en2ja";
+  let given = "（未回答）";
+  if (q.kind === "spell") {
+    if (answer != null && String(answer).trim()) given = String(answer).trim();
+  } else if (q.choices && q.choices[answer]) {
+    given = q.choices[answer].text;
+  }
+  return { q: toJa ? word.word : word.meaning, a: given, c: toJa ? word.meaning : word.word };
 }
 
 /** answers[i]：選択問題は選んだ番号、スペル問題は入力した文字列。未解答は null */

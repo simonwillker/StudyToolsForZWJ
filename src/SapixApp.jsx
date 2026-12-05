@@ -13,7 +13,7 @@ import {
 } from "./sapixSubjects";
 import { LEVEL_COLOR, shortDate, RichText, Figure, AnswerInput, AnswerText } from "./sapixParts.jsx";
 import SapixTest, { loadUnits, TestTrend, TestHistory } from "./SapixTest.jsx";
-import { dueMistakes, mistakeSummary, mistakeCountByUnit, loadTestResults, REVIEW_INTERVALS, GRADUATE_STREAK } from "./sapixStudy";
+import { dueMistakes, mistakeSummary, mistakeCountByUnit, loadTestResults, REVIEW_INTERVALS, GRADUATE_STREAK, missDetail } from "./sapixStudy";
 import {
   recordAnswer,
   recordRun,
@@ -72,7 +72,7 @@ function Quiz({ subject, unit, questions, passages, unitsData, review, logLabel,
     if (result || isAnswerEmpty(q, input)) return;
     const r = checkAnswer(q, input);
     setResult(r);
-    recordAnswer(subject, qUnit.id, q.id, r.ok, review, logLabel);
+    recordAnswer(subject, qUnit.id, q.id, r.ok, review, logLabel, r.ok ? null : missDetail(q, input));
     if (r.ok) setScore((s) => s + 1);
     else setWrongIds((w) => [...w, q.id]);
   };

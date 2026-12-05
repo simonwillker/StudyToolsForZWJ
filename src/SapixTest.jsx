@@ -11,6 +11,7 @@ import {
   loadTestResults,
   testTrend,
   formatClock,
+  missDetail,
 } from "./sapixStudy";
 import { LEVEL_COLOR, RichText, Figure, AnswerInput, AnswerText } from "./sapixParts.jsx";
 
@@ -461,7 +462,7 @@ export default function SapixTest({ subject, onBack, onRetryWrong }) {
     setPrevious(loadTestResults(subject)[0] || null);
     // 採点してから記録する（回答中は記録しない）。勉強履歴では 1 回のテストを 1 回として残す
     newStudySession();
-    test.questions.forEach((q, i) => recordAnswer(subject, q._unit, q.id, g.marks[i], false, "まとめテスト"));
+    test.questions.forEach((q, i) => recordAnswer(subject, q._unit, q.id, g.marks[i], false, "まとめテスト", g.marks[i] ? null : missDetail(q, answers[i])));
     const saved = saveTestResult(subject, {
       unitIds: test.unitIds,
       count: test.count,

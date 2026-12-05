@@ -41,10 +41,33 @@ const TEST_LOADERS = {
   pre1: () => import("./data/eikenTest/pre1.json"),
   "2": () => import("./data/eikenTest/2.json"),
   pre2: () => import("./data/eikenTest/pre2.json"),
+  // 準2級は回ごとのセットもある（TEST_SETS）。どれも別ファイル・開いたときだけ読む
+  "pre2-2026-1": () => import("./data/eikenTest/pre2-2026-1.json"),
+  "pre2-2026-2": () => import("./data/eikenTest/pre2-2026-2.json"),
+  "pre2-2026-3": () => import("./data/eikenTest/pre2-2026-3.json"),
   "3": () => import("./data/eikenTest/3.json"),
   "4": () => import("./data/eikenTest/4.json"),
   "5": () => import("./data/eikenTest/5.json"),
 };
+
+/**
+ * 模擬テストの回（セット）。ここに無い級は 1 回分だけ（id は級と同じ）。
+ * v1.54.0〜：準2級に 2026 年度の一次試験と同じ構成のオリジナル 3 回分。
+ * 結果は級ごとに保存し、各回の結果には setId を付ける（得点推移は級全体、回ごとの履歴は setId で分ける）。
+ */
+export const TEST_SETS = {
+  pre2: [
+    { id: "pre2-2026-1", label: "2026年度 第1回 形式", sub: "オリジナル・本番と同じ問題数" },
+    { id: "pre2-2026-2", label: "2026年度 第2回 形式", sub: "オリジナル・本番と同じ問題数" },
+    { id: "pre2-2026-3", label: "2026年度 第3回 形式", sub: "オリジナル・本番と同じ問題数" },
+    { id: "pre2", label: "基本の模擬テスト", sub: "以前からの 1 回分（問題数は本番より少なめ）" },
+  ],
+};
+
+/** その級の模擬テストの回の一覧 [{ id, label, sub }] */
+export function testSetsOf(level) {
+  return TEST_SETS[level] || [{ id: level, label: "模擬テスト", sub: "" }];
+}
 
 /** 読み込み済みの実体。2度目以降は import() を待たずに即返す */
 const levelCache = new Map();

@@ -52,8 +52,8 @@ function addToReview(store, id, at) {
 }
 
 /** テストで1問答えるたびに呼ぶ。studyLabel は勉強履歴に出す内容 */
-export function recordVocabAnswer(id, isCorrect, studyLabel) {
-  recordStudy(activeCert().studyApp, studyLabel || "頻出単語", isCorrect);
+export function recordVocabAnswer(id, isCorrect, studyLabel, detail) {
+  recordStudy(activeCert().studyApp, studyLabel || "頻出単語", isCorrect, detail);
   const store = loadVocabStore();
   const at = new Date().toISOString();
   const w = store.words[id] || { seen: 0, correct: 0, streak: 0 };

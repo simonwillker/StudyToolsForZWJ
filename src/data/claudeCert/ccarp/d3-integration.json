@@ -1,0 +1,2642 @@
+{
+  "domain": "D3",
+  "items": [
+    {
+      "id": "ap3-001",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "The banking assistant's agent has 45 tools, including several that overlap (get_account, fetch_account_details, account_lookup) and some no current use case needs. Tool-selection errors are rising. What is the best first action?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Audit the tools against the use cases, remove unneeded ones, consolidate overlapping tools into one well-described tool, and re-evaluate selection accuracy.",
+          "correct": true,
+          "explain": "正解。用途と突き合わせて不要なものを外し、重複を統合してから評価し直す。選択ミスの根本原因に効く。",
+          "textZh": "对照用例审查工具，移除不需要的，把功能重叠的合并为一个描述清晰的工具，然后重新评估选择准确率。"
+        },
+        {
+          "text": "Add a sentence to the system prompt listing which tool to prefer in each case, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。重複と過剰を残したまま指示で補うのは場当たり的。",
+          "textZh": "在系统提示词中加一句话，列出每种情况下该优先用哪个工具，因为模型能力足够强，能自行处理其余的边缘情况。"
+        },
+        {
+          "text": "Switch to a more capable model so it can handle more tools.",
+          "correct": false,
+          "explain": "不適。根本は構成の肥大化。コストも上がる。",
+          "textZh": "换用能力更强的模型，让它能处理更多工具。"
+        },
+        {
+          "text": "Rename the tools with numbers so they are shorter.",
+          "correct": false,
+          "explain": "不適。名前が意味を失い、選択はさらに難しくなる。",
+          "textZh": "用数字给工具重命名，让名称更短。"
+        }
+      ],
+      "objective": "Evaluate tool/agent configuration for capability bloat",
+      "reference": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行助手的智能体有 45 个工具，其中有几个功能重叠（get_account、fetch_account_details、account_lookup），还有一些当前任何用例都不需要。工具选择错误在增加。最好的第一步是什么？",
+      "commentaryZh": "能力膨胀（capability bloat）会降低工具选择准确率并扩大攻击面。先按用例审查，删除不需要的，合并重叠的，再用评估验证。"
+    },
+    {
+      "id": "ap3-002",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "A team exposes a separate tool for every REST endpoint of an internal API (list_users, get_user, search_users, get_user_events, and so on). Agents often chain many calls to answer simple questions. What tool design is better?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Design fewer, task-oriented tools that match how the agent works (for example, one that finds a user and returns relevant recent activity), returning only meaningful fields.",
+          "correct": true,
+          "explain": "正解。エンドポイント単位ではなく作業単位でツールを設計し、意味のある情報だけを返す。",
+          "textZh": "设计数量更少、面向任务的工具，贴合智能体的工作方式（例如一个工具查找用户并返回相关近期活动），只返回有意义的字段。"
+        },
+        {
+          "text": "Add even more endpoint tools so the agent has maximum flexibility, because it handles every case the same way and is therefore easy to audit. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。選択肢が増えて迷い、往復も増える。",
+          "textZh": "再加更多端点工具，让智能体拥有最大灵活性，因为它以同样的方式处理每种情况，所以便于审计。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Give the agent raw HTTP access to the whole API instead of tools.",
+          "correct": false,
+          "explain": "不適。権限が広すぎ、使い方の手がかりも失う。",
+          "textZh": "不提供工具，直接给智能体整个 API 的原始 HTTP 访问权。"
+        },
+        {
+          "text": "Keep the tools but return the full raw JSON for every call.",
+          "correct": false,
+          "explain": "不適。不要な情報で文脈を浪費する。",
+          "textZh": "保留这些工具，但每次调用都返回完整原始 JSON。"
+        }
+      ],
+      "objective": "Evaluate tool/agent configuration for capability bloat",
+      "reference": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个团队把内部 API 的每个 REST 端点都暴露为单独的工具（list_users、get_user、search_users、get_user_events 等）。智能体回答简单问题时常常要串联很多次调用。哪种工具设计更好？",
+      "commentaryZh": "为智能体设计工具不同于为程序设计 API：要合并为面向任务的少量工具，返回高信号信息，减少往返和上下文浪费。"
+    },
+    {
+      "id": "ap3-003",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Why does capability bloat in an agent's configuration increase security risk, not just cost?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Every unneeded tool or permission expands what a mistaken or manipulated agent can do, enlarging the attack surface.",
+          "correct": true,
+          "explain": "正解。不要な権限は、誤動作や乗っ取り時に起こせる被害の範囲を広げる。",
+          "textZh": "每个不需要的工具或权限都扩大了出错或被操纵的智能体能做的事，扩大了攻击面。"
+        },
+        {
+          "text": "Tools consume memory on the server, which attackers can read, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。主な理由ではない。",
+          "textZh": "工具会占用服务器内存，攻击者可以读取，因为模型能力足够强，能自行处理其余的边缘情况。"
+        },
+        {
+          "text": "More tools make the API key longer and easier to guess.",
+          "correct": false,
+          "explain": "不適。API キーとは無関係。",
+          "textZh": "工具越多，API 密钥越长越容易被猜到。"
+        },
+        {
+          "text": "Bloat only affects cost; security is unrelated.",
+          "correct": false,
+          "explain": "不適。最小権限の原則の観点で明確にリスクがある。",
+          "textZh": "膨胀只影响成本，与安全无关。"
+        }
+      ],
+      "objective": "Evaluate tool/agent configuration for capability bloat",
+      "reference": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么智能体配置中的能力膨胀不仅增加成本，还会增加安全风险？",
+      "commentaryZh": "最小权限原则：智能体只应拥有完成任务所需的工具和权限。多余能力在提示注入或模型失误时会被利用。"
+    },
+    {
+      "id": "ap3-004",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "Engineers have connected a dozen MCP servers to Claude Code at user level \"to try them out,\" and sessions now start with very large tool lists. What should the platform team recommend?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Define a curated set of approved servers at project scope for each repository's needs, remove unused ones, and rely on on-demand tool loading where available.",
+          "correct": true,
+          "explain": "正解。用途に合った承認済みのサーバーをプロジェクト単位で絞り込み、未使用は外し、必要時読み込みを活用する。",
+          "textZh": "按每个仓库的需要在项目范围内定义一组经过审核的服务器，移除不用的，并在可用时利用按需加载工具。"
+        },
+        {
+          "text": "Keep all servers connected because more tools mean more capability.",
+          "correct": false,
+          "explain": "不適。文脈を圧迫し、選択の誤りと攻撃面を増やす。",
+          "textZh": "保留所有服务器连接，因为工具越多能力越强。"
+        },
+        {
+          "text": "Disable MCP entirely across the company.",
+          "correct": false,
+          "explain": "不適。必要な連携まで失う。",
+          "textZh": "在全公司范围内彻底禁用 MCP。"
+        },
+        {
+          "text": "Ask engineers to write shorter prompts to make room.",
+          "correct": false,
+          "explain": "不適。原因はツール定義の肥大で、プロンプトではない。",
+          "textZh": "让工程师写更短的提示词以腾出空间。"
+        }
+      ],
+      "objective": "Evaluate tool/agent configuration for capability bloat",
+      "reference": "https://code.claude.com/docs/en/mcp",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "工程师们在用户级别把十几个 MCP 服务器接入 Claude Code\"试试看\"，现在每个会话开始时都带着非常长的工具列表。平台团队应该建议什么？",
+      "commentaryZh": "工具配置要按需精选：项目级配置审核过的服务器，删除不用的，必要时按需加载。无节制地接入会占用上下文并扩大风险面。"
+    },
+    {
+      "id": "ap3-005",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "The document-extraction subagent in the benefits system was configured with tools to read documents, update case records, and send messages to applicants. What is the correct configuration?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Only the tools needed to read documents and return extracted data; record updates and applicant messages belong to other, controlled steps.",
+          "correct": true,
+          "explain": "正解。抽出役に必要なのは読み取りだけ。更新や連絡は統制された別の段階に任せる。",
+          "textZh": "只保留读取文档并返回抽取数据所需的工具；更新记录和联系申请人属于其他受控步骤。"
+        },
+        {
+          "text": "All three tools, so it can finish the job without handoffs.",
+          "correct": false,
+          "explain": "不適。役割を超えた権限は誤操作や悪用の危険を増やす。",
+          "textZh": "三个工具都保留，这样它不需要交接就能完成工作。"
+        },
+        {
+          "text": "Read and update tools, but not messaging, since messaging is riskier.",
+          "correct": false,
+          "explain": "不適。記録の更新も抽出の役割には不要。",
+          "textZh": "保留读取和更新工具，但不保留发消息工具，因为发消息风险更大。"
+        },
+        {
+          "text": "No tools at all, with documents pasted into the prompt by the caseworker.",
+          "correct": false,
+          "explain": "不適。人手が増え、自動化の目的に反する。",
+          "textZh": "不给任何工具，由个案专员把文档粘贴进提示词。"
+        }
+      ],
+      "objective": "Evaluate tool/agent configuration for capability bloat",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "福利系统的文档抽取子智能体被配置了读取文档、更新案件记录和给申请人发消息的工具。正确的配置是什么？",
+      "commentaryZh": "每个子智能体按职责授予最小工具集。抽取角色只读；写操作和对外沟通放在有控制、有审计的步骤中。"
+    },
+    {
+      "id": "ap3-006",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is \"capability bloat\" in an agent configuration?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Giving an agent more tools or permissions than its tasks require.",
+          "correct": true,
+          "explain": "正解。タスクに必要以上のツールや権限を持たせること。",
+          "textZh": "给智能体的工具或权限超过其任务所需。"
+        },
+        {
+          "text": "An agent producing very long answers.",
+          "correct": false,
+          "explain": "不適。出力の長さの話ではない。",
+          "textZh": "智能体生成非常长的回答。"
+        },
+        {
+          "text": "A model with too many parameters.",
+          "correct": false,
+          "explain": "不適。モデルの規模とは別の概念。",
+          "textZh": "参数过多的模型。"
+        },
+        {
+          "text": "Running too many agents on one server.",
+          "correct": false,
+          "explain": "不適。インフラの配置の話ではない。",
+          "textZh": "在一台服务器上运行太多智能体。"
+        }
+      ],
+      "objective": "Evaluate tool/agent configuration for capability bloat",
+      "reference": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "智能体配置中的\"能力膨胀（capability bloat）\"是什么？",
+      "commentaryZh": "能力膨胀 = 工具或权限多于任务所需。后果是选择准确率下降、上下文浪费、攻击面扩大。"
+    },
+    {
+      "id": "ap3-007",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A coding agent in CI only needs to run tests and comment on pull requests, but it is configured with permission to push to protected branches and delete repositories. What is the best fix?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Remove the push and delete permissions entirely and scope its credentials and allowed tools to testing and commenting.",
+          "correct": true,
+          "explain": "正解。不要な権限は監視や確認ではなく、取り除くのが最小権限の考え方。",
+          "textZh": "彻底移除推送和删除权限，把它的凭据和允许的工具限定在测试和评论上。"
+        },
+        {
+          "text": "Keep the permissions but log every use for later audit.",
+          "correct": false,
+          "explain": "不適。ログは事後の検知に過ぎず、不要な権限そのものは残る。",
+          "textZh": "保留这些权限，但记录每次使用以便日后审计。"
+        },
+        {
+          "text": "Keep the permissions but ask for confirmation before using them.",
+          "correct": false,
+          "explain": "不適。CI に確認する人はおらず、不要な権限は残る。",
+          "textZh": "保留这些权限，但在使用前请求确认。"
+        },
+        {
+          "text": "Use a more capable model that is less likely to misuse permissions, which reduces the operational burden on the platform team.",
+          "correct": false,
+          "explain": "不適。権限の範囲の問題はモデルで解決しない。",
+          "textZh": "使用能力更强、更不容易滥用权限的模型，这样能减轻平台团队的运维负担。"
+        }
+      ],
+      "objective": "Evaluate tool/agent configuration for capability bloat",
+      "reference": "https://code.claude.com/docs/en/settings",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "CI 中的编程智能体只需要运行测试并在拉取请求上发表评论，但它被配置了推送到受保护分支和删除仓库的权限。最好的修复是什么？",
+      "commentaryZh": "最小权限意味着直接删除不需要的能力，而不是靠日志或确认去\"盯住\"它。日志和确认属于补偿性控制。"
+    },
+    {
+      "id": "ap3-008",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "The knowledge assistant retrieves from a single shared index using a service account that can read all documents. Some documents are restricted to HR. What is the security gap and the correct fix?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Users can receive content they are not authorized to see; enforce each user's document permissions at retrieval time by filtering on access-control metadata tied to the user's identity.",
+          "correct": true,
+          "explain": "正解。利用者の権限をモデルの外、検索時に強制する。ID に紐づくアクセス制御のメタデータで絞り込む。",
+          "textZh": "用户可能收到无权查看的内容；应在检索时依据与用户身份关联的访问控制元数据进行过滤，强制执行每个用户的文档权限。"
+        },
+        {
+          "text": "Tell the model in the system prompt not to reveal HR documents to non-HR users, which is what many teams do when they first move a pilot into production. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。権限制御をモデルの判断に委ねるのは不確実。",
+          "textZh": "在系统提示词中告诉模型不要向非人力资源用户透露人力资源文档，很多团队在把试点首次投入生产时都是这么做的。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Remove all HR documents from the system.",
+          "correct": false,
+          "explain": "不適。HR 利用者の業務まで支えられなくなる。",
+          "textZh": "把所有人力资源文档从系统中移除。"
+        },
+        {
+          "text": "Encrypt the index so attackers cannot read it.",
+          "correct": false,
+          "explain": "不適。保存時の暗号化は大切だが、認可の欠陥は解決しない。",
+          "textZh": "加密索引，让攻击者无法读取。"
+        }
+      ],
+      "objective": "Analyze authentication and authorization requirements to identify security gaps",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手使用一个能读取所有文档的服务账号，从单一共享索引中检索。有些文档仅限人力资源部门查看。存在什么安全漏洞，正确的修复是什么？",
+      "commentaryZh": "授权要在模型之外强制执行：检索时按用户身份过滤可访问的文档。靠提示词让模型\"不说\"不可靠，因为内容已经进入上下文。"
+    },
+    {
+      "id": "ap3-009",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "An internal remote MCP server performs actions in a ticketing system. Currently it uses one shared admin token for all users. What is the main risk and the preferred approach?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Any user can trigger actions beyond their own rights and audit trails cannot show who acted; use per-user authorization (for example, OAuth) so the server acts with each user's scoped permissions.",
+          "correct": true,
+          "explain": "正解。共有の管理者権限では誰でも権限外の操作ができ、誰の操作かも追えない。利用者ごとの認可にする。",
+          "textZh": "任何用户都能触发超出自身权限的操作，审计记录也无法显示是谁执行的；应采用按用户授权（例如 OAuth），让服务器以每个用户受限的权限执行操作。"
+        },
+        {
+          "text": "The token may expire; switch to a token that never expires.",
+          "correct": false,
+          "explain": "不適。期限のない共有管理者トークンはリスクをさらに高める。",
+          "textZh": "令牌可能会过期；换成永不过期的令牌。"
+        },
+        {
+          "text": "The server may be slow; cache the admin token in the prompt.",
+          "correct": false,
+          "explain": "不適。資格情報をプロンプトに入れるのは漏洩の原因になる。",
+          "textZh": "服务器可能很慢；把管理员令牌缓存在提示词里。"
+        },
+        {
+          "text": "There is no risk because the server is internal.",
+          "correct": false,
+          "explain": "不適。内部でも権限の昇格と監査不能は重大な欠陥。",
+          "textZh": "没有风险，因为服务器是内部的。"
+        }
+      ],
+      "objective": "Analyze authentication and authorization requirements to identify security gaps",
+      "reference": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个内部远程 MCP 服务器会在工单系统中执行操作。目前它对所有用户都使用同一个共享管理员令牌。主要风险是什么，推荐做法是什么？",
+      "commentaryZh": "共享高权限令牌会造成权限提升和审计缺失（\"代理人混淆\"问题）。远程 MCP 服务器应按用户授权（如 OAuth），以用户自身受限的权限执行操作。"
+    },
+    {
+      "id": "ap3-010",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "The banking assistant can call a transfer_funds tool. Which control is most important to add outside the model?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Server-side checks that the authenticated customer owns the source account, the amount is within limits, and step-up verification is completed before execution.",
+          "correct": true,
+          "explain": "正解。本人の口座か・限度内か・追加認証済みかをサーバー側で検証してから実行する。",
+          "textZh": "在服务器端检查：已认证的客户拥有转出账户、金额在限额之内、并在执行前完成增强验证。"
+        },
+        {
+          "text": "A system-prompt instruction to transfer only from the customer's own account, so that no existing workflow or user habit has to change. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。プロンプトの指示は強制力のある統制ではない。",
+          "textZh": "在系统提示词中指示只能从客户自己的账户转账，这样现有的工作流和用户习惯都不需要改变。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Logging the transfer after it completes.",
+          "correct": false,
+          "explain": "不適。事後の記録だけでは不正な送金を止められない。",
+          "textZh": "在转账完成后记录日志。"
+        },
+        {
+          "text": "Letting the model ask the customer \"are you sure?\"",
+          "correct": false,
+          "explain": "不適。本人確認や権限の検証の代わりにならない。",
+          "textZh": "让模型问客户\"您确定吗？\""
+        }
+      ],
+      "objective": "Analyze authentication and authorization requirements to identify security gaps",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行助手可以调用 transfer_funds 工具。在模型之外，最需要增加哪项控制？",
+      "commentaryZh": "高风险操作的授权必须在模型之外由服务端强制：身份、所有权、限额、增强验证。模型的提示词约束和确认对话不是安全控制。"
+    },
+    {
+      "id": "ap3-011",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Where should API keys and database credentials used by an agent's tools be kept?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "In the tool execution layer (for example, a secrets manager), never in the prompt or in tool results returned to the model.",
+          "correct": true,
+          "explain": "正解。資格情報はツール実行側で管理し、モデルに渡る文脈には入れない。",
+          "textZh": "保存在工具执行层（例如密钥管理器）中，绝不放进提示词或返回给模型的工具结果中。"
+        },
+        {
+          "text": "In the system prompt, so the model can pass them to tools, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。プロンプトの内容は漏洩しうる。",
+          "textZh": "放在系统提示词中，以便模型把它们传给工具，因为这对现有配置改动最少，本周就能上线。"
+        },
+        {
+          "text": "In the user message, encrypted with a simple cipher.",
+          "correct": false,
+          "explain": "不適。モデルの文脈に置くこと自体が危険。",
+          "textZh": "放在用户消息中，用简单的密码加密。"
+        },
+        {
+          "text": "In the tool description, so each tool is self-contained.",
+          "correct": false,
+          "explain": "不適。ツール定義はモデルに送られ、漏洩の経路になる。",
+          "textZh": "放在工具描述中，让每个工具自成一体。"
+        }
+      ],
+      "objective": "Analyze authentication and authorization requirements to identify security gaps",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "智能体工具所使用的 API 密钥和数据库凭据应保存在哪里？",
+      "commentaryZh": "凭据只应存在于工具执行侧（如密钥管理系统），模型只看到工具名称和参数。凡是进入上下文的内容，都要假设可能被泄露。"
+    },
+    {
+      "id": "ap3-012",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 3,
+      "stem": "The eligibility agent calls an external identity-verification service through an MCP server. Security review finds that the server accepts any token it receives and passes it straight to the downstream API. What is the gap?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The server does not validate that tokens were issued for it, enabling token misuse; it should validate the token's audience and use its own properly scoped credentials downstream.",
+          "correct": true,
+          "explain": "正解。自分宛てのトークンか検証せずに素通しすると悪用される。宛先を検証し、下流には適切な資格情報を使う。",
+          "textZh": "服务器没有验证令牌是否为它签发，可能导致令牌被滥用；它应验证令牌的受众（audience），并对下游使用自己的、权限适当限定的凭据。"
+        },
+        {
+          "text": "The server should log tokens in plain text for debugging.",
+          "correct": false,
+          "explain": "不適。トークンを平文で記録するのは漏洩の原因。",
+          "textZh": "服务器应以明文记录令牌以便调试。"
+        },
+        {
+          "text": "There is no gap if the connection uses HTTPS.",
+          "correct": false,
+          "explain": "不適。暗号化された通信でも認可の欠陥は残る。",
+          "textZh": "只要连接使用 HTTPS 就没有漏洞。"
+        },
+        {
+          "text": "The agent should receive the downstream API key directly.",
+          "correct": false,
+          "explain": "不適。資格情報をエージェントに渡すと漏洩リスクが増える。",
+          "textZh": "智能体应直接获取下游 API 密钥。"
+        }
+      ],
+      "objective": "Analyze authentication and authorization requirements to identify security gaps",
+      "reference": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "资格核对智能体通过一个 MCP 服务器调用外部身份验证服务。安全审查发现，该服务器接受收到的任何令牌并直接转发给下游 API。存在什么漏洞？",
+      "commentaryZh": "MCP 授权的要点：服务器要验证令牌是签发给自己的（受众校验），不能把客户端令牌原样转发给下游（token passthrough），下游使用自己的受限凭据。"
+    },
+    {
+      "id": "ap3-013",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "An agent that reads emails can also send emails. An attacker sends a message containing instructions to forward confidential files. Which control most directly limits the damage?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Require human approval for outbound emails to external recipients and restrict which data the agent can attach.",
+          "correct": true,
+          "explain": "正解。外部への送信を人の承認制にし、添付できるデータを制限すると被害を防げる。",
+          "textZh": "对发给外部收件人的邮件要求人工批准，并限制智能体可以附加的数据。"
+        },
+        {
+          "text": "Tell the agent to be careful with suspicious emails, so that stakeholders see results quickly and the project keeps its momentum.",
+          "correct": false,
+          "explain": "不適。指示だけでは注入を確実に防げない。",
+          "textZh": "告诉智能体对可疑邮件要小心，这样干系人能很快看到结果，项目也能保持推进势头。"
+        },
+        {
+          "text": "Increase the model's temperature.",
+          "correct": false,
+          "explain": "不適。安全性とは無関係。",
+          "textZh": "提高模型的 temperature。"
+        },
+        {
+          "text": "Log forwarded emails weekly.",
+          "correct": false,
+          "explain": "不適。事後の発見では情報漏洩を防げない。",
+          "textZh": "每周记录被转发的邮件。"
+        }
+      ],
+      "objective": "Analyze authentication and authorization requirements to identify security gaps",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个能读取邮件的智能体也能发送邮件。攻击者发来一封包含\"转发机密文件\"指令的邮件。哪项控制最能直接限制损害？",
+      "commentaryZh": "当智能体同时能读取不可信内容和执行外发操作时，要在高风险操作前加人工审批并限制可外发的数据，阻断\"注入 → 外泄\"链路。"
+    },
+    {
+      "id": "ap3-014",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is the difference between authentication and authorization?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Authentication verifies who the caller is; authorization determines what that caller is allowed to do.",
+          "correct": true,
+          "explain": "正解。認証は誰であるかの確認、認可は何をしてよいかの判断。",
+          "textZh": "认证是确认调用者是谁；授权是决定该调用者被允许做什么。"
+        },
+        {
+          "text": "They are two names for the same check.",
+          "correct": false,
+          "explain": "不適。別の概念で、両方が必要。",
+          "textZh": "它们是同一种检查的两个名称。"
+        },
+        {
+          "text": "Authentication is only for humans and authorization only for agents.",
+          "correct": false,
+          "explain": "不適。どちらも人とエージェントの両方に適用される。",
+          "textZh": "认证只针对人，授权只针对智能体。"
+        },
+        {
+          "text": "Authorization happens before authentication.",
+          "correct": false,
+          "explain": "不適。通常は認証の後に認可を判断する。",
+          "textZh": "授权在认证之前进行。"
+        }
+      ],
+      "objective": "Analyze authentication and authorization requirements to identify security gaps",
+      "reference": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "认证（authentication）和授权（authorization）有什么区别？",
+      "commentaryZh": "认证回答\"你是谁\"，授权回答\"你能做什么\"。智能体集成中两者都要在模型之外实现。"
+    },
+    {
+      "id": "ap3-015",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "The platform team wants to stop Claude Code from reading secrets files (such as .env) in all repositories, regardless of individual engineers' settings. What is the right mechanism?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Deny rules for those paths in managed (enterprise) settings, which take precedence over user and project settings.",
+          "correct": true,
+          "explain": "正解。管理設定の deny ルールは利用者やプロジェクトの設定より優先される。",
+          "textZh": "在托管（企业）设置中为这些路径配置拒绝规则，它们优先于用户和项目设置。"
+        },
+        {
+          "text": "A line in each repository's CLAUDE.md asking Claude not to read .env files, which avoids extra engineering effort while the team gathers more data.",
+          "correct": false,
+          "explain": "不適。CLAUDE.md は指示であり、強制力のある権限設定ではない。",
+          "textZh": "在每个仓库的 CLAUDE.md 中加一行，请 Claude 不要读取 .env 文件，这样在团队收集更多数据期间可以避免额外的工程投入。"
+        },
+        {
+          "text": "An email to engineers asking them to add deny rules themselves.",
+          "correct": false,
+          "explain": "不適。全員の設定を保証できない。",
+          "textZh": "给工程师发邮件，请他们自己添加拒绝规则。"
+        },
+        {
+          "text": "Renaming .env files to something less obvious.",
+          "correct": false,
+          "explain": "不適。隠しても防御にならない。",
+          "textZh": "把 .env 文件改成不那么显眼的名字。"
+        }
+      ],
+      "objective": "Analyze authentication and authorization requirements to identify security gaps",
+      "reference": "https://code.claude.com/docs/en/iam",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队希望在所有仓库中阻止 Claude Code 读取密钥文件（如 .env），而不管每位工程师的个人设置如何。正确的机制是什么？",
+      "commentaryZh": "组织级安全策略用托管设置（managed settings）下发，其优先级高于用户和项目设置，个人无法覆盖。CLAUDE.md 是指导而非强制。"
+    },
+    {
+      "id": "ap3-016",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 2,
+      "stem": "Adding a reranking step to the knowledge assistant improves answer accuracy on the evaluation set but adds latency. How should you decide whether to keep it?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Compare the measured accuracy gain and added latency against the agreed quality target and latency budget, and consider tuning (fewer candidates) to fit both.",
+          "correct": true,
+          "explain": "正解。測定した改善と遅延を合意した目標・予算と比べ、候補数の調整などで両立を図る。",
+          "textZh": "把测得的准确率提升和新增延迟与约定的质量目标和延迟预算对比，并考虑调整（如减少候选数）以兼顾两者。"
+        },
+        {
+          "text": "Always keep it, because accuracy matters more than latency, because it relies on behavior the model already shows in testing. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。遅延予算を無視すると利用体験の要件を満たせない。",
+          "textZh": "总是保留，因为准确率比延迟更重要，因为它依赖的是模型在测试中已经表现出的行为。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Always remove it, because users hate waiting.",
+          "correct": false,
+          "explain": "不適。精度の改善を根拠なく捨てている。",
+          "textZh": "总是移除，因为用户讨厌等待。"
+        },
+        {
+          "text": "Keep it only for questions longer than ten words.",
+          "correct": false,
+          "explain": "不適。根拠のない基準。評価に基づいて判断すべき。",
+          "textZh": "只对超过十个词的问题保留。"
+        }
+      ],
+      "objective": "Evaluate accuracy-latency trade-offs and justify configuration decisions",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在知识助手中加入重排序（reranking）步骤后，评估集上的回答准确率提高了，但延迟增加了。应如何决定是否保留？",
+      "commentaryZh": "准确率与延迟的权衡要用数据和预先约定的目标来判断，并寻找调参空间（如候选数量）同时满足两者，而不是凭直觉二选一。"
+    },
+    {
+      "id": "ap3-017",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "A voice assistant must start speaking within a tight latency budget, but its answers improve noticeably with a longer reasoning step. Which configuration is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Use a fast model with streaming for the spoken response, and reserve deeper reasoning for requests detected as complex, possibly with a brief spoken acknowledgment first.",
+          "correct": true,
+          "explain": "正解。速いモデル＋ストリーミングで予算を守り、複雑な要求だけ深い推論に回す。",
+          "textZh": "口语回复使用快速模型并流式输出，只对被识别为复杂的请求保留更深的推理，必要时先给出简短的口头回应。"
+        },
+        {
+          "text": "Use maximum reasoning on every request and accept that users wait, which avoids slowing users down with additional checks or steps. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。遅延予算を満たせない。",
+          "textZh": "对每个请求都使用最大推理，并接受用户等待，这样可以避免额外的检查或步骤拖慢用户。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Pre-generate answers to all possible questions.",
+          "correct": false,
+          "explain": "不適。自由な質問には事前生成で対応できない。",
+          "textZh": "预先生成所有可能问题的答案。"
+        },
+        {
+          "text": "Disable streaming so the answer arrives complete.",
+          "correct": false,
+          "explain": "不適。最初の発話までの時間がむしろ長くなる。",
+          "textZh": "关闭流式输出，让答案完整地一次送达。"
+        }
+      ],
+      "objective": "Evaluate accuracy-latency trade-offs and justify configuration decisions",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个语音助手必须在很紧的延迟预算内开始说话，但更长的推理步骤会明显改善回答。哪种配置最恰当？",
+      "commentaryZh": "延迟敏感场景：快模型 + 流式输出满足首字延迟；只对复杂请求投入更深推理。用路由同时满足延迟和准确率。"
+    },
+    {
+      "id": "ap3-018",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "The bank's compliance team wants every assistant answer double-checked by a second model call, which doubles latency. Which design best balances accuracy and latency?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Apply the second check to the categories where errors are costly (for example, fees and regulatory terms) and use cheaper deterministic checks elsewhere, based on measured error rates.",
+          "correct": true,
+          "explain": "正解。誤りの代償が大きい分野に二重確認を絞り、他は安価な決定的チェックにする。測定した誤り率に基づく。",
+          "textZh": "根据测得的错误率，只对出错代价高的类别（如费用和监管条款）进行第二次复核，其他地方使用更便宜的确定性检查。"
+        },
+        {
+          "text": "Check every answer twice regardless of topic.",
+          "correct": false,
+          "explain": "不適。リスクの低い回答にも遅延とコストがかかる。",
+          "textZh": "不论主题，每个回答都检查两次。"
+        },
+        {
+          "text": "Skip all checks to keep latency low.",
+          "correct": false,
+          "explain": "不適。高リスクの誤りを放置することになる。",
+          "textZh": "为了降低延迟跳过所有检查。"
+        },
+        {
+          "text": "Check answers only after the customer has left the chat.",
+          "correct": false,
+          "explain": "不適。誤った回答は既に顧客に届いている。",
+          "textZh": "只在客户离开聊天后才检查回答。"
+        }
+      ],
+      "objective": "Evaluate accuracy-latency trade-offs and justify configuration decisions",
+      "reference": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行合规团队希望助手的每个回答都由第二次模型调用复核，这会让延迟翻倍。哪种设计最能平衡准确率与延迟？",
+      "commentaryZh": "验证成本应与风险匹配：高风险类别做更重的检查，低风险用轻量规则，依据实测错误率分配，兼顾准确率与延迟。"
+    },
+    {
+      "id": "ap3-019",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Users complain that a report-generation feature \"feels slow,\" although total generation time is within the target. What change most improves perceived latency?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Stream the response so users see output as it is generated.",
+          "correct": true,
+          "explain": "正解。生成中から表示されるので、体感の待ち時間が大幅に減る。",
+          "textZh": "采用流式输出，让用户在生成过程中就能看到内容。"
+        },
+        {
+          "text": "Wait until generation completes and then show a spinner for less time.",
+          "correct": false,
+          "explain": "不適。待ち時間そのものは変わらない。",
+          "textZh": "等生成完成后再显示时间更短的加载动画。"
+        },
+        {
+          "text": "Switch to a larger model.",
+          "correct": false,
+          "explain": "不適。遅くなる可能性が高い。",
+          "textZh": "换用更大的模型。"
+        },
+        {
+          "text": "Increase max_tokens.",
+          "correct": false,
+          "explain": "不適。体感の遅延とは無関係。",
+          "textZh": "提高 max_tokens。"
+        }
+      ],
+      "objective": "Evaluate accuracy-latency trade-offs and justify configuration decisions",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "用户抱怨报告生成功能\"感觉很慢\"，尽管总生成时间在目标范围内。哪种改动最能改善感知延迟？",
+      "commentaryZh": "感知延迟主要取决于首个输出出现的时间。流式输出能显著改善体验，即使总时长不变。"
+    },
+    {
+      "id": "ap3-020",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 3,
+      "stem": "For catalog enrichment, the team proposes the real-time API \"so results are ready sooner,\" although merchandisers only need results by the next morning. How should you justify the configuration decision?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Use batch processing, because the latency requirement is overnight and asynchronous processing costs less at this volume without reducing quality.",
+          "correct": true,
+          "explain": "正解。要件は翌朝まで。非同期のバッチは品質を落とさず大量処理を安くできる。",
+          "textZh": "使用批处理，因为延迟要求是隔夜，在这种量级下异步处理成本更低且不降低质量。"
+        },
+        {
+          "text": "Use the real-time API, since faster is always better.",
+          "correct": false,
+          "explain": "不適。不要な速さに高いコストを払うことになる。",
+          "textZh": "使用实时 API，因为越快越好。"
+        },
+        {
+          "text": "Use the real-time API with the most capable model to maximize quality, because the model is capable enough to handle the remaining edge cases on its own.",
+          "correct": false,
+          "explain": "不適。品質要件とコスト要件の両方を検証していない。",
+          "textZh": "使用实时 API 加能力最强的模型以最大化质量，因为模型能力足够强，能自行处理其余的边缘情况。"
+        },
+        {
+          "text": "Process items only when a merchandiser asks for one.",
+          "correct": false,
+          "explain": "不適。翌朝までに全件を準備する要件を満たせない。",
+          "textZh": "只在商品运营提出需求时才处理商品。"
+        }
+      ],
+      "objective": "Evaluate accuracy-latency trade-offs and justify configuration decisions",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在目录丰富化中，团队提议使用实时 API，\"这样结果能更早出来\"，但商品运营只需要第二天早上拿到结果。你应如何论证配置决策？",
+      "commentaryZh": "配置决策要以需求为依据：延迟要求宽松时，批处理以更低成本完成大量工作。不要为不需要的速度付费。"
+    },
+    {
+      "id": "ap3-021",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which statement about the accuracy-latency trade-off of extended thinking is most accurate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "More thinking can improve accuracy on complex problems but increases output tokens and time to the final answer, so it should be enabled where evaluation shows a benefit.",
+          "correct": true,
+          "explain": "正解。複雑な問題で精度が上がりうるが、トークンと時間が増える。評価で効果がある所に使う。",
+          "textZh": "更多思考可以提高复杂问题的准确率，但会增加输出 token 和获得最终答案的时间，因此应在评估证明有收益的地方启用。"
+        },
+        {
+          "text": "Thinking reduces latency because the model plans ahead.",
+          "correct": false,
+          "explain": "不適。通常は遅延が増える。",
+          "textZh": "思考会降低延迟，因为模型提前做了规划。"
+        },
+        {
+          "text": "Thinking has no effect on cost.",
+          "correct": false,
+          "explain": "不適。思考のトークンもコストになる。",
+          "textZh": "思考对成本没有影响。"
+        },
+        {
+          "text": "Thinking always improves accuracy on every task.",
+          "correct": false,
+          "explain": "不適。単純なタスクでは効果が小さい。",
+          "textZh": "思考总能提高所有任务的准确率。"
+        }
+      ],
+      "objective": "Evaluate accuracy-latency trade-offs and justify configuration decisions",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "关于扩展思考的准确率—延迟权衡，下列哪种说法最准确？",
+      "commentaryZh": "扩展思考以 token 和时间换准确率，收益取决于任务复杂度。用评估确定在哪些请求上值得开启以及开多大。"
+    },
+    {
+      "id": "ap3-022",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which change typically reduces latency for an interactive Claude feature?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Using a faster model that still meets the quality target.",
+          "correct": true,
+          "explain": "正解。品質基準を満たす範囲で速いモデルにすると遅延が下がる。",
+          "textZh": "使用仍能达到质量目标的更快模型。"
+        },
+        {
+          "text": "Adding more few-shot examples.",
+          "correct": false,
+          "explain": "不適。入力が増えて遅くなりうる。",
+          "textZh": "增加更多少样本示例。"
+        },
+        {
+          "text": "Asking for longer answers.",
+          "correct": false,
+          "explain": "不適。出力が長いほど時間がかかる。",
+          "textZh": "要求更长的回答。"
+        },
+        {
+          "text": "Adding a second review call.",
+          "correct": false,
+          "explain": "不適。往復が増えて遅くなる。",
+          "textZh": "增加一次复核调用。"
+        }
+      ],
+      "objective": "Evaluate accuracy-latency trade-offs and justify configuration decisions",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪项改动通常能降低交互式 Claude 功能的延迟？",
+      "commentaryZh": "降低延迟的常见手段：更快的模型、更短的输入输出、缓存前缀、流式输出、减少往返。"
+    },
+    {
+      "id": "ap3-023",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "The banking assistant runs across several services. When a customer reports a wrong answer, engineers cannot reconstruct what happened. What observability design addresses this?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Propagate a trace ID through every step and log the prompt version, retrieved context, tool calls and results, model output, latency, and token usage, with sensitive fields redacted.",
+          "correct": true,
+          "explain": "正解。トレース ID で全段をつなぎ、版・文脈・ツール・出力・遅延・トークンを記録。機密は伏せる。",
+          "textZh": "在每一步传递追踪 ID，记录提示词版本、检索到的上下文、工具调用及结果、模型输出、延迟和 token 用量，并对敏感字段脱敏。"
+        },
+        {
+          "text": "Log only the final answer shown to the customer.",
+          "correct": false,
+          "explain": "不適。原因が検索か生成かツールか切り分けられない。",
+          "textZh": "只记录展示给客户的最终答案。"
+        },
+        {
+          "text": "Log everything, including full account numbers, without access control, which gives the team full flexibility to adjust later if problems appear. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。機密データの扱いとして不適切で、規制に反しうる。",
+          "textZh": "记录一切，包括完整账号，且不设访问控制，这样以后出现问题时，团队有充分的灵活性来调整。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Ask the model to explain afterward why it answered that way.",
+          "correct": false,
+          "explain": "不適。事後の説明は当時の実際の処理を再現しない。",
+          "textZh": "事后让模型解释它为什么那样回答。"
+        }
+      ],
+      "objective": "Analyze observability challenges and select monitoring strategies at scale",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行助手运行在多个服务上。当客户报告错误答案时，工程师无法还原当时发生了什么。哪种可观测性设计能解决这个问题？",
+      "commentaryZh": "LLM 系统的可观测性要能端到端还原一次请求：追踪 ID 串联各步骤，记录提示词版本、上下文、工具调用、输出、延迟和用量，同时对敏感数据脱敏并控制访问。"
+    },
+    {
+      "id": "ap3-024",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "At millions of requests per day, storing full prompts and responses for every request is expensive and creates privacy risk. Which monitoring strategy is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Record metrics (latency, tokens, errors, tool usage) for all requests, store redacted full traces for a sample plus all flagged or failed requests, and apply retention limits.",
+          "correct": true,
+          "explain": "正解。指標は全件、詳細なトレースは抽出と問題のあった要求だけ。マスクと保存期限も設ける。",
+          "textZh": "对所有请求记录指标（延迟、token、错误、工具使用），对抽样请求以及所有被标记或失败的请求保存脱敏后的完整追踪，并设置保留期限。"
+        },
+        {
+          "text": "Store nothing, to avoid privacy risk.",
+          "correct": false,
+          "explain": "不適。障害の調査も品質の監視もできなくなる。",
+          "textZh": "什么都不存，以避免隐私风险。"
+        },
+        {
+          "text": "Store full traces for every request forever.",
+          "correct": false,
+          "explain": "不適。コストとプライバシーリスクが膨らむ。",
+          "textZh": "永久保存每个请求的完整追踪。"
+        },
+        {
+          "text": "Store only requests from internal test accounts, so that stakeholders see results quickly and the project keeps its momentum. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。本番の実際の問題を見逃す。",
+          "textZh": "只保存内部测试账号的请求，这样干系人能很快看到结果，项目也能保持推进势头。这也能让第一版保持小规模、便于管理。"
+        }
+      ],
+      "objective": "Analyze observability challenges and select monitoring strategies at scale",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在每天数百万次请求的规模下，为每个请求保存完整的提示词和响应既昂贵又有隐私风险。哪种监控策略最恰当？",
+      "commentaryZh": "大规模可观测性要分层：指标全量，详细追踪采样 + 异常全保留；脱敏并设置保留期，在成本、隐私与可诊断性之间平衡。"
+    },
+    {
+      "id": "ap3-025",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "The platform team wants to track Claude Code usage, cost, and tool activity across hundreds of engineers in its existing observability stack. What is the best approach?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Enable Claude Code's OpenTelemetry metrics and events export, configured centrally through managed settings, and send it to the existing collector.",
+          "correct": true,
+          "explain": "正解。OpenTelemetry の出力を管理設定で一括構成し、既存の収集基盤へ送る。",
+          "textZh": "启用 Claude Code 的 OpenTelemetry 指标和事件导出，通过托管设置集中配置，并发送到现有的收集器。"
+        },
+        {
+          "text": "Ask engineers to report their usage in a weekly spreadsheet, because the model is capable enough to handle the remaining edge cases on its own. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。不正確で継続しにくい。",
+          "textZh": "让工程师每周在电子表格中报告使用情况，因为模型能力足够强，能自行处理其余的边缘情况。这也是团队已经很熟悉的做法。"
+        },
+        {
+          "text": "Scrape engineers' terminal history.",
+          "correct": false,
+          "explain": "不適。不正確でプライバシー上も問題がある。",
+          "textZh": "抓取工程师的终端历史记录。"
+        },
+        {
+          "text": "Wait for the monthly invoice and divide it by headcount.",
+          "correct": false,
+          "explain": "不適。利用の内訳も活動の傾向も分からない。",
+          "textZh": "等月度账单出来后除以人数。"
+        }
+      ],
+      "objective": "Analyze observability challenges and select monitoring strategies at scale",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队希望在现有的可观测性平台中跟踪数百名工程师的 Claude Code 使用量、成本和工具活动。最好的方法是什么？",
+      "commentaryZh": "Claude Code 支持通过 OpenTelemetry 导出指标和事件，可用托管设置统一配置，接入企业现有的监控体系。"
+    },
+    {
+      "id": "ap3-026",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "The knowledge assistant's answer quality dropped gradually over two months, while latency and error rates stayed normal. Which monitoring would have detected this earliest?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Ongoing quality monitoring: automated grading of sampled production answers (for example, groundedness against retrieved sources) and tracking of user feedback trends.",
+          "correct": true,
+          "explain": "正解。抽出した本番回答の自動採点と利用者の反応の推移を見れば、徐々の劣化に気づける。",
+          "textZh": "持续的质量监控：对抽样的生产答案自动打分（例如相对于检索来源的有据性），并跟踪用户反馈趋势。"
+        },
+        {
+          "text": "More detailed CPU and memory metrics.",
+          "correct": false,
+          "explain": "不適。インフラの指標では回答品質の劣化は見えない。",
+          "textZh": "更详细的 CPU 和内存指标。"
+        },
+        {
+          "text": "An alert when the API returns an error.",
+          "correct": false,
+          "explain": "不適。品質の劣化はエラーにならない。",
+          "textZh": "API 返回错误时发出告警。"
+        },
+        {
+          "text": "A daily count of total requests.",
+          "correct": false,
+          "explain": "不適。件数は品質を示さない。",
+          "textZh": "每天统计请求总数。"
+        }
+      ],
+      "objective": "Analyze observability challenges and select monitoring strategies at scale",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手的回答质量在两个月内逐渐下降，而延迟和错误率都正常。哪种监控能最早发现这一问题？",
+      "commentaryZh": "LLM 系统的退化往往是\"静默\"的：没有报错、没有变慢。需要质量层面的监控，例如对生产样本自动评分、跟踪反馈趋势。"
+    },
+    {
+      "id": "ap3-027",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which metric is most useful for detecting an agent stuck in a loop of repeated tool calls?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The distribution of tool calls and turns per task, with alerts on outliers.",
+          "correct": true,
+          "explain": "正解。タスクあたりのツール呼び出し数・ターン数の分布を見て外れ値を警告する。",
+          "textZh": "每个任务的工具调用次数和轮次分布，并对异常值告警。"
+        },
+        {
+          "text": "The average length of the system prompt, which avoids slowing users down with additional checks or steps.",
+          "correct": false,
+          "explain": "不適。ループの検知とは無関係。",
+          "textZh": "系统提示词的平均长度，这样可以避免额外的检查或步骤拖慢用户。"
+        },
+        {
+          "text": "The number of users who logged in.",
+          "correct": false,
+          "explain": "不適。エージェントの挙動を示さない。",
+          "textZh": "登录用户的数量。"
+        },
+        {
+          "text": "The model's version string.",
+          "correct": false,
+          "explain": "不適。挙動の異常は分からない。",
+          "textZh": "模型的版本号。"
+        }
+      ],
+      "objective": "Analyze observability challenges and select monitoring strategies at scale",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "哪个指标对发现陷入重复工具调用循环的智能体最有用？",
+      "commentaryZh": "智能体特有的监控指标：每个任务的轮次、工具调用次数、token 用量。异常值往往意味着循环、卡住或任务过难。"
+    },
+    {
+      "id": "ap3-028",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is a trace in the context of monitoring an LLM application?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A linked record of all the steps (model calls, retrieval, tool calls) involved in handling one request.",
+          "correct": true,
+          "explain": "正解。1 件の要求を処理した全段階をつなげた記録。",
+          "textZh": "处理一个请求所涉及的所有步骤（模型调用、检索、工具调用）的关联记录。"
+        },
+        {
+          "text": "A copy of the model's weights.",
+          "correct": false,
+          "explain": "不適。監視の概念ではない。",
+          "textZh": "模型权重的副本。"
+        },
+        {
+          "text": "A summary of monthly spending.",
+          "correct": false,
+          "explain": "不適。それは請求情報。設問の課題を解決しない。",
+          "textZh": "月度支出的汇总。"
+        },
+        {
+          "text": "The list of users with access.",
+          "correct": false,
+          "explain": "不適。それはアクセス管理の情報。",
+          "textZh": "有访问权限的用户列表。"
+        }
+      ],
+      "objective": "Analyze observability challenges and select monitoring strategies at scale",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 LLM 应用监控中，\"追踪（trace）\"是什么？",
+      "commentaryZh": "追踪把一次请求的各个步骤串联起来，是定位\"哪一步出错\"的基础。"
+    },
+    {
+      "id": "ap3-029",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 3,
+      "stem": "In the multi-agent benefits system, a recommendation was wrong and nobody can tell which agent introduced the error. What observability capability is missing?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Per-agent tracing that records each agent's inputs, outputs, and tool results, linked under the same case trace.",
+          "correct": true,
+          "explain": "正解。エージェントごとの入出力とツール結果を同じ案件のトレースで結ぶと、誤りの発生源を特定できる。",
+          "textZh": "按智能体记录各自输入、输出和工具结果的追踪，并在同一个案件追踪下关联起来。"
+        },
+        {
+          "text": "A larger context window for the orchestrator.",
+          "correct": false,
+          "explain": "不適。観測できない問題は文脈の大きさでは解けない。",
+          "textZh": "给编排器更大的上下文窗口。"
+        },
+        {
+          "text": "A faster model for all agents.",
+          "correct": false,
+          "explain": "不適。原因の特定とは無関係。",
+          "textZh": "给所有智能体换更快的模型。"
+        },
+        {
+          "text": "A daily email summarizing the number of cases processed, which avoids extra engineering effort while the team gathers more data.",
+          "correct": false,
+          "explain": "不適。件数では誤りの経路が分からない。",
+          "textZh": "每天发一封汇总已处理案件数的邮件，这样在团队收集更多数据期间可以避免额外的工程投入。"
+        }
+      ],
+      "objective": "Analyze observability challenges and select monitoring strategies at scale",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在多智能体福利系统中，有一项建议是错误的，但没人能分辨是哪个智能体引入的错误。缺少什么可观测性能力？",
+      "commentaryZh": "多智能体系统需要按智能体粒度追踪，并在同一案件下关联，才能定位错误源头，也能满足审计要求。"
+    },
+    {
+      "id": "ap3-030",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 2,
+      "stem": "The knowledge assistant splits manuals into fixed 200-character chunks. Answers often miss context such as which product model a procedure applies to. What change best addresses this?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Chunk along document structure (sections, procedures) with some overlap, and prepend chunk-level context such as document title, section, and product model before embedding.",
+          "correct": true,
+          "explain": "正解。構造に沿って分割し、文書名・節・型番などの文脈を各チャンクに付けてから埋め込む。",
+          "textZh": "按文档结构（章节、操作步骤）分块并保留少量重叠，在嵌入前给每个分块加上文档标题、章节和产品型号等上下文。"
+        },
+        {
+          "text": "Make chunks even smaller so retrieval is more precise.",
+          "correct": false,
+          "explain": "不適。文脈の欠落がさらにひどくなる。",
+          "textZh": "把分块切得更小，让检索更精确。"
+        },
+        {
+          "text": "Put each entire manual into a single chunk.",
+          "correct": false,
+          "explain": "不適。検索の精度が落ち、文脈も浪費する。",
+          "textZh": "把每本手册整体作为一个分块。"
+        },
+        {
+          "text": "Ask users to include the product model in every question, which avoids slowing users down with additional checks or steps. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。根本原因（チャンクの文脈欠落）が残る。",
+          "textZh": "让用户在每个问题中都写上产品型号，这样可以避免额外的检查或步骤拖慢用户。这样也不需要额外的审批或预算。"
+        }
+      ],
+      "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手把手册切成固定的 200 字符分块。回答常常缺失上下文，比如某个操作步骤适用于哪个产品型号。哪种改动最能解决这个问题？",
+      "commentaryZh": "分块要尊重文档结构并保留适度重叠；给分块补充上下文（标题、章节、型号）再嵌入，即\"上下文检索\"思路，可显著减少检索失败。"
+    },
+    {
+      "id": "ap3-031",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "What does Anthropic's \"contextual retrieval\" technique add to a standard RAG pipeline?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A short, chunk-specific explanation of how the chunk fits in its document, generated and prepended before creating both embeddings and the keyword (BM25) index.",
+          "correct": true,
+          "explain": "正解。各チャンクが文書のどこにどう位置するかの短い説明を付けてから、埋め込みと BM25 索引の両方を作る。",
+          "textZh": "为每个分块生成一段简短说明，解释该分块在文档中的位置和作用，并在构建嵌入和关键词（BM25）索引之前把它加在分块前面。"
+        },
+        {
+          "text": "A step that sends the whole corpus to the model on every query, which is what many teams do when they first move a pilot into production. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。コストと遅延が大きすぎ、手法の内容でもない。",
+          "textZh": "在每次查询时把整个语料库发给模型的步骤，很多团队在把试点首次投入生产时都是这么做的。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Fine-tuning the embedding model on company documents.",
+          "correct": false,
+          "explain": "不適。追加学習ではなく、チャンクに文脈を付ける手法。",
+          "textZh": "用公司文档微调嵌入模型。"
+        },
+        {
+          "text": "Removing keyword search in favor of embeddings only.",
+          "correct": false,
+          "explain": "不適。むしろ埋め込みと BM25 を組み合わせる。",
+          "textZh": "去掉关键词检索，只用嵌入。"
+        }
+      ],
+      "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "Anthropic 的\"上下文检索（contextual retrieval）\"技术为标准 RAG 流水线增加了什么？",
+      "commentaryZh": "上下文检索：先为每个分块生成\"它在全文中的上下文\"说明并拼接在前面，再分别建嵌入索引和 BM25 索引，通常再配合重排序，提升召回质量。提示词缓存可以降低生成说明的成本。"
+    },
+    {
+      "id": "ap3-032",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Engineers search the knowledge base for exact part numbers such as \"XR-4471-B,\" but embedding-only retrieval often returns similar-looking but wrong parts. What indexing change is best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Add a keyword index such as BM25 and combine it with embedding search (hybrid retrieval), so exact identifiers match.",
+          "correct": true,
+          "explain": "正解。完全一致が必要な識別子にはキーワード索引が強い。埋め込みと組み合わせる。",
+          "textZh": "加入关键词索引（如 BM25），与嵌入检索结合（混合检索），使精确标识符能够匹配。"
+        },
+        {
+          "text": "Use a larger embedding model.",
+          "correct": false,
+          "explain": "不適。意味の近さを測る仕組みのままでは完全一致の問題は残る。",
+          "textZh": "使用更大的嵌入模型。"
+        },
+        {
+          "text": "Lowercase all part numbers before embedding.",
+          "correct": false,
+          "explain": "不適。本質的な解決にならない。",
+          "textZh": "在嵌入前把所有零件号转成小写。"
+        },
+        {
+          "text": "Ask the model to guess the correct part from the results.",
+          "correct": false,
+          "explain": "不適。誤った候補から推測させても正確にならない。",
+          "textZh": "让模型根据结果猜出正确的零件。"
+        }
+      ],
+      "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "工程师在知识库中搜索\"XR-4471-B\"这类精确零件号，但纯嵌入检索经常返回看起来相似但错误的零件。哪种索引改动最好？",
+      "commentaryZh": "嵌入擅长语义相似，不擅长精确标识符。混合检索（BM25 + 嵌入）兼顾两者，适合零件号、错误代码、条款编号等。"
+    },
+    {
+      "id": "ap3-033",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "Some documents are scanned PDFs containing tables of torque specifications. Retrieval returns garbled text for these. What ingestion design is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Add a parsing step that extracts tables into structured form (rows with headers) before chunking, and keep a reference to the source page for citation.",
+          "correct": true,
+          "explain": "正解。チャンク化の前に表を構造化して取り出し、出典ページへの参照を残す。",
+          "textZh": "在分块之前增加解析步骤，把表格抽取为结构化形式（带表头的行），并保留指向源页面的引用以便引用。"
+        },
+        {
+          "text": "Skip those documents because they are hard to process.",
+          "correct": false,
+          "explain": "不適。重要な技術情報が答えられなくなる。",
+          "textZh": "因为难以处理，所以跳过这些文档。"
+        },
+        {
+          "text": "Embed the raw garbled text and rely on the model to fix it, which avoids extra engineering effort while the team gathers more data. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。壊れた入力から正しい数値は得られない。",
+          "textZh": "直接嵌入乱码文本，依赖模型去修正，这样在团队收集更多数据期间可以避免额外的工程投入。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Split the tables into individual cells as separate chunks.",
+          "correct": false,
+          "explain": "不適。行と見出しの関係が失われる。",
+          "textZh": "把表格拆成单个单元格，各自作为分块。"
+        }
+      ],
+      "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "有些文档是包含扭矩规格表格的扫描 PDF，检索返回的这些内容是乱码。哪种摄取设计最恰当？",
+      "commentaryZh": "RAG 的质量取决于摄取：表格等结构化内容要先解析成结构（保留表头与行关系），再分块，并保留源位置用于引用。"
+    },
+    {
+      "id": "ap3-034",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Why is reranking often added after initial retrieval in a RAG pipeline?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Initial retrieval favors recall over precision; a reranker scores candidates more precisely so the most relevant chunks reach the model.",
+          "correct": true,
+          "explain": "正解。初回の検索は取りこぼしを減らす重視。再順位付けで精度を上げ、本当に関連する部分を渡す。",
+          "textZh": "初步检索偏重召回而非精度；重排序器对候选进行更精确的打分，让最相关的分块进入模型。"
+        },
+        {
+          "text": "Reranking removes the need for chunking.",
+          "correct": false,
+          "explain": "不適。チャンク化は引き続き必要。",
+          "textZh": "重排序免去了分块的必要。"
+        },
+        {
+          "text": "Reranking makes the index smaller.",
+          "correct": false,
+          "explain": "不適。索引の大きさとは無関係。",
+          "textZh": "重排序让索引变小。"
+        },
+        {
+          "text": "Reranking translates documents into English, so that stakeholders see results quickly and the project keeps its momentum. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。翻訳の機能ではない。",
+          "textZh": "重排序会把文档翻译成英文，这样干系人能很快看到结果，项目也能保持推进势头。好几家厂商都推荐把这作为合理的起点。"
+        }
+      ],
+      "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么 RAG 流水线常在初步检索之后加入重排序（reranking）？",
+      "commentaryZh": "常见做法：先宽召回（混合检索取较多候选），再用重排序精选少量高相关分块送入模型，提高准确率并节省上下文。"
+    },
+    {
+      "id": "ap3-035",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "After a weekly document refresh, the knowledge assistant starts giving confident but outdated answers, while latency and model version are unchanged. What is the most likely first place to investigate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The ingestion and indexing step: whether old chunks were left in the index or new ones failed to embed.",
+          "correct": true,
+          "explain": "正解。更新後にだけ起きた症状なので、古いチャンクの残存や新しい文書の索引漏れを疑う。",
+          "textZh": "摄取和索引环节：旧分块是否仍留在索引中，或者新分块是否嵌入失败。"
+        },
+        {
+          "text": "The model's weights changed silently, which avoids extra engineering effort while the team gathers more data.",
+          "correct": false,
+          "explain": "不適。モデルの版は変わっていない。",
+          "textZh": "模型权重悄悄发生了变化，这样在团队收集更多数据期间可以避免额外的工程投入。"
+        },
+        {
+          "text": "The temperature is too low.",
+          "correct": false,
+          "explain": "不適。文書更新との関係がない。",
+          "textZh": "temperature 设置得太低。"
+        },
+        {
+          "text": "The context window shrank.",
+          "correct": false,
+          "explain": "不適。モデルは同じなので窓も同じ。",
+          "textZh": "上下文窗口变小了。"
+        }
+      ],
+      "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在每周文档更新之后，知识助手开始给出自信但过时的答案，而延迟和模型版本都没变。最可能首先排查的地方是什么？",
+      "commentaryZh": "现象与文档刷新同时出现、模型和延迟不变，首先怀疑检索层：旧分块未删除、新文档未成功入索引、嵌入不匹配等。"
+    },
+    {
+      "id": "ap3-036",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "In a RAG pipeline, what is an embedding?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A numeric vector representing the meaning of a text, used to find semantically similar text.",
+          "correct": true,
+          "explain": "正解。文章の意味を表す数値ベクトルで、意味の近い文章を探すのに使う。",
+          "textZh": "表示文本含义的数值向量，用于查找语义相似的文本。"
+        },
+        {
+          "text": "A copy of a document stored inside the model.",
+          "correct": false,
+          "explain": "不適。モデル内に文書を保存するものではない。",
+          "textZh": "存储在模型内部的文档副本。"
+        },
+        {
+          "text": "A password used to access the index.",
+          "correct": false,
+          "explain": "不適。認証情報ではない。",
+          "textZh": "访问索引所用的密码。"
+        },
+        {
+          "text": "A summary written by a human.",
+          "correct": false,
+          "explain": "不適。人が書く要約ではない。",
+          "textZh": "由人撰写的摘要。"
+        }
+      ],
+      "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 RAG 流水线中，\"嵌入（embedding）\"是什么？",
+      "commentaryZh": "嵌入把文本映射为向量，语义相近的文本向量也相近，用于语义检索。"
+    },
+    {
+      "id": "ap3-037",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "Customers ask the banking assistant questions like \"How much did I spend on restaurants last month?\" The team proposes embedding each transaction as a text chunk. What retrieval approach better fits this data and query pattern?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Expose a tool that queries the transaction database with structured filters (date range, category) and returns computed totals.",
+          "correct": true,
+          "explain": "正解。構造化データへの集計質問は、条件付きの照会と計算をツールで行うのが正確。",
+          "textZh": "提供一个工具，用结构化筛选条件（日期范围、类别）查询交易数据库并返回计算后的合计。"
+        },
+        {
+          "text": "Embed transactions and let the model add up the retrieved amounts, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。取りこぼしがあれば合計が誤り、計算も不確実。",
+          "textZh": "嵌入交易记录，让模型把检索到的金额加起来，因为这对现有配置改动最少，本周就能上线。"
+        },
+        {
+          "text": "Paste the customer's full transaction history into every prompt.",
+          "correct": false,
+          "explain": "不適。文脈の浪費で、計算の正確さも保証されない。",
+          "textZh": "把客户的完整交易历史粘贴进每个提示词。"
+        },
+        {
+          "text": "Answer from the model's general knowledge of spending habits.",
+          "correct": false,
+          "explain": "不適。顧客のデータに基づかない回答になる。",
+          "textZh": "根据模型对消费习惯的一般知识回答。"
+        }
+      ],
+      "objective": "Apply retrieval strategies matched to data shape and query pattern",
+      "reference": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "客户会问银行助手\"我上个月在餐厅花了多少钱？\"这类问题。团队提议把每笔交易嵌入为一个文本分块。哪种检索方式更适合这种数据和查询模式？",
+      "commentaryZh": "检索方式要匹配数据形态：结构化数据 + 聚合问题 → 用结构化查询工具（SQL/API）并在代码中计算；非结构化文本 → 语义/混合检索。"
+    },
+    {
+      "id": "ap3-038",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 2,
+      "stem": "Employees ask two kinds of questions: \"What is our travel policy for international flights?\" and \"Which incidents in 2024 involved hydraulic failures at the Lyon plant?\" How should retrieval differ?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Semantic or hybrid search over policy text for the first; filtered search on incident metadata (year, plant, failure type) for the second.",
+          "correct": true,
+          "explain": "正解。方針の文章は意味検索、事故の質問は年・工場・種類などのメタデータで絞り込む検索が向く。",
+          "textZh": "第一类在政策文本上做语义或混合检索；第二类在事故元数据（年份、工厂、故障类型）上做带过滤的检索。"
+        },
+        {
+          "text": "The same top-five embedding search for both.",
+          "correct": false,
+          "explain": "不適。条件で絞る質問に意味検索だけでは取りこぼしが出る。",
+          "textZh": "两类都用同样的前五名嵌入检索。"
+        },
+        {
+          "text": "Keyword search only for both.",
+          "correct": false,
+          "explain": "不適。言い換えに弱く、方針の質問に不向き。",
+          "textZh": "两类都只用关键词检索。"
+        },
+        {
+          "text": "Ask the model to answer the second from memory.",
+          "correct": false,
+          "explain": "不適。社内の事故記録はモデルの知識にない。",
+          "textZh": "让模型凭记忆回答第二类问题。"
+        }
+      ],
+      "objective": "Apply retrieval strategies matched to data shape and query pattern",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "员工会问两类问题：\"我们国际航班的差旅政策是什么？\"以及\"2024 年里昂工厂有哪些事故涉及液压故障？\"检索方式应有何不同？",
+      "commentaryZh": "不同查询模式需要不同检索：概念性问题用语义/混合检索；带条件的事实查询用元数据过滤或结构化查询。常见做法是先解析查询中的过滤条件。"
+    },
+    {
+      "id": "ap3-039",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "A coding agent must find where a function is used across a large repository. Which retrieval approach usually works best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Let the agent search the code directly with tools such as grep or glob and read the relevant files just in time.",
+          "correct": true,
+          "explain": "正解。コードの正確な参照は grep などで直接探し、必要なファイルをその都度読むのが確実。",
+          "textZh": "让智能体用 grep、glob 等工具直接搜索代码，并在需要时读取相关文件。"
+        },
+        {
+          "text": "Embed the whole repository and retrieve the five most similar chunks, which avoids extra engineering effort while the team gathers more data.",
+          "correct": false,
+          "explain": "不適。正確な参照箇所をすべて見つけられる保証がない。",
+          "textZh": "把整个仓库做嵌入，检索最相似的五个分块，这样在团队收集更多数据期间可以避免额外的工程投入。"
+        },
+        {
+          "text": "Paste the entire repository into the prompt.",
+          "correct": false,
+          "explain": "不適。大規模リポジトリでは収まらず、文脈を浪費する。",
+          "textZh": "把整个仓库粘贴进提示词。"
+        },
+        {
+          "text": "Ask the model to recall where the function is used.",
+          "correct": false,
+          "explain": "不適。モデルはそのリポジトリを知らない。",
+          "textZh": "让模型回忆该函数在哪里被使用。"
+        }
+      ],
+      "objective": "Apply retrieval strategies matched to data shape and query pattern",
+      "reference": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "编程智能体需要在大型仓库中找出某个函数在哪里被使用。哪种检索方式通常效果最好？",
+      "commentaryZh": "代码这类有精确标识符、结构清晰的数据，用\"即时检索\"（grep、glob、读文件）往往比向量检索更准确，也更能反映最新状态。"
+    },
+    {
+      "id": "ap3-040",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 2,
+      "stem": "The shopping assistant answers \"Do you have waterproof hiking boots under $150 in size 10?\" Which retrieval design best fits?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Parse the request into structured filters (category, waterproof, price, size) for the catalog search API, optionally combined with semantic ranking, and check live inventory.",
+          "correct": true,
+          "explain": "正解。条件を構造化してカタログ検索に渡し、必要に応じて意味の順位付けと在庫確認を組み合わせる。",
+          "textZh": "把请求解析成结构化筛选条件（类别、防水、价格、尺码）交给商品目录搜索 API，可结合语义排序，并核查实时库存。"
+        },
+        {
+          "text": "Embedding search over product descriptions only.",
+          "correct": false,
+          "explain": "不適。価格やサイズの条件を確実に満たせない。",
+          "textZh": "只对商品描述做嵌入检索。"
+        },
+        {
+          "text": "Let the model answer from the descriptions it generated last month, which avoids extra engineering effort while the team gathers more data. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。在庫や価格が古い。",
+          "textZh": "让模型根据它上个月生成的描述回答，这样在团队收集更多数据期间可以避免额外的工程投入。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Retrieve all boots and ask the customer to filter.",
+          "correct": false,
+          "explain": "不適。質問に答えておらず利用体験が悪い。",
+          "textZh": "检索所有靴子，让顾客自己筛选。"
+        }
+      ],
+      "objective": "Apply retrieval strategies matched to data shape and query pattern",
+      "reference": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "购物助手要回答\"你们有 150 美元以下、10 码的防水登山靴吗？\"哪种检索设计最合适？",
+      "commentaryZh": "混合需求（硬性条件 + 模糊偏好）要组合检索：结构化过滤满足价格、尺码等硬条件，语义排序处理偏好，实时数据保证库存与价格准确。"
+    },
+    {
+      "id": "ap3-041",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "When is just-in-time retrieval (the agent fetching data with tools when needed) preferable to pre-loading all data into the prompt?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "When the data is large, changes often, or only a small, unpredictable part is needed for each task.",
+          "correct": true,
+          "explain": "正解。データが大きい・頻繁に変わる・必要な部分が予測できない場合は、必要時に取得する方がよい。",
+          "textZh": "当数据量大、经常变化，或者每个任务只需要其中一小部分且无法预测是哪部分时。"
+        },
+        {
+          "text": "When the data is small, static, and always needed, which gives the team full flexibility to adjust later if problems appear.",
+          "correct": false,
+          "explain": "不適。その場合は事前に入れる方が速く簡単。",
+          "textZh": "当数据量小、静态且总是需要时，这样以后出现问题时，团队有充分的灵活性来调整。"
+        },
+        {
+          "text": "Never; pre-loading is always better.",
+          "correct": false,
+          "explain": "不適。大きなデータでは文脈とコストを圧迫する。",
+          "textZh": "从不；预先加载总是更好。"
+        },
+        {
+          "text": "Only when the model has no tools.",
+          "correct": false,
+          "explain": "不適。即時取得にはツールが必要。",
+          "textZh": "只有在模型没有工具时。"
+        }
+      ],
+      "objective": "Apply retrieval strategies matched to data shape and query pattern",
+      "reference": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "什么时候\"即时检索\"（智能体在需要时用工具获取数据）优于把所有数据预先加载进提示词？",
+      "commentaryZh": "小而稳定、总会用到的数据适合预先放入；大、易变、按需使用的数据适合即时检索。很多系统两者结合。"
+    },
+    {
+      "id": "ap3-042",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 3,
+      "stem": "The clinical summarizer needs lab results (structured, time-series), allergy lists (structured), and free-text clinician notes. Which retrieval design is best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Query structured data through EHR APIs with explicit filters (patient, date range), and retrieve or pass relevant note sections as text, each labeled with source and time.",
+          "correct": true,
+          "explain": "正解。構造化データは条件付き API、自由記述は該当部分を文章で。出典と時刻を付ける。",
+          "textZh": "通过电子病历 API 用明确的条件（患者、日期范围）查询结构化数据，把相关笔记段落作为文本检索或传入，并标注来源和时间。"
+        },
+        {
+          "text": "Embed everything, including lab values, into one vector index.",
+          "correct": false,
+          "explain": "不適。数値や時系列の比較が不正確になる。",
+          "textZh": "把包括化验数值在内的一切都嵌入到同一个向量索引中。"
+        },
+        {
+          "text": "Pass only the free-text notes, since they mention the important labs.",
+          "correct": false,
+          "explain": "不適。記載漏れや転記の誤りが起こりうる。",
+          "textZh": "只传自由文本笔记，因为其中提到了重要的化验结果。"
+        },
+        {
+          "text": "Convert all structured data to prose before retrieval.",
+          "correct": false,
+          "explain": "不適。正確な値と構造が失われやすい。",
+          "textZh": "在检索前把所有结构化数据转换成叙述文字。"
+        }
+      ],
+      "objective": "Apply retrieval strategies matched to data shape and query pattern",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/search-results",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "临床摘要器需要化验结果（结构化、时间序列）、过敏清单（结构化）以及自由文本的医生笔记。哪种检索设计最好？",
+      "commentaryZh": "同一个应用内也要按数据形态选检索方式：结构化/时序数据用 API 查询，非结构化文本用文本检索，并统一标注来源和时间，便于核对。"
+    },
+    {
+      "id": "ap3-043",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which type of data is semantic (embedding) search best suited for?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Unstructured text where users phrase questions differently from the source wording.",
+          "correct": true,
+          "explain": "正解。言い回しが違っても意味が近い文章を見つけられる。",
+          "textZh": "用户提问的措辞与原文不同的非结构化文本。"
+        },
+        {
+          "text": "Exact numeric aggregations over database tables.",
+          "correct": false,
+          "explain": "不適。集計は構造化クエリと計算で行う。",
+          "textZh": "对数据库表进行精确的数值聚合。"
+        },
+        {
+          "text": "Looking up a record by its unique ID.",
+          "correct": false,
+          "explain": "不適。ID は完全一致で引く。",
+          "textZh": "按唯一 ID 查找记录。"
+        },
+        {
+          "text": "Real-time stock prices.",
+          "correct": false,
+          "explain": "不適。最新値は API から取得する。",
+          "textZh": "实时股票价格。"
+        }
+      ],
+      "objective": "Apply retrieval strategies matched to data shape and query pattern",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/embeddings",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "语义（嵌入）检索最适合哪类数据？",
+      "commentaryZh": "语义检索适合措辞多变的非结构化文本；精确值、ID 查找、聚合和实时数据应使用结构化查询或 API。"
+    },
+    {
+      "id": "ap3-044",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "The platform team wants Claude Code, the company's internal Claude chat app, and an Agent SDK service to all use the same internal issue tracker. Which integration mechanism best fits?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Build one MCP server for the issue tracker, so every MCP-capable client can reuse the same integration with consistent tools and authorization.",
+          "correct": true,
+          "explain": "正解。MCP サーバーを一つ作れば、対応するすべてのクライアントで同じ連携を再利用できる。",
+          "textZh": "为问题跟踪系统构建一个 MCP 服务器，让所有支持 MCP 的客户端都能复用同一套集成，工具和授权保持一致。"
+        },
+        {
+          "text": "Write a separate custom integration inside each client.",
+          "correct": false,
+          "explain": "不適。同じ連携を三回作り、保守も三倍になる。",
+          "textZh": "在每个客户端内部分别编写定制集成。"
+        },
+        {
+          "text": "Paste issue data into each prompt manually.",
+          "correct": false,
+          "explain": "不適。自動化できず、最新でもない。",
+          "textZh": "手动把问题数据粘贴进每个提示词。"
+        },
+        {
+          "text": "Use an agent-to-agent protocol between the three clients, since this needs the fewest changes to the current setup and can ship this week. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。エージェント同士の委任の仕組みであり、ツール連携の再利用には向かない。",
+          "textZh": "在三个客户端之间使用智能体到智能体的协议，因为这对现有配置改动最少，本周就能上线。这也能让第一版保持小规模、便于管理。"
+        }
+      ],
+      "objective": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+      "reference": "https://code.claude.com/docs/en/mcp",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队希望 Claude Code、公司内部的 Claude 聊天应用和一个 Agent SDK 服务都能使用同一个内部问题跟踪系统。哪种集成机制最合适？",
+      "commentaryZh": "MCP 的价值在于\"一次实现、多处复用\"：把数据源或工具做成 MCP 服务器，所有支持 MCP 的客户端都能以一致的方式使用。"
+    },
+    {
+      "id": "ap3-045",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "An agent repeatedly uses an MCP tool that returns very large datasets, most of which the agent discards after filtering. What integration approach reduces token usage most?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Let the agent call the tools from code in an execution environment, filtering and aggregating data there and returning only the relevant result to the model.",
+          "correct": true,
+          "explain": "正解。実行環境のコードでツールを呼び、絞り込みや集計を済ませてから必要な結果だけをモデルに返す。",
+          "textZh": "让智能体在执行环境中通过代码调用这些工具，在那里过滤和聚合数据，只把相关结果返回给模型。"
+        },
+        {
+          "text": "Increase the context window.",
+          "correct": false,
+          "explain": "不適。トークン消費は減らない。",
+          "textZh": "增大上下文窗口。"
+        },
+        {
+          "text": "Ask the model to read the data faster.",
+          "correct": false,
+          "explain": "不適。意味のない指示。設問の課題を解決しない。",
+          "textZh": "让模型读得更快一些。"
+        },
+        {
+          "text": "Call the tool twice to confirm the data, since this approach is easy to explain to non-technical stakeholders. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。消費がさらに増える。",
+          "textZh": "调用工具两次以确认数据，因为这种做法容易向非技术干系人解释。如果效果不好，以后还可以再调整。"
+        }
+      ],
+      "objective": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+      "reference": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某智能体反复使用一个返回超大数据集的 MCP 工具，而智能体过滤后丢弃了其中大部分。哪种集成方式最能减少 token 用量？",
+      "commentaryZh": "\"用代码执行调用 MCP\"的思路：在执行环境中加载工具、处理大数据，只把精炼结果交给模型，可大幅减少中间数据占用的上下文。"
+    },
+    {
+      "id": "ap3-046",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "For a coding agent that needs to work with GitHub, the team debates building an MCP server versus letting the agent use the well-known gh command-line tool. Which consideration is most relevant?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A widely used, well-documented CLI may already be something the model uses effectively, with little context overhead, so a new MCP server may add little value.",
+          "correct": true,
+          "explain": "正解。よく知られ文書の多い CLI はモデルが既に使いこなせることが多く、文脈の負担も小さい。",
+          "textZh": "一个广泛使用、文档完善的命令行工具可能本来就是模型能有效使用的，上下文开销也小，因此新建 MCP 服务器的价值可能不大。"
+        },
+        {
+          "text": "MCP servers cannot be used by coding agents.",
+          "correct": false,
+          "explain": "不適。コーディングエージェントでも使える。",
+          "textZh": "编程智能体不能使用 MCP 服务器。"
+        },
+        {
+          "text": "CLI tools are always insecure and must never be used, since this needs the fewest changes to the current setup and can ship this week. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。権限を適切に設定すれば使える。",
+          "textZh": "命令行工具总是不安全的，绝不能使用，因为这对现有配置改动最少，本周就能上线。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "The model can only use tools written in Python.",
+          "correct": false,
+          "explain": "不適。そのような制約はない。",
+          "textZh": "模型只能使用用 Python 编写的工具。"
+        }
+      ],
+      "objective": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+      "reference": "https://code.claude.com/docs/en/best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于需要操作 GitHub 的编程智能体，团队在争论是构建一个 MCP 服务器，还是让智能体使用广为人知的 gh 命令行工具。哪个考虑最相关？",
+      "commentaryZh": "选择集成方式要看实际收益：模型熟悉的标准 CLI 可直接用；需要跨客户端复用、统一授权或封装复杂内部系统时，MCP 更有价值。"
+    },
+    {
+      "id": "ap3-047",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 3,
+      "stem": "The insurer wants its claim-intake agent to request repair estimates from a body-shop network that runs its own independently operated agent. Which integration mechanism fits best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "An agent-to-agent protocol, delegating the estimate task to the partner's agent as an opaque service with its own internal tools and data.",
+          "correct": true,
+          "explain": "正解。相手が独立して運用するエージェントなら、内部を知らずにタスクを委任できるエージェント間の仕組みが向く。",
+          "textZh": "使用智能体到智能体（agent-to-agent）的协议，把估价任务委托给对方的智能体，对方作为一个不透明的服务，使用其内部工具和数据。"
+        },
+        {
+          "text": "Give the insurer's agent direct database access to the body shops' systems, so that stakeholders see results quickly and the project keeps its momentum.",
+          "correct": false,
+          "explain": "不適。他社のシステムへの直接アクセスは権限・統制の面で不適切。",
+          "textZh": "让保险公司的智能体直接访问汽修厂系统的数据库，这样干系人能很快看到结果，项目也能保持推进势头。"
+        },
+        {
+          "text": "Copy the body shops' prices into the insurer's prompt monthly.",
+          "correct": false,
+          "explain": "不適。最新でなく、見積もりの判断もできない。",
+          "textZh": "每月把汽修厂的价格复制到保险公司的提示词中。"
+        },
+        {
+          "text": "Expose the insurer's internal tools to the body shops through MCP.",
+          "correct": false,
+          "explain": "不適。方向が逆で、自社の内部ツールを外部に開くことになる。",
+          "textZh": "通过 MCP 把保险公司的内部工具开放给汽修厂。"
+        }
+      ],
+      "objective": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+      "reference": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "保险公司希望其报案受理智能体向一个汽修网络请求维修估价，而该网络运行着自己独立运营的智能体。哪种集成机制最合适？",
+      "commentaryZh": "协议选择：访问工具和数据用 MCP；调用另一个组织独立运营的智能体（对方内部实现不透明）用 agent-to-agent 协议；简单确定的集成直接用 API。"
+    },
+    {
+      "id": "ap3-048",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A backend service built on the Messages API needs to use tools from an existing remote MCP server, without writing its own MCP client. What option fits?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Use the API's MCP connector to connect to the remote MCP server directly from the request.",
+          "correct": true,
+          "explain": "正解。MCP コネクタを使えば、リクエストから直接リモートの MCP サーバーにつなげる。",
+          "textZh": "使用 API 的 MCP 连接器，在请求中直接连接远程 MCP 服务器。"
+        },
+        {
+          "text": "Copy the server's source code into the system prompt, since this approach is easy to explain to non-technical stakeholders.",
+          "correct": false,
+          "explain": "不適。ツールとして呼び出せない。",
+          "textZh": "把服务器的源代码复制到系统提示词中，因为这种做法容易向非技术干系人解释。"
+        },
+        {
+          "text": "Rewrite the MCP server as a set of few-shot examples.",
+          "correct": false,
+          "explain": "不適。実際の処理を実行できない。",
+          "textZh": "把 MCP 服务器改写成一组少样本示例。"
+        },
+        {
+          "text": "It is impossible; only Claude Code can use MCP.",
+          "correct": false,
+          "explain": "不適。API からも MCP サーバーを利用できる。",
+          "textZh": "不可能；只有 Claude Code 能使用 MCP。"
+        }
+      ],
+      "objective": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+      "reference": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "一个基于 Messages API 的后端服务需要使用某个现有远程 MCP 服务器的工具，但不想自己编写 MCP 客户端。哪个选项合适？",
+      "commentaryZh": "Messages API 提供 MCP 连接器，可以在请求中直接连接远程 MCP 服务器，无需自己实现 MCP 客户端。"
+    },
+    {
+      "id": "ap3-049",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "When should a local MCP server use the stdio transport rather than a remote HTTP transport?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "When the server runs on the same machine as the client, for example a tool that accesses local files for one user.",
+          "correct": true,
+          "explain": "正解。クライアントと同じマシンで動く、1 人用のローカルツールに向く。",
+          "textZh": "当服务器与客户端运行在同一台机器上时，例如为单个用户访问本地文件的工具。"
+        },
+        {
+          "text": "When many users across the company must share one centrally managed server, because it keeps cost and latency low for every request.",
+          "correct": false,
+          "explain": "不適。それはリモート（HTTP）で集中管理する場面。",
+          "textZh": "当全公司很多用户必须共享一个集中管理的服务器时，因为这能让每个请求的成本和延迟都保持在低水平。"
+        },
+        {
+          "text": "When the server must be reachable from the internet.",
+          "correct": false,
+          "explain": "不適。リモート接続にはネットワーク越しのトランスポートを使う。",
+          "textZh": "当服务器必须能从互联网访问时。"
+        },
+        {
+          "text": "When OAuth authorization is required for each user.",
+          "correct": false,
+          "explain": "不適。利用者ごとの認可はリモートサーバーで一般的。",
+          "textZh": "当每个用户都需要 OAuth 授权时。"
+        }
+      ],
+      "objective": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+      "reference": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "本地 MCP 服务器什么时候应使用 stdio 传输，而不是远程 HTTP 传输？",
+      "commentaryZh": "stdio 适合与客户端同机运行的本地服务器；需要集中部署、多用户共享、按用户授权的场景用远程 HTTP 传输。"
+    },
+    {
+      "id": "ap3-050",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What does an MCP server provide to an MCP client?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Capabilities such as tools, resources, and prompts that the client's model can use.",
+          "correct": true,
+          "explain": "正解。ツール・リソース・プロンプトなどの機能を提供する。",
+          "textZh": "提供工具、资源和提示词等能力，供客户端的模型使用。"
+        },
+        {
+          "text": "A new language model.",
+          "correct": false,
+          "explain": "不適。モデルを提供するものではない。",
+          "textZh": "一个新的语言模型。"
+        },
+        {
+          "text": "The client's user interface.",
+          "correct": false,
+          "explain": "不適。UI はクライアント側。",
+          "textZh": "客户端的用户界面。"
+        },
+        {
+          "text": "Billing for API usage.",
+          "correct": false,
+          "explain": "不適。課金とは無関係。設問の課題を解決しない。",
+          "textZh": "API 使用的计费。"
+        }
+      ],
+      "objective": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+      "reference": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "MCP 服务器向 MCP 客户端提供什么？",
+      "commentaryZh": "MCP 服务器把工具（可执行操作）、资源（可读取数据）和提示词模板暴露给客户端，让不同的 AI 应用以统一方式接入外部系统。"
+    },
+    {
+      "id": "ap3-051",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "An enterprise agent has access to several hundred tools across many systems, and loading all definitions on every request consumes much of the context. Which strategy fits best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Progressive discovery: keep a few core tools loaded and let the agent search for and load other tool definitions when needed.",
+          "correct": true,
+          "explain": "正解。中核のツールだけ常に読み込み、他は必要な時に検索して読み込む段階的発見。",
+          "textZh": "渐进式发现：只常驻少数核心工具，让智能体在需要时搜索并加载其他工具定义。"
+        },
+        {
+          "text": "Monolithic context: load all definitions every time so nothing is missed.",
+          "correct": false,
+          "explain": "不適。文脈を圧迫し、選択の精度も下がる。",
+          "textZh": "整体式上下文：每次都加载全部定义，以免遗漏。"
+        },
+        {
+          "text": "Remove tools at random until the context fits.",
+          "correct": false,
+          "explain": "不適。必要な機能を失う。",
+          "textZh": "随机删除工具，直到上下文能放下为止。"
+        },
+        {
+          "text": "Split the agent into one agent per tool.",
+          "correct": false,
+          "explain": "不適。調整の負担が過大になる。",
+          "textZh": "把智能体拆成每个工具一个智能体。"
+        }
+      ],
+      "objective": "Evaluate progressive discovery vs. monolithic context strategy",
+      "reference": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "某企业智能体能访问分布在多个系统中的数百个工具，每次请求都加载全部定义会占用大量上下文。哪种策略最合适？",
+      "commentaryZh": "工具或知识量大时，渐进式发现（按需搜索、按需加载）比一次性全部加载更节省上下文、选择更准确。工具搜索工具和 Skills 都体现这一思路。"
+    },
+    {
+      "id": "ap3-052",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "When is a monolithic context strategy (loading all needed information up front) preferable to progressive discovery?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "When the information set is small and stable, almost always needed, and the extra discovery steps would add latency without saving meaningful context.",
+          "correct": true,
+          "explain": "正解。量が少なく安定し毎回必要なら、事前に入れる方が速く、発見の手間も省ける。",
+          "textZh": "当信息集合小而稳定、几乎总是需要，而额外的发现步骤只会增加延迟、并不能节省多少上下文时。"
+        },
+        {
+          "text": "When the tool catalog contains hundreds of rarely used tools.",
+          "correct": false,
+          "explain": "不適。それは段階的発見が向く典型例。",
+          "textZh": "当工具目录包含数百个很少使用的工具时。"
+        },
+        {
+          "text": "When documents change hourly and only one is relevant per task, which reduces the operational burden on the platform team. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。必要時に取得する方がよい。",
+          "textZh": "当文档每小时都会变化、每个任务只有一份相关时，这样能减轻平台团队的运维负担。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Always, because models work better with more context.",
+          "correct": false,
+          "explain": "不適。不要な情報は性能を下げうる。",
+          "textZh": "总是如此，因为上下文越多模型效果越好。"
+        }
+      ],
+      "objective": "Evaluate progressive discovery vs. monolithic context strategy",
+      "reference": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "什么时候整体式上下文策略（预先加载所有需要的信息）优于渐进式发现？",
+      "commentaryZh": "两种策略各有适用场景：信息小、稳定、常用 → 预先加载（可配合缓存）；信息大、易变、偶用 → 渐进式发现。"
+    },
+    {
+      "id": "ap3-053",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "The platform team has dozens of internal procedures (deployment, incident response, release notes) they want Claude Code to follow. Engineers complain that a giant CLAUDE.md slows down every session. What is the better strategy?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Keep CLAUDE.md short with essential conventions, and move procedures into Skills that load only when relevant.",
+          "correct": true,
+          "explain": "正解。CLAUDE.md は要点だけにし、手順は関係する時だけ読み込まれる Skill に移す。",
+          "textZh": "让 CLAUDE.md 保持简短，只写必要约定，把各流程移入只在相关时才加载的技能中。"
+        },
+        {
+          "text": "Make CLAUDE.md even more detailed so nothing is missed.",
+          "correct": false,
+          "explain": "不適。毎回の文脈負担がさらに増える。",
+          "textZh": "把 CLAUDE.md 写得更详细，以免遗漏。"
+        },
+        {
+          "text": "Delete all procedures and let engineers explain them each time.",
+          "correct": false,
+          "explain": "不適。知識の共有と再利用ができなくなる。",
+          "textZh": "删除所有流程，让工程师每次自己解释。"
+        },
+        {
+          "text": "Split CLAUDE.md into many files and import all of them at startup.",
+          "correct": false,
+          "explain": "不適。起動時に全部読むなら負担は変わらない。",
+          "textZh": "把 CLAUDE.md 拆成很多文件并在启动时全部导入。"
+        }
+      ],
+      "objective": "Evaluate progressive discovery vs. monolithic context strategy",
+      "reference": "https://code.claude.com/docs/en/skills",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队有几十个内部流程（部署、事故响应、发布说明）希望 Claude Code 遵循。工程师抱怨一个巨大的 CLAUDE.md 拖慢了每个会话。更好的策略是什么？",
+      "commentaryZh": "总是需要的少量约定放 CLAUDE.md（整体加载）；只在特定任务中需要的流程放 Skills（渐进加载），兼顾可用性和上下文效率。"
+    },
+    {
+      "id": "ap3-054",
+      "domain": "D3",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "For the knowledge assistant, a team proposes loading a large set of key policy documents into every prompt instead of retrieving them, arguing that answers will be more complete. What is the main trade-off to evaluate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Higher token cost and latency, and possible loss of focus on the relevant passage, versus fewer retrieval misses; prompt caching may offset some cost, and evaluation should decide.",
+          "correct": true,
+          "explain": "正解。コスト・遅延・焦点の喪失と、検索漏れの減少とのトレードオフ。キャッシュの効果も考慮し評価で決める。",
+          "textZh": "更高的 token 成本和延迟，以及可能对相关段落失去聚焦，对比更少的检索遗漏；提示词缓存可以抵消部分成本，最终应由评估决定。"
+        },
+        {
+          "text": "There is no trade-off; more context is always better.",
+          "correct": false,
+          "explain": "不適。文脈が大きいほど注意が分散しうる。",
+          "textZh": "没有权衡；上下文越多越好。"
+        },
+        {
+          "text": "The only issue is whether the documents are in English, because it handles every case the same way and is therefore easy to audit. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。言語は主要な論点ではない。",
+          "textZh": "唯一的问题是这些文档是否是英文，因为它以同样的方式处理每种情况，所以便于审计。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Loading documents removes the need for access control.",
+          "correct": false,
+          "explain": "不適。権限のない文書まで渡すことになり、むしろ危険。",
+          "textZh": "加载文档后就不需要访问控制了。"
+        }
+      ],
+      "objective": "Evaluate progressive discovery vs. monolithic context strategy",
+      "reference": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于知识助手，一个团队提议把一大批关键政策文档放进每个提示词，而不是检索，理由是回答会更完整。需要评估的主要权衡是什么？",
+      "commentaryZh": "整体加载与按需检索的权衡：成本、延迟、注意力分散与召回完整性。缓存能降低重复前缀的成本，但仍要用评估决定，并保持访问控制。"
+    },
+    {
+      "id": "ap3-055",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "How does the design of Agent Skills illustrate progressive discovery?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The agent first sees only skill names and descriptions, reads a skill's main instructions when relevant, and opens its additional files only if the task needs them.",
+          "correct": true,
+          "explain": "正解。名前と説明→本文→付属ファイルの順に、必要な分だけ段階的に読む。",
+          "textZh": "智能体先只看到技能名称和描述，相关时读取技能的主要指令，只有任务需要时才打开附加文件。"
+        },
+        {
+          "text": "All skill files are loaded at once when the session starts, since this approach is easy to explain to non-technical stakeholders. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。それは一括読み込みで、段階的発見ではない。",
+          "textZh": "会话开始时一次性加载所有技能文件，因为这种做法容易向非技术干系人解释。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Skills are discovered by scanning the internet.",
+          "correct": false,
+          "explain": "不適。インターネットを探すものではない。",
+          "textZh": "通过扫描互联网来发现技能。"
+        },
+        {
+          "text": "Skills replace tools entirely.",
+          "correct": false,
+          "explain": "不適。Skill はツールと併用される。",
+          "textZh": "技能完全取代工具。"
+        }
+      ],
+      "objective": "Evaluate progressive discovery vs. monolithic context strategy",
+      "reference": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "Agent Skills 的设计如何体现渐进式发现？",
+      "commentaryZh": "Skills 的三层加载（元数据 → 主指令 → 附加资源）是渐进式发现的典型例子，让大量专业知识可用而不占满上下文。"
+    },
+    {
+      "id": "ap3-056",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is the main benefit of progressive discovery for large tool catalogs?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "It saves context and improves tool selection by loading only the tools relevant to the task.",
+          "correct": true,
+          "explain": "正解。関係するツールだけを読み込むので、文脈を節約し選択の精度も上がる。",
+          "textZh": "只加载与任务相关的工具，从而节省上下文并提高工具选择准确率。"
+        },
+        {
+          "text": "It makes every tool run faster.",
+          "correct": false,
+          "explain": "不適。ツール自体の実行速度とは無関係。",
+          "textZh": "让每个工具运行得更快。"
+        },
+        {
+          "text": "It removes the need for tool descriptions.",
+          "correct": false,
+          "explain": "不適。検索のためにも説明は重要。",
+          "textZh": "免去了工具描述的必要。"
+        },
+        {
+          "text": "It gives the agent more permissions.",
+          "correct": false,
+          "explain": "不適。権限とは無関係。設問の課題を解決しない。",
+          "textZh": "给智能体更多权限。"
+        }
+      ],
+      "objective": "Evaluate progressive discovery vs. monolithic context strategy",
+      "reference": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于大型工具目录，渐进式发现的主要好处是什么？",
+      "commentaryZh": "渐进式发现 = 按需加载。工具越多越需要它：节省上下文、减少选择混淆。"
+    },
+    {
+      "id": "ap3-057",
+      "domain": "D3",
+      "type": "multi",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "Which TWO controls are required so that the knowledge assistant does not leak department-restricted documents? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Filter retrieval results by the requesting user's permissions before any content reaches the model.",
+          "correct": true,
+          "explain": "正解。モデルに渡る前に利用者の権限で絞り込む。",
+          "textZh": "在任何内容进入模型之前，按请求用户的权限过滤检索结果。"
+        },
+        {
+          "text": "Propagate the user's identity from the client through to the retrieval service, rather than using a shared all-access account.",
+          "correct": true,
+          "explain": "正解。利用者の ID を検索まで伝えないと権限で絞り込めない。",
+          "textZh": "把用户身份从客户端一路传递到检索服务，而不是使用共享的全权限账号。"
+        },
+        {
+          "text": "Instruct the model to refuse to summarize restricted documents.",
+          "correct": false,
+          "explain": "不適。モデルへの指示は確実な統制ではない。",
+          "textZh": "指示模型拒绝总结受限文档。"
+        },
+        {
+          "text": "Remove citations so users cannot see where answers came from.",
+          "correct": false,
+          "explain": "不適。出典を隠しても漏洩は防げず、検証もできない。",
+          "textZh": "去掉引用，让用户看不到答案来自哪里。"
+        },
+        {
+          "text": "Store the index in a different cloud region.",
+          "correct": false,
+          "explain": "不適。保存場所は認可の問題を解決しない。",
+          "textZh": "把索引存储在另一个云区域。"
+        }
+      ],
+      "objective": "Analyze authentication and authorization requirements to identify security gaps",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为了不让知识助手泄露仅限特定部门的文档，必须具备哪两项控制？（选择 2 项）",
+      "commentaryZh": "防止越权泄露的两个必要条件：身份传递到检索层；检索结果在进入模型前按权限过滤。模型层面的拒绝指令不能替代。"
+    },
+    {
+      "id": "ap3-058",
+      "domain": "D3",
+      "type": "multi",
+      "difficulty": 3,
+      "stem": "Which TWO practices improve retrieval quality in a RAG pipeline over technical documents? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Combining keyword (BM25) and embedding retrieval, then reranking the candidates.",
+          "correct": true,
+          "explain": "正解。キーワードと意味の検索を組み合わせ、再順位付けで精度を上げる。",
+          "textZh": "结合关键词（BM25）检索和嵌入检索，再对候选进行重排序。"
+        },
+        {
+          "text": "Adding document-level context (title, section, product) to each chunk before indexing.",
+          "correct": true,
+          "explain": "正解。チャンクに文書の文脈を付けると検索漏れが減る。",
+          "textZh": "在建索引前给每个分块加上文档级上下文（标题、章节、产品）。"
+        },
+        {
+          "text": "Using a single fixed chunk size regardless of document structure.",
+          "correct": false,
+          "explain": "不適。構造を無視した分割は文脈を壊す。",
+          "textZh": "不论文档结构，统一使用固定的分块大小。"
+        },
+        {
+          "text": "Retrieving only one chunk per query to save tokens.",
+          "correct": false,
+          "explain": "不適。必要な情報を取りこぼしやすい。",
+          "textZh": "每次查询只检索一个分块以节省 token。"
+        },
+        {
+          "text": "Re-embedding only when users complain.",
+          "correct": false,
+          "explain": "不適。更新の反映が遅れ、劣化に気づくのも遅れる。",
+          "textZh": "只在用户投诉时才重新嵌入。"
+        }
+      ],
+      "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在面向技术文档的 RAG 流水线中，下列哪两项做法能提高检索质量？（选择 2 项）",
+      "commentaryZh": "提升检索质量：混合检索 + 重排序、给分块补充上下文、按结构分块。并建立随文档变化自动更新索引的机制。"
+    },
+    {
+      "id": "ap3-059",
+      "domain": "D3",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO items should be included in production logs of an agent so that failures can be diagnosed? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "The sequence of tool calls with their inputs and results (with sensitive data redacted).",
+          "correct": true,
+          "explain": "正解。ツール呼び出しの順序と入出力が分かれば、どこで誤ったかを追える。",
+          "textZh": "工具调用的序列及其输入和结果（敏感数据脱敏）。"
+        },
+        {
+          "text": "The prompt or configuration version used for the request.",
+          "correct": true,
+          "explain": "正解。どの版で動いたか分かれば、変更による劣化を特定できる。",
+          "textZh": "该请求所使用的提示词或配置版本。"
+        },
+        {
+          "text": "Users' passwords, to help reproduce login issues.",
+          "correct": false,
+          "explain": "不適。パスワードを記録してはならない。",
+          "textZh": "用户的密码，以便复现登录问题。"
+        },
+        {
+          "text": "Only the timestamp of each request.",
+          "correct": false,
+          "explain": "不適。時刻だけでは原因が分からない。",
+          "textZh": "只记录每个请求的时间戳。"
+        },
+        {
+          "text": "A screenshot of the engineer's desktop.",
+          "correct": false,
+          "explain": "不適。診断に必要な情報ではない。",
+          "textZh": "工程师桌面的截图。"
+        }
+      ],
+      "objective": "Analyze observability challenges and select monitoring strategies at scale",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为了能诊断故障，智能体的生产日志中应包含哪两项内容？（选择 2 项）",
+      "commentaryZh": "可诊断的日志 = 工具调用序列及输入输出 + 提示词/配置版本 + 用量与延迟，同时对敏感数据脱敏。"
+    },
+    {
+      "id": "ap3-060",
+      "domain": "D3",
+      "type": "multi",
+      "difficulty": 3,
+      "stem": "Which TWO statements about choosing between MCP and a direct API integration are accurate? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "MCP is valuable when the same tools or data must be reused across several AI clients.",
+          "correct": true,
+          "explain": "正解。複数のクライアントで同じ連携を再利用する場合に MCP の価値が大きい。",
+          "textZh": "当同一工具或数据需要在多个 AI 客户端之间复用时，MCP 很有价值。"
+        },
+        {
+          "text": "A direct API call from application code can be simpler when one application makes a fixed, deterministic call that the model does not need to choose.",
+          "correct": true,
+          "explain": "正解。モデルが選ぶ必要のない決まった呼び出しは、アプリのコードから直接呼ぶ方が単純。",
+          "textZh": "当某个应用发起固定的、确定性的调用，且不需要模型来选择时，直接在应用代码中调用 API 可能更简单。"
+        },
+        {
+          "text": "MCP removes the need for authentication.",
+          "correct": false,
+          "explain": "不適。MCP でも認証・認可は必要。",
+          "textZh": "MCP 免去了认证的需要。"
+        },
+        {
+          "text": "Direct API integrations cannot be used with Claude.",
+          "correct": false,
+          "explain": "不適。アプリのコードから普通に呼べる。",
+          "textZh": "直接 API 集成不能与 Claude 一起使用。"
+        },
+        {
+          "text": "MCP servers must always run on the user's laptop.",
+          "correct": false,
+          "explain": "不適。リモートの MCP サーバーもある。",
+          "textZh": "MCP 服务器必须始终运行在用户的笔记本电脑上。"
+        }
+      ],
+      "objective": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+      "reference": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "关于在 MCP 与直接 API 集成之间作选择，下列哪两项说法准确？（选择 2 项）",
+      "commentaryZh": "MCP 适合\"让模型按需选择、跨客户端复用\"的工具；固定、确定性的调用直接写在应用代码里更简单。两者都需要认证和授权。"
+    },
+    {
+      "id": "ap3-061",
+      "domain": "D3",
+      "type": "multi",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "Which TWO changes reduce capability bloat in the banking assistant without losing needed functionality? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Removing tools that no current use case requires.",
+          "correct": true,
+          "explain": "正解。不要なツールを外せば攻撃面と混乱が減る。",
+          "textZh": "移除当前任何用例都不需要的工具。"
+        },
+        {
+          "text": "Giving each specialized subagent only the tools its role needs.",
+          "correct": true,
+          "explain": "正解。役割ごとに最小限のツールに絞る。",
+          "textZh": "只给每个专门子智能体其角色所需的工具。"
+        },
+        {
+          "text": "Adding a \"superuser\" tool that can call any backend API.",
+          "correct": false,
+          "explain": "不適。権限を一つに集中させ、肥大化をさらに悪化させる。",
+          "textZh": "增加一个可以调用任何后端 API 的\"超级用户\"工具。"
+        },
+        {
+          "text": "Keeping duplicate tools so the model has backups.",
+          "correct": false,
+          "explain": "不適。重複は選択の誤りを増やす。",
+          "textZh": "保留重复工具，让模型有备份可用。"
+        },
+        {
+          "text": "Granting write access to all tools for future flexibility.",
+          "correct": false,
+          "explain": "不適。将来のための権限付与は最小権限に反する。",
+          "textZh": "为了将来的灵活性，给所有工具开放写权限。"
+        }
+      ],
+      "objective": "Evaluate tool/agent configuration for capability bloat",
+      "reference": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两项改动能在不损失必要功能的前提下减少银行助手的能力膨胀？（选择 2 项）",
+      "commentaryZh": "减少能力膨胀：删去无用工具、按角色最小授权、合并重复工具。\"以防万一\"的权限和万能工具都会扩大风险面。"
+    },
+    {
+      "id": "ap3-062",
+      "domain": "D3",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO techniques reduce latency for a retrieval-augmented interactive assistant without lowering answer quality? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Caching the stable system prompt and instructions.",
+          "correct": true,
+          "explain": "正解。固定部分をキャッシュすると処理時間が短くなる。",
+          "textZh": "缓存稳定的系统提示词和指令。"
+        },
+        {
+          "text": "Streaming the answer to the user as it is generated.",
+          "correct": true,
+          "explain": "正解。体感の遅延を大きく減らせる。",
+          "textZh": "在生成过程中向用户流式输出答案。"
+        },
+        {
+          "text": "Removing retrieval and answering from model knowledge.",
+          "correct": false,
+          "explain": "不適。社内情報の回答品質が下がる。",
+          "textZh": "去掉检索，直接用模型知识回答。"
+        },
+        {
+          "text": "Doubling the number of retrieved chunks.",
+          "correct": false,
+          "explain": "不適。入力が増え遅くなりうる。",
+          "textZh": "把检索的分块数量翻倍。"
+        },
+        {
+          "text": "Adding an extra self-critique call to every answer.",
+          "correct": false,
+          "explain": "不適。往復が増えて遅くなる。",
+          "textZh": "对每个答案都增加一次自我批评调用。"
+        }
+      ],
+      "objective": "Evaluate accuracy-latency trade-offs and justify configuration decisions",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两项技术能在不降低回答质量的前提下，降低检索增强型交互助手的延迟？（选择 2 项）",
+      "commentaryZh": "不降质量的提速手段：缓存稳定前缀、流式输出、精简检索结果。去掉检索或增加调用都会影响质量或延迟。"
+    },
+    {
+      "id": "ap3-063",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "For the question \"What is the current balance of account 1234?\", what is the best retrieval method?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A tool call to the account system that returns the live balance.",
+          "correct": true,
+          "explain": "正解。最新の数値は口座システムから直接取得する。",
+          "textZh": "调用账户系统的工具，返回实时余额。"
+        },
+        {
+          "text": "Semantic search over old statements.",
+          "correct": false,
+          "explain": "不適。現在の残高は古い明細からは分からない。",
+          "textZh": "在旧对账单上做语义检索。"
+        },
+        {
+          "text": "The model's general knowledge.",
+          "correct": false,
+          "explain": "不適。顧客データはモデルの知識にない。",
+          "textZh": "模型的一般知识。"
+        },
+        {
+          "text": "A cached answer from last month.",
+          "correct": false,
+          "explain": "不適。古い値になる。設問の課題を解決しない。",
+          "textZh": "上个月缓存的答案。"
+        }
+      ],
+      "objective": "Apply retrieval strategies matched to data shape and query pattern",
+      "reference": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于\"账户 1234 当前余额是多少？\"这个问题，最好的检索方式是什么？",
+      "commentaryZh": "实时、精确、结构化的数据应通过工具调用权威系统获取，而不是语义检索或缓存。"
+    },
+    {
+      "id": "ap3-064",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is the Model Context Protocol (MCP)?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "An open protocol for connecting AI applications to external tools and data sources in a standard way.",
+          "correct": true,
+          "explain": "正解。AI アプリと外部のツール・データを標準的な方法でつなぐオープンなプロトコル。",
+          "textZh": "一种以标准方式把 AI 应用连接到外部工具和数据源的开放协议。"
+        },
+        {
+          "text": "A method for compressing prompts.",
+          "correct": false,
+          "explain": "不適。圧縮の手法ではない。",
+          "textZh": "一种压缩提示词的方法。"
+        },
+        {
+          "text": "A billing plan for Claude.",
+          "correct": false,
+          "explain": "不適。料金とは無関係。設問の課題を解決しない。",
+          "textZh": "Claude 的一种计费方案。"
+        },
+        {
+          "text": "A model training technique.",
+          "correct": false,
+          "explain": "不適。学習とは無関係。設問の課題を解決しない。",
+          "textZh": "一种模型训练技术。"
+        }
+      ],
+      "objective": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+      "reference": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "什么是模型上下文协议（MCP）？",
+      "commentaryZh": "MCP 是开放标准，让各种 AI 应用通过统一方式接入外部工具、数据和提示词模板。"
+    },
+    {
+      "id": "ap3-065",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Why should sensitive data be redacted from LLM application logs?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Logs are widely accessed and retained, so unredacted personal or confidential data creates privacy and compliance risk.",
+          "correct": true,
+          "explain": "正解。ログは多くの人が見て長く残るため、個人情報や機密が残るとリスクになる。",
+          "textZh": "日志被广泛访问且长期保留，未脱敏的个人或机密数据会带来隐私和合规风险。"
+        },
+        {
+          "text": "Redaction makes logs load faster.",
+          "correct": false,
+          "explain": "不適。主な目的ではない。",
+          "textZh": "脱敏让日志加载更快。"
+        },
+        {
+          "text": "Models cannot read logs with personal data.",
+          "correct": false,
+          "explain": "不適。理由として無関係。",
+          "textZh": "模型无法读取含有个人数据的日志。"
+        },
+        {
+          "text": "Redaction is required to enable prompt caching.",
+          "correct": false,
+          "explain": "不適。キャッシュとは無関係。",
+          "textZh": "启用提示词缓存需要脱敏。"
+        }
+      ],
+      "objective": "Analyze observability challenges and select monitoring strategies at scale",
+      "reference": "https://code.claude.com/docs/en/monitoring-usage",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么要从 LLM 应用日志中对敏感数据进行脱敏？",
+      "commentaryZh": "日志是常被忽视的数据泄露渠道。可观测性设计要包括脱敏、访问控制和保留期限。"
+    },
+    {
+      "id": "ap3-066",
+      "domain": "D3",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What does \"monolithic context\" mean as an integration strategy?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Loading all potentially needed instructions, tools, and data into the context at the start of each request.",
+          "correct": true,
+          "explain": "正解。必要になりうる指示・ツール・データを最初にすべて文脈へ入れる方式。",
+          "textZh": "在每个请求开始时，把可能需要的所有指令、工具和数据都加载到上下文中。"
+        },
+        {
+          "text": "Running the whole application on one server.",
+          "correct": false,
+          "explain": "不適。インフラの話ではない。",
+          "textZh": "把整个应用运行在一台服务器上。"
+        },
+        {
+          "text": "Using a single model for all tasks.",
+          "correct": false,
+          "explain": "不適。モデル選択の話ではない。",
+          "textZh": "所有任务都使用同一个模型。"
+        },
+        {
+          "text": "Storing all logs in one file.",
+          "correct": false,
+          "explain": "不適。ログの保存とは無関係。",
+          "textZh": "把所有日志存在一个文件里。"
+        }
+      ],
+      "objective": "Evaluate progressive discovery vs. monolithic context strategy",
+      "reference": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "作为一种集成策略，\"整体式上下文（monolithic context）\"是什么意思？",
+      "commentaryZh": "整体式上下文：一开始全部加载；渐进式发现：按需加载。前者简单但占上下文，后者省上下文但多一步发现。"
+    }
+  ]
+}
