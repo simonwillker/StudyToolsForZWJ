@@ -254,7 +254,9 @@ function VocabQuiz({ questions, label, showZh, onExit }) {
     const ok = q.choices[i].correct;
     setPicked(i);
     setResults((r) => [...r, { word: q.word, ok }]);
-    recordVocabAnswer(q.word.id, ok, label);
+    const en2ja = q.direction === "en2ja";
+    const show = (w) => (en2ja ? w.ja : w.word);
+    recordVocabAnswer(q.word.id, ok, label, ok ? null : { q: en2ja ? q.word.word : q.word.ja, a: show(q.choices[i].w), c: show(q.word) });
   };
 
   const next = () => {

@@ -50,11 +50,12 @@ export function loadProgress(subject) {
 /**
  * 1問答えるごとに呼ぶ。
  * review：錯題・今日の復習で解いているとき。logLabel：勉強履歴に出す名前（まとめテストは「まとめテスト」）
+ * detail：まちがえたときに勉強履歴に出す { q, a, c }（sapixSubjects.js の missDetail）
  */
-export function recordAnswer(subject, unitId, itemId, isCorrect, review = false, logLabel = null) {
+export function recordAnswer(subject, unitId, itemId, isCorrect, review = false, logLabel = null, detail = null) {
   const unit = findUnit(subject, unitId);
   const label = unit ? unit.label : unitId;
-  recordStudy(subject.logTitle, logLabel || (review ? `${label}（復習）` : label), isCorrect);
+  recordStudy(subject.logTitle, logLabel || (review ? `${label}（復習）` : label), isCorrect, detail);
 
   const store = loadProgress(subject);
   const u = store.units[unitId] || { attempted: 0, correct: 0, lastAt: null, items: {} };

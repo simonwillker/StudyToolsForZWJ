@@ -500,6 +500,7 @@ function buildVocabItems(level, direction, words) {
       // 復習リストは itemId で単語を引き直すので、出題方向をつけずに単語の id をそのまま使う
       // （以前は "v3-001-en2ja" のように方向つきで記録していて、復習ドリルに出てこなかった）
       id: w.id,
+      prompt: headerWord,
       header: () => (
         <div className="eiken-qhead">
           <div className="eiken-qhead-eyebrow">{direction === "en2ja" ? "この単語の意味は？" : "この意味を表す単語は？"}</div>
@@ -567,6 +568,7 @@ function buildPhraseItems(level, direction, phrases) {
     return {
       // 復習リストは itemId でフレーズを引き直すので、出題方向をつけずにフレーズの id をそのまま使う
       id: p.id,
+      prompt: direction === "en2ja" ? p.phrase : p.meaning,
       header: () => (
         <div className="eiken-qhead">
           <div className="eiken-qhead-eyebrow">{direction === "en2ja" ? "このフレーズの意味は？" : "この意味を表すフレーズは？"}</div>
@@ -587,6 +589,7 @@ function buildPhraseItems(level, direction, phrases) {
 function buildGrammarItems(level, items) {
   return shuffle(items && items.length ? items : level.grammar).map((g) => ({
     id: g.id,
+    prompt: g.sentence,
     header: () => (
       <div className="eiken-qhead">
         <div className="eiken-qhead-eyebrow">空所に入る最も適切なものを選びましょう</div>
@@ -619,6 +622,7 @@ function buildReadingItems(level, flatItems) {
   const flat = flatItems && flatItems.length ? flatItems : flattenReading(level);
   return flat.map(({ passage, q, qi }) => ({
     id: q.id,
+    prompt: q.q,
     header: () => (
       <div className="eiken-qhead">
         <div className="eiken-passage-box">
@@ -648,6 +652,7 @@ function buildReadingItems(level, flatItems) {
 function buildListeningItems(level, list = level.listening) {
   return list.map((l) => ({
     id: l.id,
+    prompt: l.question || "",
     header: (answered) => <ListeningHeader item={l} answered={answered} />,
     choices: shuffle(l.choices),
     extra: (
@@ -730,6 +735,7 @@ function ListeningHeader({ item, answered }) {
 function buildDialogueItems(level, list = level.dialogue) {
   return list.map((d) => ({
     id: d.id,
+    prompt: Array.isArray(d.lines) ? d.lines.map((x, i) => (i === d.blankIndex ? "（　）" : x.text)).join(" / ") : "",
     header: (answered) => <DialogueHeader item={d} answered={answered} />,
     choices: shuffle(d.choices),
     extra: (
@@ -883,7 +889,8 @@ function ChoiceQuiz({ level, mode, items, accent, onExit }) {
     setAnswered(true);
     // 復習ドリルでは、問題ごとに元のモード（文法・単語など）で記録する
     const answeredMode = item.reviewMode || mode;
-    recordAnswer(level.level, answeredMode, item.id, !!choice.correct);
+    const right = item.choices.find((c) => c.correct);
+    recordAnswer(level.level, answeredMode, item.id, !!choice.correct, { q: item.prompt, a: choice.text, c: right && right.text });
     recordReviewResult(level.level, answeredMode, item.id, !!choice.correct);
     setScore((s) => ({ correct: s.correct + (choice.correct ? 1 : 0), total: s.total + 1 }));
     // 解説が描画されてからスクロールする
@@ -1077,7 +1084,7 @@ function PronunciationMode({ level, accent }) {
         setTranscript(text);
         setScore(s);
         setStatus("done");
-        recordAnswer(level.level, "pronunciation", word.id, s >= 70);
+        recordAnswer(level.level, "pronunciation", word.id, s >= 70, { q: word.word, a: `${text}（${s}点）`, c: word.word });
       },
       onError: (msg) => {
         setTranscript(msg);

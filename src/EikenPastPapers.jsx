@@ -289,7 +289,7 @@ function RoundView({ level, round, format, onBack, onChanged }) {
     newStudySession();
     const label = `${level.levelLabel} 過去問 ${round.label}`;
     allQids(format).forEach((q) => {
-      if (r.key[q]) recordStudy("英検マスター", label, answers[q] === r.key[q]);
+      if (r.key[q]) recordStudy("英検マスター", label, answers[q] === r.key[q], { q: qLabel(q), a: answers[q] ? `${answers[q]}` : "（未回答）", c: `${r.key[q]}` });
     });
     saveDraft(level.level, round.id, {}, learner);
     setStore(loadStore(learner));

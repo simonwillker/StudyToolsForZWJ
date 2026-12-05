@@ -232,6 +232,19 @@ export function buildVocabTest(vocab, words, { format = "en2ja", count = 20 } = 
   });
 }
 
+/** 勉強履歴に出す、まちがえた問題の中身 { q: 問題, a: 自分の答え, c: 正しい答え }。word はその問題の単語 */
+export function vocabMissDetail(q, answer, word) {
+  if (!word) return null;
+  const toJa = q.kind === "en2ja";
+  let given = "（未回答）";
+  if (q.kind === "spell") {
+    if (answer != null && String(answer).trim()) given = String(answer).trim();
+  } else if (q.choices && q.choices[answer]) {
+    given = q.choices[answer].text;
+  }
+  return { q: toJa ? word.word : word.meaning, a: given, c: toJa ? word.meaning : word.word };
+}
+
 /** answers[i]：選択問題は選んだ番号、スペル問題は入力した文字列。未解答は null */
 export function isAnswerCorrect(q, answer) {
   if (answer == null || answer === "") return false;
