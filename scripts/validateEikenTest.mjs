@@ -186,20 +186,31 @@ for (const file of files) {
   ["level", "levelLabel", "levelSub", "color", "exam", "sections"].forEach((k) => {
     if (!data[k]) err(file, "(root)", `${k} がありません`);
   });
-  if (data.level && file !== `${data.level}.json`) err(file, "(root)", `level "${data.level}" とファイル名が一致しません`);
+  // 1つの級に複数の回（セット）があるときは <setId>.json（例 pre2-2026-1.json）。setId は "<level>-" で始める
+  const expectedName = data.setId ? `${data.setId}.json` : `${data.level}.json`;
+  if (data.level && file !== expectedName) err(file, "(root)", `level "${data.level}"／setId "${data.setId || ""}" とファイル名が一致しません`);
+  if (data.setId && !String(data.setId).startsWith(`${data.level}-`)) err(file, "(root)", `setId は "${data.level}-" で始めてください`);
+  if (data.setId && !data.setLabel) err(file, "(root)", "setLabel（回の名前）がありません");
   if (data.exam) {
     ["writtenMinutes", "listeningMinutes", "passRate"].forEach((k) => {
       if (typeof data.exam[k] !== "number") err(file, "exam", `${k} が数値ではありません`);
     });
   }
   (data.sections || []).forEach((sec, si) => checkSection(file, sec, si));
+  // 回（セット）のファイルは本番と同じ問題数でつくる（v1.54.0〜）
+  if (data.setId) {
+    (data.sections || []).forEach((sec) => {
+      const n = countQuestions(sec);
+      if (n !== sec.officialCount) err(file, sec.id, `収録 ${n}問が本番の問題数 ${sec.officialCount}問と合いません（回のファイルは本番と同じ数にする）`);
+    });
+  }
 
   const written = (data.sections || []).filter((s) => s.phase === "written");
   const listening = (data.sections || []).filter((s) => s.phase === "listening");
   const total = (data.sections || []).reduce((n, s) => n + countQuestions(s), 0);
   const graded = (data.sections || []).filter((s) => s.type !== "writing").reduce((n, s) => n + countQuestions(s), 0);
   summary.push({
-    級: data.levelLabel,
+    級: data.setLabel ? `${data.levelLabel} ${data.setLabel}` : data.levelLabel,
     筆記: written.reduce((n, s) => n + countQuestions(s), 0),
     リスニング: listening.reduce((n, s) => n + countQuestions(s), 0),
     自動採点: graded,
@@ -207,6 +218,15 @@ for (const file of files) {
     大問数: (data.sections || []).length,
   });
 }
+
+// アプリの回の一覧（eikenLevels.js の TEST_SETS）にある id は、すべてファイルがあること
+const { TEST_SETS } = await import("../src/eikenLevels.js");
+Object.entries(TEST_SETS).forEach(([level, sets]) => {
+  sets.forEach((st) => {
+    if (!files.includes(`${st.id}.json`)) errors.push(`TEST_SETS.${level}: "${st.id}.json" がありません`);
+    if (!st.id.startsWith(level)) errors.push(`TEST_SETS.${level}: id "${st.id}" は "${level}" で始めてください`);
+  });
+});
 
 console.log(`\n検証したファイル：${files.length}件（${files.join(", ")}）\n`);
 console.table(summary);

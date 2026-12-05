@@ -55,10 +55,11 @@ export function loadProgress() {
   return progress;
 }
 
-/** studyLabel：勉強履歴に出す内容。省くとドメイン名（模擬試験・重点演習ではドメインが混ざるので渡す） */
-export function recordAnswer(domainId, itemId, isCorrect, studyLabel) {
+/** detail：まちがえたときに勉強履歴に出す { q, a, c }（exam.js の missDetail）
+    studyLabel：勉強履歴に出す内容。省くとドメイン名（模擬試験・重点演習ではドメインが混ざるので渡す） */
+export function recordAnswer(domainId, itemId, isCorrect, studyLabel, detail) {
   const domain = DOMAINS.find((d) => d.id === domainId);
-  recordStudy(activeCert().studyApp, studyLabel || (domain ? `${domainId} ${domain.label}` : domainId), isCorrect);
+  recordStudy(activeCert().studyApp, studyLabel || (domain ? `${domainId} ${domain.label}` : domainId), isCorrect, detail);
   const store = loadProgress();
   const d = store.domains[domainId] || { attempted: 0, correct: 0, items: {} };
   d.attempted += 1;

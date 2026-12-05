@@ -1,9 +1,21 @@
 import React, { useMemo, useState, useCallback, useEffect, useRef } from "react";
 import EikenTest from "./EikenTest.jsx";
-import EikenVocabTest, { VocabTestTrend } from "./EikenVocabTest.jsx";
-import { VOCAB_TEST_LEVELS, hasVocabTest, summarizeVocabTests } from "./eikenVocabTest";
+import EikenVocabTest, { VocabTestTrend, NumberRangePicker } from "./EikenVocabTest.jsx";
+import EikenPastPapers from "./EikenPastPapers.jsx";
+import EikenWriting, { WRITING_LEVELS } from "./EikenWriting.jsx";
+import EikenInterview, { INTERVIEW_LEVELS } from "./EikenInterview.jsx";
+import EikenWeakness from "./EikenWeakness.jsx";
+import {
+  VOCAB_TEST_LEVELS,
+  hasVocabTest,
+  summarizeVocabTests,
+  unitSizeOf,
+  hasBookNumbers,
+  clampNumberRange,
+  wordsInNumberRange,
+} from "./eikenVocabTest";
 import { newStudySession } from "./studyLog";
-import { LEVEL_META, findLevelMeta, peekLevel, peekTest, loadLevel, loadTest } from "./eikenLevels";
+import { LEVEL_META, findLevelMeta, peekLevel, peekTest, loadLevel, loadTest, testSetsOf } from "./eikenLevels";
 import {
   recordAnswer,
   getDailySeries,
@@ -27,6 +39,7 @@ import {
 } from "./eikenReview";
 import ScoreTrend from "./ScoreTrend.jsx";
 import { getTestResults } from "./eikenTestResults";
+import { isFullResult } from "./eikenTestScope";
 import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./eikenBackup";
 import {
   isSpeechSynthesisSupported,
@@ -62,7 +75,15 @@ const MODES = [
   { id: "listening", label: "リスニング", desc: "音声を聞いて内容を答える", icon: "🎧" },
   { id: "dialogue", label: "会話文", desc: "会話の流れを聞いて応答を選ぶ", icon: "💬" },
   { id: "pronunciation", label: "発音練習", desc: "単語をまねして発音する", icon: "🎤" },
+  // v1.57.0〜：Eメール・意見論述のオリジナル問題（いまは準2級）
+  { id: "writing", label: "ライティング", desc: "Eメール・意見論述を書いて、自動チェックと解答例で見直す", icon: "✍️", levels: WRITING_LEVELS },
+  // v1.58.0〜：二次試験（面接）の練習。オリジナルの問題カード（いまは準2級）
+  { id: "interview", label: "面接練習", desc: "二次試験と同じ流れ（黙読→音読→No.1〜5）で、声に出して答える", icon: "🗣", levels: INTERVIEW_LEVELS },
   { id: "test", label: "模擬テスト", desc: "過去問の構成どおりに1回分を通しで受験する", icon: "📝", wide: true },
+  // v1.55.0〜：自分で用意した過去問（PDF・音声はこの端末だけに保存）＋解答用紙で採点
+  // v1.59.0〜：分野ごとの正答率をまとめ、弱い分野の練習へ
+  { id: "weakness", label: "弱点チェック", desc: "練習・模試・過去問・ライティング・面接の記録を分野ごとにまとめる", icon: "📊", wide: true },
+  { id: "past", label: "過去問（自分で用意）", desc: "公式サイトの過去問 PDF・音声をこの端末に保存し、解答用紙で答えて採点", icon: "📂", wide: true },
 ];
 
 function randInt(min, max) {
@@ -84,26 +105,47 @@ const GRAMMAR_UNIT_SIZE = 20;
 /** 長文読解は5問（＝1パッセージぶん）ずつの「組」に分けて出題する */
 const READING_UNIT_SIZE = 5;
 
-function vocabUnitCount(level) {
-  return Math.ceil(level.vocab.length / VOCAB_UNIT_SIZE);
+/** その級の単語の1組の語数。級のデータに vocabUnitSize があればそれ（準2級は単語帳に合わせて 35） */
+function vocabUnitSize(level) {
+  return unitSizeOf(level);
 }
 
-/** unit が "all" なら全語、数値ならその組（0始まり）の単語だけを返す */
+function vocabUnitCount(level) {
+  return Math.ceil(level.vocab.length / vocabUnitSize(level));
+}
+
+/** 番号で指定した範囲（単語帳の番号つきの級：準2級）。{ type: "numbers", from, to } */
+const isNumberRange = (unit) => !!unit && typeof unit === "object" && unit.type === "numbers";
+
+/** unit が "all" なら全語、数値ならその組（0始まり）、番号の範囲ならその番号の単語だけを返す */
 function vocabOfUnit(level, unit) {
   if (unit === "all") return level.vocab;
-  const start = unit * VOCAB_UNIT_SIZE;
-  return level.vocab.slice(start, start + VOCAB_UNIT_SIZE);
+  if (isNumberRange(unit)) return wordsInNumberRange(level.vocab, unit.from, unit.to);
+  const size = vocabUnitSize(level);
+  const start = unit * size;
+  return level.vocab.slice(start, start + size);
 }
 
 function vocabUnitLabel(level, unit) {
   if (unit === "all") return `すべて（${level.vocab.length}語）`;
-  const start = unit * VOCAB_UNIT_SIZE;
-  const end = Math.min(start + VOCAB_UNIT_SIZE, level.vocab.length);
+  const size = vocabUnitSize(level);
+  const start = unit * size;
+  const end = Math.min(start + size, level.vocab.length);
+  // 単語帳の番号つきの級（準2級）は、組の範囲を単語帳の番号で見せる
+  const first = level.vocab[start];
+  const last = level.vocab[end - 1];
+  if (first && last && first.number != null && last.number != null) {
+    const n4 = (n) => String(n).padStart(4, "0");
+    return `${unit + 1}組（No.${n4(first.number)}〜${n4(last.number)}）`;
+  }
   return `${unit + 1}組（${start + 1}〜${end}）`;
 }
 
 /** 級を切りかえて組の数が減ったときなど、範囲外の組は1組目にもどす */
 function clampVocabUnit(level, unit) {
+  if (isNumberRange(unit)) {
+    return hasBookNumbers(level.vocab) ? { type: "numbers", ...clampNumberRange(level.vocab, unit.from, unit.to) } : 0;
+  }
   return unit === "all" || unit < vocabUnitCount(level) ? unit : 0;
 }
 
@@ -265,24 +307,43 @@ function clampListeningUnit(level, part, unit) {
   return unit === "all" || unit < listeningUnitCount(level, part) ? unit : 0;
 }
 
-/** 出題範囲（組）の選択リスト。組が増えても1行に収まる */
+/** 出題範囲（組）の選択リスト。組が増えても1行に収まる。
+ *  単語帳の番号つきの級（準2級）は「番号で指定」もえらべ、はじめ・おわりの番号を入れる */
 function VocabUnitSelect({ level, value, onChange, allowAll }) {
+  const numbered = hasBookNumbers(level.vocab);
+  const isRange = isNumberRange(value);
   return (
-    <label className="eiken-control-row">
-      <span className="eiken-control-label">出題範囲</span>
-      <select
-        className="eiken-unit-select"
-        value={String(value)}
-        onChange={(e) => onChange(e.target.value === "all" ? "all" : Number(e.target.value))}
-      >
-        {Array.from({ length: vocabUnitCount(level) }, (_, u) => (
-          <option key={u} value={u}>
-            {vocabUnitLabel(level, u)}
-          </option>
-        ))}
-        {allowAll && <option value="all">{vocabUnitLabel(level, "all")}</option>}
-      </select>
-    </label>
+    <>
+      <label className="eiken-control-row">
+        <span className="eiken-control-label">出題範囲</span>
+        <select
+          className="eiken-unit-select"
+          value={isRange ? "numbers" : String(value)}
+          onChange={(e) => {
+            const v = e.target.value;
+            if (v === "numbers") onChange({ type: "numbers", ...clampNumberRange(level.vocab) });
+            else onChange(v === "all" ? "all" : Number(v));
+          }}
+        >
+          {Array.from({ length: vocabUnitCount(level) }, (_, u) => (
+            <option key={u} value={u}>
+              {vocabUnitLabel(level, u)}
+            </option>
+          ))}
+          {allowAll && <option value="all">{vocabUnitLabel(level, "all")}</option>}
+          {numbered && <option value="numbers">番号で指定…</option>}
+        </select>
+      </label>
+      {isRange && (
+        <NumberRangePicker
+          vocab={level.vocab}
+          from={value.from}
+          to={value.to}
+          color={level.color}
+          onChange={(r) => onChange({ type: "numbers", from: r.from, to: r.to })}
+        />
+      )}
+    </>
   );
 }
 
@@ -440,6 +501,7 @@ function buildVocabItems(level, direction, words) {
       // 復習リストは itemId で単語を引き直すので、出題方向をつけずに単語の id をそのまま使う
       // （以前は "v3-001-en2ja" のように方向つきで記録していて、復習ドリルに出てこなかった）
       id: w.id,
+      prompt: headerWord,
       header: () => (
         <div className="eiken-qhead">
           <div className="eiken-qhead-eyebrow">{direction === "en2ja" ? "この単語の意味は？" : "この意味を表す単語は？"}</div>
@@ -507,6 +569,7 @@ function buildPhraseItems(level, direction, phrases) {
     return {
       // 復習リストは itemId でフレーズを引き直すので、出題方向をつけずにフレーズの id をそのまま使う
       id: p.id,
+      prompt: direction === "en2ja" ? p.phrase : p.meaning,
       header: () => (
         <div className="eiken-qhead">
           <div className="eiken-qhead-eyebrow">{direction === "en2ja" ? "このフレーズの意味は？" : "この意味を表すフレーズは？"}</div>
@@ -527,6 +590,7 @@ function buildPhraseItems(level, direction, phrases) {
 function buildGrammarItems(level, items) {
   return shuffle(items && items.length ? items : level.grammar).map((g) => ({
     id: g.id,
+    prompt: g.sentence,
     header: () => (
       <div className="eiken-qhead">
         <div className="eiken-qhead-eyebrow">空所に入る最も適切なものを選びましょう</div>
@@ -559,6 +623,7 @@ function buildReadingItems(level, flatItems) {
   const flat = flatItems && flatItems.length ? flatItems : flattenReading(level);
   return flat.map(({ passage, q, qi }) => ({
     id: q.id,
+    prompt: q.q,
     header: () => (
       <div className="eiken-qhead">
         <div className="eiken-passage-box">
@@ -588,6 +653,7 @@ function buildReadingItems(level, flatItems) {
 function buildListeningItems(level, list = level.listening) {
   return list.map((l) => ({
     id: l.id,
+    prompt: l.question || "",
     header: (answered) => <ListeningHeader item={l} answered={answered} />,
     choices: shuffle(l.choices),
     extra: (
@@ -670,6 +736,7 @@ function ListeningHeader({ item, answered }) {
 function buildDialogueItems(level, list = level.dialogue) {
   return list.map((d) => ({
     id: d.id,
+    prompt: Array.isArray(d.lines) ? d.lines.map((x, i) => (i === d.blankIndex ? "（　）" : x.text)).join(" / ") : "",
     header: (answered) => <DialogueHeader item={d} answered={answered} />,
     choices: shuffle(d.choices),
     extra: (
@@ -823,7 +890,8 @@ function ChoiceQuiz({ level, mode, items, accent, onExit }) {
     setAnswered(true);
     // 復習ドリルでは、問題ごとに元のモード（文法・単語など）で記録する
     const answeredMode = item.reviewMode || mode;
-    recordAnswer(level.level, answeredMode, item.id, !!choice.correct);
+    const right = item.choices.find((c) => c.correct);
+    recordAnswer(level.level, answeredMode, item.id, !!choice.correct, { q: item.prompt, a: choice.text, c: right && right.text });
     recordReviewResult(level.level, answeredMode, item.id, !!choice.correct);
     setScore((s) => ({ correct: s.correct + (choice.correct ? 1 : 0), total: s.total + 1 }));
     // 解説が描画されてからスクロールする
@@ -1017,7 +1085,7 @@ function PronunciationMode({ level, accent }) {
         setTranscript(text);
         setScore(s);
         setStatus("done");
-        recordAnswer(level.level, "pronunciation", word.id, s >= 70);
+        recordAnswer(level.level, "pronunciation", word.id, s >= 70, { q: word.word, a: `${text}（${s}点）`, c: word.word });
       },
       onError: (msg) => {
         setTranscript(msg);
@@ -1261,11 +1329,12 @@ function ProgressDashboard({ onBack }) {
         </div>
 
         <div className="eiken-sub-head">模擬テストの得点推移</div>
-        {LEVEL_META.every((lv) => !getTestResults(lv.level).length) ? (
+        {LEVEL_META.every((lv) => !getTestResults(lv.level).some(isFullResult)) ? (
           <div className="eiken-empty-note">まだ模擬テストを受けていません。</div>
         ) : (
           LEVEL_META.map((lv) => {
-            const list = getTestResults(lv.level);
+            const all = getTestResults(lv.level);
+            const list = all.filter(isFullResult);
             if (!list.length) return null;
             const best = list.reduce((b, r) => (r.percent > b.percent ? r : b), list[0]);
             return (
@@ -1277,7 +1346,7 @@ function ProgressDashboard({ onBack }) {
                 <ScoreTrend
                   results={list.slice(0, 20).reverse()}
                   color={lv.color}
-                  describe={(r) => `${r.examMode === "honban" ? "本番" : "練習"}モード　`}
+                  describe={(r) => `${r.setLabel ? `${r.setLabel}　` : ""}${r.examMode === "honban" ? "本番" : "練習"}モード　`}
                 />
               </div>
             );
@@ -1356,9 +1425,43 @@ function LevelLoading({ label }) {
    メイン
    ============================================================ */
 
-export default function EikenApp({ onExitApp }) {
-  const [screen, setScreen] = useState("levelSelect"); // levelSelect | modeSelect | quiz | pronunciation | test | vocabTest | progress
-  const [levelId, setLevelId] = useState(null);
+/** 模擬テストの回をえらぶ（回が複数ある級だけ）。各回の受験回数と最高点を出す */
+function TestSetPicker({ level, sets, onPick, onBack }) {
+  const results = getTestResults(level.level);
+  return (
+    <div>
+      <button className="eiken-back-link" style={{ marginBottom: 12 }} onClick={onBack}>← モード選択にもどる</button>
+      <div className="eiken-set-head">📝 {level.levelLabel} 模擬テスト — 回をえらぶ</div>
+      <div className="eiken-set-note">
+        2026年度の一次試験と同じ大問構成・問題数・制限時間でつくったオリジナルの問題です（本物の過去問ではありません）。
+      </div>
+      <div className="eiken-set-list">
+        {sets.map((st) => {
+          const mineAll = results.filter((r) => (r.setId || level.level) === st.id);
+          const mine = mineAll.filter(isFullResult);
+          const parts = mineAll.length - mine.length;
+          const best = mine.reduce((b, r) => (b == null || r.percent > b ? r.percent : b), null);
+          return (
+            <button key={st.id} className="eiken-set-card" style={{ "--c": level.color }} onClick={() => onPick(st.id)}>
+              <div className="eiken-set-label">{st.label}</div>
+              {st.sub && <div className="eiken-set-sub">{st.sub}</div>}
+              <div className="eiken-set-score">
+                {mine.length ? `受験 ${mine.length}回・最高 ${best}%（前回 ${mine[0].percent}%）` : parts ? "ぜんぶはまだ" : "まだ受けていません"}
+                {parts > 0 ? `・部分 ${parts}回` : ""}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export default function EikenApp({ onExitApp, initialLevel = null }) {
+  // トップの「きょうやること」から級を指定して開いたときは、その級のモード選択（一番上が今日の復習）から
+  const startLevel = initialLevel && LEVEL_META.some((l) => l.level === initialLevel) ? initialLevel : null;
+  const [screen, setScreen] = useState(startLevel ? "modeSelect" : "levelSelect"); // levelSelect | modeSelect | quiz | pronunciation | test | vocabTest | progress
+  const [levelId, setLevelId] = useState(startLevel);
   const [mode, setMode] = useState(null);
   const [vocabDirection, setVocabDirection] = useState("en2ja");
   const [vocabUnit, setVocabUnit] = useState(0);
@@ -1407,13 +1510,17 @@ export default function EikenApp({ onExitApp }) {
     };
   }, [levelId, loadNonce]);
 
-  /* 模擬テストは別ファイル。模試を開いたときだけ読む */
+  /* 模擬テストは別ファイル。模試を開いたときだけ読む。
+     回（セット）が複数ある級（準2級）は、先に回をえらぶ（testSetId）。1 回分だけの級は級の id のまま */
   const [test, setTest] = useState(null);
   const [testError, setTestError] = useState(false);
+  const [testSetId, setTestSetId] = useState(null);
+  const testSets = levelId ? testSetsOf(levelId) : [];
+  const activeTestId = testSets.length > 1 ? testSetId : levelId;
 
   useEffect(() => {
-    if (screen !== "test" || !levelId) return undefined;
-    const cached = peekTest(levelId);
+    if (screen !== "test" || !activeTestId) return undefined;
+    const cached = peekTest(activeTestId);
     if (cached) {
       setTest(cached);
       setTestError(false);
@@ -1422,7 +1529,7 @@ export default function EikenApp({ onExitApp }) {
     let alive = true;
     setTest(null);
     setTestError(false);
-    loadTest(levelId)
+    loadTest(activeTestId)
       .then((data) => {
         if (alive) setTest(data);
       })
@@ -1432,7 +1539,7 @@ export default function EikenApp({ onExitApp }) {
     return () => {
       alive = false;
     };
-  }, [screen, levelId, loadNonce]);
+  }, [screen, activeTestId, loadNonce]);
 
   // { total：錯題本の件数, due：きょう出す件数, next：次の期限 }
   const review = useMemo(
@@ -1494,8 +1601,15 @@ export default function EikenApp({ onExitApp }) {
     stopSpeaking();
     setMode(m);
     if (m === "pronunciation") setScreen("pronunciation");
-    else if (m === "test") setScreen("test");
+    else if (m === "test") {
+      setTestSetId(null);
+      setScreen("test");
+    }
     else if (m === "vocabTest") setScreen("vocabTest");
+    else if (m === "past") setScreen("past");
+    else if (m === "writing") setScreen("writing");
+    else if (m === "interview") setScreen("interview");
+    else if (m === "weakness") setScreen("weakness");
     else setScreen("quiz");
   }, []);
 
@@ -1576,6 +1690,13 @@ export default function EikenApp({ onExitApp }) {
         .eiken-review-card.idle { background: #fff; border-color: #E4E2DA; cursor: default; }
         .eiken-review-card.idle .label { color: #6B7280; }
         .eiken-review-card.idle .desc { color: #6B7280; }
+        .eiken-set-head { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+        .eiken-set-note { font-size: 12.5px; color: #6B7280; line-height: 1.6; margin-bottom: 12px; }
+        .eiken-set-list { display: flex; flex-direction: column; gap: 10px; }
+        .eiken-set-card { text-align: left; background: #fff; border: 2px solid var(--c); border-radius: 12px; padding: 14px 16px; cursor: pointer; font-family: inherit; min-height: 44px; }
+        .eiken-set-label { font-size: 17px; font-weight: 800; color: var(--c); }
+        .eiken-set-sub { font-size: 12px; color: #6B7280; margin-top: 2px; }
+        .eiken-set-score { font-size: 13px; color: #2B2E28; margin-top: 6px; font-variant-numeric: tabular-nums; }
         .eiken-level-card .lv-due { color: #C8323D; font-weight: 700; }
 
         .eiken-quiz, .eiken-pronounce, .eiken-progress { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #E4E2DA; border-radius: 12px; padding: 22px; }
@@ -1760,6 +1881,8 @@ export default function EikenApp({ onExitApp }) {
         .eiken-control-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
         .eiken-control-label { font-size: 11.5px; font-weight: 700; color: #9AA093; width: 56px; flex-shrink: 0; }
         .eiken-unit-select { font: inherit; font-size: 16px; font-weight: 600; color: #2B2E28; background: #fff; border: 1.5px solid #D8DCD3; border-radius: 10px; padding: 8px 12px; flex: 1; min-width: 0; max-width: 280px; cursor: pointer; }
+        .eiken-no-input { flex: 0 0 104px; max-width: 120px; cursor: text; }
+        .eiken-no-range { margin-top: 2px; }
         .eiken-unit-select:focus { outline: 2px solid var(--c, #2F7A4F); outline-offset: 1px; }
         .eiken-pronounce-card { border-top: 1px dashed #D8DCD3; padding-top: 16px; }
         .eiken-pronounce-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
@@ -2047,11 +2170,19 @@ export default function EikenApp({ onExitApp }) {
         </>
       )}
 
-      {screen === "test" && level && (
+      {screen === "test" && level && !activeTestId && (
+        <TestSetPicker level={level} sets={testSets} onPick={setTestSetId} onBack={backToModeSelect} />
+      )}
+
+      {screen === "test" && level && activeTestId && (
         <>
-          <button className="eiken-back-link" style={{ marginBottom: 12 }} onClick={backToModeSelect}>← モード選択にもどる</button>
-          {test ? (
-            <EikenTest test={test} onExit={backToModeSelect} />
+          {testSets.length > 1 ? (
+            <button className="eiken-back-link" style={{ marginBottom: 12 }} onClick={() => { stopSpeaking(); setTestSetId(null); }}>← 回をえらびなおす</button>
+          ) : (
+            <button className="eiken-back-link" style={{ marginBottom: 12 }} onClick={backToModeSelect}>← モード選択にもどる</button>
+          )}
+          {test && (test.setId || test.level) === activeTestId ? (
+            <EikenTest key={activeTestId} test={test} onExit={testSets.length > 1 ? () => setTestSetId(null) : backToModeSelect} />
           ) : testError ? (
             <div className="eiken-empty">
               模擬テストの読み込みに失敗しました。通信を確認して、もう一度ためしてください。
@@ -2063,6 +2194,19 @@ export default function EikenApp({ onExitApp }) {
             <LevelLoading label="模擬テストを読み込んでいます…" />
           )}
         </>
+      )}
+
+      {screen === "past" && level && <EikenPastPapers key={level.level} level={level} onExit={backToModeSelect} />}
+      {screen === "writing" && level && <EikenWriting key={level.level} level={level} onExit={backToModeSelect} />}
+      {screen === "interview" && level && <EikenInterview key={level.level} level={level} onExit={backToModeSelect} />}
+      {screen === "weakness" && level && (
+        <EikenWeakness
+          key={level.level}
+          level={level}
+          availableModes={MODES.filter((m) => !m.levels || m.levels.includes(level.level)).map((m) => m.id)}
+          onGo={goMode}
+          onExit={backToModeSelect}
+        />
       )}
 
       {screen === "vocabTest" && level && hasVocabTest(level.level) && (

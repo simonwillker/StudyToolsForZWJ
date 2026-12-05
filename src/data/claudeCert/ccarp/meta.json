@@ -1,0 +1,256 @@
+{
+  "blueprintVersion": "1.0",
+  "blueprintEffective": "2026-07",
+  "examCode": "CCAR-P",
+  "examName": "Claude Certified Architect – Professional",
+  "source": "Claude Certified Architect – Professional Exam Guide, Version 1.0, Effective July 2026 (exam code CCAR-P)",
+  "checkedAt": "2026-11-29",
+  "objectiveLabel": "objective",
+  "sources": [
+    {
+      "title": "Claude Certified Architect – Professional Exam Guide v1.0（Anthropic Partner Academy の認定ページで配布）",
+      "url": "https://anthropic-partners.skilljar.com/page/partner-certifications",
+      "kind": "official",
+      "covers": "試験コード・問題数（63）・出題形式（多肢選択・複数選択）・時間（120分）・合格点（720/100〜1000）・受験料（$175）・有効期間（12か月）・7ドメインと配点・38 objectives・サンプル問題 3 問。この環境から配布元を直接開けなかったため、本文は下の写し（v1.0）で読んだ"
+    },
+    {
+      "title": "Four role-based certifications for the people who put Claude to work for customers（claude.com、2026-07-23）",
+      "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "kind": "official",
+      "covers": "資格の位置づけ（大企業規模の統合アーキテクチャ・ガバナンス・評価を扱う上位資格）、Pearson で監督付き受験、Credly のバッジ、パートナー企業向け"
+    },
+    {
+      "title": "Claude Certification Program（Pearson VUE）",
+      "url": "https://www.pearsonvue.com/us/en/anthropic.html",
+      "kind": "official",
+      "covers": "2026-12-07 から CCAR-P の出題内容を更新（新しい Exam Guide は 2026-11-17 公開予定）という案内（検索結果の要約で確認）"
+    },
+    {
+      "title": "Amey-Thakur/CLAUDE-CERTIFICATIONS：architect-professional（Exam Guide v1.0 の写しと要約）",
+      "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS/tree/main/architect-professional",
+      "kind": "unofficial",
+      "covers": "公式 Exam Guide v1.0 の PDF の写し（本文の確認に使用）。63 問・120 分・720 点・$175・12 か月・前提資格なしと一致"
+    },
+    {
+      "title": "vkorost/claude-certified-architect-professional-guide：Coverage Map",
+      "url": "https://github.com/vkorost/claude-certified-architect-professional-guide/blob/main/book/chapters/95-coverage-map.md",
+      "kind": "unofficial",
+      "covers": "7 ドメイン・配点・38 objectives（1.1〜7.3 の番号づけ）。Exam Guide の文言と一致"
+    }
+  ],
+  "unofficialNote": "試験の形式・配点・objectives は公式 Exam Guide v1.0 のとおり（第三者の 2 資料とも一致）。本番はシナリオ形式ではなく、1 問ずつの多肢選択・複数選択。ここの「練習用ケース」7 つはオリジナルの事例で、同じ事例について何問も考える練習のために作ったもの（本番には無い）。模擬試験は本番どおり配点比率で 63 問を出す。",
+  "updateNote": "Pearson VUE の案内では、CCAR-P は 2026-12-07 から出題内容が更新され、新しい Exam Guide（v1.1）は 2026-11-17 公開予定。第三者サイトには「70 問になる」「D7 が 7%→8%」という情報もあるが公式で確認できていない（非公式・推定）。ここは v1.0 に沿っている。新しいガイドを確認したら domains・objectives・問題数を見直すこと。",
+  "examFormatSource": {
+    "items": "official",
+    "minutes": "official",
+    "passScaled": "official",
+    "validityMonths": "official",
+    "feeUsd": "official"
+  },
+  "examFormat": {
+    "items": 63,
+    "minutes": 120,
+    "passScaled": 720,
+    "scaleMin": 100,
+    "scaleMax": 1000,
+    "validityMonths": 12,
+    "feeUsd": 175
+  },
+  "domains": [
+    {
+      "id": "D1",
+      "label": "ソリューション設計とアーキテクチャ",
+      "labelEn": "Solution Design & Architecture",
+      "weight": 17,
+      "color": "#5A3B8A",
+      "objectives": [
+        "Translate business problems into Claude-based AI solutions",
+        "Design end-to-end architectures (input → processing → output → feedback loops)",
+        "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+        "Design multi-agent systems and orchestration strategies",
+        "Apply decomposition techniques for complex problem solving",
+        "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)"
+      ]
+    },
+    {
+      "id": "D2",
+      "label": "モデル選択・プロンプト・コンテキスト設計",
+      "labelEn": "Claude Models, Prompting & Context Engineering",
+      "weight": 13,
+      "color": "#C8743D",
+      "objectives": [
+        "Select appropriate Claude models based on trade-offs",
+        "Design system prompts, templates, and guardrails",
+        "Apply prompt engineering techniques (zero-shot, few-shot, chain-of-thought)",
+        "Optimize context windows and manage token usage",
+        "Implement prompt reuse strategies (caching, modular prompts, Skills)"
+      ]
+    },
+    {
+      "id": "D3",
+      "label": "統合（インテグレーション）",
+      "labelEn": "Integration",
+      "weight": 19,
+      "color": "#2F5D8A",
+      "objectives": [
+        "Evaluate tool/agent configuration for capability bloat",
+        "Analyze authentication and authorization requirements to identify security gaps",
+        "Evaluate accuracy-latency trade-offs and justify configuration decisions",
+        "Analyze observability challenges and select monitoring strategies at scale",
+        "Design a RAG pipeline with appropriate chunking and indexing strategies",
+        "Apply retrieval strategies matched to data shape and query pattern",
+        "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+        "Evaluate progressive discovery vs. monolithic context strategy"
+      ]
+    },
+    {
+      "id": "D4",
+      "label": "評価・テスト・最適化",
+      "labelEn": "Evaluation, Testing & Optimization",
+      "weight": 16,
+      "color": "#3F6F52",
+      "objectives": [
+        "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+        "Design evaluation datasets and test frameworks using mixed methodologies",
+        "Conduct A/B testing and iterative improvements",
+        "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+        "Optimize token usage, latency, and cost-performance trade-offs",
+        "Monitor system performance using logging and observability tools"
+      ]
+    },
+    {
+      "id": "D5",
+      "label": "ガバナンス・安全・リスク管理",
+      "labelEn": "Governance, Safety & Risk Management",
+      "weight": 14,
+      "color": "#8A3B2F",
+      "objectives": [
+        "Implement guardrails and safety controls",
+        "Identify risks, limitations, and failure modes of LLM systems",
+        "Apply human-in-the-loop validation strategies",
+        "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+        "Address ethical AI considerations (bias, fairness, transparency)"
+      ]
+    },
+    {
+      "id": "D6",
+      "label": "ステークホルダー対応とライフサイクル管理",
+      "labelEn": "Stakeholder Communication & Lifecycle Management",
+      "weight": 14,
+      "color": "#8A6D2F",
+      "objectives": [
+        "Conduct structured discovery and requirement gathering",
+        "Communicate architectural decisions and trade-offs",
+        "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+        "Document architectures and provide implementation guidance",
+        "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)"
+      ]
+    },
+    {
+      "id": "D7",
+      "label": "開発生産性と運用支援",
+      "labelEn": "Developer Productivity & Operational Enablement",
+      "weight": 7,
+      "color": "#2F6E8A",
+      "objectives": [
+        "Configure Claude tools and environments for teams (e.g., Claude Code)",
+        "Improve developer workflows using AI-assisted tooling",
+        "Support debugging and operational issue resolution"
+      ]
+    }
+  ],
+  "scenarioMode": "practice",
+  "scenarios": [
+    {
+      "id": "C1",
+      "no": 1,
+      "title": "Regulated Banking Assistant",
+      "titleZh": "受监管银行的智能助手",
+      "primaryDomains": [
+        "D1",
+        "D3",
+        "D5"
+      ],
+      "description": "A multinational bank is deploying a Claude-based assistant for retail customers and branch staff. It answers product and policy questions from internal documents, looks up account data through internal APIs, and can start a small set of transactions. The bank operates under strict audit, data-residency, and model-risk-management requirements and serves millions of customers.",
+      "descriptionZh": "一家跨国银行要为零售客户和网点员工部署基于 Claude 的助手。它根据内部文档回答产品和政策问题，通过内部 API 查询账户数据，并能发起少量交易。银行受严格的审计、数据驻留和模型风险管理要求约束，服务数百万客户。"
+    },
+    {
+      "id": "C2",
+      "no": 2,
+      "title": "Clinical Documentation Platform",
+      "titleZh": "临床文书平台",
+      "primaryDomains": [
+        "D2",
+        "D4",
+        "D5"
+      ],
+      "description": "A hospital network wants Claude to draft visit summaries and discharge instructions from clinician notes and structured EHR data. Clinicians review every draft before it reaches a patient. Protected health information is involved, and the program sponsor wants measurable time savings with no increase in documentation errors.",
+      "descriptionZh": "一个医院网络希望 Claude 根据医生笔记和结构化电子病历数据起草就诊摘要和出院指导。每份草稿在送到患者手中之前都由临床医生审核。系统涉及受保护的健康信息（PHI），项目负责人希望在不增加文书错误的前提下节省可衡量的时间。"
+    },
+    {
+      "id": "C3",
+      "no": 3,
+      "title": "Enterprise Knowledge Search",
+      "titleZh": "企业知识检索",
+      "primaryDomains": [
+        "D3",
+        "D4",
+        "D2"
+      ],
+      "description": "A global manufacturer wants a question-answering assistant for its employees over decades of manuals, engineering specifications, incident reports, and policies in several languages. Documents change every week, some are restricted to specific departments, and every answer must cite its sources.",
+      "descriptionZh": "一家全球制造企业希望为员工构建问答助手，覆盖几十年来积累的多语言手册、工程规格、事故报告和制度文件。文档每周都有变化，部分文档只对特定部门开放，每个回答都必须注明出处。"
+    },
+    {
+      "id": "C4",
+      "no": 4,
+      "title": "Public-Sector Case Processing",
+      "titleZh": "政府案件处理",
+      "primaryDomains": [
+        "D1",
+        "D5",
+        "D6"
+      ],
+      "description": "A government agency wants to reduce its backlog of benefit applications. A multi-agent system will extract information from submitted documents, check eligibility rules, request missing information, and prepare a recommendation for a human caseworker, who makes every final decision. The system must run in an environment that meets the agency's federal compliance requirements.",
+      "descriptionZh": "一个政府机构希望减少积压的福利申请。多智能体系统将从提交的材料中提取信息、核对资格规则、索取缺失材料，并为人工个案专员准备建议，所有最终决定都由专员作出。系统必须运行在满足该机构联邦合规要求的环境中。"
+    },
+    {
+      "id": "C5",
+      "no": 5,
+      "title": "Retail Catalog Enrichment at Scale",
+      "titleZh": "大规模零售商品目录丰富化",
+      "primaryDomains": [
+        "D2",
+        "D4",
+        "D1"
+      ],
+      "description": "An online retailer wants Claude to write and translate product descriptions, extract attributes, and classify millions of catalog items, and also to power a real-time shopping assistant on its website. Finance wants a predictable monthly cost, and the merchandising team wants copy that stays on brand.",
+      "descriptionZh": "一家网络零售商希望用 Claude 为数百万商品撰写和翻译描述、抽取属性并分类，同时在网站上提供实时购物助手。财务部门要求每月成本可预测，商品运营团队要求文案风格符合品牌。"
+    },
+    {
+      "id": "C6",
+      "no": 6,
+      "title": "Engineering-Wide Claude Code Rollout",
+      "titleZh": "全工程团队推广 Claude Code",
+      "primaryDomains": [
+        "D7",
+        "D6",
+        "D3"
+      ],
+      "description": "A software company with several hundred engineers working across many repositories is rolling out Claude Code. The platform team must enforce organization-wide security policy, share team conventions, connect internal tools, measure adoption and impact, and support engineers when something goes wrong.",
+      "descriptionZh": "一家拥有数百名工程师、维护大量代码仓库的软件公司正在推广 Claude Code。平台团队需要落实全公司的安全策略、共享团队约定、接入内部工具、衡量采用情况和效果，并在出问题时为工程师提供支持。"
+    },
+    {
+      "id": "C7",
+      "no": 7,
+      "title": "Insurance Claims Automation Engagement",
+      "titleZh": "保险理赔自动化咨询项目",
+      "primaryDomains": [
+        "D6",
+        "D1",
+        "D5"
+      ],
+      "description": "You are the lead architect at a Claude partner engaged by an insurer to automate first-notice-of-loss claim intake. Stakeholders include the COO, who wants lower handling cost; the claims operations lead, who worries about staff workload; legal and compliance; and IT security. Requirements are still vague, and executives have seen polished demos that set high expectations.",
+      "descriptionZh": "你是一家 Claude 合作伙伴公司的首席架构师，受一家保险公司委托，把首次出险报案（FNOL）的受理流程自动化。干系人包括希望降低处理成本的 COO、担心员工工作量的理赔运营负责人、法务与合规部门以及 IT 安全部门。需求还很模糊，高管们看过精致的演示，期望很高。"
+    }
+  ]
+}

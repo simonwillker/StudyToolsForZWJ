@@ -58,13 +58,14 @@ function getBucket(store, level, mode) {
 
 /**
  * 1問答えるたびに呼ぶ。正解でも不正解でも必ず記録する。
+ * detail：まちがえたときに勉強履歴に出す { q: 問題, a: 自分の答え, c: 正しい答え }
  */
-export function recordAnswer(level, mode, itemId, isCorrect) {
+export function recordAnswer(level, mode, itemId, isCorrect, detail) {
   const store = loadProgress();
   const bucket = getBucket(store, level, mode);
   const now = new Date().toISOString();
   const levelLabel = (LEVEL_META.find((l) => l.level === level) || {}).levelLabel || level;
-  recordStudy("英検マスター", `${levelLabel} ${EIKEN_MODE_LABELS[mode] || mode}`, isCorrect);
+  recordStudy("英検マスター", `${levelLabel} ${EIKEN_MODE_LABELS[mode] || mode}`, isCorrect, detail);
 
   bucket.attempted += 1;
   if (isCorrect) bucket.correct += 1;

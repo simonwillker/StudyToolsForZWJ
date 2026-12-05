@@ -1,0 +1,2017 @@
+{
+  "domain": "D6",
+  "items": [
+    {
+      "id": "ap6-001",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "In the first discovery session, the insurer's stakeholders describe the intake problem very differently. Which discovery technique best produces usable requirements?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Walk through real recent claims end to end with the people who handle them, mapping each step, its time, its errors, and its decision rules.",
+          "correct": true,
+          "explain": "正解。実際の案件を担当者とたどり、各段階の時間・誤り・判断規則を洗い出すと具体的な要件になる。",
+          "textZh": "与实际处理理赔的人员一起，端到端地走一遍近期的真实理赔，梳理每个步骤及其耗时、错误和决策规则。"
+        },
+        {
+          "text": "Ask each executive to write a one-line vision statement, which avoids slowing users down with additional checks or steps. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。抽象的すぎて設計に使えない。",
+          "textZh": "请每位高管写一句愿景陈述，这样可以避免额外的检查或步骤拖慢用户。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Show a demo first and collect reactions.",
+          "correct": false,
+          "explain": "不適。デモが期待を誘導し、実際の業務の把握が遅れる。",
+          "textZh": "先展示演示，再收集反馈。"
+        },
+        {
+          "text": "Send a survey asking \"what should AI do?\"",
+          "correct": false,
+          "explain": "不適。答えが解決策の思いつきになりがち。",
+          "textZh": "发问卷询问\"AI 应该做什么？\""
+        }
+      ],
+      "objective": "Conduct structured discovery and requirement gathering",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在第一次需求调研中，保险公司的各位干系人对受理问题的描述差异很大。哪种调研技术最能产出可用的需求？",
+      "commentaryZh": "结构化调研要基于真实工作：与一线人员走查真实案例，记录步骤、耗时、错误和决策规则。这比抽象愿景或演示反馈更能产出可设计的需求。"
+    },
+    {
+      "id": "ap6-002",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which set of questions best captures non-functional requirements during discovery for a Claude solution?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Expected volume and peaks, latency expectations, data sensitivity and residency, availability needs, audit requirements, and budget constraints.",
+          "correct": true,
+          "explain": "正解。量・遅延・データの機微性と所在・可用性・監査・予算は構成を左右する非機能要件。",
+          "textZh": "预期请求量和峰值、延迟期望、数据敏感性和驻留要求、可用性需求、审计要求以及预算约束。"
+        },
+        {
+          "text": "The preferred color of the user interface, which keeps the design simple and avoids adding new components. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。構成を左右する非機能要件ではない。",
+          "textZh": "用户界面偏好的颜色，这样设计更简单，也不需要增加新组件。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "The names of all employees.",
+          "correct": false,
+          "explain": "不適。要件ではない。設問の課題を解決しない。",
+          "textZh": "所有员工的姓名。"
+        },
+        {
+          "text": "Which model the competitor uses.",
+          "correct": false,
+          "explain": "不適。自社の要件を表さない。",
+          "textZh": "竞争对手使用的模型。"
+        }
+      ],
+      "objective": "Conduct structured discovery and requirement gathering",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 Claude 方案的需求调研中，哪组问题最能捕捉非功能性需求？",
+      "commentaryZh": "非功能需求往往决定架构：量与峰值、延迟、数据敏感性与驻留、可用性、审计、预算。调研时要系统地问到。"
+    },
+    {
+      "id": "ap6-003",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 3,
+      "stem": "During discovery for the benefits system, caseworkers say they \"just know\" when an application looks suspicious. How should the architect capture this knowledge?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Review concrete past cases with caseworkers to elicit the specific signals and rules they use, document them, and validate them against outcomes before building them in.",
+          "correct": true,
+          "explain": "正解。具体的な事例を一緒に見て使っている兆候と規則を引き出し、文書化し、結果と照らして確かめてから組み込む。",
+          "textZh": "与个案专员一起回顾具体的历史案例，引出他们使用的具体信号和规则，记录下来，并在纳入系统前用实际结果进行验证。"
+        },
+        {
+          "text": "Let the model learn suspicion from scratch without input.",
+          "correct": false,
+          "explain": "不適。業務知識を活かさず、根拠も不明になる。",
+          "textZh": "不提供任何输入，让模型从零开始学习判断可疑。"
+        },
+        {
+          "text": "Ignore it because tacit knowledge cannot be captured.",
+          "correct": false,
+          "explain": "不適。具体例を通じて引き出せる。",
+          "textZh": "忽略它，因为隐性知识无法获取。"
+        },
+        {
+          "text": "Accept every caseworker's intuition as a rule without checking.",
+          "correct": false,
+          "explain": "不適。偏りや誤りがそのまま規則になる恐れ。",
+          "textZh": "不加检验地把每位专员的直觉都当作规则。"
+        }
+      ],
+      "objective": "Conduct structured discovery and requirement gathering",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在福利系统的需求调研中，个案专员说他们\"凭感觉就知道\"哪些申请看起来可疑。架构师应如何获取这类知识？",
+      "commentaryZh": "隐性知识要通过具体案例来引出：让专家讲解真实案例中的判断依据，形成书面规则，再用结果数据验证，避免把偏见固化。"
+    },
+    {
+      "id": "ap6-004",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "Which stakeholders must be included in discovery for the clinical documentation project?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Clinicians who will use the drafts, health information management, privacy and compliance, IT security, and representatives of patient communication.",
+          "correct": true,
+          "explain": "正解。利用する医師・診療情報管理・プライバシーと法令遵守・情報セキュリティ・患者向け説明の担当を含める。",
+          "textZh": "将使用草稿的临床医生、病案信息管理、隐私与合规、IT 安全，以及患者沟通方面的代表。"
+        },
+        {
+          "text": "Only the executive sponsor, to keep meetings short, which avoids extra engineering effort while the team gathers more data. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。実際の利用者や規制の視点が抜ける。",
+          "textZh": "只纳入高管负责人，以保持会议简短，这样在团队收集更多数据期间可以避免额外的工程投入。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Only the IT team, since it is a technical project.",
+          "correct": false,
+          "explain": "不適。業務と法令の要件を把握できない。",
+          "textZh": "只纳入 IT 团队，因为这是技术项目。"
+        },
+        {
+          "text": "Only patients, since they receive the instructions.",
+          "correct": false,
+          "explain": "不適。作成と確認を担う医師などが抜ける。",
+          "textZh": "只纳入患者，因为他们是指导的接收者。"
+        }
+      ],
+      "objective": "Conduct structured discovery and requirement gathering",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "临床文书项目的需求调研中必须纳入哪些干系人？",
+      "commentaryZh": "调研要覆盖所有受影响和有否决权的干系人：使用者、数据所有者、合规与隐私、安全以及最终受众代表。漏掉任何一方都可能在后期推翻设计。"
+    },
+    {
+      "id": "ap6-005",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is the main goal of structured discovery?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "To understand the problem, users, constraints, and success measures before designing a solution.",
+          "correct": true,
+          "explain": "正解。設計の前に課題・利用者・制約・成功指標を理解すること。",
+          "textZh": "在设计方案之前理解问题、用户、约束和成功衡量标准。"
+        },
+        {
+          "text": "To choose a model as early as possible.",
+          "correct": false,
+          "explain": "不適。モデル選定は後の工程。",
+          "textZh": "尽早选定模型。"
+        },
+        {
+          "text": "To write code faster.",
+          "correct": false,
+          "explain": "不適。目的ではない。設問の課題を解決しない。",
+          "textZh": "更快地写代码。"
+        },
+        {
+          "text": "To avoid talking to users.",
+          "correct": false,
+          "explain": "不適。利用者の理解こそ目的。",
+          "textZh": "避免与用户交谈。"
+        }
+      ],
+      "objective": "Conduct structured discovery and requirement gathering",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "结构化需求调研的主要目标是什么？",
+      "commentaryZh": "调研的产出是：问题定义、用户与场景、约束（合规、数据、预算）、成功指标。这些是后续所有设计决策的依据。"
+    },
+    {
+      "id": "ap6-006",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "The bank's product owner gives a requirement: \"The assistant must always be correct.\" How should the architect turn this into a usable requirement?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Clarify which errors matter most and their impact, then define measurable targets per category (for example, accuracy on fee questions on the evaluation set), plus escalation behavior when the assistant is uncertain.",
+          "correct": true,
+          "explain": "正解。どの誤りが重大かを明確にし、分類ごとの測定可能な目標と不確かな時の引き継ぎ方を定義する。",
+          "textZh": "澄清哪些错误最重要及其影响，再按类别定义可衡量的目标（例如评估集上费用类问题的准确率），并规定助手不确定时的升级行为。"
+        },
+        {
+          "text": "Accept the requirement as written.",
+          "correct": false,
+          "explain": "不適。測定も達成もできない要件になる。",
+          "textZh": "按原样接受这一需求。"
+        },
+        {
+          "text": "Reject the requirement because perfection is impossible.",
+          "correct": false,
+          "explain": "不適。意図を汲み、達成可能な形にするのが役割。",
+          "textZh": "因为完美不可能，所以拒绝这一需求。"
+        },
+        {
+          "text": "Replace it with \"the assistant should usually be correct.\"",
+          "correct": false,
+          "explain": "不適。曖昧なままで測れない。",
+          "textZh": "把它改为\"助手通常应当正确\"。"
+        }
+      ],
+      "objective": "Conduct structured discovery and requirement gathering",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行的产品负责人提出需求：\"助手必须永远正确。\" 架构师应如何把它转化为可用的需求？",
+      "commentaryZh": "把不可测的愿望转化为可测的需求：按错误类型和影响分级，定义评估集上的目标值，并规定不确定时的行为（如转人工）。"
+    },
+    {
+      "id": "ap6-007",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 2,
+      "stem": "During discovery, the merchandising team says descriptions must be \"on brand.\" What is the most useful follow-up?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Ask for the brand guidelines and examples of good and bad descriptions, and agree on how on-brand quality will be judged.",
+          "correct": true,
+          "explain": "正解。ガイドラインと良い例・悪い例を集め、品牌適合をどう判定するか合意する。",
+          "textZh": "索取品牌规范以及好的和差的描述示例，并就如何判断\"符合品牌\"达成一致。"
+        },
+        {
+          "text": "Assume the model already knows the brand, which gives the team full flexibility to adjust later if problems appear. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。モデルはその企業の品牌を知らない。",
+          "textZh": "假设模型已经了解这个品牌，这样以后出现问题时，团队有充分的灵活性来调整。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Ask them to rate the AI later.",
+          "correct": false,
+          "explain": "不適。基準が無いと評価がぶれる。",
+          "textZh": "让他们之后给 AI 打分。"
+        },
+        {
+          "text": "Write the brand voice yourself.",
+          "correct": false,
+          "explain": "不適。業務側の基準を無視している。",
+          "textZh": "自己来写品牌语调。"
+        }
+      ],
+      "objective": "Conduct structured discovery and requirement gathering",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "调研中，商品运营团队说描述必须\"符合品牌\"。最有用的追问是什么？",
+      "commentaryZh": "模糊的质量要求要转化为素材和标准：规范文档、正反示例、判定方法。这些既是提示词素材，也是评估标准。"
+    },
+    {
+      "id": "ap6-008",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "The COO asks why you recommend a workflow with a few model calls instead of the \"fully autonomous agent\" seen in a vendor demo. How should you communicate the decision?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Explain in business terms: the workflow meets the intake requirements with more predictable cost, speed, and auditability, show evaluation evidence, and state when an agentic approach would become worthwhile.",
+          "correct": true,
+          "explain": "正解。業務の言葉でコスト・速度・監査性を説明し、評価の根拠を示し、エージェントが有利になる条件も伝える。",
+          "textZh": "用业务语言解释：工作流以更可预测的成本、速度和可审计性满足受理需求，展示评估证据，并说明在什么条件下智能体方案才值得。"
+        },
+        {
+          "text": "Explain the technical details of agent loops and tokenization.",
+          "correct": false,
+          "explain": "不適。経営層の判断に必要な情報になっていない。",
+          "textZh": "讲解智能体循环和分词的技术细节。"
+        },
+        {
+          "text": "Agree to build the autonomous agent to avoid conflict.",
+          "correct": false,
+          "explain": "不適。根拠のない方向転換で、リスクを受け入れることになる。",
+          "textZh": "为避免冲突，同意构建全自主智能体。"
+        },
+        {
+          "text": "Say the demo was fake.",
+          "correct": false,
+          "explain": "不適。根拠のない批判で信頼を損なう。",
+          "textZh": "说那个演示是假的。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "COO 问你为什么推荐一个只有几次模型调用的工作流，而不是厂商演示中的\"全自主智能体\"。你应如何沟通这一决策？",
+      "commentaryZh": "向高管沟通架构决策：用业务结果（成本、速度、风险、可审计性）说明理由，提供证据，并说明在什么条件下会改变决定。"
+    },
+    {
+      "id": "ap6-009",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "What is the most effective way to present a trade-off between two architecture options to non-technical stakeholders?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Compare the options on the criteria they care about (cost, time to value, risk, quality, effort), state your recommendation, and explain what would change it.",
+          "correct": true,
+          "explain": "正解。相手が重視する基準で比べ、推奨を示し、判断が変わる条件も説明する。",
+          "textZh": "按他们关心的标准（成本、见效时间、风险、质量、工作量）比较各方案，给出你的建议，并说明在什么情况下会改变。"
+        },
+        {
+          "text": "Show both options' architecture diagrams and let them choose, so that no existing workflow or user habit has to change. It is also the approach the team already knows well.",
+          "correct": false,
+          "explain": "不適。判断材料が技術的すぎ、推奨もない。",
+          "textZh": "展示两个方案的架构图，让他们自己选，这样现有的工作流和用户习惯都不需要改变。这也是团队已经很熟悉的做法。"
+        },
+        {
+          "text": "Present only your preferred option.",
+          "correct": false,
+          "explain": "不適。比較が無いと判断の根拠が伝わらない。",
+          "textZh": "只介绍你偏好的方案。"
+        },
+        {
+          "text": "Use as many technical terms as possible to show expertise.",
+          "correct": false,
+          "explain": "不適。理解を妨げ、信頼にもつながらない。",
+          "textZh": "尽可能多地使用技术术语以显示专业。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "向非技术干系人展示两种架构方案之间的权衡，最有效的方式是什么？",
+      "commentaryZh": "沟通权衡：用对方关心的维度对比，明确推荐，说明前提和触发重新评估的条件。不要只抛技术细节或只给一个选项。"
+    },
+    {
+      "id": "ap6-010",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "Security insists that the assistant must not access transaction data, while the product team says that would make the assistant useless. How should the architect handle this conflict?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Identify the underlying concerns (exposure and misuse versus value), propose options such as scoped read-only access with server-side authorization and logging, and bring the trade-offs to a joint decision.",
+          "correct": true,
+          "explain": "正解。両者の本当の懸念を明らかにし、範囲を限った読み取り専用・サーバー側の認可・記録などの選択肢を示して共同で決める。",
+          "textZh": "找出背后的关切（数据暴露和滥用 vs 价值），提出诸如带服务端授权和日志的限定范围只读访问等方案，并把权衡提交双方共同决策。"
+        },
+        {
+          "text": "Side with the product team because the business pays for the project.",
+          "correct": false,
+          "explain": "不適。安全上の懸念を無視している。",
+          "textZh": "站在产品团队一边，因为业务方出钱。"
+        },
+        {
+          "text": "Side with security and cancel the project.",
+          "correct": false,
+          "explain": "不適。両立する選択肢を検討していない。",
+          "textZh": "站在安全团队一边，取消项目。"
+        },
+        {
+          "text": "Implement full access quietly and inform security later.",
+          "correct": false,
+          "explain": "不適。信頼を損ない、統制を回避することになる。",
+          "textZh": "悄悄实现完全访问，之后再告知安全团队。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "安全团队坚持助手不得访问交易数据，而产品团队说那样助手就毫无用处。架构师应如何处理这一冲突？",
+      "commentaryZh": "处理干系人冲突：挖出双方真正的关切，设计能同时满足的选项（限定范围、只读、服务端授权、审计），把权衡透明地交给共同决策。"
+    },
+    {
+      "id": "ap6-011",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Which document best records why an important architecture decision was made?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "An architecture decision record stating the context, options considered, the decision, its consequences, and the evidence behind it.",
+          "correct": true,
+          "explain": "正解。背景・検討した選択肢・決定・影響・根拠を残す決定記録。",
+          "textZh": "一份架构决策记录（ADR），说明背景、考虑过的选项、决策、后果以及背后的证据。"
+        },
+        {
+          "text": "A chat message saying \"we decided X.\"",
+          "correct": false,
+          "explain": "不適。理由や選択肢が残らず、後で探せない。",
+          "textZh": "一条写着\"我们决定了 X\"的聊天消息。"
+        },
+        {
+          "text": "The final code only.",
+          "correct": false,
+          "explain": "不適。なぜその設計なのかはコードからは分からない。",
+          "textZh": "只有最终代码。"
+        },
+        {
+          "text": "A slide with the product logo, since this approach is easy to explain to non-technical stakeholders. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。判断の記録にならない。",
+          "textZh": "一张带有产品标志的幻灯片，因为这种做法容易向非技术干系人解释。好几家厂商都推荐把这作为合理的起点。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "哪种文档最能记录某个重要架构决策的原因？",
+      "commentaryZh": "ADR 记录\"为什么\"：背景、备选方案、决策、后果、证据。后来的人（包括未来的你）才能理解并在条件变化时重新评估。"
+    },
+    {
+      "id": "ap6-012",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "Executives ask why the knowledge assistant sometimes says \"I couldn't find this in the documents\" instead of answering. How should you explain this design choice?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "It is deliberate: answering only from retrieved sources prevents confident wrong answers; show the trade-off data and the plan to reduce \"not found\" cases by improving coverage and retrieval.",
+          "correct": true,
+          "explain": "正解。根拠のない誤答を防ぐための意図的な設計だと説明し、データと「見つからない」を減らす計画を示す。",
+          "textZh": "这是有意为之：只依据检索到的来源回答，可以避免自信的错误答案；展示权衡数据，以及通过提升覆盖度和检索来减少\"未找到\"情况的计划。"
+        },
+        {
+          "text": "Promise to remove that behavior so it always answers.",
+          "correct": false,
+          "explain": "不適。誤答のリスクを高める。",
+          "textZh": "承诺去掉这种行为，让它总是回答。"
+        },
+        {
+          "text": "Blame the users for asking unclear questions.",
+          "correct": false,
+          "explain": "不適。利用者を責めても改善しない。",
+          "textZh": "责怪用户提问不清楚。"
+        },
+        {
+          "text": "Say it is a bug that will be fixed.",
+          "correct": false,
+          "explain": "不適。意図的な安全設計を誤って伝えている。",
+          "textZh": "说这是一个会被修复的缺陷。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "高管问为什么知识助手有时会说\"我在文档中找不到这个\"，而不是直接回答。你应如何解释这一设计选择？",
+      "commentaryZh": "解释\"拒答\"类设计时，要把它表述为降低风险的有意取舍，配上数据，并给出改进覆盖率的计划。"
+    },
+    {
+      "id": "ap6-013",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "When explaining an architecture to executives, what should be emphasized?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Business outcomes, risks, costs, and timelines.",
+          "correct": true,
+          "explain": "正解。業務の成果・リスク・コスト・スケジュール。",
+          "textZh": "业务成果、风险、成本和时间表。"
+        },
+        {
+          "text": "The number of lines of code.",
+          "correct": false,
+          "explain": "不適。経営判断に関係しない。",
+          "textZh": "代码行数。"
+        },
+        {
+          "text": "Internal variable names.",
+          "correct": false,
+          "explain": "不適。細部すぎる。設問の課題を解決しない。",
+          "textZh": "内部变量名。"
+        },
+        {
+          "text": "The history of transformer models.",
+          "correct": false,
+          "explain": "不適。判断に必要ない。設問の課題を解決しない。",
+          "textZh": "Transformer 模型的发展历史。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "向高管解释架构时，应强调什么？",
+      "commentaryZh": "对高管讲架构要讲结果和取舍：成果、风险、成本、时间。技术细节留给技术评审。"
+    },
+    {
+      "id": "ap6-014",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "Engineers push back on the platform team's decision to block certain Claude Code permissions. What communication approach works best?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Explain the specific risks each rule addresses, offer safe alternatives (such as sandboxed environments for broader autonomy), and provide a process to request exceptions.",
+          "correct": true,
+          "explain": "正解。各規則が防ぐリスクを説明し、安全な代替手段と例外申請の手順を用意する。",
+          "textZh": "解释每条规则所应对的具体风险，提供安全的替代方案（例如在沙箱环境中给予更大自主权），并提供申请例外的流程。"
+        },
+        {
+          "text": "Enforce the rules without explanation.",
+          "correct": false,
+          "explain": "不適。反発と回避行動を招く。",
+          "textZh": "不作解释地强制执行规则。"
+        },
+        {
+          "text": "Remove the rules to keep engineers happy, because the model is capable enough to handle the remaining edge cases on its own. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。リスクを放置する。",
+          "textZh": "为了让工程师满意而取消规则，因为模型能力足够强，能自行处理其余的边缘情况。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Tell engineers to use a different tool.",
+          "correct": false,
+          "explain": "不適。統制の及ばない利用を招く。",
+          "textZh": "让工程师改用别的工具。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://code.claude.com/docs/en/settings",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "工程师对平台团队限制某些 Claude Code 权限的决定表示不满。哪种沟通方式最有效？",
+      "commentaryZh": "安全策略的沟通：说明每条规则防的是什么风险，提供安全的替代路径和例外流程，让规则被理解而不是被绕过。"
+    },
+    {
+      "id": "ap6-015",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "Executives at the insurer expect the system to handle all claims automatically within three months because of a demo they saw. How should you align expectations?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Present a phased plan with measurable milestones (pilot scope, accuracy targets, human-review rate), explain what the demo did not show, and agree on criteria for expanding scope.",
+          "correct": true,
+          "explain": "正解。段階的な計画と測れる節目を示し、デモが示していない点を説明し、範囲拡大の条件に合意する。",
+          "textZh": "提出分阶段计划和可衡量的里程碑（试点范围、准确率目标、人工审核率），解释演示没有展示的部分，并就扩大范围的标准达成一致。"
+        },
+        {
+          "text": "Agree to the timeline and hope for the best.",
+          "correct": false,
+          "explain": "不適。守れない約束で信頼を失う。",
+          "textZh": "同意这个时间表，并寄希望于一切顺利。"
+        },
+        {
+          "text": "Tell executives their expectations are unrealistic and stop there.",
+          "correct": false,
+          "explain": "不適。代案が無く、関係を損なう。",
+          "textZh": "告诉高管他们的期望不现实，然后就此打住。"
+        },
+        {
+          "text": "Avoid discussing timelines until the project is finished.",
+          "correct": false,
+          "explain": "不適。期待のずれが大きくなる。",
+          "textZh": "在项目完成前避免讨论时间表。"
+        }
+      ],
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "保险公司高管因为看过一个演示，期望系统在三个月内自动处理所有理赔。你应如何对齐期望？",
+      "commentaryZh": "管理期望：用分阶段计划和可衡量的里程碑代替笼统承诺，说明演示与生产的差距，并约定扩大范围的条件。"
+    },
+    {
+      "id": "ap6-016",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "The bank's business owner wants an SLA for the assistant. Which SLA structure is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Service commitments on availability, response latency percentiles, and escalation handling, plus quality objectives measured on an agreed evaluation set and production samples, with a review cadence and remediation process.",
+          "correct": true,
+          "explain": "正解。可用性・遅延の分位点・引き継ぎを約束し、品質は合意した評価と本番の抽出で測る目標とし、見直しと改善の手順を決める。",
+          "textZh": "对可用性、响应延迟百分位和升级处理作出服务承诺，质量则以约定评估集和生产样本衡量的目标来管理，并规定审查周期和整改流程。"
+        },
+        {
+          "text": "A single promise that answers will be 100% accurate.",
+          "correct": false,
+          "explain": "不適。測定も達成もできない約束。",
+          "textZh": "一项回答 100% 准确的承诺。"
+        },
+        {
+          "text": "No SLA, because AI systems cannot have one.",
+          "correct": false,
+          "explain": "不適。測定可能な部分について SLA を定められる。",
+          "textZh": "没有 SLA，因为 AI 系统不能有 SLA。"
+        },
+        {
+          "text": "An SLA based only on the number of conversations handled.",
+          "correct": false,
+          "explain": "不適。量だけで品質や速度を示さない。",
+          "textZh": "只基于处理对话数量的 SLA。"
+        }
+      ],
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行业务负责人希望为助手制定 SLA。哪种 SLA 结构最恰当？",
+      "commentaryZh": "AI 系统的 SLA：可用性、延迟、升级时间等可控指标做硬承诺；质量用约定评估方法的目标值管理，并配合定期审查和整改机制。"
+    },
+    {
+      "id": "ap6-017",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "During the hospital pilot, clinicians give feedback informally in hallways, and it rarely leads to changes. What is the best way to create a working feedback loop?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Add a simple in-workflow feedback option, triage feedback weekly with clinical leads, publish what changed as a result, and track whether issues recur.",
+          "correct": true,
+          "explain": "正解。業務の中で簡単に送れる仕組み、毎週の振り分け、変更点の公開、再発の追跡で閉じたループにする。",
+          "textZh": "在工作流中加入简单的反馈入口，每周与临床负责人一起分诊反馈，公布由此带来的改动，并跟踪问题是否复发。"
+        },
+        {
+          "text": "Ask clinicians to send long emails when they have time.",
+          "correct": false,
+          "explain": "不適。負担が大きく、集まりにくい。",
+          "textZh": "让医生有空时发长邮件。"
+        },
+        {
+          "text": "Collect feedback but act on it only at the end of the year, since this approach is easy to explain to non-technical stakeholders. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。改善が遅く、意見を出す意欲を失わせる。",
+          "textZh": "收集反馈，但只在年底处理，因为这种做法容易向非技术干系人解释。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Rely on the model to improve itself over time.",
+          "correct": false,
+          "explain": "不適。モデルは自動的に業務に合わせて改善しない。",
+          "textZh": "依靠模型随时间自我改进。"
+        }
+      ],
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在医院试点中，医生只是在走廊里非正式地提意见，很少带来改进。建立有效反馈闭环的最好方式是什么？",
+      "commentaryZh": "有效的反馈闭环：低门槛收集（嵌入工作流）、定期分诊、公开\"你说—我们改\"、跟踪复发。让反馈者看到结果，才能持续获得反馈。"
+    },
+    {
+      "id": "ap6-018",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A quality metric agreed in the SLA is trending down but has not yet breached the threshold. What is the most appropriate action?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Investigate the cause proactively, inform stakeholders of the trend and the plan, and fix it before it breaches.",
+          "correct": true,
+          "explain": "正解。原因を先回りして調べ、傾向と計画を関係者に伝え、閾値を割る前に直す。",
+          "textZh": "主动调查原因，告知干系人这一趋势和应对计划，并在突破阈值前修复。"
+        },
+        {
+          "text": "Wait until the threshold is breached, since the SLA is still met.",
+          "correct": false,
+          "explain": "不適。悪化が分かっているのに放置すると信頼を損なう。",
+          "textZh": "等到突破阈值再说，因为目前 SLA 仍然满足。"
+        },
+        {
+          "text": "Change the threshold so the trend looks acceptable.",
+          "correct": false,
+          "explain": "不適。合意した基準を一方的に変えることになる。",
+          "textZh": "修改阈值，让趋势看起来可以接受。"
+        },
+        {
+          "text": "Hide the metric from the dashboard.",
+          "correct": false,
+          "explain": "不適。透明性を損なう。設問の課題を解決しない。",
+          "textZh": "把这个指标从看板上隐藏。"
+        }
+      ],
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "SLA 中约定的某个质量指标呈下降趋势，但尚未突破阈值。最恰当的做法是什么？",
+      "commentaryZh": "期望管理要主动：发现恶化趋势就调查、沟通、修复，而不是等到违约。透明的沟通能维护信任。"
+    },
+    {
+      "id": "ap6-019",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 3,
+      "stem": "Merchandisers ask for a change to the description style every week, causing constant prompt churn and regressions. How should the architect manage this feedback?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Set up a regular change process: collect requests, prioritize them with the merchandising lead, test changes against the evaluation set, and release on a predictable schedule.",
+          "correct": true,
+          "explain": "正解。要望を集めて優先順位を決め、評価で確かめ、決まった周期でリリースする変更管理の仕組みを作る。",
+          "textZh": "建立定期的变更流程：收集请求，与商品运营负责人一起排定优先级，在评估集上测试改动，并按可预期的节奏发布。"
+        },
+        {
+          "text": "Apply every request immediately to keep them satisfied.",
+          "correct": false,
+          "explain": "不適。検証のない変更が劣化を生む。",
+          "textZh": "立即执行每个请求，让他们满意。"
+        },
+        {
+          "text": "Refuse all further changes after launch.",
+          "correct": false,
+          "explain": "不適。正当な改善要求まで止めてしまう。",
+          "textZh": "上线后拒绝任何进一步修改。"
+        },
+        {
+          "text": "Let each merchandiser edit the production prompt directly, since this needs the fewest changes to the current setup and can ship this week. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。統制と一貫性が失われる。",
+          "textZh": "让每位商品运营直接编辑生产提示词，因为这对现有配置改动最少，本周就能上线。如果效果不好，以后还可以再调整。"
+        }
+      ],
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "商品运营每周都要求修改描述风格，导致提示词不断变动并出现回退。架构师应如何管理这些反馈？",
+      "commentaryZh": "反馈需要治理：集中收集、排优先级、用评估验证、按节奏发布。既回应需求，又避免频繁改动导致回退。"
+    },
+    {
+      "id": "ap6-020",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "In service management, what is an SLA (service level agreement)?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "An agreement that defines the level of service to be provided, such as availability or response time.",
+          "correct": true,
+          "explain": "正解。可用性や応答時間など、提供するサービスの水準を定めた合意。",
+          "textZh": "一项规定所提供服务水平（如可用性或响应时间）的协议。"
+        },
+        {
+          "text": "A type of model.",
+          "correct": false,
+          "explain": "不適。モデルの種類ではない。",
+          "textZh": "一种模型。"
+        },
+        {
+          "text": "A prompt template.",
+          "correct": false,
+          "explain": "不適。テンプレートではない。",
+          "textZh": "一种提示词模板。"
+        },
+        {
+          "text": "A security vulnerability.",
+          "correct": false,
+          "explain": "不適。脆弱性ではない。設問の課題を解決しない。",
+          "textZh": "一种安全漏洞。"
+        }
+      ],
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在服务管理中，什么是 SLA（服务水平协议）？",
+      "commentaryZh": "SLA（服务水平协议）规定可衡量的服务水平。AI 系统的 SLA 要选择可测量、可控制的指标。"
+    },
+    {
+      "id": "ap6-021",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "The agency's leadership wants weekly updates on the benefits system pilot. Which content is most useful?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Progress against agreed metrics (time per case, backlog, override rate, error findings), key risks and issues, decisions needed, and next steps.",
+          "correct": true,
+          "explain": "正解。合意した指標の進捗・主なリスク・必要な決定・次の一手を示す。",
+          "textZh": "相对于约定指标的进展（每案耗时、积压量、推翻率、发现的错误）、主要风险与问题、需要作出的决定以及下一步计划。"
+        },
+        {
+          "text": "A list of every prompt change made.",
+          "correct": false,
+          "explain": "不適。経営層の判断に必要な情報ではない。",
+          "textZh": "每一处提示词改动的清单。"
+        },
+        {
+          "text": "Only positive stories from caseworkers.",
+          "correct": false,
+          "explain": "不適。リスクや課題が見えない。",
+          "textZh": "只讲个案专员的正面故事。"
+        },
+        {
+          "text": "Token usage graphs without interpretation, because it relies on behavior the model already shows in testing. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。意味づけがなく判断に使えない。",
+          "textZh": "不加解读的 token 用量图表，因为它依赖的是模型在测试中已经表现出的行为。如果效果不好，以后还可以再调整。"
+        }
+      ],
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "机构领导希望每周了解福利系统试点的进展。哪些内容最有用？",
+      "commentaryZh": "给领导的进展汇报：对照约定指标的进展、风险与问题、待决事项、下一步。既有好消息也有坏消息。"
+    },
+    {
+      "id": "ap6-022",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 2,
+      "stem": "The bank's assistant will be handed to an internal operations team after launch. Which documentation is most important to provide?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "An architecture overview, data flows and access controls, prompt and configuration versioning, runbooks for common failures, monitoring and alert meanings, and the evaluation process for changes.",
+          "correct": true,
+          "explain": "正解。構成・データの流れと権限・版管理・障害時の手順・監視と警告の意味・変更時の評価手順をそろえる。",
+          "textZh": "架构概述、数据流与访问控制、提示词和配置的版本管理、常见故障的运行手册、监控与告警含义，以及变更的评估流程。"
+        },
+        {
+          "text": "Only the source code with comments.",
+          "correct": false,
+          "explain": "不適。運用に必要な手順や判断の背景が無い。",
+          "textZh": "只有带注释的源代码。"
+        },
+        {
+          "text": "A video of the launch demo.",
+          "correct": false,
+          "explain": "不適。運用の手引きにならない。",
+          "textZh": "一段上线演示的视频。"
+        },
+        {
+          "text": "The full chat history of the project team.",
+          "correct": false,
+          "explain": "不適。必要な情報を探せない。",
+          "textZh": "项目团队的完整聊天记录。"
+        }
+      ],
+      "objective": "Document architectures and provide implementation guidance",
+      "reference": "https://code.claude.com/docs/en/memory",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行助手上线后将移交给内部运维团队。最需要提供哪些文档？",
+      "commentaryZh": "移交文档要能让别人独立运维：架构与数据流、权限、版本管理、运行手册、监控含义、变更评估流程。"
+    },
+    {
+      "id": "ap6-023",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "How should the platform team document implementation guidance so that Claude Code itself follows team conventions in each repository?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Put concise, specific conventions and commands in each repository's CLAUDE.md (checked into version control), share organization-wide guidance through managed settings or shared memory files, and keep longer procedures in Skills.",
+          "correct": true,
+          "explain": "正解。リポジトリの CLAUDE.md に簡潔で具体的な約束とコマンドを置き、組織共通は管理設定などで配り、長い手順は Skill に。",
+          "textZh": "把简洁具体的约定和命令写入每个仓库的 CLAUDE.md（纳入版本控制），通过托管设置或共享记忆文件分发全组织的指引，较长的流程放进 Skills。"
+        },
+        {
+          "text": "Write a long wiki page and hope engineers paste it into prompts.",
+          "correct": false,
+          "explain": "不適。Claude Code が自動で読まず、再現性がない。",
+          "textZh": "写一篇很长的 wiki 页面，希望工程师把它粘贴进提示词。"
+        },
+        {
+          "text": "Send guidance by email once.",
+          "correct": false,
+          "explain": "不適。共有も更新もされない。",
+          "textZh": "发一次邮件告知指引。"
+        },
+        {
+          "text": "Put every convention into one huge CLAUDE.md shared by all repositories.",
+          "correct": false,
+          "explain": "不適。リポジトリごとの違いを反映できず、文脈も圧迫する。",
+          "textZh": "把所有约定放进一个所有仓库共享的巨大 CLAUDE.md。"
+        }
+      ],
+      "objective": "Document architectures and provide implementation guidance",
+      "reference": "https://code.claude.com/docs/en/memory",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "平台团队应如何记录实施指引，才能让 Claude Code 本身在每个仓库中遵循团队约定？",
+      "commentaryZh": "面向 AI 工具的实施指引也是文档：仓库级 CLAUDE.md 写具体约定与命令，组织级用托管配置下发，长流程封装为 Skills，全部纳入版本控制。"
+    },
+    {
+      "id": "ap6-024",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "Why should production prompts be documented and version-controlled like code?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Prompts determine system behavior, so changes need review, history, the ability to roll back, and a link to evaluation results.",
+          "correct": true,
+          "explain": "正解。プロンプトは挙動を決めるので、レビュー・履歴・巻き戻し・評価結果との紐づけが必要。",
+          "textZh": "提示词决定系统行为，因此变更需要评审、历史记录、回滚能力，并与评估结果关联。"
+        },
+        {
+          "text": "Version control makes prompts shorter.",
+          "correct": false,
+          "explain": "不適。長さとは無関係。設問の課題を解決しない。",
+          "textZh": "版本控制让提示词更短。"
+        },
+        {
+          "text": "The API requires a version number.",
+          "correct": false,
+          "explain": "不適。そのような要件はない。",
+          "textZh": "API 要求版本号。"
+        },
+        {
+          "text": "Documentation is only needed for code, not prompts, since this needs the fewest changes to the current setup and can ship this week.",
+          "correct": false,
+          "explain": "不適。プロンプトも重要な設計物。",
+          "textZh": "只有代码需要文档，提示词不需要，因为这对现有配置改动最少，本周就能上线。"
+        }
+      ],
+      "objective": "Document architectures and provide implementation guidance",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么生产环境的提示词应像代码一样被记录和版本控制？",
+      "commentaryZh": "提示词是系统行为的一部分，应该与代码同等管理：评审、版本、回滚、与评估结果关联。"
+    },
+    {
+      "id": "ap6-025",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "The agency requires documentation that auditors can use to understand how the benefits system reaches recommendations. Which content is essential?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The system's purpose and limits, data sources, the steps and rules applied, how humans review and decide, evaluation and bias-testing results, and how changes are controlled.",
+          "correct": true,
+          "explain": "正解。目的と限界・データ源・処理と規則・人の審査と判断・評価と偏りの検査結果・変更管理を記す。",
+          "textZh": "系统的目的与局限、数据来源、所应用的步骤和规则、人如何审核和决策、评估和偏见测试结果，以及变更如何受控。"
+        },
+        {
+          "text": "Only the vendor's model card.",
+          "correct": false,
+          "explain": "不適。この仕組み固有の情報が無い。",
+          "textZh": "只有供应商的模型卡。"
+        },
+        {
+          "text": "A statement that the system is accurate.",
+          "correct": false,
+          "explain": "不適。根拠と仕組みが示されていない。",
+          "textZh": "一句系统是准确的声明。"
+        },
+        {
+          "text": "The list of engineers who built it.",
+          "correct": false,
+          "explain": "不適。審査に必要な情報ではない。",
+          "textZh": "开发人员名单。"
+        }
+      ],
+      "objective": "Document architectures and provide implementation guidance",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "该机构要求提供审计人员可用来理解福利系统如何得出建议的文档。哪些内容必不可少？",
+      "commentaryZh": "面向审计的文档要说明\"系统如何运作以及如何被管控\"：目的、局限、数据、流程、人工决策、评估与公平性结果、变更控制。"
+    },
+    {
+      "id": "ap6-026",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What is the purpose of a runbook?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Step-by-step instructions for operating the system and responding to common problems.",
+          "correct": true,
+          "explain": "正解。運用と、よくある問題への対応の手順書。",
+          "textZh": "关于运维系统和应对常见问题的分步说明。"
+        },
+        {
+          "text": "A marketing document.",
+          "correct": false,
+          "explain": "不適。運用の手引きではない。",
+          "textZh": "一份营销文档。"
+        },
+        {
+          "text": "A list of prompts users have tried.",
+          "correct": false,
+          "explain": "不適。手順書ではない。設問の課題を解決しない。",
+          "textZh": "用户尝试过的提示词清单。"
+        },
+        {
+          "text": "A financial report.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "一份财务报告。"
+        }
+      ],
+      "objective": "Document architectures and provide implementation guidance",
+      "reference": "https://code.claude.com/docs/en/memory",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "运行手册（runbook）的作用是什么？",
+      "commentaryZh": "运行手册让值班人员在出问题时按步骤处理：症状、诊断步骤、处置、升级路径。"
+    },
+    {
+      "id": "ap6-027",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "The knowledge assistant's ingestion pipeline is complex, and only one engineer understands it. Which documentation reduces this risk most?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A design document covering chunking and indexing choices and their reasons, data-flow diagrams, operational procedures for re-indexing and failures, and how to verify freshness, reviewed by a second engineer who can run it.",
+          "correct": true,
+          "explain": "正解。設計の理由・データの流れ・再索引と障害の手順・鮮度の確認方法を記し、別の担当者が実際に動かして確認する。",
+          "textZh": "一份设计文档，涵盖分块和索引的选择及原因、数据流图、重建索引与故障处理的操作流程，以及如何验证新鲜度，并由另一位能实际运行它的工程师审阅。"
+        },
+        {
+          "text": "Comments in the code only.",
+          "correct": false,
+          "explain": "不適。設計の理由や運用手順が伝わらない。",
+          "textZh": "只有代码注释。"
+        },
+        {
+          "text": "A promise that the engineer will not leave.",
+          "correct": false,
+          "explain": "不適。リスクの解消にならない。",
+          "textZh": "承诺那位工程师不会离职。"
+        },
+        {
+          "text": "Screenshots of the vector database dashboard.",
+          "correct": false,
+          "explain": "不適。仕組みの理解につながらない。",
+          "textZh": "向量数据库看板的截图。"
+        }
+      ],
+      "objective": "Document architectures and provide implementation guidance",
+      "reference": "https://www.anthropic.com/news/contextual-retrieval",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手的摄取流水线很复杂，只有一位工程师理解。哪种文档最能降低这一风险？",
+      "commentaryZh": "降低单点依赖：设计文档写清\"为什么\"，操作手册写清\"怎么做\"，并让另一个人照着实际操作一遍来验证文档。"
+    },
+    {
+      "id": "ap6-028",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "Which sequence best represents the lifecycle for the insurer's claim-intake solution?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Discovery, design with evaluation criteria, pilot with limited scope, handoff to operations with documentation, monitoring in production, and iteration based on results.",
+          "correct": true,
+          "explain": "正解。調査→評価基準つきの設計→限定的な試行→文書つきの引き継ぎ→本番の監視→結果に基づく改善。",
+          "textZh": "需求调研、带评估标准的设计、有限范围的试点、附带文档移交运维、生产监控，以及基于结果的迭代。"
+        },
+        {
+          "text": "Build, launch to everyone, then gather requirements.",
+          "correct": false,
+          "explain": "不適。要件を後回しにすると作り直しになる。",
+          "textZh": "构建、全面上线，然后再收集需求。"
+        },
+        {
+          "text": "Design, build, launch, and consider the project finished, so that no existing workflow or user habit has to change. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。監視と改善が無いと劣化に気づけない。",
+          "textZh": "设计、构建、上线，然后认为项目结束，这样现有的工作流和用户习惯都不需要改变。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Pilot indefinitely without ever handing off.",
+          "correct": false,
+          "explain": "不適。運用への移行と価値の実現ができない。",
+          "textZh": "无限期试点，永不移交。"
+        }
+      ],
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪个顺序最能代表保险公司报案受理方案的生命周期？",
+      "commentaryZh": "生命周期：调研 → 设计（含评估标准）→ 试点 → 移交（含文档）→ 监控 → 迭代。AI 系统上线不是终点，持续监控和迭代是必需的。"
+    },
+    {
+      "id": "ap6-029",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 3,
+      "stem": "The clinical pilot met its targets. What should happen before expanding to all departments?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Confirm that results hold for the new departments' documentation styles with additional evaluation, define the operating model (ownership, support, monitoring), and plan a staged rollout with go/no-go criteria.",
+          "correct": true,
+          "explain": "正解。新しい科室での評価を追加し、運用体制を決め、可否の基準つきの段階的展開を計画する。",
+          "textZh": "用额外评估确认结果在新科室的文书风格下仍然成立，确定运营模式（负责人、支持、监控），并规划带有上线/暂停标准的分阶段推广。"
+        },
+        {
+          "text": "Expand immediately because the pilot succeeded.",
+          "correct": false,
+          "explain": "不適。条件の違う科室で同じ結果になる保証はない。",
+          "textZh": "立即扩展，因为试点成功了。"
+        },
+        {
+          "text": "Stop monitoring since the targets were met.",
+          "correct": false,
+          "explain": "不適。展開後こそ監視が重要。",
+          "textZh": "既然达到目标，就停止监控。"
+        },
+        {
+          "text": "Rebuild the system from scratch for each department.",
+          "correct": false,
+          "explain": "不適。既存の資産を活かせず無駄が大きい。",
+          "textZh": "为每个科室从头重建系统。"
+        }
+      ],
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "临床试点达到了目标。在扩展到所有科室之前应该做什么？",
+      "commentaryZh": "从试点到推广：验证结果能否迁移到新环境、明确运营模式、分阶段推广并设定上线/暂停标准。"
+    },
+    {
+      "id": "ap6-030",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "What is the main purpose of the handoff phase in a Claude solution's lifecycle?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "To transfer ownership to the team that will operate the system, with the documentation, access, training, and support processes they need.",
+          "correct": true,
+          "explain": "正解。運用するチームへ、文書・権限・研修・支援の仕組みとともに責任を移すこと。",
+          "textZh": "把所有权移交给将运营系统的团队，并提供他们所需的文档、权限、培训和支持流程。"
+        },
+        {
+          "text": "To stop all monitoring.",
+          "correct": false,
+          "explain": "不適。監視は引き継いで続ける。",
+          "textZh": "停止所有监控。"
+        },
+        {
+          "text": "To start a new project immediately, since this needs the fewest changes to the current setup and can ship this week. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。目的ではない。設問の課題を解決しない。",
+          "textZh": "立即开始一个新项目，因为这对现有配置改动最少，本周就能上线。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "To delete the evaluation data.",
+          "correct": false,
+          "explain": "不適。改善と監視に必要。",
+          "textZh": "删除评估数据。"
+        }
+      ],
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 Claude 方案的生命周期中，移交阶段的主要目的是什么？",
+      "commentaryZh": "移交的核心是\"能独立运营\"：明确所有者、交付文档、访问权限、培训和支持流程，并保留评估与监控资产。"
+    },
+    {
+      "id": "ap6-031",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "A new Claude model becomes available a year after the knowledge assistant launched. Which lifecycle practice is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Evaluate the new model on the existing evaluation and regression sets, compare quality, latency, and cost, and migrate through a controlled rollout if it is better.",
+          "correct": true,
+          "explain": "正解。既存の評価と回帰テストで比べ、品質・遅延・コストを確認し、良ければ管理された展開で移行する。",
+          "textZh": "在现有评估集和回归测试集上评估新模型，比较质量、延迟和成本，若更好则通过受控推广进行迁移。"
+        },
+        {
+          "text": "Switch immediately because newer models are always better, because the model is capable enough to handle the remaining edge cases on its own. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。挙動の変化を検証していない。",
+          "textZh": "立即切换，因为新模型总是更好，因为模型能力足够强，能自行处理其余的边缘情况。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Never consider new models after launch.",
+          "correct": false,
+          "explain": "不適。改善の機会を失い、旧モデルの廃止にも対応できない。",
+          "textZh": "上线后永远不考虑新模型。"
+        },
+        {
+          "text": "Ask users to vote on which model to use.",
+          "correct": false,
+          "explain": "不適。根拠のある比較にならない。",
+          "textZh": "让用户投票决定用哪个模型。"
+        }
+      ],
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "reference": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手上线一年后，出现了一个新的 Claude 模型。哪种生命周期做法最恰当？",
+      "commentaryZh": "模型升级是生命周期的一部分：用既有评估集和回归集比较质量、延迟和成本，通过受控推广迁移，并关注旧模型的弃用时间。"
+    },
+    {
+      "id": "ap6-032",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Why is \"iteration\" a phase in the lifecycle of an AI solution?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Production use reveals new failure cases and needs, so the system must be improved continuously based on monitoring and feedback.",
+          "correct": true,
+          "explain": "正解。本番の利用で新たな失敗や要望が見つかるため、監視と反応に基づき継続的に改善する。",
+          "textZh": "生产使用会暴露新的失败案例和需求，因此系统必须基于监控和反馈持续改进。"
+        },
+        {
+          "text": "Because the first version is always discarded.",
+          "correct": false,
+          "explain": "不適。捨てるためではない。",
+          "textZh": "因为第一个版本总会被丢弃。"
+        },
+        {
+          "text": "Because models change their weights on their own.",
+          "correct": false,
+          "explain": "不適。モデルは自動で変わらない。",
+          "textZh": "因为模型会自行改变权重。"
+        },
+        {
+          "text": "To increase the project budget.",
+          "correct": false,
+          "explain": "不適。目的ではない。設問の課題を解決しない。",
+          "textZh": "为了增加项目预算。"
+        }
+      ],
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么\"迭代\"是 AI 方案生命周期中的一个阶段？",
+      "commentaryZh": "AI 系统上线后会遇到新的输入和需求，需要基于监控和反馈持续迭代。"
+    },
+    {
+      "id": "ap6-033",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 2,
+      "stem": "Three months into the Claude Code rollout, what is the most useful lifecycle activity for the platform team?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Review adoption and outcome data by team, gather feedback on friction points, update shared configuration and guidance, and plan the next improvements.",
+          "correct": true,
+          "explain": "正解。チーム別の利用と成果を見直し、困りごとを集め、共有設定と手引きを更新し、次の改善を計画する。",
+          "textZh": "按团队回顾采用和结果数据，收集对痛点的反馈，更新共享配置和指引，并规划下一步改进。"
+        },
+        {
+          "text": "Declare the rollout complete and move on.",
+          "correct": false,
+          "explain": "不適。改善の機会を逃し、問題が放置される。",
+          "textZh": "宣布推广完成，转向其他工作。"
+        },
+        {
+          "text": "Remove Claude Code from teams with low adoption.",
+          "correct": false,
+          "explain": "不適。原因を調べずに止めるのは早計。",
+          "textZh": "从采用率低的团队中移除 Claude Code。"
+        },
+        {
+          "text": "Increase usage targets without looking at outcomes, because it relies on behavior the model already shows in testing. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。成果を伴わない利用増は目的ではない。",
+          "textZh": "不看结果就提高使用目标，因为它依赖的是模型在测试中已经表现出的行为。好几家厂商都推荐把这作为合理的起点。"
+        }
+      ],
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "reference": "https://code.claude.com/docs/en/analytics",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "Claude Code 推广三个月后，平台团队最有价值的生命周期活动是什么？",
+      "commentaryZh": "推广后的迭代：用数据看采用和成效，收集痛点，更新共享配置与指引，持续改进，而不是\"装完即止\"。"
+    },
+    {
+      "id": "ap6-034",
+      "domain": "D6",
+      "type": "multi",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "Which TWO pieces of information should be gathered during discovery to set realistic success criteria for the insurer? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Current baseline metrics, such as handling time and error rates for claim intake.",
+          "correct": true,
+          "explain": "正解。現状の基準値が無いと目標を現実的に決められない。",
+          "textZh": "当前的基线指标，例如理赔受理的处理时长和错误率。"
+        },
+        {
+          "text": "The types of errors that are unacceptable and their business impact.",
+          "correct": true,
+          "explain": "正解。許容できない誤りと影響が分かれば、品質目標と統制が決まる。",
+          "textZh": "不可接受的错误类型及其业务影响。"
+        },
+        {
+          "text": "The executives' favorite AI products.",
+          "correct": false,
+          "explain": "不適。成功基準の根拠にならない。",
+          "textZh": "高管最喜欢的 AI 产品。"
+        },
+        {
+          "text": "The number of meetings held so far.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "迄今召开的会议次数。"
+        },
+        {
+          "text": "The model's maximum output length.",
+          "correct": false,
+          "explain": "不適。業務の成功基準ではない。",
+          "textZh": "模型的最大输出长度。"
+        }
+      ],
+      "objective": "Conduct structured discovery and requirement gathering",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为了给保险公司设定现实的成功标准，需求调研中应收集哪两类信息？（选择 2 项）",
+      "commentaryZh": "设定现实成功标准需要两样东西：当前基线（从哪里出发）和错误的代价（哪些错误不能容忍）。"
+    },
+    {
+      "id": "ap6-035",
+      "domain": "D6",
+      "type": "multi",
+      "difficulty": 3,
+      "stem": "Which TWO elements make an architecture decision easier for stakeholders to accept and revisit later? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Evidence such as evaluation results or cost estimates supporting the choice.",
+          "correct": true,
+          "explain": "正解。評価や費用見積もりなどの根拠があると納得されやすい。",
+          "textZh": "支持该选择的证据，例如评估结果或成本估算。"
+        },
+        {
+          "text": "Explicit conditions under which the decision should be reconsidered.",
+          "correct": true,
+          "explain": "正解。見直しの条件を示すと、状況が変わった時に再検討しやすい。",
+          "textZh": "明确在哪些条件下应重新考虑该决策。"
+        },
+        {
+          "text": "A statement that the decision is final and cannot change.",
+          "correct": false,
+          "explain": "不適。状況の変化に対応できない。",
+          "textZh": "一句决策是最终的、不能更改的声明。"
+        },
+        {
+          "text": "Technical jargon that shows the team's expertise.",
+          "correct": false,
+          "explain": "不適。理解と納得を妨げる。",
+          "textZh": "显示团队专业性的技术术语。"
+        },
+        {
+          "text": "Omitting the alternatives that were rejected.",
+          "correct": false,
+          "explain": "不適。なぜその案なのかが伝わらない。",
+          "textZh": "省略被否决的备选方案。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两个要素能让架构决策更容易被干系人接受，并便于日后重新审视？（选择 2 项）",
+      "commentaryZh": "好的决策沟通：有证据、讲备选、说后果、给出重新评估的触发条件。这样既易接受，又能随环境变化调整。"
+    },
+    {
+      "id": "ap6-036",
+      "domain": "D6",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO practices help keep stakeholder expectations aligned during a long project? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Regular updates against agreed metrics, including bad news early.",
+          "correct": true,
+          "explain": "正解。合意した指標で定期的に報告し、悪い知らせも早く伝える。",
+          "textZh": "对照约定指标定期汇报，坏消息也要尽早告知。"
+        },
+        {
+          "text": "Demonstrating progress with real data and real users rather than polished demos.",
+          "correct": true,
+          "explain": "正解。実データと実際の利用者で進捗を見せると、期待が現実に沿う。",
+          "textZh": "用真实数据和真实用户展示进展，而不是精心制作的演示。"
+        },
+        {
+          "text": "Promising extra features to keep stakeholders happy.",
+          "correct": false,
+          "explain": "不適。期待が膨らみ、ずれが大きくなる。",
+          "textZh": "承诺额外功能来让干系人满意。"
+        },
+        {
+          "text": "Reporting only when milestones are achieved.",
+          "correct": false,
+          "explain": "不適。問題の共有が遅れる。",
+          "textZh": "只在达成里程碑时才汇报。"
+        },
+        {
+          "text": "Changing success metrics whenever results are poor.",
+          "correct": false,
+          "explain": "不適。信頼を損なう。設問の課題を解決しない。",
+          "textZh": "结果不好时就更换成功指标。"
+        }
+      ],
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在长期项目中，下列哪两项做法有助于保持干系人期望一致？（选择 2 项）",
+      "commentaryZh": "期望对齐靠透明和真实：按约定指标定期汇报（含坏消息），用真实数据展示进展，不随意加承诺或改指标。"
+    },
+    {
+      "id": "ap6-037",
+      "domain": "D6",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO documents are most useful for a team taking over a Claude-based system? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "A runbook describing how to detect, diagnose, and respond to common failures.",
+          "correct": true,
+          "explain": "正解。障害の検知・診断・対応の手順は運用の要。",
+          "textZh": "一份说明如何发现、诊断和处理常见故障的运行手册。"
+        },
+        {
+          "text": "A record of key design decisions, their reasons, and the evaluation evidence.",
+          "correct": true,
+          "explain": "正解。なぜこの設計かが分かれば、安全に変更できる。",
+          "textZh": "一份关键设计决策及其原因和评估证据的记录。"
+        },
+        {
+          "text": "The project's original sales proposal.",
+          "correct": false,
+          "explain": "不適。運用に必要な情報ではない。",
+          "textZh": "项目最初的销售提案。"
+        },
+        {
+          "text": "A list of every message in the team chat.",
+          "correct": false,
+          "explain": "不適。必要な情報を見つけられない。",
+          "textZh": "团队聊天中每一条消息的清单。"
+        },
+        {
+          "text": "Photos of the project kickoff meeting.",
+          "correct": false,
+          "explain": "不適。問われている課題とは関係のない要素。",
+          "textZh": "项目启动会的照片。"
+        }
+      ],
+      "objective": "Document architectures and provide implementation guidance",
+      "reference": "https://code.claude.com/docs/en/memory",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "对于接手一个基于 Claude 的系统的团队，下列哪两份文档最有用？（选择 2 项）",
+      "commentaryZh": "接手团队最需要\"怎么运维\"（运行手册）和\"为什么这样设计\"（决策记录与证据）。"
+    },
+    {
+      "id": "ap6-038",
+      "domain": "D6",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO activities belong to the monitoring and iteration phases of a Claude solution? (Select 2)",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Tracking quality, cost, and latency metrics in production against targets.",
+          "correct": true,
+          "explain": "正解。本番の品質・コスト・遅延を目標と比べて追う。",
+          "textZh": "在生产环境中对照目标跟踪质量、成本和延迟指标。"
+        },
+        {
+          "text": "Adding new failure cases from production to the evaluation set and improving prompts.",
+          "correct": true,
+          "explain": "正解。本番の失敗を評価に加え、改善に生かす。",
+          "textZh": "把生产中的新失败案例加入评估集，并改进提示词。"
+        },
+        {
+          "text": "Conducting the first stakeholder interviews.",
+          "correct": false,
+          "explain": "不適。それは調査の段階。",
+          "textZh": "开展第一次干系人访谈。"
+        },
+        {
+          "text": "Choosing whether the project should start.",
+          "correct": false,
+          "explain": "不適。初期の判断。設問の課題を解決しない。",
+          "textZh": "决定项目是否应该启动。"
+        },
+        {
+          "text": "Writing the initial business case.",
+          "correct": false,
+          "explain": "不適。調査・設計の段階。",
+          "textZh": "编写最初的商业论证。"
+        }
+      ],
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪两项活动属于 Claude 方案的监控和迭代阶段？（选择 2 项）",
+      "commentaryZh": "监控与迭代：对照目标跟踪生产指标，把新失败案例纳入评估，持续改进。调研和立项属于早期阶段。"
+    },
+    {
+      "id": "ap6-039",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Why should an architect state the alternatives that were considered when presenting a recommendation?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "It shows the recommendation was chosen deliberately and helps stakeholders understand the trade-offs.",
+          "correct": true,
+          "explain": "正解。比較のうえで選んだことが伝わり、トレードオフを理解してもらえる。",
+          "textZh": "这表明建议是经过权衡后选定的，并帮助干系人理解其中的取舍。"
+        },
+        {
+          "text": "It makes the presentation longer.",
+          "correct": false,
+          "explain": "不適。目的ではない。設問の課題を解決しない。",
+          "textZh": "这让汇报更长。"
+        },
+        {
+          "text": "It is required by law.",
+          "correct": false,
+          "explain": "不適。法的な要件ではない。",
+          "textZh": "这是法律要求。"
+        },
+        {
+          "text": "It lets stakeholders ignore the recommendation.",
+          "correct": false,
+          "explain": "不適。目的ではない。設問の課題を解決しない。",
+          "textZh": "这让干系人可以忽略建议。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://www.anthropic.com/engineering/building-effective-agents",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "为什么架构师在提出建议时应说明考虑过的备选方案？",
+      "commentaryZh": "说明备选方案能体现决策的严谨性，让干系人理解取舍，也为日后条件变化时重新评估留下依据。"
+    },
+    {
+      "id": "ap6-040",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 3,
+      "stem": "During discovery for the retailer, finance, merchandising, and e-commerce each describe \"success\" differently. How should the architect consolidate requirements?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "List each group's goals and constraints, translate them into measurable criteria, identify conflicts, and agree on priorities and trade-offs with a named decision-maker.",
+          "correct": true,
+          "explain": "正解。各部門の目標と制約を測れる基準に直し、衝突を明らかにし、決定権者と優先順位に合意する。",
+          "textZh": "列出各团队的目标和约束，把它们转化为可衡量的标准，识别冲突，并与指定的决策人就优先级和取舍达成一致。"
+        },
+        {
+          "text": "Pick the requirements of whichever team speaks loudest.",
+          "correct": false,
+          "explain": "不適。他部門の重要な要件を見落とす。",
+          "textZh": "采纳声音最大的团队的需求。"
+        },
+        {
+          "text": "Average all requirements into one vague goal.",
+          "correct": false,
+          "explain": "不適。測れず、衝突も解消されない。",
+          "textZh": "把所有需求平均成一个模糊的目标。"
+        },
+        {
+          "text": "Build separate systems for each team.",
+          "correct": false,
+          "explain": "不適。重複と矛盾が増える。",
+          "textZh": "为每个团队分别构建系统。"
+        }
+      ],
+      "objective": "Conduct structured discovery and requirement gathering",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在零售商的需求调研中，财务、商品运营和电商团队对\"成功\"的描述各不相同。架构师应如何整合需求？",
+      "commentaryZh": "多方需求要显式化：各自的目标和约束 → 可衡量标准 → 识别冲突 → 由明确的决策人确定优先级。"
+    },
+    {
+      "id": "ap6-041",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C2",
+      "difficulty": 2,
+      "stem": "The hospital's CMO asks whether the AI drafts are \"safe.\" How should the architect communicate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Present the controls (clinician sign-off, source checks), measured error rates by type from the evaluation and pilot, known limitations, and the monitoring plan.",
+          "correct": true,
+          "explain": "正解。統制・種類別の実測誤り率・既知の限界・監視計画を示す。",
+          "textZh": "展示控制措施（医生签字、来源核对）、评估和试点中按类型测得的错误率、已知局限以及监控计划。"
+        },
+        {
+          "text": "Say \"yes, the model is very advanced.\"",
+          "correct": false,
+          "explain": "不適。根拠のない保証。設問の課題を解決しない。",
+          "textZh": "说\"是的，模型非常先进\"。"
+        },
+        {
+          "text": "Say \"AI is never safe\" to avoid responsibility, which avoids slowing users down with additional checks or steps. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。判断材料を示していない。",
+          "textZh": "说\"AI 永远不安全\"以回避责任，这样可以避免额外的检查或步骤拖慢用户。这样也不需要额外的审批或预算。"
+        },
+        {
+          "text": "Show the model's general benchmark scores.",
+          "correct": false,
+          "explain": "不適。この業務の安全性を示さない。",
+          "textZh": "展示模型的通用基准测试分数。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "医院的首席医疗官询问 AI 草稿是否\"安全\"。架构师应如何沟通？",
+      "commentaryZh": "回答\"安全吗\"要用证据：控制措施、实测错误数据、已知局限和监控计划，而不是笼统的保证或拒绝。"
+    },
+    {
+      "id": "ap6-042",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C6",
+      "difficulty": 3,
+      "stem": "Engineering managers expected Claude Code to double output within a month. Adoption data shows uneven usage and modest gains. How should the platform team reset expectations?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Share the data openly, explain the typical adoption curve and enabling factors, agree on realistic interim targets, and focus support on teams with low adoption.",
+          "correct": true,
+          "explain": "正解。データを公開し、定着の過程と条件を説明し、現実的な中間目標に合意し、利用の少ないチームを支援する。",
+          "textZh": "公开分享数据，解释典型的采用曲线和促成因素，就现实的阶段目标达成一致，并把支持重点放在采用率低的团队。"
+        },
+        {
+          "text": "Hide the data until the numbers look better.",
+          "correct": false,
+          "explain": "不適。信頼を損なう。設問の課題を解決しない。",
+          "textZh": "在数字好看之前隐藏数据。"
+        },
+        {
+          "text": "Mandate a minimum number of prompts per engineer, so that no existing workflow or user habit has to change. It can be revisited later if the results turn out to be poor.",
+          "correct": false,
+          "explain": "不適。利用量の強制は成果につながらない。",
+          "textZh": "强制规定每位工程师的最低提示词数量，这样现有的工作流和用户习惯都不需要改变。如果效果不好，以后还可以再调整。"
+        },
+        {
+          "text": "Declare the tool a failure and stop the rollout.",
+          "correct": false,
+          "explain": "不適。早すぎる判断。設問の課題を解決しない。",
+          "textZh": "宣布该工具失败并停止推广。"
+        }
+      ],
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "reference": "https://code.claude.com/docs/en/analytics",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "工程经理们期望 Claude Code 在一个月内让产出翻倍。采用数据显示使用不均衡、收益有限。平台团队应如何重新设定期望？",
+      "commentaryZh": "期望过高时，用数据透明沟通，解释采用规律，重设阶段目标，并针对性地支持落后团队，而不是隐藏数据或强推使用量。"
+    },
+    {
+      "id": "ap6-043",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C7",
+      "difficulty": 2,
+      "stem": "The insurer's IT team will build the production version from your pilot. Which implementation guidance is most valuable?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A reference implementation with documented prompts and schemas, the evaluation suite and acceptance thresholds, integration and security requirements, and known edge cases.",
+          "correct": true,
+          "explain": "正解。文書化したプロンプトとスキーマ、評価と合格基準、連携とセキュリティの要件、既知の境界事例を渡す。",
+          "textZh": "一个参考实现，附带文档化的提示词和 schema、评估套件和验收阈值、集成与安全要求，以及已知的边缘情况。"
+        },
+        {
+          "text": "A slide deck of the pilot's results.",
+          "correct": false,
+          "explain": "不適。実装に必要な情報が足りない。",
+          "textZh": "一份试点结果的幻灯片。"
+        },
+        {
+          "text": "The pilot's API key.",
+          "correct": false,
+          "explain": "不適。資格情報を渡すべきではない。",
+          "textZh": "试点用的 API 密钥。"
+        },
+        {
+          "text": "A recommendation to start from scratch.",
+          "correct": false,
+          "explain": "不適。試行で得た資産を捨てる。",
+          "textZh": "建议从零开始。"
+        }
+      ],
+      "objective": "Document architectures and provide implementation guidance",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "保险公司的 IT 团队将基于你的试点构建生产版本。哪种实施指引最有价值？",
+      "commentaryZh": "实施指引要让接手团队能复现并达标：参考实现、版本化提示词与 schema、评估套件与验收阈值、集成和安全要求、边缘情况清单。"
+    },
+    {
+      "id": "ap6-044",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C1",
+      "difficulty": 3,
+      "stem": "The model version used by the bank's assistant is scheduled for deprecation. What lifecycle plan is most appropriate?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Plan the migration early: evaluate candidate models on the regression and compliance sets, document results for model-risk review, and roll out in stages before the deprecation date.",
+          "correct": true,
+          "explain": "正解。早めに計画し、回帰と規制のテストで評価し、モデルリスクの審査用に記録し、期限前に段階的に移行する。",
+          "textZh": "尽早规划迁移：在回归测试集和合规测试集上评估候选模型，为模型风险审查记录结果，并在弃用日期前分阶段推广。"
+        },
+        {
+          "text": "Wait until the old model stops working.",
+          "correct": false,
+          "explain": "不適。障害と規制上の問題を招く。",
+          "textZh": "等到旧模型停止工作再说。"
+        },
+        {
+          "text": "Switch to the newest model the day before the deadline.",
+          "correct": false,
+          "explain": "不適。検証の時間がない。",
+          "textZh": "在截止日前一天切换到最新模型。"
+        },
+        {
+          "text": "Keep using the old model after deprecation.",
+          "correct": false,
+          "explain": "不適。廃止後は使えなくなる。",
+          "textZh": "弃用后继续使用旧模型。"
+        }
+      ],
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "reference": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "银行助手所用的模型版本已排定弃用时间。哪种生命周期计划最恰当？",
+      "commentaryZh": "模型弃用是可预期的生命周期事件：提前评估候选模型、留存验证记录（满足模型风险管理）、分阶段迁移。"
+    },
+    {
+      "id": "ap6-045",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "Which is a non-functional requirement for a Claude solution?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Responses must start within two seconds for most users.",
+          "correct": true,
+          "explain": "正解。応答時間は機能ではなく品質の要件。",
+          "textZh": "对大多数用户而言，回复必须在两秒内开始。"
+        },
+        {
+          "text": "The assistant answers questions about return policy.",
+          "correct": false,
+          "explain": "不適。それは機能要件。設問の課題を解決しない。",
+          "textZh": "助手能回答退货政策相关问题。"
+        },
+        {
+          "text": "The assistant can look up order status.",
+          "correct": false,
+          "explain": "不適。それは機能要件。設問の課題を解決しない。",
+          "textZh": "助手可以查询订单状态。"
+        },
+        {
+          "text": "The assistant can draft emails.",
+          "correct": false,
+          "explain": "不適。それは機能要件。設問の課題を解決しない。",
+          "textZh": "助手可以起草邮件。"
+        }
+      ],
+      "objective": "Conduct structured discovery and requirement gathering",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "下列哪项属于 Claude 方案的非功能性需求？",
+      "commentaryZh": "功能需求说\"做什么\"，非功能需求说\"做得怎样\"：延迟、可用性、安全、合规、成本等。"
+    },
+    {
+      "id": "ap6-046",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 3,
+      "stem": "The knowledge assistant's answers are used in safety-critical maintenance. What should the user-facing documentation and guidance include?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "What the assistant covers and does not cover, how to read citations and verify against the source manual, when to escalate, and how to report wrong answers.",
+          "correct": true,
+          "explain": "正解。対象範囲・引用の見方と原典での確認方法・引き継ぐべき場合・誤りの報告方法を示す。",
+          "textZh": "助手覆盖和不覆盖的范围、如何阅读引用并对照原始手册核实、何时需要升级，以及如何报告错误答案。"
+        },
+        {
+          "text": "A note that the assistant is always right, because it keeps cost and latency low for every request. Several vendors recommend this as a sensible starting point.",
+          "correct": false,
+          "explain": "不適。誤った信頼を生む。",
+          "textZh": "一条说明助手总是正确的备注，因为这能让每个请求的成本和延迟都保持在低水平。好几家厂商都推荐把这作为合理的起点。"
+        },
+        {
+          "text": "Only the login instructions.",
+          "correct": false,
+          "explain": "不適。安全な使い方が伝わらない。",
+          "textZh": "只有登录说明。"
+        },
+        {
+          "text": "The vector database configuration.",
+          "correct": false,
+          "explain": "不適。利用者向けではない。",
+          "textZh": "向量数据库的配置。"
+        }
+      ],
+      "objective": "Document architectures and provide implementation guidance",
+      "reference": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手的回答被用于安全攸关的维护工作。面向用户的文档和指引应包含什么？",
+      "commentaryZh": "面向用户的指引同样重要：说明范围与局限、如何核实、何时升级、如何反馈，尤其是在安全攸关的场景。"
+    },
+    {
+      "id": "ap6-047",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C4",
+      "difficulty": 2,
+      "stem": "Caseworker union representatives worry that the benefits system will be used to evaluate individual caseworkers' performance. How should the architect respond?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Clarify the system's intended purpose with leadership, document what data is and is not used for, and involve the representatives in defining governance for override and usage data.",
+          "correct": true,
+          "explain": "正解。目的を経営層と明確にし、データの用途を文書化し、上書きや利用データの管理方法の決定に代表者を参加させる。",
+          "textZh": "与领导层明确系统的预期用途，记录哪些数据用于什么、不用于什么，并邀请代表参与制定推翻记录和使用数据的治理规则。"
+        },
+        {
+          "text": "Ignore the concern, since it is not technical.",
+          "correct": false,
+          "explain": "不適。利用者の信頼は導入の成否を左右する。",
+          "textZh": "忽略这一担忧，因为它不是技术问题。"
+        },
+        {
+          "text": "Promise anything to end the discussion.",
+          "correct": false,
+          "explain": "不適。守れない約束は信頼を損なう。",
+          "textZh": "为结束讨论随便承诺。"
+        },
+        {
+          "text": "Remove all logging to reassure them.",
+          "correct": false,
+          "explain": "不適。監査と改善に必要な情報を失う。",
+          "textZh": "删除所有日志以安抚他们。"
+        }
+      ],
+      "objective": "Communicate architectural decisions and trade-offs",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "个案专员工会代表担心福利系统会被用来评估个别专员的绩效。架构师应如何回应？",
+      "commentaryZh": "干系人的顾虑往往涉及数据用途和治理。明确目的、书面记录数据用途、让相关方参与治理规则制定，比口头保证更可信。"
+    },
+    {
+      "id": "ap6-048",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C3",
+      "difficulty": 2,
+      "stem": "Users of the knowledge assistant submit many \"wrong answer\" reports, but most turn out to be about outdated documents rather than the assistant. How should the team manage this feedback loop?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Triage reports into categories, route document issues to the content owners with a tracked process, and report back to users what was fixed.",
+          "correct": true,
+          "explain": "正解。報告を分類し、文書の問題は担当者へ追跡可能な形で回し、何を直したか利用者に伝える。",
+          "textZh": "对报告分类，把文档问题通过可跟踪的流程转给内容负责人，并告知用户修复了什么。"
+        },
+        {
+          "text": "Disable the report button.",
+          "correct": false,
+          "explain": "不適。重要な信号を失う。",
+          "textZh": "停用报告按钮。"
+        },
+        {
+          "text": "Treat all reports as model errors and change prompts, so that no existing workflow or user habit has to change. This also keeps the first release small and easy to manage.",
+          "correct": false,
+          "explain": "不適。原因と対策がずれる。",
+          "textZh": "把所有报告都当作模型错误并修改提示词，这样现有的工作流和用户习惯都不需要改变。这也能让第一版保持小规模、便于管理。"
+        },
+        {
+          "text": "Ignore reports about documents.",
+          "correct": false,
+          "explain": "不適。利用者の不満と誤答の原因が残る。",
+          "textZh": "忽略关于文档的报告。"
+        }
+      ],
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "知识助手的用户提交了很多\"错误答案\"报告，但大多数其实是文档过时而不是助手的问题。团队应如何管理这一反馈闭环？",
+      "commentaryZh": "反馈闭环要分诊：模型问题进提示词和评估，内容问题转给文档负责人，并向用户回告处理结果。"
+    },
+    {
+      "id": "ap6-049",
+      "domain": "D6",
+      "type": "scenario",
+      "scenario": "C5",
+      "difficulty": 2,
+      "stem": "The catalog enrichment pilot is ready to hand off to the merchandising operations team. What must be in place for a successful handoff?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A named owner, documented prompts and quality gates, a runbook for failed batches, monitoring dashboards, and a change process with evaluation.",
+          "correct": true,
+          "explain": "正解。担当者・文書化したプロンプトと品質ゲート・失敗時の手順・監視・評価つきの変更手順をそろえる。",
+          "textZh": "明确的负责人、文档化的提示词和质量关卡、批处理失败的运行手册、监控看板，以及带评估的变更流程。"
+        },
+        {
+          "text": "Only access to the batch job scheduler.",
+          "correct": false,
+          "explain": "不適。品質と変更の管理ができない。",
+          "textZh": "只有批处理任务调度器的访问权限。"
+        },
+        {
+          "text": "A verbal walkthrough with no documentation.",
+          "correct": false,
+          "explain": "不適。担当者が変わると失われる。",
+          "textZh": "一次口头讲解，没有文档。"
+        },
+        {
+          "text": "A promise that the architect will fix everything later, which avoids extra engineering effort while the team gathers more data. No additional approval or budget would be needed for this.",
+          "correct": false,
+          "explain": "不適。運用の自立にならない。",
+          "textZh": "承诺架构师以后会修好一切，这样在团队收集更多数据期间可以避免额外的工程投入。这样也不需要额外的审批或预算。"
+        }
+      ],
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "目录丰富化试点准备移交给商品运营团队。成功移交必须具备什么？",
+      "commentaryZh": "移交清单：负责人、文档、质量关卡、运行手册、监控、变更流程。目标是接手团队能独立运营和改进。"
+    },
+    {
+      "id": "ap6-050",
+      "domain": "D6",
+      "type": "mcq",
+      "difficulty": 1,
+      "stem": "What usually comes first in the lifecycle of a Claude solution?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Discovery of the problem, users, and requirements.",
+          "correct": true,
+          "explain": "正解。課題・利用者・要件の調査から始める。",
+          "textZh": "调研问题、用户和需求。"
+        },
+        {
+          "text": "Production monitoring.",
+          "correct": false,
+          "explain": "不適。導入後の段階。設問の課題を解決しない。",
+          "textZh": "生产监控。"
+        },
+        {
+          "text": "Handoff to operations.",
+          "correct": false,
+          "explain": "不適。後半の段階。設問の課題を解決しない。",
+          "textZh": "移交运维。"
+        },
+        {
+          "text": "Iteration based on user feedback.",
+          "correct": false,
+          "explain": "不適。導入後の段階。設問の課題を解決しない。",
+          "textZh": "基于用户反馈的迭代。"
+        }
+      ],
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "reference": "https://platform.claude.com/docs/en/test-and-evaluate/define-success",
+      "reviewedAt": "2026-11-29",
+      "stemZh": "在 Claude 方案的生命周期中，通常最先进行的是什么？",
+      "commentaryZh": "生命周期从调研开始（明确问题、用户和需求），再经过设计、试点和移交，最后进入监控与迭代的循环。"
+    }
+  ]
+}

@@ -4,15 +4,22 @@ import { migrateActiveApp } from "./sapixStorage";
 import { copyClaudeRecordsToZY } from "./learnerCopy";
 import { getSyncConfig, syncNow } from "./cloudSync";
 import CloudSyncPanel from "./CloudSyncPanel";
+import { ErrorBoundary } from "./AppGuards";
+import { getMe as getBoardMe, loadLocal as loadBoard, unreadFor, onBoardChange } from "./familyBoard";
 import { migrateClaudeCertApp } from "./claudeCert/certs";
 
 /* アプリ本体は選んだほうだけ読む。
    きょうのドリルを使う日に英検の問題まで読み込む必要はない。 */
 const DailyDrill = lazy(() => import("./DailyDrill.jsx"));
+const KanjiApp = lazy(() => import("./KanjiApp.jsx"));
+const FamilyBoard = lazy(() => import("./FamilyBoard.jsx"));
 const EikenApp = lazy(() => import("./EikenApp.jsx"));
 const ClaudeCertApp = lazy(() => import("./claudeCert/ClaudeCertApp.jsx"));
 const SapixApp = lazy(() => import("./SapixApp.jsx"));
 const StudyHistory = lazy(() => import("./StudyHistory.jsx"));
+const ScheduleApp = lazy(() => import("./ScheduleApp.jsx"));
+// 「きょうやること」は各アプリの錯題本の形を読むので、最初の読み込みを軽くするため別ファイルに
+const TodayPanel = lazy(() => import("./TodayPanel.jsx"));
 
 /** 同期を待つのはここまで。電波が弱くても勉強を始められるように */
 const SYNC_WAIT_MS = 10000;
@@ -100,11 +107,20 @@ function LearnerPicker({ onPick }) {
 }
 
 export default function App() {
-  const [initial] = useState(() => loadInitialApp(getLearner()));
+  // 伝言板の通知から開いたとき（?app=board）は伝言板から
+  const [initial] = useState(() => {
+    const fromUrl = typeof location !== "undefined" && new URLSearchParams(location.search).get("app") === "board";
+    return fromUrl ? { app: "board", course: null, cert: null } : loadInitialApp(getLearner());
+  });
+  // 伝言板の未読（この端末の人あて）。アプリ選択画面のしるしに使う
+  const [boardUnread, setBoardUnread] = useState(() => (getBoardMe() ? unreadFor(loadBoard(), getBoardMe()).length : 0));
+  useEffect(() => onBoardChange((b) => setBoardUnread(getBoardMe() ? unreadFor(b, getBoardMe()).length : 0)), []);
   const [activeApp, setActive] = useState(initial.app);
   // 旧形式から移したときだけ、開いていた科目をそのまま開く（最初の 1 回だけ）
   const [sapixCourse, setSapixCourse] = useState(initial.course);
   const [initialCert, setInitialCert] = useState(initial.cert);
+  // 「きょうやること」から英検の級を開くとき（その級のモード選択＝一番上が今日の復習）
+  const [eikenLevel, setEikenLevel] = useState(null);
   const [learner, setLearnerState] = useState(getLearner);
   // GitHub と同期している端末では、ほかの端末の記録を取り込んでからアプリを開く
   const [syncing, setSyncing] = useState(() => !!getLearner() && !!getSyncConfig());
@@ -141,6 +157,7 @@ export default function App() {
     setActive(id);
     setSapixCourse(null);
     setInitialCert(null);
+    setEikenLevel(null);
     // 勉強履歴は次に開いたときの最初の画面にはしない
     if (id === "history") return;
     try {
@@ -152,6 +169,14 @@ export default function App() {
 
   const backToMenu = () => choose("menu");
 
+  /** 「きょうやること」から、その級・科目・資格の画面を直接開く */
+  const openFromToday = ({ app, level = null, course = null, cert = null }) => {
+    choose(app);
+    if (level) setEikenLevel(level);
+    if (course) setSapixCourse(course);
+    if (cert) setInitialCert(cert);
+  };
+
   if (syncing) return <AppLoading text="☁️ 記録を同期しています…" />;
   // 学習記録は勉強者ごとに分けて保存するので、選ぶまではアプリを開かない
   if (!learner) return <LearnerPicker onPick={pickLearner} />;
@@ -161,37 +186,73 @@ export default function App() {
 
   if (active === "drill")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <DailyDrill onExitApp={backToMenu} />
-        <LearnerBadge learner={learner} />
-      </Suspense>
+      <ErrorBoundary key="drill" name="drill" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <DailyDrill onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  if (active === "board")
+    return (
+      <ErrorBoundary key="board" name="board" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <FamilyBoard onExitApp={backToMenu} />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  if (active === "kanji")
+    return (
+      <ErrorBoundary key="kanji" name="kanji" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <KanjiApp onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
     );
   if (active === "eiken")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <EikenApp onExitApp={backToMenu} />
-        <LearnerBadge learner={learner} />
-      </Suspense>
+      <ErrorBoundary key="eiken" name="eiken" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <EikenApp initialLevel={eikenLevel} onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
     );
   if (active === "claudeCert")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <ClaudeCertApp initialCert={initialCert} onExitApp={backToMenu} />
-        <LearnerBadge learner={learner} />
-      </Suspense>
+      <ErrorBoundary key="claudeCert" name="claudeCert" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <ClaudeCertApp initialCert={initialCert} onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
     );
   if (active === "sapix")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <SapixApp initialCourse={sapixCourse} onExitApp={backToMenu} />
-        <LearnerBadge learner={learner} />
-      </Suspense>
+      <ErrorBoundary key="sapix" name="sapix" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <SapixApp initialCourse={sapixCourse} onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  if (active === "schedule")
+    return (
+      <ErrorBoundary key="schedule" name="schedule" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <ScheduleApp key={learner} learner={learner} onBack={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
     );
   if (active === "history")
     return (
-      <Suspense fallback={<AppLoading />}>
-        <StudyHistory learner={learner} onBack={backToMenu} />
-      </Suspense>
+      <ErrorBoundary key="history" name="history" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <StudyHistory learner={learner} onBack={backToMenu} />
+        </Suspense>
+      </ErrorBoundary>
     );
 
   return (
@@ -216,6 +277,7 @@ export default function App() {
         }
         .app-switcher-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
         .app-switcher-card .label { font-size: 19px; font-weight: 800; color: var(--c); }
+        .app-badge { display: inline-block; margin-left: 8px; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: #DC2626; color: #fff; font-size: 13px; text-align: center; vertical-align: 2px; }
         .app-switcher-learner { display: flex; align-items: center; justify-content: center; gap: 12px; margin: -10px 0 20px; font-size: 15px; color: #2B2E28; }
         .app-switcher-learner button { background: none; border: none; color: #6B7280; text-decoration: underline; cursor: pointer; font-size: 13px; }
         .app-switcher-card .desc { font-size: 13px; color: #6B7280; margin-top: 6px; line-height: 1.6; }
@@ -227,11 +289,31 @@ export default function App() {
           <span>👤 <b>{learner}</b> さん</span>
           <button onClick={switchLearner}>勉強者を切りかえる</button>
         </div>
+        <ErrorBoundary key={`today-${learner}`} name="today" fallback={null}>
+          <Suspense fallback={<div style={{ minHeight: 120 }} />}>
+            <TodayPanel learner={learner} onOpen={openFromToday} />
+          </Suspense>
+        </ErrorBoundary>
         <div className="app-switcher-grid">
           {show("drill") && (
             <button className="app-switcher-card" style={{ "--c": "#2F5D8A" }} onClick={() => choose("drill")}>
               <div className="label">きょうのドリル</div>
               <div className="desc">小学生向けの算数・国語・理科・社会ドリル、カスタム単語・漢字テスト</div>
+            </button>
+          )}
+          {show("board") && (
+            <button className="app-switcher-card" style={{ "--c": "#1F2937" }} onClick={() => choose("board")}>
+              <div className="label">
+                💬 家族の伝言板
+                {boardUnread > 0 && <span className="app-badge">{boardUnread}</span>}
+              </div>
+              <div className="desc">こども・パパ・ママで、送る人と受け取る人をえらんでメッセージ。受け取る人の端末に知らせる</div>
+            </button>
+          )}
+          {show("kanji") && (
+            <button className="app-switcher-card" style={{ "--c": "#B5452F" }} onClick={() => choose("kanji")}>
+              <div className="label">✏️ 小学漢字テスト</div>
+              <div className="desc">学校の漢字プリントと同じ形（縦書き・―線）で、書き取り（手書き）と読みのテスト。まちがえた漢字は今日の復習に。いまは6年</div>
             </button>
           )}
           {show("eiken") && (
@@ -243,13 +325,19 @@ export default function App() {
           {show("claudeCert") && (
             <button className="app-switcher-card" style={{ "--c": "#C8743D" }} onClick={() => choose("claudeCert")}>
               <div className="label">Claude 認定</div>
-              <div className="desc">Claude 認定資格の対策。CCAO-F（Associate）・CCDV-F（Developer）・CCAR-F（Architect）から選ぶ。ドメイン別練習・模擬試験・考点讲义・錯題本・合格予測・頻出単語つき</div>
+              <div className="desc">Claude 認定資格の対策。CCAO-F（Associate）・CCDV-F（Developer）・CCAR-F（Architect）・CCAR-P（Architect Professional）から選ぶ。ドメイン別練習・模擬試験・考点讲义・錯題本・合格予測・頻出単語つき</div>
             </button>
           )}
           {show("sapix") && (
             <button className="app-switcher-card" style={{ "--c": "#2F7A8A" }} onClick={() => choose("sapix")}>
               <div className="label">Sapix</div>
               <div className="desc">学年 → 科目（算数・国語・理科・社会・英語）→ 単元の順に選ぶ。いまは4年（冬期講習相当、英語は英検5級〜4級程度）。解説・まちがえた問題の復習・単元ごとの正答率つき</div>
+            </button>
+          )}
+          {show("schedule") && (
+            <button className="app-switcher-card" style={{ "--c": "#3B6E5A" }} onClick={() => choose("schedule")}>
+              <div className="label">🗓 スケジュール管理</div>
+              <div className="desc">週ごとに毎日の学習内容を決めて、開始・終了の時刻と状態（完了・一部完了など）を記録する。日ごと・週ごとの合計時間と達成率つき</div>
             </button>
           )}
           <button className="app-switcher-card" style={{ "--c": "#5A3B8A" }} onClick={() => choose("history")}>

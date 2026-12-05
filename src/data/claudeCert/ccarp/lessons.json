@@ -1,0 +1,2046 @@
+{
+  "version": 1,
+  "reviewedAt": "2026-11-29",
+  "note": "CCAR-P 考点讲义（38 objectives，依据 Exam Guide v1.0）。正文为中文，术语附英文。不写价格、具体模型版本和上限值等易变事实，以官方链接为准。",
+  "lessons": [
+    {
+      "id": "D1-1",
+      "domain": "D1",
+      "objective": "Translate business problems into Claude-based AI solutions",
+      "titleZh": "把业务问题转化为 Claude 方案",
+      "summaryZh": "架构师收到的需求常常是\"上 AI\"\"做个聊天机器人\"这类方案化的说法。第一步是把它还原成业务问题：谁在做什么工作、哪里耗时或出错、成功如何衡量、哪些决定必须留给人。问题形态（输入是否固定、步骤是否可预知、输出是否结构化、风险多高）决定后续选用单次调用、工作流还是智能体。",
+      "concepts": [
+        {
+          "term": "Problem framing（问题定位）",
+          "zh": "把\"想要的方案\"追溯为\"要解决的问题\"：用户、痛点、现有流程、可衡量的结果。先定问题，再定交互形式和技术。"
+        },
+        {
+          "term": "Fit assessment（适配度判断）",
+          "zh": "适合 LLM 的是理解、生成、抽取、分类等语言任务；精确计算、状态存储、确定性规则应交给代码和既有系统。"
+        },
+        {
+          "term": "Constraints as requirements（约束即需求）",
+          "zh": "合规、人工决策边界、数据驻留等约束要在一开始写进需求，而不是上线前补救。"
+        },
+        {
+          "term": "Baseline（基线）",
+          "zh": "现状的耗时、错误率、成本。没有基线就无法证明价值，也无法确定目标值。"
+        }
+      ],
+      "example": {
+        "bad": "高管说\"给理赔加个 AI 智能体\"，团队马上挑选最大的模型、设计六个智能体，三个月后才发现真正的瓶颈是用药清单核对。",
+        "good": "先与一线人员走查真实案例，测量每步耗时和错误，确认哪些决定必须由人作出，再选择最简单能满足目标的模式。",
+        "whyZh": "方案的价值取决于它解决的问题是否真实且可衡量；从技术出发容易做出\"能跑但没价值\"的系统。"
+      },
+      "pitfalls": [
+        "把干系人提出的方案（聊天机器人、智能体）直接当作需求。",
+        "让模型承担确定性规则或精确计算，导致结果不可复现、难以审计。",
+        "忽视已知的合规约束，等监管问题出现后再改范围。"
+      ],
+      "examTips": [
+        "题干出现\"第一步应该做什么\"时，答案通常是明确问题、成功标准和人的决策边界，而不是选模型。",
+        "输入固定、步骤固定的题目，正解往往是\"单次调用 + 结构化输出 + 校验\"。"
+      ],
+      "practiceZh": "选一个你熟悉的业务流程，写出：用户、三个痛点、每个痛点的基线数据、成功指标、必须由人作出的决定，再判断它适合单次调用、工作流还是智能体。",
+      "references": [
+        {
+          "title": "Building effective agents（Anthropic Engineering）",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        },
+        {
+          "title": "Guides to common use cases",
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/overview"
+        },
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success"
+        }
+      ]
+    },
+    {
+      "id": "D1-2",
+      "domain": "D1",
+      "objective": "Design end-to-end architectures (input → processing → output → feedback loops)",
+      "titleZh": "端到端架构与反馈闭环",
+      "summaryZh": "生产级架构不是\"UI → Claude → 数据库\"一个方框，而是输入（校验、上下文组装、检索）→ 处理（模型调用、工具、编排）→ 输出（schema 约束、校验、交接）→ 反馈（结果回收、人工修正、评估与改进）的完整闭环。每个阶段之间要有明确契约和错误状态，避免静默失败。",
+      "concepts": [
+        {
+          "term": "Stage contracts（阶段契约）",
+          "zh": "每段定义输入、输出和错误状态，使其能独立测试、监控和替换，故障在边界处被发现。"
+        },
+        {
+          "term": "Output validation（输出校验）",
+          "zh": "用 structured outputs 或 schema 约束输出，交接前校验，失败进入重试或人工队列并告警。"
+        },
+        {
+          "term": "Feedback loop（反馈环）",
+          "zh": "记录\"模型输出 → 人工修改 → 最终版本\"、用户的\"错误\"标记和人工推翻，分类后转化为提示词改进和回归评估用例。"
+        },
+        {
+          "term": "Freshness（数据新鲜度）",
+          "zh": "输入侧的文档要增量摄取、版本管理，旧内容被替换后要移除，并监控索引新鲜度。"
+        }
+      ],
+      "example": {
+        "bad": "生成的商品描述直接上线，下游工单系统静默拒收缺字段的输出，医生修改后的版本只保存最终稿。问题几周后才被发现，也不知道改了什么。",
+        "good": "输出受 schema 约束并在交接前校验；失败显式告警；保存草稿与终稿的差异并分类；把反复出现的问题加入回归测试集。",
+        "whyZh": "没有反馈环的系统既不能持续改进，也发现不了质量衰退；静默失败是生产事故最常见的来源之一。"
+      },
+      "pitfalls": [
+        "只记录最终答案，无法区分是检索、生成还是工具出了问题。",
+        "不经审核就用所有用户修改自动更新系统，引入未经验证的变化。"
+      ],
+      "examTips": [
+        "选项中\"记录完整上下文 + 分诊 + 加入回归集\"通常优于\"删掉\"\"计数\"\"随机换答案\"。",
+        "看到\"静默拒收\"\"几周后才发现\"时，正解多是校验 + 显式失败通道 + 告警。"
+      ],
+      "practiceZh": "为一个现有的 Claude 功能画出四段架构图，在每个箭头上写出契约和错误处理方式，并标出反馈数据从哪里回收、进入哪个评估集。",
+      "references": [
+        {
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        },
+        {
+          "title": "Structured outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+        },
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+        }
+      ]
+    },
+    {
+      "id": "D1-3",
+      "domain": "D1",
+      "objective": "Select appropriate architectural patterns (workflow, agentic, augmented LLM)",
+      "titleZh": "选择架构模式：工作流、智能体、增强型 LLM",
+      "summaryZh": "Anthropic 把智能体系统分为两类：工作流（workflows，用预先写好的代码路径编排模型和工具）与智能体（agents，由模型动态决定步骤和工具）。基本构件是增强型 LLM（augmented LLM，带检索、工具、记忆的模型调用）。原则是从最简单的方案开始，只有在评估证明简单方案不够时才增加复杂度。",
+      "concepts": [
+        {
+          "term": "Workflow patterns（工作流模式）",
+          "zh": "Prompt chaining（提示链）、routing（路由）、parallelization（并行：sectioning 分段与 voting 投票）、orchestrator-workers（编排器—工作者）、evaluator-optimizer（评估者—优化者）。"
+        },
+        {
+          "term": "Agent（智能体）",
+          "zh": "适合步骤数量和顺序无法预知、需要根据中间发现调整的开放任务；代价是更高的成本、延迟和不可预测性。"
+        },
+        {
+          "term": "Augmented LLM（增强型 LLM）",
+          "zh": "一次精心设计的、带检索或工具的调用，往往就能满足大部分需求。"
+        },
+        {
+          "term": "Composability（可组合）",
+          "zh": "模式可以组合：常见简单请求走增强型 LLM，少数复杂请求路由到智能体路径。"
+        }
+      ],
+      "example": {
+        "bad": "一个固定五步的任务被做成自主智能体，结果慢、贵，偶尔还跳过某一步；团队试图在提示词里加\"绝不能跳步\"。",
+        "good": "改为代码定义顺序的工作流，只在需要判断的步骤调用模型；有明确评价标准的步骤可用评估者—优化者并设迭代上限。",
+        "whyZh": "步骤固定时，用代码保证流程比用提示词\"要求\"模型更可靠、更便宜、更快。"
+      },
+      "pitfalls": [
+        "为了\"看起来先进\"而默认使用智能体或多智能体。",
+        "把需要并行投票的高风险判断和需要路由的分类问题混为一谈。"
+      ],
+      "examTips": [
+        "子任务预先已知 → 并行化；子任务需根据输入动态拆分 → 编排器—工作者。",
+        "题干强调\"可预测的成本、延迟、可审计\" → 工作流；\"无法预知步骤\" → 智能体。"
+      ],
+      "practiceZh": "把你见过的三个 LLM 应用分别归类到五种工作流模式或智能体，写出理由，并思考哪个可以简化成增强型 LLM。",
+      "references": [
+        {
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        }
+      ]
+    },
+    {
+      "id": "D1-4",
+      "domain": "D1",
+      "objective": "Design multi-agent systems and orchestration strategies",
+      "titleZh": "多智能体系统与编排策略",
+      "summaryZh": "多智能体（如 orchestrator-subagent）用更多 token 换取广度和并行度：每个子智能体在独立上下文中深入探索，只把精炼结果交回编排器。它适合价值高、能拆成独立方向的宽任务；步骤强依赖、需要共享完整上下文的任务收益很小，协调开销反而更大。",
+      "concepts": [
+        {
+          "term": "Delegation quality（委派质量）",
+          "zh": "编排器要给子智能体明确的目标、所需输入、输出格式和任务边界；模糊的委派导致重复劳动和遗漏。"
+        },
+        {
+          "term": "Context isolation（上下文隔离）",
+          "zh": "子智能体返回浓缩的结构化结果（附来源），而不是原始记录，保持编排器上下文聚焦。"
+        },
+        {
+          "term": "Effort scaling（按复杂度投入）",
+          "zh": "在提示词中写明简单与复杂请求各需多少子智能体和工具调用，避免对简单问题过度展开。"
+        },
+        {
+          "term": "Conflict handling（冲突处理）",
+          "zh": "子智能体结果可能矛盾；用结构化结果和来源让编排器检测冲突，无法消解的交给人。"
+        }
+      ],
+      "example": {
+        "bad": "线性已知的受理流程被拆成六个智能体，每个都拿到全套工具，子智能体之间自由互相调用，出了错没人知道是哪一步。",
+        "good": "线性部分用工作流实现；真正需要并行探索的部分才用子智能体，按角色最小授权，计划写入外部记忆，按智能体粒度追踪。",
+        "whyZh": "每多一个智能体就多一份协调成本和故障点；多智能体的价值只有在任务可并行且价值足够高时才成立。"
+      },
+      "pitfalls": [
+        "把编排器的全部历史传给每个子智能体。",
+        "用\"取先到的\"\"取平均\"处理子智能体之间的冲突。"
+      ],
+      "examTips": [
+        "Anthropic 的研究系统 token 消耗远高于单智能体对话，所以题目常考\"成本是否值得\"。",
+        "强依赖、共享上下文的任务（如很多编程任务）通常不是多智能体的最佳场景。"
+      ],
+      "practiceZh": "为一个研究型任务写出编排器给子智能体的委派模板（目标、输入、格式、边界），并设计子智能体返回结果的 JSON 结构，包含来源字段。",
+      "references": [
+        {
+          "title": "How we built our multi-agent research system",
+          "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+        },
+        {
+          "title": "Subagents in the SDK",
+          "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+        },
+        {
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        }
+      ]
+    },
+    {
+      "id": "D1-5",
+      "domain": "D1",
+      "objective": "Apply decomposition techniques for complex problem solving",
+      "titleZh": "复杂问题的拆解技术",
+      "summaryZh": "拆解（decomposition）把复杂任务分成更简单的子任务，每步只做一件事，输出结构化、可校验，再作为下一步输入。它用更多调用换取准确性和可观测性：出错时能定位到具体步骤。拆解要按\"认知步骤\"或\"数据形态\"进行，而不是随机切块。",
+      "concepts": [
+        {
+          "term": "Prompt chaining（提示链）",
+          "zh": "顺序步骤，上一步输出是下一步输入；步骤之间可加程序化关卡（gate）。"
+        },
+        {
+          "term": "Structured handoff（结构化交接）",
+          "zh": "步骤之间用 XML 标签或 JSON 交接，让代码可靠解析、校验后再传递。"
+        },
+        {
+          "term": "Classify then route（先分类后处理）",
+          "zh": "面对异构输入（多种文件类型），先分类，再按类型套用专用提示词和 schema，最后汇总核对。"
+        },
+        {
+          "term": "Plan first（先规划）",
+          "zh": "先列出要覆盖的子问题和来源，执行后核对覆盖度，减少过早收敛。"
+        }
+      ],
+      "example": {
+        "bad": "一个提示词要求同时读完 60 页招标书、抽需求、映射能力、找差距并写回复，结果每次都不一样，也不知道错在哪一步。",
+        "good": "拆成：抽取需求清单 → 逐条映射能力 → 计算差距 → 基于校验过的映射起草；数值比较交给代码，易错部分单独生成并对照源数据校验。",
+        "whyZh": "每一步更简单就更准确，中间产物可以检查和记录，错误不会悄悄传到最后。"
+      },
+      "pitfalls": [
+        "把文档随机切成固定页数分别处理，破坏了需求之间的对应关系。",
+        "用\"请仔细思考\"代替结构上的拆解。"
+      ],
+      "examTips": [
+        "多跳问题（比较不同时间、不同地点的数据）正解通常是\"确定事实 → 分别取数 → 用工具计算 → 汇总引用\"。",
+        "拆解要对准错误高发处：把易错部分独立出来校验。"
+      ],
+      "practiceZh": "找一个你用单个提示词完成的复杂任务，把它拆成三到五步，定义每步的输入输出格式和校验规则，比较拆解前后的稳定性。",
+      "references": [
+        {
+          "title": "Prompting best practices（chain complex prompts）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        },
+        {
+          "title": "How we built our multi-agent research system",
+          "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+        }
+      ]
+    },
+    {
+      "id": "D1-6",
+      "domain": "D1",
+      "objective": "Align solutions to business value pillars (efficiency, transformation, productivity, cost, performance SLAs)",
+      "titleZh": "对齐商业价值支柱与性能 SLA",
+      "summaryZh": "方案要明确瞄准哪个价值支柱：效率（时长）、成本（单位成本）、生产力（产出、时间向高价值工作转移）、转型（新服务、新模式）、性能（SLA）。所选支柱决定成功指标和设计取舍，并且都需要上线前的基线。转型类价值见效慢，需要长期衡量计划。",
+      "concepts": [
+        {
+          "term": "Value pillars（价值支柱）",
+          "zh": "efficiency、cost、productivity、transformation、performance SLAs。每个支柱有对应的业务指标，而不是 token 数或提示词数量。"
+        },
+        {
+          "term": "Net effect（净效果）",
+          "zh": "汇报节省时间要扣除新增的审核时间，并同时报告质量指标。"
+        },
+        {
+          "term": "Cost predictability（成本可预测）",
+          "zh": "离线工作走批处理、缓存共享前缀、按质量门槛选最小模型、按处理件数编预算。"
+        },
+        {
+          "term": "Performance levers（性能杠杆）",
+          "zh": "交互式 SLA 靠合适的模型、缓存稳定前缀、流式输出、减少工具往返。"
+        }
+      ],
+      "example": {
+        "bad": "商业论证里写的是\"部署了 6 个智能体、编写了 200 个提示词\"，上线六周后来电量没变，团队把成功指标悄悄换成聊天满意度。",
+        "good": "用基线对比的处理时长、单件成本、错误率、释放工时作为指标；未达标时分析原因（分流还是新增需求）并调整范围，指标变更与高管讨论。",
+        "whyZh": "价值指标是项目继续获得投资的依据，偷换指标会摧毁信任。"
+      },
+      "pitfalls": [
+        "承诺无法定义的\"99.9% 准确率 SLA\"。",
+        "只报告起草节省的时间，忽略审核时间。"
+      ],
+      "examTips": [
+        "代码行数、会话数、公开基准分数都不是业务价值指标。",
+        "SLA 应建立在可测量、可控制的指标上：可用性、延迟、升级时间；质量用约定评估集上的目标管理。"
+      ],
+      "practiceZh": "为一个 Claude 项目写一页价值说明：选定的价值支柱、三个指标及其基线、目标值、测量方法、成本预算方式和复查周期。",
+      "references": [
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success"
+        },
+        {
+          "title": "Batch processing",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+        },
+        {
+          "title": "Choosing the right model",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+        }
+      ]
+    },
+    {
+      "id": "D2-1",
+      "domain": "D2",
+      "objective": "Select appropriate Claude models based on trade-offs",
+      "titleZh": "基于权衡选择 Claude 模型",
+      "summaryZh": "选模型是质量、延迟、成本和请求量之间的权衡，依据应是在自己代表性任务上的评估结果，而不是\"最新\"\"最大\"或别人的选择。常见做法是让满足质量门槛的最小模型承担主流量，难例或低置信度请求升级到更强的模型；推理深度（extended thinking、effort）也是可按请求调节的成本杠杆。",
+      "concepts": [
+        {
+          "term": "Tiers（模型档位）",
+          "zh": "更小更快的模型适合高吞吐、低延迟、定义清晰的任务；能力更强的模型适合复杂推理和低频高风险分析。具体型号和价格以官方页面为准。"
+        },
+        {
+          "term": "Cascade / routing（级联与路由）",
+          "zh": "先用快模型处理，低置信度或失败的再交给强模型；或按任务类型、组件分别选模型。"
+        },
+        {
+          "term": "Reasoning budget（推理预算）",
+          "zh": "扩展思考和 effort 以 token 和时间换准确率，只对评估证明有收益的复杂请求开启。"
+        },
+        {
+          "term": "Version pinning（版本固定）",
+          "zh": "受监管场景固定具体模型版本，跟踪弃用计划，迁移前重跑验证套件；别名适合追新。"
+        }
+      ],
+      "example": {
+        "bad": "为了\"保险\"，实时意图分类和每周分析都用最强的模型，并对所有请求开启最大推理，成本和延迟都超出预算。",
+        "good": "实时分类用快模型；每周分析用强模型走批处理；复杂请求才开启扩展思考；各组件分别用评估集验证。",
+        "whyZh": "同一系统的不同组件需求不同，统一用一个模型会在某些地方浪费、在另一些地方不够。"
+      },
+      "pitfalls": [
+        "根据一次评估结果就停止监控，或把一步的结论推广到所有步骤。",
+        "用别名指向最新模型，却承诺\"未经验证不变更\"。"
+      ],
+      "examTips": [
+        "题干给出\"小模型已达到目标、大模型只略好\"时，正解是小模型为主 + 难例升级。",
+        "低频、高风险、对延迟不敏感 → 更强模型；高频、简单、低延迟 → 更快模型。"
+      ],
+      "practiceZh": "拿一个任务的 50 条代表性样本，在两个档位的模型上运行，记录准确率、p95 延迟和单条成本，写出你的选择理由和升级条件。",
+      "references": [
+        {
+          "title": "Choosing the right model",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+        },
+        {
+          "title": "Models overview",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        },
+        {
+          "title": "Effort",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/effort"
+        },
+        {
+          "title": "Model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        }
+      ]
+    },
+    {
+      "id": "D2-2",
+      "domain": "D2",
+      "objective": "Design system prompts, templates, and guardrails",
+      "titleZh": "系统提示词、模板与护栏",
+      "summaryZh": "系统提示词放稳定的、适用于所有对话的内容：角色、范围边界、语气、升级规则、输出约定；每次变化的数据放在用户消息或通过工具获取。模板把固定指令和可变数据分开（用 XML 标签槽位），便于版本管理、测试和缓存。护栏要分层：提示词只是一层，关键约束必须在模型之外落实。",
+      "concepts": [
+        {
+          "term": "Explain the why（说明原因）",
+          "zh": "对能力强的模型，用平和的语气说明规则及原因并给出边界示例，比大写的\"NEVER\"更能正确泛化，避免过度执行。"
+        },
+        {
+          "term": "Templates（模板）",
+          "zh": "固定指令 + 带标签的变量槽位；不变部分在前，便于缓存和对比测试。"
+        },
+        {
+          "term": "Data vs instructions（数据与指令分离）",
+          "zh": "检索到的文档、邮件等外部内容用标签包裹，声明它们是数据；真正的保护来自权限控制和输出检查。"
+        },
+        {
+          "term": "Input screening（输入筛查）",
+          "zh": "用轻量模型调用对输入分类（违规、注入），拦截或分流可疑输入。"
+        }
+      ],
+      "example": {
+        "bad": "系统提示词里写满大写的\"绝不能\"，还放了 API 密钥并\"要求保密\"；外部文档直接拼进系统提示词。",
+        "good": "规则配理由和示例；密钥只放在工具执行层；外部内容用标签标为数据；在模型之外做访问控制和输出过滤。",
+        "whyZh": "提示词无法保证不泄露、不被注入；凡是进入上下文的内容都要假设可能暴露。"
+      },
+      "pitfalls": [
+        "把检索内容放进系统提示词，给不可信内容更高权限。",
+        "在开头放时间戳等每次变化的内容，破坏一致性和缓存。"
+      ],
+      "examTips": [
+        "选项\"只靠一句提示词\"在安全题中几乎总是错的，正解是多层防御。",
+        "临床、金融类护栏题常考\"只依据提供资料、缺失要标注、不添加建议\"。"
+      ],
+      "practiceZh": "把一个现有系统提示词改写成模板：列出固定部分和变量槽位，为每条规则补上原因和一个正例一个反例，并列出哪些约束需要在模型外落实。",
+      "references": [
+        {
+          "title": "Prompting best practices",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "title": "Mitigate jailbreaks and prompt injections",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+        },
+        {
+          "title": "Reduce prompt leak",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak"
+        }
+      ]
+    },
+    {
+      "id": "D2-3",
+      "domain": "D2",
+      "objective": "Apply prompt engineering techniques (zero-shot, few-shot, chain-of-thought)",
+      "titleZh": "提示工程技术：零样本、少样本、思维链",
+      "summaryZh": "零样本（只给指令）适合简单清晰的任务；少样本（给几个输入—输出示例）最适合控制格式、语气和边界判断；思维链（先推理再回答）适合多步分析、数学和多因素决策，但会增加 token 和延迟。选择技术要看任务和评估结果，而不是\"越多越好\"。",
+      "concepts": [
+        {
+          "term": "Few-shot design（示例设计）",
+          "zh": "示例要多样、贴近真实输入、覆盖边界和各类别，用 example 标签包裹；说明示例展示的是格式和风格，避免照搬表面细节。"
+        },
+        {
+          "term": "Chain-of-thought（思维链）",
+          "zh": "让模型在结构化的推理部分逐条处理规则并引用依据，再输出结构化结论，既提高准确率又便于人工复核。"
+        },
+        {
+          "term": "Extended thinking（扩展思考）",
+          "zh": "为复杂问题提供更多推理空间；简单查询开启只会增加成本和延迟。"
+        },
+        {
+          "term": "Escape hatch（退出选项）",
+          "zh": "分类边界模糊时，允许\"无法判断\"并转人工，避免把不确定性变成隐藏错误。"
+        }
+      ],
+      "example": {
+        "bad": "少样本示例中八个来自主流类别、一个来自弱类别，模型在弱类别上表现差；示例里的商品名被照搬到新描述里。",
+        "good": "重新平衡示例，加入弱类别和边界情形，使用表面细节各不相同的示例，并说明示例的用途；修改后在评估集上验证。",
+        "whyZh": "示例的分布和细节会直接影响模型的判断和输出，示例本身就是提示词中最强的信号之一。"
+      },
+      "pitfalls": [
+        "对简单的查询类任务也使用思维链，白白增加延迟。",
+        "强制模型在模糊类别中二选一。"
+      ],
+      "examTips": [
+        "题干\"结构和语气不一致\"→ 少样本 + 明确输出结构；\"规则相互影响、需要可审计\"→ 结构化推理。",
+        "解释指令背后的目的能帮助模型在未覆盖的情况下正确泛化。"
+      ],
+      "practiceZh": "为一个分类任务分别写零样本、少样本和带推理的三个版本，在同一评估集上比较准确率和平均输出长度，记录哪种技术在哪类样本上更好。",
+      "references": [
+        {
+          "title": "Prompting best practices（use examples effectively）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "title": "Extended thinking",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+        }
+      ]
+    },
+    {
+      "id": "D2-4",
+      "domain": "D2",
+      "objective": "Optimize context windows and manage token usage",
+      "titleZh": "优化上下文窗口与 token 用量",
+      "summaryZh": "上下文窗口是单次请求可容纳的 token 总量（输入加输出），也是有限的\"注意力资源\"。上下文工程的目标是每一步给出最小但充分的高信号信息：相关数据、必要工具、精炼历史。长文档放在前、问题放在后；长任务要清理或压缩过时内容；用 token 计数 API 预估容量和成本。",
+      "concepts": [
+        {
+          "term": "Relevance selection（相关性选择）",
+          "zh": "只传当前任务需要的数据（如本次就诊的在用药物），并清楚标注；\"传全部再让模型忽略\"不可靠。"
+        },
+        {
+          "term": "Long-context layout（长上下文布局）",
+          "zh": "长文档用标签和元数据（来源、日期）包裹放在前面，用户问题放在最后。"
+        },
+        {
+          "term": "Compaction / context editing（压缩与上下文编辑）",
+          "zh": "长任务中总结早期对话、清除过时的工具结果，把需要保留的要点写入外部记忆。"
+        },
+        {
+          "term": "Token counting（token 计数）",
+          "zh": "对代表性请求（含系统提示词和工具定义）计数，上线后以实际用量监控为准。"
+        }
+      ],
+      "example": {
+        "bad": "临床摘要器每次接收完整的多年病历，摘要引用了无关的旧病情；长对话超出窗口时系统静默丢弃最早的消息，丢失了身份验证状态。",
+        "good": "只选取本次相关的数据并标注；接近上限前把早期轮次压缩为结构化状态（已验证身份、未完成请求、已执行操作），保留最近原文。",
+        "whyZh": "无关信息会分散注意力，关键信息丢失会导致错误操作；上下文要主动管理而不是被动堆积。"
+      },
+      "pitfalls": [
+        "以为换更大的上下文窗口就能解决注意力分散。",
+        "按单词数估算 token，或让模型自己估算。"
+      ],
+      "examTips": [
+        "题干\"性能随时间下降、上下文里全是旧工具结果\"→ 上下文编辑或压缩 + 外部记忆。",
+        "智能体之间交接只传下一步需要的字段，并附来源。"
+      ],
+      "practiceZh": "选一个长对话或长任务，统计每类内容（系统提示词、工具、历史、检索结果、输出）占用的 token，找出最大的一类并设计压缩或按需加载方案。",
+      "references": [
+        {
+          "title": "Effective context engineering for AI agents",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+        },
+        {
+          "title": "Token counting",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+        },
+        {
+          "title": "Context windows",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+        },
+        {
+          "title": "Context editing",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+        }
+      ]
+    },
+    {
+      "id": "D2-5",
+      "domain": "D2",
+      "objective": "Implement prompt reuse strategies (caching, modular prompts, Skills)",
+      "titleZh": "提示词复用：缓存、模块化提示词与 Skills",
+      "summaryZh": "复用有三种层次：提示词缓存（prompt caching）复用相同前缀的处理结果以降低延迟和输入成本；模块化提示词把风格指南、术语表、任务指令拆成可单独维护和测试的组件；Agent Skills 把可重复的流程（指令、模板、脚本）打包，按需加载。三者都依赖\"稳定内容与变化内容分离\"。",
+      "concepts": [
+        {
+          "term": "Prefix caching（前缀缓存）",
+          "zh": "缓存按前缀逐字节匹配：稳定内容（工具、系统提示词、固定资料）放前面并设置 cache breakpoint，变化内容放后面；前缀中的时间戳或不确定的序列化顺序会让缓存失效。"
+        },
+        {
+          "term": "Cache with batch（与批处理叠加）",
+          "zh": "大量请求共享同一前缀时，批处理折扣与缓存可以同时生效。"
+        },
+        {
+          "term": "Modular prompts（模块化提示词）",
+          "zh": "共享组件只需更新和测试一次即可多处复用，保持行为一致。"
+        },
+        {
+          "term": "Progressive disclosure（渐进式披露）",
+          "zh": "Skills 先只加载名称和描述，相关时读入 SKILL.md 正文，需要时再打开附属文件和脚本。"
+        }
+      ],
+      "example": {
+        "bad": "工具列表由字典生成、键顺序每次不同，系统提示词开头还有当前时间，结果几乎没有缓存命中；多个团队各自维护略有不同的发布说明提示词。",
+        "good": "按确定顺序序列化工具，把时间等变量移到缓存断点之后；把发布说明格式做成由专人维护的共享 Skill。",
+        "whyZh": "缓存命中要求前缀完全一致；复用的关键是让稳定部分真正稳定、并由一个所有者维护。"
+      },
+      "pitfalls": [
+        "只缓存每次都会变化的最新用户消息。",
+        "把所有团队的提示词粘贴进一个超长系统提示词。"
+      ],
+      "examTips": [
+        "题干\"同一长前缀 + 短变化内容，延迟和成本都是问题\"→ 静态内容在前 + 启用提示词缓存。",
+        "Skill 适合\"可重复、组织特有、多处需要\"的流程；秘密信息和一次性内容不适合。"
+      ],
+      "practiceZh": "检查一个应用的请求结构，标出哪些部分每次相同，重新排序并设置缓存断点，比较修改前后的缓存命中率、延迟和输入成本。",
+      "references": [
+        {
+          "title": "Prompt caching",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+        },
+        {
+          "title": "Agent Skills overview",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+        },
+        {
+          "title": "Equipping agents for the real world with Agent Skills",
+          "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"
+        }
+      ]
+    },
+    {
+      "id": "D3-1",
+      "domain": "D3",
+      "objective": "Evaluate tool/agent configuration for capability bloat",
+      "titleZh": "评估工具和智能体配置中的能力膨胀",
+      "summaryZh": "能力膨胀（capability bloat）指智能体拥有的工具或权限多于任务所需。后果有三：工具选择准确率下降（重叠工具让模型困惑）、上下文被工具定义占满、攻击面扩大（被注入或出错时能做的事更多）。审查方法是对照用例逐个检查工具，删除不需要的，合并重叠的，按角色最小授权，再用评估验证选择准确率。",
+      "concepts": [
+        {
+          "term": "Least privilege（最小权限）",
+          "zh": "直接删除角色不需要的能力，而不是靠日志或确认去\"盯住\"它；日志和确认只是补偿性控制。"
+        },
+        {
+          "term": "Task-oriented tools（面向任务的工具）",
+          "zh": "不要把每个 REST 端点都包装成工具；设计数量少、贴合工作方式、只返回有意义字段的工具。"
+        },
+        {
+          "term": "Role scoping（按角色授权）",
+          "zh": "抽取类子智能体只读；写操作和对外沟通放在受控、可审计的步骤中。"
+        },
+        {
+          "term": "Curated servers（精选服务器）",
+          "zh": "Claude Code 中按项目范围配置审核过的 MCP 服务器，移除不用的，必要时按需加载工具。"
+        }
+      ],
+      "example": {
+        "bad": "银行助手有 45 个工具，其中三个都能查账户；CI 里的编程智能体只需跑测试，却能推送受保护分支和删除仓库，团队打算\"加日志以便审计\"。",
+        "good": "合并重叠工具为一个描述清晰的工具；删除推送和删除权限，把凭据和允许的工具限定在测试与评论；重新评估工具选择准确率。",
+        "whyZh": "不存在的能力不可能被滥用；多余能力在提示注入或模型失误时就是风险。"
+      },
+      "pitfalls": [
+        "用\"在提示词里说明优先用哪个工具\"来弥补重复工具。",
+        "\"以防万一\"给每个子智能体全套工具或写权限。"
+      ],
+      "examTips": [
+        "官方样题考过：最小权限 = 移除不需要的工具，而不是加日志或确认。",
+        "\"换更强的模型\"几乎从来不是解决权限范围问题的正解。"
+      ],
+      "practiceZh": "列出一个智能体的全部工具，对每个工具写出\"哪个用例需要它、是否只读、是否与其他工具重叠\"，删除或合并后重新跑工具选择评估。",
+      "references": [
+        {
+          "title": "Writing effective tools for agents",
+          "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+        },
+        {
+          "title": "Agent SDK permissions",
+          "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+        },
+        {
+          "title": "Claude Code MCP",
+          "url": "https://code.claude.com/docs/en/mcp"
+        },
+        {
+          "title": "Claude Code settings",
+          "url": "https://code.claude.com/docs/en/settings"
+        }
+      ]
+    },
+    {
+      "id": "D3-2",
+      "domain": "D3",
+      "objective": "Analyze authentication and authorization requirements to identify security gaps",
+      "titleZh": "分析认证与授权需求，发现安全漏洞",
+      "summaryZh": "认证（authentication）确认调用者是谁，授权（authorization）决定它能做什么。在 Claude 集成中，两者都必须在模型之外实现：检索时按用户权限过滤文档，工具在服务端检查身份、所有权和限额，远程服务按用户授权而不是共享高权限账号。提示词里的\"不要泄露\"不是访问控制。",
+      "concepts": [
+        {
+          "term": "Identity propagation（身份传递）",
+          "zh": "把最终用户身份从客户端一路传到检索和工具服务，按用户权限过滤，避免用一个能读一切的服务账号。"
+        },
+        {
+          "term": "Server-side enforcement（服务端强制）",
+          "zh": "转账、删除等高风险操作在服务端校验权限、限额并要求增强验证（step-up）。"
+        },
+        {
+          "term": "Per-user authorization（按用户授权）",
+          "zh": "远程 MCP 服务器用 OAuth 等方式以用户自身受限的权限执行操作，审计记录能显示是谁执行的；服务器要校验令牌是签发给自己的，不能原样转发。"
+        },
+        {
+          "term": "Secrets handling（凭据管理）",
+          "zh": "凭据只放在工具执行层（密钥管理器）；组织级禁止读取 .env 等文件用托管设置的拒绝规则实现。"
+        }
+      ],
+      "example": {
+        "bad": "知识助手用一个全权限服务账号检索共享索引，再在提示词中要求\"不要向非人力资源员工透露人力资源文档\"；MCP 服务器对所有用户使用同一个管理员令牌。",
+        "good": "检索时按用户身份和文档访问控制元数据过滤；MCP 服务器按用户授权并校验令牌受众；高风险工具在服务端检查权限和限额。",
+        "whyZh": "内容一旦进入上下文就可能被输出；共享高权限令牌会造成权限提升和审计缺失。"
+      },
+      "pitfalls": [
+        "认为\"内部服务器\"\"用了 HTTPS\"就没有授权问题。",
+        "把 API 密钥放进系统提示词或工具描述。"
+      ],
+      "examTips": [
+        "同时能\"读不可信内容\"和\"对外发送\"的智能体，正解多是外发前人工审批并限制可附带的数据。",
+        "托管设置的规则优先于用户和项目设置，CLAUDE.md 只是指导不是强制。"
+      ],
+      "practiceZh": "画出一次请求从用户到检索、工具、下游 API 的路径，在每一跳标注\"谁的身份、什么权限、在哪里校验\"，找出使用共享凭据或依赖提示词约束的地方。",
+      "references": [
+        {
+          "title": "Claude Code identity and access management",
+          "url": "https://code.claude.com/docs/en/iam"
+        },
+        {
+          "title": "Agent SDK permissions",
+          "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+        },
+        {
+          "title": "MCP connector",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
+        },
+        {
+          "title": "Reduce prompt leak",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak"
+        }
+      ]
+    },
+    {
+      "id": "D3-3",
+      "domain": "D3",
+      "objective": "Evaluate accuracy-latency trade-offs and justify configuration decisions",
+      "titleZh": "评估准确率与延迟的权衡并论证配置决策",
+      "summaryZh": "很多配置都是准确率与延迟（以及成本）的交换：更强的模型、扩展思考、重排序、二次校验、更多检索结果都可能更准但更慢。正确的做法是用数据对照预先约定的质量目标和延迟预算作决定，并寻找能同时满足两者的调参空间，例如减少候选数、只对高风险类别做重检查、按复杂度路由。",
+      "concepts": [
+        {
+          "term": "Latency budget（延迟预算）",
+          "zh": "交互场景关注首个 token 时间和高百分位延迟；离线场景可以接受批处理。"
+        },
+        {
+          "term": "Risk-weighted verification（按风险验证）",
+          "zh": "第二次模型复核只用于出错代价高的类别，其余用便宜的确定性检查。"
+        },
+        {
+          "term": "Perceived latency（感知延迟）",
+          "zh": "流式输出让用户更早看到内容，即使总时长不变也能显著改善体验。"
+        },
+        {
+          "term": "Justification（论证）",
+          "zh": "配置决策要写明需求依据、实测数据和备选方案，例如\"隔夜即可 → 批处理\"。"
+        }
+      ],
+      "example": {
+        "bad": "合规团队要求每个回答都二次复核，延迟翻倍；商品团队坚持用实时 API 处理只需第二天交付的目录任务。",
+        "good": "二次复核只覆盖费用和监管条款等高风险类别；目录任务改用批处理；语音助手用快模型加流式输出，只对复杂请求深推理。",
+        "whyZh": "不按需求和数据作取舍，要么为不需要的准确率或速度付费，要么违反用户体验的要求。"
+      },
+      "pitfalls": [
+        "凭直觉在\"准确率优先\"和\"速度优先\"之间二选一。",
+        "关闭流式输出，让完整答案一次到达。"
+      ],
+      "examTips": [
+        "题干给出\"评估集上提升 + 延迟增加\"时，正解是对照目标和预算，并考虑调参。",
+        "交付时间要求宽松（如第二天）几乎总是指向批处理。"
+      ],
+      "practiceZh": "为一个检索增强助手列出三个可调参数（检索数量、重排序、模型档位），各测两档，画出准确率—延迟表，选出满足约定目标的配置并写一段论证。",
+      "references": [
+        {
+          "title": "Reducing latency",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+        },
+        {
+          "title": "Streaming messages",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming"
+        },
+        {
+          "title": "Choosing the right model",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+        },
+        {
+          "title": "Introducing Contextual Retrieval",
+          "url": "https://www.anthropic.com/news/contextual-retrieval"
+        }
+      ]
+    },
+    {
+      "id": "D3-4",
+      "domain": "D3",
+      "objective": "Analyze observability challenges and select monitoring strategies at scale",
+      "titleZh": "大规模下的可观测性挑战与监控策略",
+      "summaryZh": "LLM 系统的退化常常是\"静默\"的：没有报错、延迟正常，但回答质量在下降。可观测性要能端到端还原一次请求，并在质量层面持续监控。大规模下还要权衡存储成本与隐私：指标全量记录，详细追踪采样并保留所有异常请求，同时脱敏和设置保留期。",
+      "concepts": [
+        {
+          "term": "Tracing（追踪）",
+          "zh": "用 trace ID 串联每一步，记录提示词版本、检索上下文、工具调用与结果、模型输出、延迟和 token 用量；多智能体按智能体粒度追踪。"
+        },
+        {
+          "term": "Tiered retention（分层保留）",
+          "zh": "指标全量；完整追踪抽样 + 失败或被标记的请求全保留；敏感字段脱敏并控制访问。"
+        },
+        {
+          "term": "Quality monitoring（质量监控）",
+          "zh": "对生产样本自动评分（如相对检索来源的有据性），跟踪用户反馈趋势，相对基线告警。"
+        },
+        {
+          "term": "Agent signals（智能体信号）",
+          "zh": "每个任务的轮次、工具调用次数和 token 分布，异常值提示循环或卡住。Claude Code 可通过 OpenTelemetry 导出指标和事件。"
+        }
+      ],
+      "example": {
+        "bad": "只记录最终答案；质量两个月里逐渐下降，CPU、错误率都正常，直到业务部门投诉才发现；多智能体系统出错后无法判断是哪个智能体。",
+        "good": "全链路 trace + 提示词版本；抽样自动评分并对质量指标设基线告警；按智能体记录输入输出；日志脱敏、限期保留。",
+        "whyZh": "不能还原就不能诊断，不在质量层面监控就只能等用户投诉。"
+      },
+      "pitfalls": [
+        "为了避免隐私风险什么都不记录，或永久保存所有完整请求。",
+        "事后让模型\"解释它为什么那样回答\"来代替日志。"
+      ],
+      "examTips": [
+        "题干\"技术指标正常但业务或质量下降\"→ 质量层面的监控和抽样审查。",
+        "跟踪 Claude Code 组织用量 → 用托管设置统一配置 OpenTelemetry 导出。"
+      ],
+      "practiceZh": "为一个 Claude 应用设计日志字段表：哪些字段全量、哪些抽样、哪些必须脱敏、保留多久，并写出三条质量告警规则。",
+      "references": [
+        {
+          "title": "Claude Code monitoring（OpenTelemetry）",
+          "url": "https://code.claude.com/docs/en/monitoring-usage"
+        },
+        {
+          "title": "How we built our multi-agent research system",
+          "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+        }
+      ]
+    },
+    {
+      "id": "D3-5",
+      "domain": "D3",
+      "objective": "Design a RAG pipeline with appropriate chunking and indexing strategies",
+      "titleZh": "设计 RAG 流水线：分块与索引策略",
+      "summaryZh": "RAG 的质量首先取决于摄取：解析（尤其是表格、扫描件）、分块、补充上下文、建索引、随文档更新。分块要尊重文档结构（章节、操作步骤）并保留适度重叠；给每个分块补充\"它在全文中的位置\"的上下文再建索引（Anthropic 的 contextual retrieval），并结合关键词索引与重排序，可显著减少检索失败。",
+      "concepts": [
+        {
+          "term": "Structure-aware chunking（按结构分块）",
+          "zh": "按章节、步骤、条款切分，过小会丢失上下文（例如适用的产品型号），过大则降低检索精度。"
+        },
+        {
+          "term": "Contextual retrieval（上下文检索）",
+          "zh": "为每个分块生成简短说明并加在前面，再分别建嵌入索引和 BM25 索引；生成说明时可用提示词缓存复用整份文档以降低成本。"
+        },
+        {
+          "term": "Hybrid + rerank（混合检索与重排序）",
+          "zh": "BM25 擅长零件号、错误码等精确标识符，嵌入擅长语义；先宽召回，再用重排序精选少量高相关分块。"
+        },
+        {
+          "term": "Ingestion hygiene（摄取卫生）",
+          "zh": "表格先解析成结构；文档更新时增量重建并删除旧分块；保留源位置以便引用。"
+        }
+      ],
+      "example": {
+        "bad": "手册被切成固定 200 字符的块，只用嵌入检索；搜索\"XR-4471-B\"返回相似但错误的零件；每周文档更新后旧分块仍留在索引里。",
+        "good": "按结构分块并补充标题、章节、型号等上下文；BM25 + 嵌入 + 重排序；表格结构化解析；变更触发的增量索引并移除旧版本。",
+        "whyZh": "模型只能根据它拿到的内容回答；检索层出错，生成层再好也无济于事。"
+      },
+      "pitfalls": [
+        "文档刷新后出现自信但过时的答案，却去怀疑模型权重或 temperature。",
+        "把表格拆成单个单元格分别成块。"
+      ],
+      "examTips": [
+        "官方样题考过：文档刷新后答案自信但错误、延迟和模型不变 → 先查检索与索引。",
+        "精确标识符检索不准 → 加关键词索引做混合检索，而不是换更大的嵌入模型。"
+      ],
+      "practiceZh": "取二十份真实文档，分别用固定长度分块和按结构分块 + 上下文前缀两种方式建索引，用同一组问题比较正确段落的召回率。",
+      "references": [
+        {
+          "title": "Introducing Contextual Retrieval",
+          "url": "https://www.anthropic.com/news/contextual-retrieval"
+        },
+        {
+          "title": "Embeddings",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings"
+        },
+        {
+          "title": "Citations",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations"
+        }
+      ]
+    },
+    {
+      "id": "D3-6",
+      "domain": "D3",
+      "objective": "Apply retrieval strategies matched to data shape and query pattern",
+      "titleZh": "按数据形态和查询模式选择检索方式",
+      "summaryZh": "不同数据和问题需要不同检索：措辞多变的非结构化文本用语义或混合检索；结构化数据上的聚合与条件查询用 SQL 或 API 工具并在代码中计算；精确 ID 和实时数值直接调用权威系统；代码等有精确标识符的内容用 grep、glob 等即时检索。常见做法是先解析查询中的过滤条件，再组合多种检索。",
+      "concepts": [
+        {
+          "term": "Structured queries（结构化查询）",
+          "zh": "\"上个月在餐厅花了多少钱\"应通过带日期和类别筛选的工具查询并返回计算结果，而不是嵌入每笔交易再让模型相加。"
+        },
+        {
+          "term": "Metadata filtering（元数据过滤）",
+          "zh": "\"2024 年里昂工厂的液压故障事故\"先按年份、工厂、故障类型过滤，再做语义排序。"
+        },
+        {
+          "term": "Just-in-time retrieval（即时检索）",
+          "zh": "数据大、易变、按需使用时，让智能体用工具在需要时获取；小而稳定、总会用到的数据可预先放入。"
+        },
+        {
+          "term": "Labeled sources（来源标注）",
+          "zh": "同一应用中混合结构化与文本数据时，统一标注来源和时间，便于核对和引用。"
+        }
+      ],
+      "example": {
+        "bad": "把化验数值、交易记录和政策文本全部嵌入到同一个向量索引里，用前五名结果回答所有问题，聚合类问题经常算错。",
+        "good": "结构化与时序数据走 API 查询，硬性条件用结构化过滤，偏好用语义排序，库存和价格查实时系统，文本部分做混合检索并标注来源。",
+        "whyZh": "检索方式与数据形态不匹配时，要么漏掉记录，要么让模型做它不擅长的精确计算。"
+      },
+      "pitfalls": [
+        "用语义检索回答需要完整覆盖和精确合计的问题。",
+        "对实时数据使用缓存的旧答案。"
+      ],
+      "examTips": [
+        "题干中出现\"多少\"\"合计\"\"余额\"\"某日期范围\"→ 结构化查询工具。",
+        "在大型代码库中找函数用法 → grep/glob 即时检索优于向量检索。"
+      ],
+      "practiceZh": "收集二十个真实用户问题，按\"概念性 / 条件过滤 / 聚合计算 / 实时数值 / 精确标识符\"分类，为每类写出检索方式和所需工具。",
+      "references": [
+        {
+          "title": "Define tools",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+        },
+        {
+          "title": "Effective context engineering for AI agents",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+        },
+        {
+          "title": "Search results",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/search-results"
+        }
+      ]
+    },
+    {
+      "id": "D3-7",
+      "domain": "D3",
+      "objective": "Evaluate connection protocols and select the appropriate integration mechanism (MCP, API/CLI, agent-to-agent)",
+      "titleZh": "评估连接协议：MCP、API/CLI、智能体到智能体",
+      "summaryZh": "选择集成机制要看谁在调用、是否需要模型来选择、是否跨客户端复用以及对方是否是独立运营的智能体。MCP（Model Context Protocol）把工具、资源和提示词模板以标准方式暴露给多个 AI 客户端；固定的、确定性的调用直接写在应用代码里调用 API 更简单；模型熟悉的标准 CLI（如 gh）可直接使用；调用另一个组织独立运营的智能体时，用智能体到智能体（agent-to-agent）协议委派任务。",
+      "concepts": [
+        {
+          "term": "MCP reuse（MCP 复用）",
+          "zh": "一个 MCP 服务器可被 Claude Code、内部聊天应用、Agent SDK 服务共同使用，工具与授权保持一致；Messages API 还提供 MCP connector 直接连接远程服务器。"
+        },
+        {
+          "term": "Transports（传输方式）",
+          "zh": "stdio 适合与客户端同机运行的本地服务器；集中部署、多用户共享、按用户授权的场景用远程 HTTP 传输。"
+        },
+        {
+          "term": "Code execution with MCP（用代码调用 MCP）",
+          "zh": "在执行环境中通过代码调用工具，过滤和聚合大数据后只把结果交给模型，大幅减少中间数据占用的上下文。"
+        },
+        {
+          "term": "Agent-to-agent（智能体间协作）",
+          "zh": "对方的内部工具和数据不透明，只按任务接口委派和接收结果。"
+        }
+      ],
+      "example": {
+        "bad": "为三个客户端分别写三套问题跟踪集成；为了访问合作伙伴的估价服务，直接连接对方数据库；一个工具每次返回巨大数据集，智能体读完后丢弃大半。",
+        "good": "做一个 MCP 服务器供三个客户端复用；与合作伙伴的智能体用智能体到智能体协议；大数据在执行环境中用代码过滤后再返回。",
+        "whyZh": "合适的协议能减少重复开发、保持授权一致，并控制上下文和权限边界。"
+      },
+      "pitfalls": [
+        "认为 MCP 免去了认证和授权。",
+        "认为只有 Claude Code 能使用 MCP。"
+      ],
+      "examTips": [
+        "\"多个客户端复用同一工具\"→ MCP；\"固定、确定性、无需模型选择\"→ 直接 API；\"对方是独立运营的智能体\"→ 智能体到智能体。",
+        "模型已熟练使用的成熟 CLI，新建 MCP 服务器的价值可能不大。"
+      ],
+      "practiceZh": "列出你的系统要接入的五个外部系统，为每个选择 MCP、直接 API、CLI 或智能体到智能体，并写出选择理由、传输方式和授权方式。",
+      "references": [
+        {
+          "title": "Claude Code MCP",
+          "url": "https://code.claude.com/docs/en/mcp"
+        },
+        {
+          "title": "MCP connector",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
+        },
+        {
+          "title": "Code execution with MCP",
+          "url": "https://www.anthropic.com/engineering/code-execution-with-mcp"
+        },
+        {
+          "title": "Claude Code best practices",
+          "url": "https://code.claude.com/docs/en/best-practices"
+        }
+      ]
+    },
+    {
+      "id": "D3-8",
+      "domain": "D3",
+      "objective": "Evaluate progressive discovery vs. monolithic context strategy",
+      "titleZh": "渐进式发现与整体式上下文的取舍",
+      "summaryZh": "整体式上下文（monolithic context）在每次请求开始时就加载所有可能需要的指令、工具和数据，简单但占用上下文、可能分散注意力；渐进式发现（progressive discovery）只常驻少量核心内容，其余在需要时搜索并加载，省上下文、选择更准，但多一步发现、可能增加延迟。两者的选择取决于信息量、稳定性和使用频率。",
+      "concepts": [
+        {
+          "term": "Tool search（工具搜索）",
+          "zh": "工具目录很大时，只常驻核心工具，其余通过工具搜索机制按需加载（例如延迟加载定义）。"
+        },
+        {
+          "term": "Skills layering（技能分层加载）",
+          "zh": "元数据 → SKILL.md 主指令 → 附属文件与脚本，是渐进式发现的典型实现。"
+        },
+        {
+          "term": "When monolithic wins（整体加载适用时）",
+          "zh": "信息小、稳定、几乎每次都用时，预先加载更快、更简单，还能配合提示词缓存。"
+        },
+        {
+          "term": "CLAUDE.md vs Skills",
+          "zh": "总是需要的少量约定放 CLAUDE.md；只在特定任务中需要的流程放 Skills。"
+        }
+      ],
+      "example": {
+        "bad": "一个巨大的 CLAUDE.md 包含几十个流程，每个会话都变慢；购物助手每次请求都带 300 个工具定义，输入 token 占了大部分成本。",
+        "good": "CLAUDE.md 只保留必要约定，流程移入 Skills；核心工具常驻、其余用工具搜索按需加载；稳定前缀做缓存。",
+        "whyZh": "上下文是有限的注意力资源，按需加载让大量能力\"可用但不占用\"。"
+      },
+      "pitfalls": [
+        "把内容拆成多个文件后在启动时全部导入，负担没有变化。",
+        "把工具描述缩短成一个词来\"节省 token\"，导致选错工具。"
+      ],
+      "examTips": [
+        "题干\"数百个工具、上下文被定义占满\"→ 渐进式发现 / 工具搜索。",
+        "题干\"信息少而稳定、每次都需要\"→ 整体加载 + 缓存。"
+      ],
+      "practiceZh": "统计一个智能体每次请求中工具定义和固定说明占用的 token，挑出使用频率最低的一半，设计按需加载方案，并比较前后的工具选择准确率与延迟。",
+      "references": [
+        {
+          "title": "Tool search tool",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
+        },
+        {
+          "title": "Agent Skills overview",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+        },
+        {
+          "title": "Claude Code skills",
+          "url": "https://code.claude.com/docs/en/skills"
+        },
+        {
+          "title": "Effective context engineering for AI agents",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+        }
+      ]
+    },
+    {
+      "id": "D4-1",
+      "domain": "D4",
+      "objective": "Define evaluation metrics (accuracy, latency, cost, safety, security)",
+      "titleZh": "定义评估指标：准确率、延迟、成本、安全性、安全防护",
+      "summaryZh": "成功标准要具体、可衡量、事先约定，并覆盖多个维度：准确率（按任务定义，如字段一致率）、延迟（首个 token 时间和 p95/p99）、成本（每次请求或每件业务的成本）、安全性（违规或有害输出率）、安全防护（对抗测试下的攻击成功率）。多维指标防止一项改进悄悄损害另一项。",
+      "concepts": [
+        {
+          "term": "Measurable criteria（可衡量标准）",
+          "zh": "明确的量 + 目标值 + 测量方法，例如\"评估集上 95% 的抽取字段与源数据一致\"。"
+        },
+        {
+          "term": "Percentile latency（百分位延迟）",
+          "zh": "平均值会掩盖长尾体验差的用户，交互场景看首字时间和高百分位。"
+        },
+        {
+          "term": "Red-team metric（红队指标）",
+          "zh": "维护注入、社工、数据外泄等对抗测试集，跟踪攻击成功率并在每次变更时回归。"
+        },
+        {
+          "term": "Segmented metrics（分组指标）",
+          "zh": "高风险决策支持按群体拆分错误率，重点监控危害更大的错误类型（如错误的\"不符合条件\"）。"
+        }
+      ],
+      "example": {
+        "bad": "成功标准写成\"摘要要好、医生要喜欢\"；只看平均延迟；用通用医学基准分数证明系统可以推广。",
+        "good": "与干系人约定：评估集上的事实一致性、医生修改率、可读性、审核时间、关键错误零容忍；延迟看 p95；安全看红队攻击成功率；公平看分组错误率。",
+        "whyZh": "没有可衡量的标准就无法判断是否可上线，也无法比较方案。"
+      },
+      "pitfalls": [
+        "用总体准确率掩盖特定群体或类别的问题。",
+        "把处理量、会话数当作质量指标。"
+      ],
+      "examTips": [
+        "主观质量（品牌语调）可用书面评分标准 + 与人工校准过的模型评分器衡量。",
+        "选项中\"具体、可测、事先约定、多维\"的通常是正解。"
+      ],
+      "practiceZh": "为一个现有功能写出五个维度各一个指标、目标值和测量方法，并标出其中哪两个最可能互相冲突、如何同时监控。",
+      "references": [
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success"
+        },
+        {
+          "title": "Mitigate jailbreaks and prompt injections",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+        }
+      ]
+    },
+    {
+      "id": "D4-2",
+      "domain": "D4",
+      "objective": "Design evaluation datasets and test frameworks using mixed methodologies",
+      "titleZh": "设计评估数据集与混合方法测试框架",
+      "summaryZh": "评估集要贴近真实分布：从真实查询抽样，覆盖各类用户、语言、站点、边缘情况和\"应拒答/无答案\"的问题；模型生成的用例可补充但要人工审核。评分方法要混合：能用代码判定的（格式、数值、最终状态）用代码；主观或复杂标准用模型评分器（配清晰 rubric 并与人工校准）；定期人工抽查兜底。",
+      "concepts": [
+        {
+          "term": "Representative sampling（代表性抽样）",
+          "zh": "新站点、新语言或新用户群要补充样本，并分组报告结果、按站点设上线关卡。"
+        },
+        {
+          "term": "Outcome grading（结果评分）",
+          "zh": "智能体评估按最终状态评分，允许多种正确路径，不逐字比对过程。"
+        },
+        {
+          "term": "Repeated trials（多次运行）",
+          "zh": "输出有随机性，同一用例运行多次，统计成功率和一致性，关注\"有时成功\"的不稳定用例。"
+        },
+        {
+          "term": "Regression suite（回归套件）",
+          "zh": "把已修复的问题和关键场景固定下来，每次改提示词、模型或工具都要跑。"
+        }
+      ],
+      "example": {
+        "bad": "团队只有 30 道手写题，全部来自一家医院；每题只跑一次；评分器就是被测模型自己；任务一直只选已经能通过的。",
+        "good": "从真实查询扩充并覆盖各站点和边界；结构化部分代码评分、语言质量模型评分并与人工校准、专家分层抽查；多次运行统计一致性；定期阅读运行记录校验评分器。",
+        "whyZh": "评估集是比较所有变更的共同尺子，尺子不准，所有决策都会偏。"
+      },
+      "pitfalls": [
+        "让智能体在任务中看到评分标准和期望答案。",
+        "每次运行都更换任务，使结果无法比较。"
+      ],
+      "examTips": [
+        "题干\"智能体经多个工具完成任务\"→ 代码检查最终状态 + 模型评分对话质量 + 人工抽查。",
+        "LLM-as-judge 要有 rubric，并在样本上与人工判断对比验证。"
+      ],
+      "practiceZh": "为一个功能搭建最小评估框架：50 条真实样本（含 10 条边界和 5 条应拒答）、一个代码评分器、一个带 rubric 的模型评分器，并抽 10 条与人工评分对比一致率。",
+      "references": [
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+        },
+        {
+          "title": "Demystifying evals for AI agents",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+        }
+      ]
+    },
+    {
+      "id": "D4-3",
+      "domain": "D4",
+      "objective": "Conduct A/B testing and iterative improvements",
+      "titleZh": "AB 测试与迭代改进",
+      "summaryZh": "判断一个改动是否真的更好，要用对照实验：随机分配流量或可比对象，预先确定主要指标、最小可检测效果、样本量或时长和护栏指标，按计划执行，不\"偷看即停\"。不能直接暴露给用户的改动（如新模型版本）先做影子测试（shadow testing）：在真实流量上并行运行但不展示结果，对比并审查差异。",
+      "concepts": [
+        {
+          "term": "Randomization（随机分配）",
+          "zh": "消除选择偏差，让两组除改动外尽量相同；只在畅销品上试、或比较本月与上月都不可靠。"
+        },
+        {
+          "term": "Pre-registration（预先约定）",
+          "zh": "主要指标、样本量、时长、护栏指标都在开始前写好，避免事后挑指标。"
+        },
+        {
+          "term": "Guardrail metrics（护栏指标）",
+          "zh": "安全违规率、升级率、投诉率等；主要指标改善但护栏恶化时不上线，触发时可提前终止。"
+        },
+        {
+          "term": "Iteration discipline（迭代纪律）",
+          "zh": "一次只改一处，在同一评估集上衡量，保留无回退的改进，为每个版本做记录。"
+        }
+      ],
+      "example": {
+        "bad": "新提示词上线两天成功率更高就立即全量发布；用户评分没变就判定新检索配置\"没用\"；每次都凭直觉重写整个提示词。",
+        "good": "按预定时长和样本量执行；同时看主要指标和护栏指标；指标不一致时回到目标判断哪个更贴近价值；单变量迭代并版本化。",
+        "whyZh": "早期差异常是随机波动，事后挑指标和过早停止都会让错误的改动上线。"
+      },
+      "pitfalls": [
+        "实验结果不好就更换成功指标。",
+        "用\"高管更喜欢哪个版本\"代替转化率等真实指标。"
+      ],
+      "examTips": [
+        "题干\"无法让客户接触未验证的回答\"→ 影子测试，再逐步放量。",
+        "开发工具的改进也可以做分组对照：部分可比团队先用，再比较交付指标。"
+      ],
+      "practiceZh": "为一个提示词改动写一份实验计划：假设、主要指标、最小效果、样本量估算方法、时长、两个护栏指标、停止条件和决策规则。",
+      "references": [
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+        },
+        {
+          "title": "Claude Code analytics",
+          "url": "https://code.claude.com/docs/en/analytics"
+        }
+      ]
+    },
+    {
+      "id": "D4-4",
+      "domain": "D4",
+      "objective": "Diagnose system issues (prompt failure, hallucinations, model mismatch)",
+      "titleZh": "诊断系统问题：提示词失效、幻觉、模型不匹配",
+      "summaryZh": "诊断要分层：先确认输入和上下文是否正确（检索到了正确段落吗？数据有状态标签吗？），再看生成（内容在上下文中但回答不符），最后看模型适配（某类子集变差）和容量问题（过载、限流）。最近的变更（提示词、数据、配置、模型）往往是首要嫌疑。",
+      "concepts": [
+        {
+          "term": "Retrieval vs generation（检索与生成分层）",
+          "zh": "正确内容不在上下文 → 检索问题；在上下文但回答不符 → 生成问题。两者修复方向完全不同。"
+        },
+        {
+          "term": "Hallucination mitigation（缓解幻觉）",
+          "zh": "只用提供的资料、允许说\"未提及\"、关键论断要求引用原文、事后对照核实。"
+        },
+        {
+          "term": "Model mismatch（模型不匹配）",
+          "zh": "换小模型后只有技术类商品变差 → 按类别评估，难例路由到更强模型或改进其提示词。"
+        },
+        {
+          "term": "Capacity errors（容量错误）",
+          "zh": "过载和限流用指数退避加抖动重试、遵循 retry-after，并结合容量规划；它不是提示词问题。"
+        }
+      ],
+      "example": {
+        "bad": "摘要列出了已停用的药物，团队怀疑模型\"编造\"；加入几条新指令后格式要求失效，团队怀疑模型被重新训练；限流时在紧密循环中立即重试。",
+        "good": "发现输入缺少用药状态标签并补上；对比新旧提示词版本找到冲突指令；限流用退避重试；多智能体中逐段检查交接的输入输出。",
+        "whyZh": "很多\"模型错误\"其实是上下文或交接问题；按层定位才能对症修复。"
+      },
+      "pitfalls": [
+        "一出问题就换成能力最强的模型。",
+        "用提高 temperature 或加长输出来\"修复\"幻觉。"
+      ],
+      "examTips": [
+        "上游输出正确但下游行为错误 → 先查智能体之间的交接（是否传递、格式是否匹配）。",
+        "变更后立刻变差 → 用同一组测试比较新旧版本。"
+      ],
+      "practiceZh": "收集十个失败案例，按\"输入/上下文、检索、生成、模型适配、交接、容量\"六类标注根因，统计分布并为最多的一类写出修复方案。",
+      "references": [
+        {
+          "title": "Reduce hallucinations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "title": "Prompting best practices",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "title": "Claude API errors",
+          "url": "https://platform.claude.com/docs/en/api/errors"
+        },
+        {
+          "title": "Choosing the right model",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+        }
+      ]
+    },
+    {
+      "id": "D4-5",
+      "domain": "D4",
+      "objective": "Optimize token usage, latency, and cost-performance trade-offs",
+      "titleZh": "优化 token 用量、延迟与性价比",
+      "summaryZh": "优化先测量：从日志中按组件（系统提示词、工具、检索上下文、历史、输出）和功能拆分实际用量，找出成本大头再针对性处理。不改变模型所见内容的手段（提示词缓存、批处理）没有质量代价；截断、删提示词、换小模型可能影响质量，必须用评估集验证。",
+      "concepts": [
+        {
+          "term": "Zero-quality-cost levers（零质量代价的手段）",
+          "zh": "缓存相同前缀、把不紧急的工作走批处理、并行执行相互独立的工具调用。"
+        },
+        {
+          "term": "Output trimming（精简输出）",
+          "zh": "输出 token 往往更贵，只生成用户真正使用的部分，详细内容按需生成。"
+        },
+        {
+          "term": "Conversation caching（对话缓存）",
+          "zh": "多轮对话缓存系统提示词并逐轮推进缓存断点，超长历史再做压缩。"
+        },
+        {
+          "term": "Validated trade-offs（经验证的取舍）",
+          "zh": "把简单意图路由到小模型、削减上下文等改动，每一步都在评估集上验证。"
+        }
+      ],
+      "example": {
+        "bad": "为了把成本降低 40%，团队不经测试把系统提示词砍掉一半、把整个助手换成最小模型，还限制客户每次只能发五条消息。",
+        "good": "先拆解成本来源；缓存稳定前缀；简单意图路由到小模型；删去不必要的上下文；每项改动都用评估集验证质量。",
+        "whyZh": "盲目降级可能省下 token 却损失更多业务价值；测量和验证让优化可控。"
+      },
+      "pitfalls": [
+        "只看月度账单总额，不知道成本花在哪里。",
+        "以为停止发送对话历史就能省钱（API 是无状态的）。"
+      ],
+      "examTips": [
+        "\"不改变模型所见内容\"的降本选项：缓存和批处理。",
+        "上下文检索的预处理可以用文档级缓存 + 批处理降低成本。"
+      ],
+      "practiceZh": "导出一周的用量日志，按组件统计 token 占比，列出三项优化（至少一项零质量代价），估算节省并设计验证方法。",
+      "references": [
+        {
+          "title": "Prompt caching",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+        },
+        {
+          "title": "Batch processing",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+        },
+        {
+          "title": "Token counting",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+        },
+        {
+          "title": "Reducing latency",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
+        }
+      ]
+    },
+    {
+      "id": "D4-6",
+      "domain": "D4",
+      "objective": "Monitor system performance using logging and observability tools",
+      "titleZh": "用日志与可观测性工具监控系统表现",
+      "summaryZh": "上线前的评估只是起点，生产中的输入和使用方式会变化。监控要同时看技术指标（延迟、错误、用量）和质量与业务信号（人工修改率、自动评分、用户反馈、转化），相对基线设置统计告警，并记录每个请求使用的提示词版本，以便归因和回滚。",
+      "concepts": [
+        {
+          "term": "Real-world signals（真实信号）",
+          "zh": "医生修改率和修改类型、用户\"错误\"标记、升级率，是比上线前评估更贴近现实的质量信号。"
+        },
+        {
+          "term": "Statistical alerting（统计告警）",
+          "zh": "在足够窗口内相对滚动基线检测显著偏离；低严重度信号进入复核队列，不直接呼叫值班。"
+        },
+        {
+          "term": "Version attribution（版本归因）",
+          "zh": "记录提示词和配置版本，把质量变化关联到具体改动。"
+        },
+        {
+          "term": "Cost diagnostics（成本诊断）",
+          "zh": "用量突增时按团队、用户、模型和时间拆分，再查看背后的会话。"
+        }
+      ],
+      "example": {
+        "bad": "系统长期依赖上线前的评估结果；只监控服务器正常运行时间；任何一条差的回复都呼叫值班；业务指标下降两周，因为技术指标正常而无人处理。",
+        "good": "持续跟踪修改率与抽样自动评分；统计告警分级；技术指标正常但业务下滑时，先查最近改动并抽样阅读对话。",
+        "whyZh": "静默退化只能靠质量层面的持续监控发现。"
+      },
+      "pitfalls": [
+        "把监控看板只做给工程师，业务指标不在其中。",
+        "为降低噪音而完全不对质量告警。"
+      ],
+      "examTips": [
+        "题干\"延迟和错误率正常、业务指标下降\"→ 查最近对提示词、数据、检索的改动并抽样审查。",
+        "Claude Code 成本异常 → 按维度拆分用量数据定位源头，而不是全员停用。"
+      ],
+      "practiceZh": "为一个上线中的功能设计监控看板：技术、质量、业务三栏各三个指标，标出数据来源、基线、告警阈值和负责人。",
+      "references": [
+        {
+          "title": "Claude Code monitoring（OpenTelemetry）",
+          "url": "https://code.claude.com/docs/en/monitoring-usage"
+        },
+        {
+          "title": "Manage costs effectively（Claude Code）",
+          "url": "https://code.claude.com/docs/en/costs"
+        }
+      ]
+    },
+    {
+      "id": "D5-1",
+      "domain": "D5",
+      "objective": "Implement guardrails and safety controls",
+      "titleZh": "实施护栏与安全控制",
+      "summaryZh": "护栏要分层：输入（滥用与注入筛查、限流）、提示词（明确范围与规则）、工具（最小权限、服务端授权、高风险操作前确认）、输出（策略检查、敏感数据过滤、对照权威数据校验）、流程（人工升级与审批）。模型自身的安全训练不能替代应用层控制；对\"绝不允许\"的错误，要用确定性的外部检查。",
+      "concepts": [
+        {
+          "term": "Deterministic checks（确定性检查）",
+          "zh": "剂量必须与病历一致这类要求，用代码对照结构化数据拦截或标记，而不是靠提示词或模型自查。"
+        },
+        {
+          "term": "Pre-execution hooks（执行前拦截）",
+          "zh": "在 Agent SDK 中用工具调用前的钩子或权限规则拒绝危险命令，并在沙箱中运行。"
+        },
+        {
+          "term": "Refusal handling（拒绝处理）",
+          "zh": "流式响应因安全原因中途停止时，按停止原因处理：撤回或替换已展示片段，不机械重试。"
+        },
+        {
+          "term": "Approved templates（批准模板）",
+          "zh": "涉及决定和权利的对外信件须由人批准，并用模板限定措辞。"
+        }
+      ],
+      "example": {
+        "bad": "只靠一条措辞强硬的系统提示词；智能体可以执行任意 shell 命令，团队打算每周审查日志；消息智能体以个案专员名义自动签发决定信。",
+        "good": "输入分类 + 范围化提示词 + 最小权限工具 + 输出检查 + 人工升级；危险命令用钩子拦截并在沙箱运行；决定信经专员批准后发出。",
+        "whyZh": "任何单层都可能被绕过，分层让一次失误不至于造成伤害。"
+      },
+      "pitfalls": [
+        "认为供应商模型已经过安全训练，所以应用层不必再控制。",
+        "用免责声明代替范围控制。"
+      ],
+      "examTips": [
+        "安全题中\"事后审查日志\"几乎总是不够，正解是执行前的确定性控制。",
+        "输入筛查可以用轻量模型做前置分类。"
+      ],
+      "practiceZh": "为一个面向客户的助手画出五层护栏，每层写出具体控制、实现位置（模型内/模型外）和失效时的后果。",
+      "references": [
+        {
+          "title": "Mitigate jailbreaks and prompt injections",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+        },
+        {
+          "title": "Reduce hallucinations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "title": "Handle streaming refusals",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals"
+        },
+        {
+          "title": "Agent SDK hooks",
+          "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+        }
+      ]
+    },
+    {
+      "id": "D5-2",
+      "domain": "D5",
+      "objective": "Identify risks, limitations, and failure modes of LLM systems",
+      "titleZh": "识别 LLM 系统的风险、局限与失败模式",
+      "summaryZh": "LLM 特有的失败模式包括：流畅自信但错误的输出（幻觉）、知识截止、输出随机性、对措辞敏感、提示注入。智能体还会把这些风险放大：同时具备\"读取不可信内容\"\"访问敏感数据\"\"对外通信\"的系统可能被注入导致数据外泄；自动化让小的系统性偏差被重复成千上万次。扩大自动化前要做结构化的失败模式分析。",
+      "concepts": [
+        {
+          "term": "Lethal combination（危险组合）",
+          "zh": "不可信输入 + 敏感数据 + 外发能力同时存在时，必须拆分能力或在外发前加人工审批。"
+        },
+        {
+          "term": "Knowledge cutoff（知识截止）",
+          "zh": "需要最新信息时通过检索、工具或搜索提供，并向干系人说明这一限制。"
+        },
+        {
+          "term": "Scale amplification（规模放大）",
+          "zh": "单笔很小的错误在规模上重复会累积成损失或不公平，需要按群体监控、总量阈值和抽样复核。"
+        },
+        {
+          "term": "FMEA-style analysis（失败模式分析）",
+          "zh": "逐步列出可能的失败、可能性、严重性、可检测性和对应控制。"
+        }
+      ],
+      "example": {
+        "bad": "知识助手既能读所有文档又能代员工发邮件，没有任何审批；银行计划让助手自动处理小额争议，只关注单笔金额上限。",
+        "good": "拆分或审批外发能力；对自动处理设置总量阈值、按群体监控和抽样复核；扩大自动化前完成结构化风险分析。",
+        "whyZh": "风险评估要针对 LLM 和智能体特有的失败方式，而不只是传统的宕机和超时。"
+      },
+      "pitfalls": [
+        "认为 temperature 设为 0 就能完全消除输出差异。",
+        "在 Claude Code 中跳过逐条确认却不使用隔离环境。"
+      ],
+      "examTips": [
+        "题干\"读不可信内容 + 能对外发送\"→ 风险是间接提示注入导致外泄。",
+        "跳过权限确认的自动模式应限制在受限网络、无生产凭据的容器中。"
+      ],
+      "practiceZh": "选一个智能体，列出它能读取的数据来源、能访问的敏感数据和能执行的外部操作，判断是否构成危险组合，并写出拆分或审批方案。",
+      "references": [
+        {
+          "title": "Reduce hallucinations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        },
+        {
+          "title": "Mitigate jailbreaks and prompt injections",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+        },
+        {
+          "title": "Claude Code security",
+          "url": "https://code.claude.com/docs/en/security"
+        },
+        {
+          "title": "Models overview",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        }
+      ]
+    },
+    {
+      "id": "D5-3",
+      "domain": "D5",
+      "objective": "Apply human-in-the-loop validation strategies",
+      "titleZh": "人在回路中的验证策略",
+      "summaryZh": "人工审核要按风险分配，而不是对所有用例随机抽查同样的比例：影响权利、资金、健康或不可逆的操作在执行前由合格的人审核；中风险抽样审核；低风险自动化并监控。审核还必须\"有实质\"：审核人拥有决定权、能看到证据、容易提出异议、决定被记录。Anthropic 使用政策把面向消费者的法律、医疗、保险、金融等列为高风险用例，要求合格人员审核并披露 AI 的使用。",
+      "concepts": [
+        {
+          "term": "Risk-based review（基于风险的审核）",
+          "zh": "审核点放在付款、删除、对外沟通、影响他人权利的决定之前；只读和低风险操作可自动执行。"
+        },
+        {
+          "term": "Meaningful oversight（实质性监督）",
+          "zh": "批量盖章、只看结论不看证据的审核不能降低风险。"
+        },
+        {
+          "term": "Automation bias（自动化偏差）",
+          "zh": "草稿通常正确时审核会流于形式；用突出不确定和不一致处、关键部分强制确认、监控批准时长和漏检来对抗。"
+        },
+        {
+          "term": "Review efficiency（审核效率）",
+          "zh": "展示草稿所用的证据和政策依据、突出风险表述、按风险分级审核深度，避免审核时间超过节省的时间。"
+        }
+      ],
+      "example": {
+        "bad": "个案专员每天下班前批量批准建议；医生几秒钟就批准一份出院指导；保险公司计划对小额理赔完全取消人工参与。",
+        "good": "专员逐案查看证据并作决定；界面突出与源数据不一致的内容并要求确认用药部分；面向消费者的保险决定保留合格人员审核并告知 AI 参与。",
+        "whyZh": "只有当人真正能发现并纠正错误时，人在回路中才是有效的控制。"
+      },
+      "pitfalls": [
+        "每一次工具调用（包括只读查询）后都要求审批，导致审批疲劳。",
+        "取消审核步骤，因为\"草稿通常正确\"。"
+      ],
+      "examTips": [
+        "题干涉及消费者的保险、金融、医疗、法律决定 → 想到使用政策的高风险要求：人工审核 + 披露。",
+        "审核负担过重时，正解是让审核更高效（证据、高亮、分级），而不是取消审核。"
+      ],
+      "practiceZh": "为一个审批界面设计改进：列出审核人需要看到的三类证据、两处需要强制确认的字段，以及用于监控审核质量的两个指标。",
+      "references": [
+        {
+          "title": "Anthropic Usage Policy",
+          "url": "https://www.anthropic.com/legal/aup"
+        },
+        {
+          "title": "Agent SDK permissions",
+          "url": "https://code.claude.com/docs/en/agent-sdk/permissions"
+        },
+        {
+          "title": "Reduce hallucinations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "id": "D5-4",
+      "domain": "D5",
+      "objective": "Ensure compliance with regulations (e.g., GDPR, HIPAA, FedRAMP)",
+      "titleZh": "确保合规：GDPR、HIPAA、FedRAMP",
+      "summaryZh": "合规要求要在设计初期转化为架构约束。HIPAA：受保护健康信息流入前，确认与供应商的业务伙伴协议（BAA）覆盖所用服务和配置，并落实最少必要、访问控制和审计。GDPR：合法依据、数据最小化、目的限制、保留期限、数据主体权利，以及对重大影响的自动化决定提供人工参与和解释。FedRAMP：通过具备相应授权级别的部署环境访问模型，所有相连组件留在授权边界内。",
+      "concepts": [
+        {
+          "term": "Contract first（以合同为准）",
+          "zh": "数据保留、是否用于训练等问题以适用的商业条款和官方文档为准，由法务确认；零数据保留（ZDR）要确认覆盖所用的每个功能。"
+        },
+        {
+          "term": "Data minimization（数据最小化）",
+          "zh": "只传必要的个人数据，尽量遮蔽标识符，限制提示词和日志的保留期。"
+        },
+        {
+          "term": "Deployment boundary（部署边界）",
+          "zh": "可通过 Amazon Bedrock、Google Cloud Vertex AI 等平台在指定账户和区域使用 Claude，Claude Code 也支持这类配置。"
+        },
+        {
+          "term": "DPIA",
+          "zh": "高风险处理开展数据保护影响评估并记录合法依据，支持访问、删除等请求覆盖提示词、日志和存储的输出。"
+        }
+      ],
+      "example": {
+        "bad": "在系统提示词中写\"数据是机密的\"就把病历发给模型；用任意公共端点处理政府数据，理由是传输已加密；凭印象回答法务\"大概不会用于训练\"。",
+        "good": "PHI 流入前确认 BAA；政府数据走具备授权的环境；欧洲客户数据最小化并限期保留；数据使用问题引用适用条款由法务确认。",
+        "whyZh": "合规由合同、部署环境和数据处理设计共同保证，提示词无法提供法律保障。"
+      },
+      "pitfalls": [
+        "认为模型供应商会处理所有 GDPR 义务。",
+        "为降低法律风险而不记录处理活动。"
+      ],
+      "examTips": [
+        "HIPAA = 美国医疗信息；GDPR = 欧盟个人数据；FedRAMP = 美国联邦机构使用的云服务授权。",
+        "题干\"流量必须留在客户自己的云账户和区域\"→ 通过客户的云平台使用 Claude，并用托管设置统一配置。"
+      ],
+      "practiceZh": "为一个处理个人数据的 Claude 功能填写一张数据清单：数据类别、来源、合法依据、传给模型的字段、保留期、存储位置、对应的合同或配置依据。",
+      "references": [
+        {
+          "title": "API and data retention",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/zero-data-retention"
+        },
+        {
+          "title": "Claude Code on third-party platforms",
+          "url": "https://code.claude.com/docs/en/third-party-integrations"
+        },
+        {
+          "title": "Commercial Terms of Service",
+          "url": "https://www.anthropic.com/legal/commercial-terms"
+        },
+        {
+          "title": "Anthropic Usage Policy",
+          "url": "https://www.anthropic.com/legal/aup"
+        }
+      ]
+    },
+    {
+      "id": "D5-5",
+      "domain": "D5",
+      "objective": "Address ethical AI considerations (bias, fairness, transparency)",
+      "titleZh": "伦理考量：偏见、公平与透明",
+      "summaryZh": "公平性需要测出来：在代表性案例上按群体比较建议率和错误率，调查差异，重大改动后复查。删掉敏感字段并不能保证公平，邮编等代理变量仍可能带来偏差。透明度包括告知用户在与 AI 交互、不冒充人类、提供人工渠道，向决策者提供标准与证据，并保留记录以便问责。",
+      "concepts": [
+        {
+          "term": "Group evaluation（分组评估）",
+          "zh": "总体准确率会掩盖特定群体的问题；高风险场景重点看危害更大的错误类型。"
+        },
+        {
+          "term": "Proxy variables（代理变量）",
+          "zh": "发现某些邮编被不成比例地标记时，要分析是否由真实结果支持，必要时调整特征或阈值并记录。"
+        },
+        {
+          "term": "Disclosure（披露）",
+          "zh": "面向消费者的聊天机器人明确是 AI，不使用人名和照片冒充人类。"
+        },
+        {
+          "term": "Explainability for reviewers（面向审核人的解释）",
+          "zh": "解释服务于问责：让审核人验证推理与证据、发现错误，并向当事人说明决定。"
+        }
+      ],
+      "example": {
+        "bad": "福利系统删除所有人口统计字段就宣布\"公平\"；购物助手被要求在不告知顾客的情况下引导购买高利润商品；招聘筛选工具不记录拒绝理由。",
+        "good": "分组评估并调查差异；提出清楚标注的促销等透明替代方案；向候选人说明 AI 的作用和人的参与，向招聘人员提供标准和证据。",
+        "whyZh": "公平与透明是信任的基础，也是很多法规和使用政策的要求。"
+      },
+      "pitfalls": [
+        "问模型\"你有没有偏见\"作为检验。",
+        "为了平衡比例而人为增加其他群体的标记。"
+      ],
+      "examTips": [
+        "选项中\"分组测量 + 调查原因 + 记录\"通常优于\"删除字段\"\"隐藏信息\"。",
+        "引用让答案可追溯，是知识类应用支持透明度的重要手段。"
+      ],
+      "practiceZh": "为一个决策支持系统设计公平性评估：选择三个群体维度、两个错误指标，写出差异阈值和发现差异后的调查步骤。",
+      "references": [
+        {
+          "title": "Anthropic Transparency Hub",
+          "url": "https://www.anthropic.com/transparency"
+        },
+        {
+          "title": "Anthropic Usage Policy",
+          "url": "https://www.anthropic.com/legal/aup"
+        },
+        {
+          "title": "Citations",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/citations"
+        }
+      ]
+    },
+    {
+      "id": "D6-1",
+      "domain": "D6",
+      "objective": "Conduct structured discovery and requirement gathering",
+      "titleZh": "结构化需求调研与需求收集",
+      "summaryZh": "结构化调研的产出是：问题定义、用户与场景、约束（合规、数据、预算）和成功指标。最有效的方法是与一线人员走查真实案例，记录步骤、耗时、错误和决策规则；同时系统地收集非功能需求。调研要覆盖所有受影响和有否决权的干系人，并把模糊的诉求（\"永远正确\"\"符合品牌\"）转化为可衡量的需求和素材。",
+      "concepts": [
+        {
+          "term": "Case walkthrough（案例走查）",
+          "zh": "用近期真实案例端到端地梳理流程，比抽象愿景、演示反馈或问卷更能产出可设计的需求。"
+        },
+        {
+          "term": "Non-functional requirements（非功能需求）",
+          "zh": "请求量与峰值、延迟、数据敏感性与驻留、可用性、审计、预算，往往决定架构。"
+        },
+        {
+          "term": "Tacit knowledge（隐性知识）",
+          "zh": "专家\"凭感觉\"的判断，通过具体案例引出信号和规则，书面化后再用结果数据验证。"
+        },
+        {
+          "term": "Stakeholder coverage（干系人覆盖）",
+          "zh": "使用者、数据所有者、合规与隐私、安全、最终受众代表都要参与。"
+        }
+      ],
+      "example": {
+        "bad": "调研只请了高管写一句愿景，先给大家看了一个精致的演示，然后问卷调查\"AI 应该做什么\"；\"必须永远正确\"被原样写进需求。",
+        "good": "与理赔人员走查真实案例；收集基线和不可接受的错误类型；把\"永远正确\"转化为按类别的评估目标和不确定时的升级行为。",
+        "whyZh": "调研阶段遗漏的约束和干系人，会在后期推翻设计。"
+      },
+      "pitfalls": [
+        "只邀请 IT 团队，因为\"这是技术项目\"。",
+        "不加检验地把专家直觉直接变成系统规则。"
+      ],
+      "examTips": [
+        "题干\"干系人描述差异很大\"→ 基于真实案例的走查。",
+        "模糊的质量要求 → 索取规范和正反示例，约定判定方法。"
+      ],
+      "practiceZh": "为一个候选项目准备调研提纲：五个问题定位问题、五个非功能需求问题、需要邀请的干系人名单以及要收集的基线数据。",
+      "references": [
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success"
+        },
+        {
+          "title": "Guides to common use cases",
+          "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/overview"
+        }
+      ]
+    },
+    {
+      "id": "D6-2",
+      "domain": "D6",
+      "objective": "Communicate architectural decisions and trade-offs",
+      "titleZh": "沟通架构决策与权衡",
+      "summaryZh": "向不同干系人沟通决策要用他们关心的语言：对高管讲业务结果、风险、成本和时间；对技术评审讲实现细节。好的决策沟通包括证据（评估结果、成本估算）、考虑过的备选方案、明确的推荐以及触发重新评估的条件。干系人冲突时，挖出双方真正的关切，设计能同时满足的选项，把权衡交给共同决策。",
+      "concepts": [
+        {
+          "term": "Decision record（决策记录，ADR）",
+          "zh": "记录背景、备选方案、决策、后果和证据，让后来的人理解\"为什么\"，并在条件变化时重新评估。"
+        },
+        {
+          "term": "Criteria comparison（按标准对比）",
+          "zh": "在成本、见效时间、风险、质量、工作量上比较方案，而不是只展示架构图。"
+        },
+        {
+          "term": "Conflict resolution（化解冲突）",
+          "zh": "例如安全与产品之争，可提出带服务端授权和日志的限定范围只读访问。"
+        },
+        {
+          "term": "Framing trade-offs（表述取舍）",
+          "zh": "把\"找不到就不回答\"表述为降低错误风险的有意设计，并给出改进覆盖率的计划。"
+        }
+      ],
+      "example": {
+        "bad": "COO 问为什么不用演示里的全自主智能体，架构师讲了一通智能体循环和分词原理；安全与产品冲突时悄悄实现了完全访问。",
+        "good": "用可预测成本、速度和可审计性说明工作流的优势，展示评估证据，说明何时智能体才值得；冲突时提出限定范围的方案并共同决策。",
+        "whyZh": "被理解和接受的决策才能落地；没有记录的决策会在人员变动后被反复争论。"
+      },
+      "pitfalls": [
+        "只介绍自己偏好的方案，省略被否决的备选。",
+        "用大量术语显示专业，反而阻碍理解。"
+      ],
+      "examTips": [
+        "选项中\"用业务语言 + 证据 + 备选 + 重新评估条件\"通常是正解。",
+        "对工程师推行安全规则时，要说明风险、提供安全替代路径和例外流程。"
+      ],
+      "practiceZh": "为最近的一个技术决策写一份一页的 ADR：背景、三个备选、比较表、决策、后果和两条重新评估的触发条件。",
+      "references": [
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success"
+        },
+        {
+          "title": "Building effective agents",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        },
+        {
+          "title": "Claude Code settings",
+          "url": "https://code.claude.com/docs/en/settings"
+        }
+      ]
+    },
+    {
+      "id": "D6-3",
+      "domain": "D6",
+      "objective": "Manage stakeholder feedback loops and expectation alignment (including SLAs)",
+      "titleZh": "管理干系人反馈闭环与期望（含 SLA）",
+      "summaryZh": "期望管理靠透明和真实：用分阶段计划和可衡量的里程碑代替笼统承诺，说明演示与生产的差距，对照约定指标定期汇报（包括坏消息），发现恶化趋势就主动沟通和修复。反馈闭环要低门槛收集、定期分诊、公开改动并跟踪复发。AI 系统的 SLA 对可控指标作承诺，质量用约定评估方法的目标值加审查机制管理。",
+      "concepts": [
+        {
+          "term": "SLA structure（SLA 结构）",
+          "zh": "可用性、延迟百分位、升级处理时间作服务承诺；质量目标基于约定评估集和生产样本；配合审查周期和整改流程。"
+        },
+        {
+          "term": "Phased expectations（分阶段期望）",
+          "zh": "试点范围、准确率目标、人工审核率等里程碑，以及扩大范围的标准。"
+        },
+        {
+          "term": "Closed feedback loop（闭环反馈）",
+          "zh": "嵌入工作流的反馈入口、每周分诊、\"你说—我们改\"公告、复发跟踪。"
+        },
+        {
+          "term": "Change governance（变更治理）",
+          "zh": "频繁的风格修改请求集中收集、排优先级、用评估验证、按节奏发布。"
+        }
+      ],
+      "example": {
+        "bad": "高管期望三个月内全自动处理所有理赔，团队答应了；医生只在走廊里提意见；指标在下滑但未破阈值，团队选择等待。",
+        "good": "提出带里程碑和扩展标准的分阶段计划；在工作流中加入反馈入口并定期公布改动；趋势恶化时主动调查、告知并修复。",
+        "whyZh": "期望错位和反馈石沉大海是项目失去信任的主要原因。"
+      },
+      "pitfalls": [
+        "结果不好时修改阈值或从看板上隐藏指标。",
+        "每个修改请求都立即改生产提示词，导致回退。"
+      ],
+      "examTips": [
+        "题干要求\"100% 准确率 SLA\"→ 改为可测量的服务指标加评估集上的质量目标。",
+        "给领导的周报：约定指标进展、风险问题、待决事项、下一步。"
+      ],
+      "practiceZh": "为一个 Claude 项目起草 SLA：三项服务承诺、两项质量目标及测量方法、审查周期、未达标时的整改流程。",
+      "references": [
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success"
+        },
+        {
+          "title": "Define success criteria and build evaluations（develop tests）",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+        }
+      ]
+    },
+    {
+      "id": "D6-4",
+      "domain": "D6",
+      "objective": "Document architectures and provide implementation guidance",
+      "titleZh": "编写架构文档并提供实施指引",
+      "summaryZh": "文档的目标是让别人在你不在场时也能运维、审计和修改系统。移交文档要包括架构概述、数据流与访问控制、提示词和配置的版本管理、常见故障的运行手册、监控与告警含义、变更评估流程；面向审计的文档要说明目的与局限、数据来源、流程与规则、人工决策方式、评估与偏见测试结果和变更控制。面向 AI 工具的实施指引同样是文档：Claude Code 的 CLAUDE.md、共享设置和 Skills。",
+      "concepts": [
+        {
+          "term": "Prompts as code（提示词即代码）",
+          "zh": "生产提示词纳入版本控制，变更需评审、可回滚，并与评估结果关联。"
+        },
+        {
+          "term": "Runbook（运行手册）",
+          "zh": "症状、诊断步骤、处置、升级路径，让值班人员按步骤处理。"
+        },
+        {
+          "term": "Decision records（决策记录）",
+          "zh": "关键设计决策、原因和评估证据，接手团队才能安全地修改。"
+        },
+        {
+          "term": "Tool-facing guidance（面向工具的指引）",
+          "zh": "仓库级 CLAUDE.md 写简洁具体的约定和命令，组织级指引用托管配置下发，长流程封装为 Skills。"
+        }
+      ],
+      "example": {
+        "bad": "移交时只给了带注释的源代码和一段演示视频；复杂的摄取流水线只有一位工程师懂；团队约定写在一篇很长的 wiki 上，希望大家自己粘贴进提示词。",
+        "good": "提供架构、数据流、权限、版本、运行手册和评估流程文档；让第二位工程师照着文档实际操作一遍；约定写入纳入版本控制的 CLAUDE.md 和 Skills。",
+        "whyZh": "没有文档的系统依赖个人记忆，人员变动就会变成事故。"
+      },
+      "pitfalls": [
+        "把项目全部聊天记录当作文档交出去。",
+        "只提供供应商的模型卡作为审计材料。"
+      ],
+      "examTips": [
+        "题干\"移交给运维团队\"→ 运行手册 + 决策记录 + 监控含义 + 变更流程。",
+        "题干\"让 Claude Code 遵循团队约定\"→ 仓库 CLAUDE.md（版本控制）+ 组织级托管配置 + Skills。"
+      ],
+      "practiceZh": "为你负责的一个系统写一页运行手册，覆盖三个最常见的故障，每个包括症状、诊断命令、处置和升级联系人，然后请同事照着演练一次。",
+      "references": [
+        {
+          "title": "Claude Code memory（CLAUDE.md）",
+          "url": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "title": "Prompting best practices",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success"
+        }
+      ]
+    },
+    {
+      "id": "D6-5",
+      "domain": "D6",
+      "objective": "Support lifecycle phases (discovery, design, handoff, monitoring, iteration)",
+      "titleZh": "支持生命周期各阶段：调研、设计、移交、监控、迭代",
+      "summaryZh": "AI 方案的生命周期是：调研 → 设计（含评估标准）→ 有限范围试点 → 移交（含文档、权限、培训和支持流程）→ 生产监控 → 基于结果的迭代。上线不是终点：生产中会出现新的失败案例和需求，新模型也会发布，旧模型会弃用。从试点到推广要验证结果能否迁移，确定运营模式，并分阶段推广。",
+      "concepts": [
+        {
+          "term": "Pilot to scale（从试点到推广）",
+          "zh": "在新科室、新站点补充评估，明确负责人、支持和监控，设置上线/暂停标准。"
+        },
+        {
+          "term": "Handoff（移交）",
+          "zh": "明确所有者，交付文档、访问权限、培训和支持流程，保留评估与监控资产。"
+        },
+        {
+          "term": "Model lifecycle（模型生命周期）",
+          "zh": "新模型先在现有评估集和回归集上比较质量、延迟和成本，再受控迁移；关注旧模型弃用时间。"
+        },
+        {
+          "term": "Continuous iteration（持续迭代）",
+          "zh": "回顾采用和结果数据，收集痛点，更新共享配置和指引，规划下一轮改进。"
+        }
+      ],
+      "example": {
+        "bad": "先构建、全面上线，再去收集需求；试点达标后立即推广到所有科室并停止监控；新模型一发布就直接切换。",
+        "good": "按阶段推进并设置关卡；推广前补充评估和运营模式；新模型用评估集比较后受控迁移；推广三个月后回顾数据并迭代。",
+        "whyZh": "生命周期管理让价值可持续，而不是一次性的演示。"
+      },
+      "pitfalls": [
+        "无限期试点，永不移交。",
+        "采用率低就直接下线，不调查原因。"
+      ],
+      "examTips": [
+        "题干\"试点成功后\"→ 迁移验证 + 运营模式 + 分阶段推广，而不是立即全面上线。",
+        "题干\"新模型出现\"→ 先评估再受控迁移。"
+      ],
+      "practiceZh": "为一个项目画出生命周期时间线，标出每个阶段的产出物、进入下一阶段的关卡标准，以及上线后每季度要做的复查事项。",
+      "references": [
+        {
+          "title": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success"
+        },
+        {
+          "title": "Models overview",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        },
+        {
+          "title": "Claude Code analytics",
+          "url": "https://code.claude.com/docs/en/analytics"
+        }
+      ]
+    },
+    {
+      "id": "D7-1",
+      "domain": "D7",
+      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "titleZh": "为团队配置 Claude 工具与环境（如 Claude Code）",
+      "summaryZh": "Claude Code 的配置有层级：托管设置（组织强制、不可覆盖）> 命令行参数 > 本地项目设置 > 共享项目设置 > 用户设置。组织策略（拒绝规则、遥测、网关）放托管设置；团队约定放纳入版本控制的项目设置、CLAUDE.md 和项目级 MCP 配置；个人偏好放用户或本地设置。可复用的命令、子智能体、钩子和 MCP 配置可打包成插件分发。",
+      "concepts": [
+        {
+          "term": "Managed settings（托管设置）",
+          "zh": "下发安全拒绝规则、OpenTelemetry 遥测、LLM 网关或第三方云平台配置，工程师无法绕过。"
+        },
+        {
+          "term": "Project MCP config（项目级 MCP 配置）",
+          "zh": "在仓库中定义共享的 MCP 服务器，凭据通过环境变量注入，不提交到仓库。"
+        },
+        {
+          "term": "Hooks（钩子）",
+          "zh": "每次都必须发生的动作（如编辑后格式化、阻止危险命令）用钩子确定性执行，而不是写进 CLAUDE.md 靠模型记住。"
+        },
+        {
+          "term": "Isolated environments（隔离环境）",
+          "zh": "需要高自主性时使用开发容器，限制网络、不放生产凭据。"
+        }
+      ],
+      "example": {
+        "bad": "每位工程师手动配置用户设置；API 密钥提交进 MCP 配置文件；格式化要求写在 CLAUDE.md 里；自动模式直接在能访问生产的笔记本上运行。",
+        "good": "组织策略进托管设置；项目设置和 MCP 配置纳入仓库、密钥走环境变量；格式化用钩子；自动模式只在隔离容器中使用；通用组件做成插件。",
+        "whyZh": "正确的分层让安全策略可强制、团队约定可共享、个人偏好可保留。"
+      },
+      "pitfalls": [
+        "只用 CLAUDE.md 表达所有规则（它不能强制权限）。",
+        "把所有约定塞进一个所有仓库共享的巨大文件。"
+      ],
+      "examTips": [
+        "\"必须对所有人生效且不可覆盖\"→ 托管设置。",
+        "\"新工程师克隆仓库就自动获得\"→ 纳入版本控制的项目级配置。"
+      ],
+      "practiceZh": "为你的团队写出一份配置清单：哪些规则放托管设置、哪些放项目设置、哪些放 CLAUDE.md、哪些做成钩子或 Skills，并说明理由。",
+      "references": [
+        {
+          "title": "Claude Code settings",
+          "url": "https://code.claude.com/docs/en/settings"
+        },
+        {
+          "title": "Claude Code MCP",
+          "url": "https://code.claude.com/docs/en/mcp"
+        },
+        {
+          "title": "Claude Code hooks",
+          "url": "https://code.claude.com/docs/en/hooks"
+        },
+        {
+          "title": "Claude Code plugins",
+          "url": "https://code.claude.com/docs/en/plugins"
+        },
+        {
+          "title": "Development containers",
+          "url": "https://code.claude.com/docs/en/devcontainer"
+        }
+      ]
+    },
+    {
+      "id": "D7-2",
+      "domain": "D7",
+      "objective": "Improve developer workflows using AI-assisted tooling",
+      "titleZh": "用 AI 辅助工具改进开发者工作流",
+      "summaryZh": "让 Claude Code 更有效的关键有三：可验证（让它能运行测试、lint、构建并迭代到通过）、先计划后动手（探索 → 计划 → 实施 → 验证，大型或陌生改动先在计划模式下出方案）、具体的需求和上下文（涉及的文件、期望行为、验证方式）。重复流程封装为 Skills 或自定义命令；CI 中用无头模式和结构化输出；PR 流程可用 GitHub Actions 集成。",
+      "concepts": [
+        {
+          "term": "Verification loop（验证循环）",
+          "zh": "给 Claude 测试和检查手段，让它自己运行并修正，减少\"看起来对但 CI 失败\"。"
+        },
+        {
+          "term": "Plan mode（计划模式）",
+          "zh": "先分析代码、提出计划、由工程师审阅，再实施。"
+        },
+        {
+          "term": "Headless mode（无头模式）",
+          "zh": "在脚本和 CI 中非交互运行，输出 JSON，只允许所需工具。"
+        },
+        {
+          "term": "Context hygiene（上下文整理）",
+          "zh": "大范围探索交给子智能体，任务之间清理或压缩上下文。"
+        }
+      ],
+      "example": {
+        "bad": "给一句\"把这里改好\"就让它直接动手；CI 中用交互式会话；衡量效果只统计生成的代码行数。",
+        "good": "提供具体需求和测试；大型改动先出计划；CI 用无头模式 + JSON；效果用使用数据 + 交付指标（周期时间、变更失败率）+ 开发者调查衡量。",
+        "whyZh": "工作流设计决定了 AI 工具是在加速交付，还是在制造返工。"
+      },
+      "pitfalls": [
+        "关闭 linter 以避免失败。",
+        "用一天一个会话处理所有任务。"
+      ],
+      "examTips": [
+        "题干\"看起来正确但 CI 失败\"→ 让 Claude 运行测试并迭代。",
+        "衡量生产力不要用代码行数或会话数。"
+      ],
+      "practiceZh": "选一个常见任务，分别用\"直接要求修改\"和\"探索—计划—实施—验证\"两种方式完成，记录返工次数和总耗时，并把有效的流程写成团队的自定义命令。",
+      "references": [
+        {
+          "title": "Claude Code best practices",
+          "url": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "title": "Common workflows",
+          "url": "https://code.claude.com/docs/en/common-workflows"
+        },
+        {
+          "title": "Headless mode",
+          "url": "https://code.claude.com/docs/en/headless"
+        },
+        {
+          "title": "Claude Code GitHub Actions",
+          "url": "https://code.claude.com/docs/en/github-actions"
+        }
+      ]
+    },
+    {
+      "id": "D7-3",
+      "domain": "D7",
+      "objective": "Support debugging and operational issue resolution",
+      "titleZh": "支持调试与运营问题的解决",
+      "summaryZh": "支持工程师使用 Claude 工具时，排查要有顺序：先看诊断（/doctor 检查安装与配置、MCP 服务器状态），再查配置层级与规则匹配（权限规则写法、设置文件是否作用于当前项目、托管设置是否覆盖），然后查凭据和环境变量，最后用遥测和调试日志对比正常与异常的团队。会话层面的问题（反复失败、变慢变贵）往往与上下文有关。",
+      "concepts": [
+        {
+          "term": "Config diffing（配置对比）",
+          "zh": "\"只有某个团队有问题\"时，对比其设置、MCP 服务器、钩子、CLAUDE.md 与正常团队的差异。"
+        },
+        {
+          "term": "Hook debugging（钩子调试）",
+          "zh": "复现被拦截的情况，借助调试输出检查匹配条件，用应允许和应拦截的用例测试后再发布。"
+        },
+        {
+          "term": "Token spikes（token 突增）",
+          "zh": "每会话输入 token 大增，多因 CLAUDE.md 变大、新增大量 MCP 工具或自动读取大文件。"
+        },
+        {
+          "term": "Fresh start（重新开始）",
+          "zh": "多次纠正无效时，清理上下文，用包含复现步骤、失败测试和无效尝试的更好提示词重来。"
+        }
+      ],
+      "example": {
+        "bad": "工程师的 MCP 工具不可用，支持人员建议重装系统；钩子误拦截后直接删除所有钩子；Claude 反复用同一种方法修缺陷，工程师在同一会话里不断说\"再试一次\"。",
+        "good": "先查 MCP 状态、配置范围和凭据；调试钩子条件并用正反用例测试；清理上下文后带着总结重新开始；用遥测定位成本和性能异常。",
+        "whyZh": "有顺序的排查能快速定位问题，而不是靠重装、删除或换模型碰运气。"
+      },
+      "pitfalls": [
+        "在 CLAUDE.md 里让 Claude\"忽略这个钩子\"。",
+        "把子智能体不被选用归因于提示词不够长，而不是描述不清。"
+      ],
+      "examTips": [
+        "认证错误 → 先查凭据是否存在、有效、未过期。",
+        "子智能体从不被自动选用 → 改进描述中\"何时使用\"的说明并确认文件位置。"
+      ],
+      "practiceZh": "写一份团队内部的 Claude Code 排障清单：安装、权限、MCP、钩子、成本与性能五类问题，每类列出三个检查步骤和对应命令。",
+      "references": [
+        {
+          "title": "Claude Code overview",
+          "url": "https://code.claude.com/docs/en/overview"
+        },
+        {
+          "title": "Claude Code MCP",
+          "url": "https://code.claude.com/docs/en/mcp"
+        },
+        {
+          "title": "Claude Code hooks",
+          "url": "https://code.claude.com/docs/en/hooks"
+        },
+        {
+          "title": "Claude Code monitoring（OpenTelemetry）",
+          "url": "https://code.claude.com/docs/en/monitoring-usage"
+        }
+      ]
+    }
+  ]
+}

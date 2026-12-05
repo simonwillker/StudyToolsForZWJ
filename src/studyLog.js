@@ -3,7 +3,7 @@
 
    各アプリが1問答えるたびに recordStudy() を呼ぶ。日付ごと・
    「アプリ＋内容」ごとに、解いた数・正解数・最初と最後の時刻を
-   まとめて残す（問題そのものは残さない）。勉強者ごとに別に保存する。
+   まとめて残す。まちがえた問題は、問題・自分の答え・正しい答えも残す（v1.64.0〜、1回 100 問まで）。勉強者ごとに別に保存する。
    ============================================================ */
 
 import { learnerKey } from "./learner";
@@ -60,14 +60,31 @@ export function newStudySession() {
 const SESSION_GAP_MS = 30 * 60 * 1000;
 /** 1回ぶんの ⭕❌ を何問まで残すか（「すべて」で500問解くような場合に備えて） */
 const MAX_MARKS = 200;
+/** 1回ぶんで、まちがえた問題（問題・自分の答え・正しい答え）を何問まで残すか（v1.64.0〜） */
+export const MAX_MISSES = 100;
+const MAX_TEXT = 120;
+
+function clip(v) {
+  if (v == null) return "";
+  const t = String(v).replace(/\s+/g, " ").trim();
+  return t.length > MAX_TEXT ? `${t.slice(0, MAX_TEXT - 1)}…` : t;
+}
+
+/** まちがえた問題の記録 { n（その回の何問目）, q（問題）, a（自分の答え）, c（正しい答え） }。中身がなければ null */
+export function makeMiss(n, detail) {
+  if (!detail || typeof detail !== "object") return null;
+  const m = { n, q: clip(detail.q), a: clip(detail.a), c: clip(detail.c) };
+  return m.q || m.a || m.c ? m : null;
+}
 
 /**
  * 1問ぶんを記録する。日ごとに「回」（sessions）として残し、
  * 各回に内容・始めと終わりの時刻・⭕❌の並びを持つ。
  * @param {string} app   アプリ名（例：「英検マスター」）
  * @param {string} label 内容（例：「3級 単語・熟語」）
+ * @param {{q?:string,a?:string,c?:string}} [detail] まちがえたときに残す、問題・自分の答え・正しい答え
  */
-export function recordStudy(app, label, isCorrect) {
+export function recordStudy(app, label, isCorrect, detail) {
   const store = loadStudyLog();
   const now = new Date();
   const date = localDateKey(now);
@@ -87,6 +104,13 @@ export function recordStudy(app, label, isCorrect) {
   if (isCorrect) cur.correct += 1;
   cur.endAt = at;
   if (cur.marks.length < MAX_MARKS) cur.marks += isCorrect ? "o" : "x";
+  if (!isCorrect) {
+    const miss = makeMiss(cur.attempted, detail);
+    if (miss) {
+      if (!Array.isArray(cur.misses)) cur.misses = [];
+      if (cur.misses.length < MAX_MISSES) cur.misses.push(miss);
+    }
+  }
 
   const dates = Object.keys(store.days).sort();
   dates.slice(0, Math.max(0, dates.length - MAX_DAYS)).forEach((d) => delete store.days[d]);

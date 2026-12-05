@@ -46,6 +46,39 @@ function Marks({ marks, attempted }) {
   );
 }
 
+/** まちがえた問題：問題・自分の答え・正しい答え（v1.64.0〜の記録だけ）。多いときは最初の 5 問だけ出して開く */
+function Misses({ misses }) {
+  const [open, setOpen] = useState(false);
+  if (!Array.isArray(misses) || !misses.length) return null;
+  const SHOW = 5;
+  const list = open ? misses : misses.slice(0, SHOW);
+  return (
+    <div className="sh-misses">
+      <div className="sh-misses-title">まちがえた問題</div>
+      {list.map((m, i) => (
+        <div key={i} className="sh-miss">
+          {m.q && (
+            <div className="sh-miss-q">
+              <span className="sh-miss-no">{m.n}問目</span>
+              {m.q}
+            </div>
+          )}
+          <div className="sh-miss-ans">
+            <span className={`sh-miss-wrong ${!m.a || m.a.startsWith("（") ? "plain" : ""}`}>❌ {m.a || "（答えなし）"}</span>
+            <span className="sh-miss-arrow">→</span>
+            <span className="sh-miss-right">⭕ {m.c}</span>
+          </div>
+        </div>
+      ))}
+      {misses.length > SHOW && (
+        <button className="sh-miss-more" onClick={() => setOpen(!open)}>
+          {open ? "たたむ" : `ほか ${misses.length - SHOW} 問を見る`}
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function StudyHistory({ learner, onBack }) {
   const [who, setWho] = useState(learner);
   const [shown, setShown] = useState(PAGE_DAYS);
@@ -79,6 +112,18 @@ export default function StudyHistory({ learner, onBack }) {
         .sh-run-score small { color: #6B7280; }
         .sh-marks { margin-top: 4px; font-size: 13px; line-height: 1.5; letter-spacing: 1px; word-break: break-all; }
         .sh-marks-rest { font-size: 12px; color: #6B7280; letter-spacing: 0; }
+        .sh-misses { margin-top: 8px; background: #FBF7F4; border: 1px solid #EFE3DA; border-radius: 10px; padding: 8px 10px; }
+        .sh-misses-title { font-size: 12px; font-weight: 800; color: #B5452F; margin-bottom: 4px; }
+        .sh-miss { padding: 6px 0; border-top: 1px dotted #E8D9CE; }
+        .sh-miss:first-of-type { border-top: none; }
+        .sh-miss-q { font-size: 13px; line-height: 1.5; color: #2B2E28; word-break: break-word; }
+        .sh-miss-no { display: inline-block; margin-right: 6px; font-size: 11px; font-weight: 800; color: #6B7280; }
+        .sh-miss-ans { margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 14px; }
+        .sh-miss-wrong { color: #B5452F; font-weight: 700; text-decoration: line-through; text-decoration-thickness: 1px; }
+        .sh-miss-wrong.plain { text-decoration: none; font-weight: 400; }
+        .sh-miss-arrow { color: #9AA093; }
+        .sh-miss-right { color: #2F7A4F; font-weight: 800; }
+        .sh-miss-more { margin-top: 4px; background: none; border: none; color: #2F5D8A; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 0; }
         .sh-note { font-size: 11.5px; color: #9AA093; margin-top: 6px; }
         .sh-empty { background: #fff; border: 1px dashed #D8DCD3; border-radius: 12px; padding: 24px; text-align: center; color: #6B7280; font-size: 14px; }
         .sh-more { display: block; margin: 8px auto 0; background: #fff; border: 1.5px solid #D8DCD3; border-radius: 10px; padding: 8px 18px; cursor: pointer; font-size: 14px; }
@@ -127,6 +172,7 @@ export default function StudyHistory({ learner, onBack }) {
                     ⭕ {x.correct}　❌ {x.attempted - x.correct}　<small>（{x.attempted}問・正解率 {pct(x.correct, x.attempted)}%）</small>
                   </div>
                   <Marks marks={x.marks} attempted={x.attempted} />
+                  <Misses misses={x.misses} />
                 </div>
               ))}
               {d.legacy && <div className="sh-note">※ 勉強履歴を記録し始める前の日なので、残っていた記録から作った概要です（回の区切りは目安）。</div>}

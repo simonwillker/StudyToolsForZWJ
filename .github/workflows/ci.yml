@@ -1,0 +1,27 @@
+name: 検証（PR）
+
+# PR ごとに、データの検証・テスト・ビルドが通るかを確かめる（公開はしない）。
+# 公開（deploy.yml）でも同じ検証を走らせ、失敗したら公開しない。
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run build

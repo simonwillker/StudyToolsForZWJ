@@ -1,0 +1,559 @@
+{
+  "level": "pre2",
+  "levelLabel": "準2級",
+  "guide": {
+    "email": {
+      "title": "Eメール問題（40〜50語）",
+      "steps": [
+        "あいさつとお礼（Hi, ～! Thanks for your e-mail.）",
+        "相手の話への感想を 1〜2 文",
+        "下線部について具体的な質問を 2 つ（What / How / Which / Where … で始める）",
+        "相手の質問があれば短く答える",
+        "結びの一文（Good luck! / Please tell me more! など）"
+      ]
+    },
+    "opinion": {
+      "title": "意見論述問題（50〜60語）",
+      "steps": [
+        "意見：I think (that) ～. / I do not think (that) ～.",
+        "理由 1：First, ～. ＋説明や具体例を 1 文",
+        "理由 2：Second, ～. ＋説明や具体例を 1 文",
+        "まとめ：For these reasons, I believe ～."
+      ]
+    }
+  },
+  "phrases": [
+    {
+      "en": "Thanks for your e-mail.",
+      "ja": "メールをありがとう。",
+      "use": "Eメールの書き出し"
+    },
+    {
+      "en": "It's great that you ～.",
+      "ja": "〜なんてすてきだね。",
+      "use": "Eメールの感想"
+    },
+    {
+      "en": "I'm sure you will ～.",
+      "ja": "きっと〜だと思うよ。",
+      "use": "Eメールの感想・励まし"
+    },
+    {
+      "en": "What kind of ～ do you ～?",
+      "ja": "どんな種類の〜を…するの？",
+      "use": "具体的な質問"
+    },
+    {
+      "en": "How long does it take to ～?",
+      "ja": "〜するのにどのくらいかかるの？",
+      "use": "具体的な質問"
+    },
+    {
+      "en": "Also, ～?",
+      "ja": "それから、〜？",
+      "use": "2 つ目の質問の前"
+    },
+    {
+      "en": "Please tell me more about it.",
+      "ja": "もっと教えてね。",
+      "use": "Eメールの結び"
+    },
+    {
+      "en": "I think (that) ～.",
+      "ja": "私は〜だと思います。",
+      "use": "意見の書き出し（賛成）"
+    },
+    {
+      "en": "I do not think (that) ～.",
+      "ja": "私は〜ではないと思います。",
+      "use": "意見の書き出し（反対）"
+    },
+    {
+      "en": "First, ～. Second, ～.",
+      "ja": "第一に〜。第二に〜。",
+      "use": "理由を 2 つ並べる"
+    },
+    {
+      "en": "For example, ～.",
+      "ja": "たとえば〜。",
+      "use": "具体例"
+    },
+    {
+      "en": "This helps ～ (to) ….",
+      "ja": "これは〜が…する助けになる。",
+      "use": "効果の説明"
+    },
+    {
+      "en": "If ～, … will ～.",
+      "ja": "もし〜なら…だろう。",
+      "use": "結果の説明"
+    },
+    {
+      "en": "For these reasons, I believe ～.",
+      "ja": "これらの理由から〜と考えます。",
+      "use": "意見のまとめ"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "wpre2-e01",
+      "kind": "email",
+      "topic": "Hi! Guess what? My family started growing vegetables in our garden this spring. We are growing tomatoes and cucumbers now. It's a lot of work, but I enjoy it. Do you like gardening?",
+      "underline": "家族で野菜を育て始めたこと",
+      "model": "Hi, Emma! Thanks for your e-mail. It's great that your family started growing vegetables. It sounds fun. How much time do you spend in the garden every day? Also, what are you going to make with the tomatoes? I hope you get a lot of them!",
+      "modelJa": "こんにちは、エマ。メールをありがとう。家族で野菜を育て始めたなんてすてきだね。楽しそう。毎日どのくらいの時間を庭で過ごしているの？　それから、トマトで何を作るつもり？　たくさんとれるといいね！",
+      "points": [
+        "下線部（野菜を育てること）について質問する",
+        "How much time ～? / What are you going to ～? のように具体的にたずねる"
+      ]
+    },
+    {
+      "id": "wpre2-e02",
+      "kind": "email",
+      "topic": "Hello! I have exciting news. I'm going to join a volunteer program at a local zoo this summer. I will help the staff take care of the animals. I'm a little nervous, though. Have you ever done any volunteer work?",
+      "underline": "動物園のボランティアに参加すること",
+      "model": "Hello, Ben! Thank you for your e-mail. That's really exciting news. You will enjoy it. Which animals are you going to take care of? Also, how many days a week will you work there? I did some volunteer work at a park last year. Good luck!",
+      "modelJa": "こんにちは、ベン。メールをありがとう。本当にわくわくする知らせだね。きっと楽しいよ。どの動物の世話をするの？　それから、週に何日そこで働くの？　ぼくは去年、公園でボランティアをしたよ。がんばってね！",
+      "points": [
+        "相手の質問（Have you ever ～?）にも短く答えると自然",
+        "Which ～? / How many days ～? で具体的に"
+      ]
+    },
+    {
+      "id": "wpre2-e03",
+      "kind": "email",
+      "topic": "Hi! Last weekend, I went to a cooking class with my mother. We learned how to make Italian food. It was difficult, but the pasta we made was delicious. I want to go again. What kind of food do you like to cook?",
+      "underline": "料理教室に行ったこと",
+      "model": "Hi, Lisa! Thank you for your e-mail. It's nice that you went to a cooking class with your mother. I love Italian food, too. How long was the class? Also, how much did it cost? Please teach me how to make pasta sometime!",
+      "modelJa": "こんにちは、リサ。メールをありがとう。お母さんと料理教室に行ったなんていいね。ぼくもイタリア料理が大好き。教室は何時間だったの？　それから、費用はいくらだった？　今度パスタの作り方を教えてね！",
+      "points": [
+        "How long ～? / How much ～? は「具体的な質問」に使いやすい",
+        "最後に相手への一言を加える"
+      ]
+    },
+    {
+      "id": "wpre2-e04",
+      "kind": "email",
+      "topic": "Hi! I bought a new bicycle last week. Now I ride it to school every day instead of taking the bus. It takes about 20 minutes. It's good exercise, and I can save money. How do you go to school?",
+      "underline": "自転車で通学するようになったこと",
+      "model": "Hi, Tom! Thanks for your e-mail. It's great that you bought a new bicycle. Riding to school sounds healthy. What do you do on rainy days? Also, is there a safe place to park your bike at school? I go to school by train. Have fun!",
+      "modelJa": "こんにちは、トム。メールをありがとう。新しい自転車を買ったなんていいね。自転車通学は健康によさそう。雨の日はどうしているの？　それから、学校に安全に自転車をとめる場所はある？　ぼくは電車通学だよ。楽しんでね！",
+      "points": [
+        "「雨の日は？」など、状況を想像した質問が書きやすい",
+        "相手の質問にも答える"
+      ]
+    },
+    {
+      "id": "wpre2-e05",
+      "kind": "email",
+      "topic": "Hello! My town is going to hold a big music festival next month. Many famous bands will come, and I already bought a ticket. I'm going with my older sister. Do you like listening to live music?",
+      "underline": "音楽祭に行くこと",
+      "model": "Hello, Kate! Thank you for your e-mail. A music festival sounds like a lot of fun. I love listening to live music. Which band are you most excited to see? Also, how long will the festival be? Please tell me about it later!",
+      "modelJa": "こんにちは、ケイト。メールをありがとう。音楽祭はとても楽しそうだね。ぼくもライブ音楽を聞くのが大好き。いちばん楽しみなバンドはどれ？　それから、音楽祭は何日間あるの？　あとで様子を教えてね！",
+      "points": [
+        "Which ～ most ～? で相手の気持ちを聞く",
+        "結びの一文で返信をうながす"
+      ]
+    },
+    {
+      "id": "wpre2-e06",
+      "kind": "email",
+      "topic": "Hi! I started taking online English lessons last month. I talk with a teacher from the Philippines three times a week. I was shy at first, but now I'm getting used to it. Have you ever studied online?",
+      "underline": "オンライン英会話を始めたこと",
+      "model": "Hi, Ken! Thanks for your e-mail. It's great that you started online English lessons. Talking three times a week is a good idea. How long is each lesson? Also, what do you usually talk about with your teacher? I have studied online, too, but only for math. Keep it up!",
+      "modelJa": "こんにちは、ケン。メールをありがとう。オンライン英会話を始めたなんていいね。週3回話すのはいい考えだと思う。1回のレッスンは何分なの？　それから、先生とはふだん何について話しているの？　ぼくもオンラインで勉強したことがあるけど、数学だけだよ。がんばってね！",
+      "points": [
+        "What do you usually ～? で内容をたずねる",
+        "keep it up などの励ましで結ぶ"
+      ]
+    },
+    {
+      "id": "wpre2-e07",
+      "kind": "email",
+      "topic": "Hello! My grandmother gave me an old camera for my birthday. It doesn't use a memory card, so I have to buy film. I took some pictures of my town with it. Do you like taking pictures?",
+      "underline": "古いカメラをもらったこと",
+      "model": "Hello, Amy! Thank you for your e-mail. What a wonderful present from your grandmother! I only take pictures with my phone. Where can you buy film for the camera? Also, how many pictures can you take with one roll? I would love to see the pictures of your town!",
+      "modelJa": "こんにちは、エイミー。メールをありがとう。おばあさんからのすてきなプレゼントだね！　ぼくはスマホでしか写真を撮らないんだ。そのカメラのフィルムはどこで買えるの？　それから、1本のフィルムで何枚撮れるの？　町の写真をぜひ見たいな！",
+      "points": [
+        "Where can you ～? / How many ～? の 2 つで具体的に",
+        "What a ～! で気持ちを表すと自然"
+      ]
+    },
+    {
+      "id": "wpre2-e08",
+      "kind": "email",
+      "topic": "Hi! Our school started a new rule this year. Students cannot use smartphones at school at all. Some students are angry about it, but I think it's OK. What do you think about this rule?",
+      "underline": "学校でスマホが使えなくなったこと",
+      "model": "Hi, Mike! Thanks for your e-mail. That is a big change for your school. I think the rule is good because students can focus on their classes. Where do students keep their phones during the day? Also, can they use them in an emergency? Please tell me more about it.",
+      "modelJa": "こんにちは、マイク。メールをありがとう。学校にとって大きな変化だね。生徒が授業に集中できるから、ぼくはいい決まりだと思う。日中、生徒はスマホをどこに置いておくの？　それから、緊急のときは使えるの？　もっと教えてね。",
+      "points": [
+        "相手の質問（What do you think ～?）に意見を短く答える",
+        "Where ～? / can they ～? で具体的に"
+      ]
+    },
+    {
+      "id": "wpre2-e09",
+      "kind": "email",
+      "topic": "Hello! I joined the school's dance club this year. We practice every day after school, and we will perform at the school festival in October. I'm practicing very hard. Do you belong to any clubs?",
+      "underline": "ダンス部に入ったこと",
+      "model": "Hello, Sarah! Thank you for your e-mail. It's exciting that you joined the dance club. I'm sure your performance will be great. What kind of dance are you going to perform? Also, how many members are there in your club? I'm in the tennis club at my school. Good luck!",
+      "modelJa": "こんにちは、サラ。メールをありがとう。ダンス部に入ったなんてわくわくするね。発表はきっとすばらしいと思うよ。どんな種類のダンスを踊るの？　それから、部員は何人いるの？　ぼくは学校でテニス部に入っているよ。がんばってね！",
+      "points": [
+        "What kind of ～? / How many ～? は使いやすい組み合わせ",
+        "相手の質問にも 1 文で答える"
+      ]
+    },
+    {
+      "id": "wpre2-e10",
+      "kind": "email",
+      "topic": "Hi! My family got a new pet last week. It's a small rabbit, and its name is Mochi. It's very cute, but it sometimes bites the furniture. Do you have any pets?",
+      "underline": "うさぎを飼い始めたこと",
+      "model": "Hi, Chris! Thanks for your e-mail. Mochi is a cute name for a rabbit. I don't have any pets, but I want a dog someday. What does Mochi like to eat? Also, who takes care of Mochi in your family? Please send me a picture!",
+      "modelJa": "こんにちは、クリス。メールをありがとう。モチってうさぎにぴったりのかわいい名前だね。ぼくはペットを飼っていないけど、いつか犬を飼いたいな。モチは何を食べるのが好き？　それから、家族のだれが世話をしているの？　写真を送ってね！",
+      "points": [
+        "What does ～ like to ～? / Who ～? を使う",
+        "ペットについて自分のことも一言"
+      ]
+    },
+    {
+      "id": "wpre2-e11",
+      "kind": "email",
+      "topic": "Hello! I went to an aquarium with my friends last Sunday. I saw a big shark and some penguins. My favorite was the jellyfish because they looked beautiful in the blue light. Have you been to an aquarium recently?",
+      "underline": "水族館に行ったこと",
+      "model": "Hello, Nancy! Thank you for your e-mail. It sounds like you had a great time at the aquarium. I'm jealous! How long did it take to get there? Also, did you buy anything at the gift shop? I want to go soon!",
+      "modelJa": "こんにちは、ナンシー。メールをありがとう。水族館で楽しく過ごしたみたいだね。うらやましいな！　そこまでどのくらいかかったの？　それから、おみやげ屋さんで何か買った？　ぼくも早く行きたいな！",
+      "points": [
+        "did you ～? の Yes/No 疑問文も 1 つなら可",
+        "感想（I'm jealous! など）を入れると自然"
+      ]
+    },
+    {
+      "id": "wpre2-e12",
+      "kind": "email",
+      "topic": "Hi! I'm going to stay with a host family in Australia for two weeks this winter. It will be my first time to go abroad. I'm excited, but I'm also worried about my English. Do you have any advice?",
+      "underline": "オーストラリアにホームステイすること",
+      "model": "Hi, Yuki! Thanks for your e-mail. That's wonderful news! Don't worry about your English. Which city are you going to stay in? Also, what do you want to do there? My advice is to try to speak a lot, even if you make mistakes. Have a great trip!",
+      "modelJa": "こんにちは、ユキ。メールをありがとう。すばらしい知らせだね！　英語のことは心配しなくていいよ。どの都市に滞在するの？　それから、向こうで何をしたい？　ぼくのアドバイスは、まちがえてもたくさん話そうとすること。いい旅を！",
+      "points": [
+        "相手の「アドバイスある？」にも答える",
+        "Which city ～? / What do you want to ～? で具体的に"
+      ]
+    },
+    {
+      "id": "wpre2-e13",
+      "kind": "email",
+      "topic": "Hello! My class is going to clean the beach near our school next Saturday. We want to pick up plastic trash to protect sea animals. My teacher asked us to bring friends. Are you interested in joining us?",
+      "underline": "浜辺のそうじをすること",
+      "model": "Hello, Jack! Thank you for your e-mail. Cleaning the beach is a great idea. I'd love to join you. What time will you start? Also, what should I bring with me? I think it's important to protect sea animals from plastic trash. I'm looking forward to it!",
+      "modelJa": "こんにちは、ジャック。メールをありがとう。浜辺のそうじはすばらしい考えだね。ぜひ参加したいな。何時に始めるの？　それから、何を持っていけばいい？　プラスチックごみから海の生き物を守るのは大切だと思う。楽しみにしているよ！",
+      "points": [
+        "誘いに Yes で答えてから質問する",
+        "What time ～? / What should I ～? は誘いへの返信で使いやすい"
+      ]
+    },
+    {
+      "id": "wpre2-e14",
+      "kind": "email",
+      "topic": "Hi! I finished reading a long fantasy novel last night. It had more than 800 pages, and it took me two months to read it. The story was so exciting that I couldn't stop reading. Do you like reading books?",
+      "underline": "長いファンタジー小説を読み終えたこと",
+      "model": "Hi, Olivia! Thanks for your e-mail. Wow, 800 pages is a lot! I like reading, but I usually read short stories. What is the title of the book? Also, who is your favorite character in the story? If it's exciting, I want to read it, too. Please tell me more!",
+      "modelJa": "こんにちは、オリビア。メールをありがとう。800ページなんてすごい！　ぼくも読書は好きだけど、ふだんは短い物語を読むよ。本の題名は何？　それから、物語でいちばん好きな登場人物はだれ？　おもしろいならぼくも読みたい。もっと教えて！",
+      "points": [
+        "What is the title ～? / Who is your favorite ～?",
+        "Wow, ～! で驚きを表す"
+      ]
+    },
+    {
+      "id": "wpre2-e15",
+      "kind": "email",
+      "topic": "Hello! My older brother started working at a hotel in Kyoto this month. He says many tourists from other countries stay there. He wants to use his English at work. Do you know anyone who works at a hotel?",
+      "underline": "兄がホテルで働き始めたこと",
+      "model": "Hello, Ryan! Thank you for your e-mail. It's great that your brother started working at a hotel in Kyoto. Using English at work sounds exciting. What kind of job does he do there? Also, does he live in Kyoto now? Please say hi to him!",
+      "modelJa": "こんにちは、ライアン。メールをありがとう。お兄さんが京都のホテルで働き始めたなんていいね。仕事で英語を使うのはわくわくしそう。そこでどんな仕事をしているの？　それから、今は京都に住んでいるの？　お兄さんによろしくね！",
+      "points": [
+        "What kind of job ～? で具体的に",
+        "相手の質問（Do you know anyone ～?）にも答える"
+      ]
+    },
+    {
+      "id": "wpre2-e16",
+      "kind": "email",
+      "topic": "Hi! Last month, I started running in the park every morning before school. At first, I could only run for ten minutes, but now I can run for thirty minutes. I want to join a marathon next year. Do you exercise regularly?",
+      "underline": "毎朝ランニングを始めたこと",
+      "model": "Hi, Daniel! Thanks for your e-mail. Running every morning is amazing. I'm sure you can join a marathon next year. What time do you get up in the morning? Also, do you run alone or with someone? I play basketball twice a week, so I exercise regularly, too. Keep going!",
+      "modelJa": "こんにちは、ダニエル。メールをありがとう。毎朝走るなんてすごいね。来年はきっとマラソンに出られるよ。朝は何時に起きるの？　それから、1人で走っているの？　だれかと？　ぼくは週2回バスケをしているから、ぼくも定期的に運動しているよ。続けてね！",
+      "points": [
+        "What time ～? と or を使った疑問文",
+        "相手を励ます結び"
+      ]
+    },
+    {
+      "id": "wpre2-e17",
+      "kind": "email",
+      "topic": "Hello! My family is going to move to a new apartment next month. It's closer to my school, but my room will be smaller. I have to throw away some of my things. Have you ever moved?",
+      "underline": "引っ越しをすること",
+      "model": "Hello, Grace! Thank you for your e-mail. Moving to a new place is exciting. It's good that it's closer to your school. How long will it take to walk to school? Also, what are you going to throw away? I hope you like your new home!",
+      "modelJa": "こんにちは、グレース。メールをありがとう。新しい場所への引っ越しはわくわくするね。学校に近くなるのはいいね。学校まで歩いてどのくらいかかるの？　それから、何を捨てるつもり？　新しい家を気に入るといいね！",
+      "points": [
+        "How long will it take ～?",
+        "相手の質問（Have you ever moved?）に答える"
+      ]
+    },
+    {
+      "id": "wpre2-e18",
+      "kind": "email",
+      "topic": "Hi! I'm learning to play the guitar. My uncle gave me his old guitar, and I practice every night. I can play three songs now. I want to play in front of my friends someday. Can you play any instruments?",
+      "underline": "ギターを練習していること",
+      "model": "Hi, Sam! Thanks for your e-mail. It's great that you can already play three songs. Your uncle is very kind. How do you learn new songs? Also, which song do you like to play the most? I can play the piano a little. Maybe we can play music together someday!",
+      "modelJa": "こんにちは、サム。メールをありがとう。もう3曲弾けるなんてすごいね。おじさんはとても親切だね。新しい曲はどうやって覚えているの？　それから、いちばん弾くのが好きな曲はどれ？　ぼくはピアノを少し弾けるよ。いつか一緒に演奏しようよ！",
+      "points": [
+        "How do you ～? で方法をたずねる",
+        "楽器について自分のことも書く"
+      ]
+    },
+    {
+      "id": "wpre2-e19",
+      "kind": "email",
+      "topic": "Hello! There is a new library near my house. It has a cafe, and people can talk quietly there. I go there every weekend to study. It's much nicer than studying at home. Where do you usually study?",
+      "underline": "新しい図書館で勉強していること",
+      "model": "Hello, Lucy! Thank you for your e-mail. A library with a cafe sounds great. I would like to study there, too. Is the library open late in the evening? Also, what do you usually order at the cafe? I usually study in my room. Have a nice weekend!",
+      "modelJa": "こんにちは、ルーシー。メールをありがとう。カフェのある図書館はすてきだね。ぼくもそこで勉強してみたい。図書館は夜遅くまで開いているの？　それから、カフェではふだん何を頼むの？　ぼくはふだん自分の部屋で勉強するよ。いい週末を！",
+      "points": [
+        "Is ～ open ～? / What do you usually order ～?",
+        "相手の質問（Where do you usually study?）に答える"
+      ]
+    },
+    {
+      "id": "wpre2-e20",
+      "kind": "email",
+      "topic": "Hi! My school had a sports day last Friday. My class won the relay race, and I was the last runner. Everyone cheered for me, and I was so happy. What events do you have at your school?",
+      "underline": "運動会のリレーで勝ったこと",
+      "model": "Hi, Alex! Thanks for your e-mail. Congratulations on winning the relay race! Being the last runner must be exciting. How many classes were in the race? Also, how did you practice for it? At my school, we have a sports festival and a chorus contest every year. Well done!",
+      "modelJa": "こんにちは、アレックス。メールをありがとう。リレー優勝おめでとう！　アンカーなんてわくわくしただろうね。レースには何クラス出ていたの？　それから、どうやって練習したの？　ぼくの学校では毎年、体育祭と合唱コンクールがあるよ。よくやったね！",
+      "points": [
+        "Congratulations on ～! でお祝い",
+        "How many ～? / How did you ～?"
+      ]
+    },
+    {
+      "id": "wpre2-o01",
+      "kind": "opinion",
+      "topic": "Do you think it is a good idea for students to study in groups?",
+      "model": "I think it is a good idea for students to study in groups. First, they can teach each other. When one student does not understand something, another student can explain it in an easy way. Second, studying with friends is more fun, so students can study longer. For these reasons, I believe group study is helpful.",
+      "modelJa": "生徒がグループで勉強するのはよい考えだと思います。第一に、教え合うことができます。ある生徒がわからないとき、ほかの生徒がやさしく説明できます。第二に、友だちと勉強するのはより楽しいので、長く勉強できます。これらの理由から、グループ学習は役に立つと考えます。",
+      "points": [
+        "意見 → First → Second → まとめ の型",
+        "理由ごとに具体的な説明を 1 文足す"
+      ]
+    },
+    {
+      "id": "wpre2-o02",
+      "kind": "opinion",
+      "topic": "Do you think more people will work from home in the future?",
+      "model": "I think more people will work from home in the future. First, the Internet is becoming faster and better. People can have meetings online, so they do not need to go to the office. Second, working from home saves time. Workers do not have to take crowded trains every day. For these reasons, I think working from home will increase.",
+      "modelJa": "将来、在宅で働く人は増えると思います。第一に、インターネットはより速く便利になっています。オンラインで簡単に会議ができるので、会社に行く必要がありません。第二に、在宅勤務は時間の節約になります。毎日満員電車に乗らなくてすみます。これらの理由から、在宅勤務は増えると考えます。",
+      "points": [
+        "未来についての問いには will を使う",
+        "so / because で理由をつなぐ"
+      ]
+    },
+    {
+      "id": "wpre2-o03",
+      "kind": "opinion",
+      "topic": "Do you think students should wear school uniforms?",
+      "model": "I think students should wear school uniforms. First, students do not need to choose clothes every morning. This saves time and money for their families. Second, uniforms make students feel that they are members of the same school. This can help them work together. For these reasons, I believe school uniforms are a good idea.",
+      "modelJa": "生徒は制服を着るべきだと思います。第一に、毎朝服を選ぶ必要がありません。これは家族の時間とお金の節約になります。第二に、制服は生徒に同じ学校の一員だと感じさせます。これは協力し合う助けになります。これらの理由から、制服はよい考えだと考えます。",
+      "points": [
+        "This ～ で前の文を受けて説明を広げる",
+        "最後に意見をくり返す"
+      ]
+    },
+    {
+      "id": "wpre2-o04",
+      "kind": "opinion",
+      "topic": "Do you think people should buy fewer things to protect the environment?",
+      "model": "I think people should buy fewer things. First, making products uses a lot of energy and water. If we buy less, factories will use less energy. Second, many things are thrown away soon after people buy them. This creates a lot of trash. For these two reasons, I believe buying fewer things is good for the environment.",
+      "modelJa": "人々は環境を守るためにものを買う量を減らすべきだと思います。第一に、製品を作るには多くのエネルギーと水を使います。買う量が減れば、工場が使うエネルギーも減ります。第二に、多くのものは買ってすぐに捨てられます。これは大量のごみを生みます。これら2つの理由から、買う量を減らすのは環境によいと考えます。",
+      "points": [
+        "If ～, … will ～. で結果を説明する",
+        "環境の問題では energy / trash などの語が使いやすい"
+      ]
+    },
+    {
+      "id": "wpre2-o05",
+      "kind": "opinion",
+      "topic": "Do you think it is good for children to have their own smartphones?",
+      "model": "I do not think it is good for children to have their own smartphones. First, children may spend too much time playing games. Then, they will not have time to study or sleep. Second, there is some dangerous information on the Internet. Children may not know how to protect themselves. For these reasons, I think they should not have smartphones.",
+      "modelJa": "子どもが自分のスマートフォンを持つのはよくないと思います。第一に、子どもはゲームに時間を使いすぎるかもしれません。そうなると、勉強や睡眠の時間がなくなります。第二に、インターネットには危険な情報もあります。子どもは自分の身の守り方を知らないかもしれません。これらの理由から、子どもはスマートフォンを持つべきではないと考えます。",
+      "points": [
+        "反対の立場は I do not think ～. で始める",
+        "may（〜かもしれない）で心配を表す"
+      ]
+    },
+    {
+      "id": "wpre2-o06",
+      "kind": "opinion",
+      "topic": "Do you think more people will travel to space in the future?",
+      "model": "I think more people will travel to space in the future. First, some companies are developing new rockets. As technology improves, space trips will become cheaper. Second, many people are interested in seeing the earth from space. It will be a special experience. For these reasons, I believe space travel will become more common.",
+      "modelJa": "将来、宇宙旅行をする人は増えると思います。第一に、新しいロケットを開発している会社があります。技術が進むにつれて、宇宙旅行は安くなるでしょう。第二に、宇宙から地球を見ることに興味を持つ人はたくさんいます。それは特別な経験になるでしょう。これらの理由から、宇宙旅行はより一般的になると考えます。",
+      "points": [
+        "As ～, … で「〜につれて」",
+        "become cheaper / more common など比較級を使う"
+      ]
+    },
+    {
+      "id": "wpre2-o07",
+      "kind": "opinion",
+      "topic": "Do you think students should learn how to cook at school?",
+      "model": "I think students should learn how to cook at school. First, cooking is a useful skill for life. When students live alone in the future, they will need to make their own meals. Second, students can learn about healthy food while they cook. This helps them choose better food. For these reasons, I believe cooking classes are important.",
+      "modelJa": "生徒は学校で料理の仕方を学ぶべきだと思います。第一に、料理は生活に役立つ技能です。将来一人暮らしをするとき、自分の食事を作る必要があります。第二に、料理をしながら健康的な食べ物について学べます。これはよりよい食べ物を選ぶ助けになります。これらの理由から、料理の授業は大切だと考えます。",
+      "points": [
+        "When ～, … で場面を示す",
+        "while ～（〜しながら）"
+      ]
+    },
+    {
+      "id": "wpre2-o08",
+      "kind": "opinion",
+      "topic": "Do you think it is better to live in a city than in the countryside?",
+      "model": "I think it is better to live in a city. First, cities have many trains and buses, so people can go to many places easily without a car. Second, there are more stores, hospitals, and schools in cities. People can get what they need quickly. For these reasons, I believe living in a city is more convenient.",
+      "modelJa": "田舎より都市に住むほうがよいと思います。第一に、都市には電車やバスが多いので、車がなくても簡単にいろいろな場所へ行けます。第二に、都市には店や病院、学校が多くあります。必要なものをすぐに手に入れられます。これらの理由から、都市に住むほうが便利だと考えます。",
+      "points": [
+        "比べる問いには better / more convenient などの比較級",
+        "具体例を並べる（stores, hospitals, and schools）"
+      ]
+    },
+    {
+      "id": "wpre2-o09",
+      "kind": "opinion",
+      "topic": "Do you think people should use cash less often?",
+      "model": "I think people should use cash less often. First, paying by smartphone or card is faster. Stores can serve customers quickly. Second, people do not need to carry a lot of money. If they lose their wallet, they will not lose much cash. For these reasons, I believe using less cash is a good idea.",
+      "modelJa": "人々は現金を使う回数を減らすべきだと思います。第一に、スマートフォンやカードで払うほうが速いです。店は客に早く対応できます。第二に、たくさんのお金を持ち歩く必要がありません。財布をなくしても、多くの現金を失わずにすみます。これらの理由から、現金を減らすのはよい考えだと考えます。",
+      "points": [
+        "比較級（faster / shorter）で利点を示す",
+        "If ～ で具体的な場面"
+      ]
+    },
+    {
+      "id": "wpre2-o10",
+      "kind": "opinion",
+      "topic": "Do you think students should do volunteer work?",
+      "model": "I think students should do volunteer work. First, students can learn about problems in their community. For example, cleaning a park shows them how much trash people throw away. Second, helping others makes people feel good. Students can become more confident through volunteering. For these reasons, I believe volunteer work is valuable for students.",
+      "modelJa": "生徒はボランティア活動をするべきだと思います。第一に、地域の問題について学べます。たとえば、公園のそうじをすると、人々がどれだけごみを捨てているかがわかります。第二に、人を助けると気分がよくなります。ボランティアを通じて自信をつけられます。これらの理由から、ボランティア活動は生徒にとって価値があると考えます。",
+      "points": [
+        "For example, ～ で具体例",
+        "through ～（〜を通じて）"
+      ]
+    },
+    {
+      "id": "wpre2-o11",
+      "kind": "opinion",
+      "topic": "Do you think it is important to learn a foreign language?",
+      "model": "I think it is important to learn a foreign language. First, people can talk with people from other countries. This helps them understand different cultures. Second, knowing a foreign language is useful for jobs. Many companies do business with other countries today. For these reasons, I believe learning a foreign language is important.",
+      "modelJa": "外国語を学ぶことは大切だと思います。第一に、他の国の人と話せます。これは異なる文化を理解する助けになります。第二に、外国語を知っていると仕事に役立ちます。今は多くの会社が外国と取引しています。これらの理由から、外国語を学ぶことは大切だと考えます。",
+      "points": [
+        "This helps ～ で効果を説明",
+        "today / these days で現在の状況"
+      ]
+    },
+    {
+      "id": "wpre2-o12",
+      "kind": "opinion",
+      "topic": "Do you think people should eat less meat?",
+      "model": "I think people should eat less meat. First, eating a lot of meat is not good for our health. Eating more vegetables can help people stay healthy. Second, raising animals for meat needs a lot of land and water. If people eat less meat, it will be better for the environment. For these reasons, I agree with this idea.",
+      "modelJa": "人々は肉を食べる量を減らすべきだと思います。第一に、肉をたくさん食べるのは健康によくありません。野菜をもっと食べると健康を保つ助けになります。第二に、食肉用の動物を育てるには多くの土地と水が必要です。肉を減らせば環境にとってよりよいでしょう。これらの理由から、この考えに賛成です。",
+      "points": [
+        "健康と環境の 2 つの観点で理由を分ける",
+        "I agree with this idea. でまとめる言い方"
+      ]
+    },
+    {
+      "id": "wpre2-o13",
+      "kind": "opinion",
+      "topic": "Do you think schools should have longer summer vacations?",
+      "model": "I do not think schools should have longer summer vacations. First, students may forget what they learned if the vacation is too long. They would need more time to review after the vacation. Second, many parents work during the summer, so it is difficult for them to take care of their children. For these reasons, I disagree with this idea.",
+      "modelJa": "学校の夏休みを長くするべきではないと思います。第一に、休みが長すぎると、生徒は学んだことを忘れてしまうかもしれません。休みの後に復習の時間がもっと必要になります。第二に、夏も働いている親が多いので、子どもの世話をするのが難しくなります。これらの理由から、この考えに反対です。",
+      "points": [
+        "反対の立場のまとめは I disagree with this idea.",
+        "it is difficult for ～ to … の形"
+      ]
+    },
+    {
+      "id": "wpre2-o14",
+      "kind": "opinion",
+      "topic": "Do you think people should spend more time outside?",
+      "model": "I think people should spend more time outside. First, walking or playing sports outside is good exercise. It keeps our bodies strong and healthy. Second, being in nature helps people relax. Many people feel stressed at work or school, so time outside can make them feel better. For these reasons, I believe spending time outside is important.",
+      "modelJa": "人々はもっと外で過ごすべきだと思います。第一に、外で歩いたりスポーツをしたりすることはよい運動になります。体を強く健康に保ちます。第二に、自然の中にいると人はリラックスできます。仕事や学校でストレスを感じる人は多いので、外で過ごす時間は気分をよくしてくれます。これらの理由から、外で過ごす時間は大切だと考えます。",
+      "points": [
+        "keep ～ healthy / make ～ feel better の形",
+        "原因（stressed）→ 結果（feel better）"
+      ]
+    },
+    {
+      "id": "wpre2-o15",
+      "kind": "opinion",
+      "topic": "Do you think it is a good idea for high school students to study abroad?",
+      "model": "I think it is a good idea for high school students to study abroad. First, they can improve their language skills quickly because they use the language every day. Second, they can learn to live without their parents. This makes them more independent. For these reasons, I believe studying abroad is a valuable experience.",
+      "modelJa": "高校生が留学するのはよい考えだと思います。第一に、毎日その言語を使うので、語学力を早く伸ばせます。第二に、親と離れて生活することを学べます。これによって、より自立できます。これらの理由から、留学は価値のある経験だと考えます。",
+      "points": [
+        "because ～ で理由の中の理由",
+        "independent / valuable など評価の語"
+      ]
+    },
+    {
+      "id": "wpre2-o16",
+      "kind": "opinion",
+      "topic": "Do you think people will read fewer newspapers in the future?",
+      "model": "I think people will read fewer newspapers in the future. First, people can read the news on their smartphones for free. They can also get the latest news anytime. Second, paper newspapers create a lot of waste. Many people want to protect the environment, so they choose online news. For these reasons, I think fewer people will read newspapers.",
+      "modelJa": "将来、新聞を読む人は減ると思います。第一に、スマートフォンで無料でニュースを読めます。最新のニュースもいつでも手に入ります。第二に、紙の新聞は多くのごみを出します。環境を守りたい人が多いので、オンラインのニュースを選びます。これらの理由から、新聞を読む人は減ると考えます。",
+      "points": [
+        "fewer ＋数えられる名詞（newspapers / people）",
+        "at any time / for free などの句"
+      ]
+    },
+    {
+      "id": "wpre2-o17",
+      "kind": "opinion",
+      "topic": "Do you think companies should let workers choose their working hours?",
+      "model": "I think companies should let workers choose their working hours. First, workers can avoid crowded trains if they start work earlier or later. This makes them less tired. Second, parents can take care of their children more easily. For example, they can pick up their children. For these reasons, I believe flexible hours are good.",
+      "modelJa": "会社は従業員が勤務時間を選べるようにするべきだと思います。第一に、早めや遅めに始業すれば満員電車を避けられます。これで疲れにくくなります。第二に、親が子どもの世話をしやすくなります。たとえば、子どもを迎えに行けます。これらの理由から、柔軟な勤務時間はよいと考えます。",
+      "points": [
+        "let ～ ＋動詞の原形（〜させる）",
+        "For example, ～ で具体例"
+      ]
+    },
+    {
+      "id": "wpre2-o18",
+      "kind": "opinion",
+      "topic": "Do you think it is a good idea to have pets at home?",
+      "model": "I think it is a good idea to have pets at home. First, pets can make people happy. When people come home tired, playing with a pet helps them relax. Second, children can learn responsibility by taking care of pets. They have to feed them and clean up every day. For these reasons, I believe having pets is good.",
+      "modelJa": "家でペットを飼うのはよい考えだと思います。第一に、ペットは人を幸せにします。疲れて帰宅したとき、ペットと遊ぶとリラックスできます。第二に、子どもはペットの世話を通じて責任感を学べます。毎日えさをあげたりそうじをしたりしなければなりません。これらの理由から、ペットを飼うのはよいと考えます。",
+      "points": [
+        "by ～ing（〜することによって）",
+        "have to ～ で毎日の具体的な仕事"
+      ]
+    },
+    {
+      "id": "wpre2-o19",
+      "kind": "opinion",
+      "topic": "Do you think more people should use bicycles in cities?",
+      "model": "I think more people should use bicycles in cities. First, bicycles do not produce any pollution. If more people ride bicycles instead of driving, the air will become cleaner. Second, riding a bicycle is good exercise. People can stay healthy while they go to work. For these reasons, I believe bicycles are a good choice.",
+      "modelJa": "都市でもっと多くの人が自転車を使うべきだと思います。第一に、自転車は汚染を出しません。車の代わりに自転車に乗る人が増えれば、空気がきれいになります。第二に、自転車に乗ることはよい運動になります。通勤しながら健康を保てます。これらの理由から、自転車はよい選択だと考えます。",
+      "points": [
+        "instead of ～ing（〜する代わりに）",
+        "while ～ で同時にできること"
+      ]
+    },
+    {
+      "id": "wpre2-o20",
+      "kind": "opinion",
+      "topic": "Do you think students should have less homework?",
+      "model": "I do not think students should have less homework. First, homework helps students remember what they learned in class. Without practice at home, they may forget it quickly. Second, doing homework every day teaches students how to manage their time. This skill will be useful in the future. For these reasons, I think homework is necessary.",
+      "modelJa": "生徒の宿題を減らすべきではないと思います。第一に、宿題は授業で学んだことを覚える助けになります。家で練習しないとすぐに忘れてしまうかもしれません。第二に、毎日宿題をすることで時間の管理の仕方を学べます。この技能は将来役に立ちます。これらの理由から、宿題は必要だと考えます。",
+      "points": [
+        "Without ～, … で「〜がなければ」",
+        "反対の立場でも型は同じ"
+      ]
+    }
+  ]
+}
