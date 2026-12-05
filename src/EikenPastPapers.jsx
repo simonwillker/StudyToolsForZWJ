@@ -3,7 +3,7 @@ import { loadTest, peekTest } from "./eikenLevels";
 import { getLearner } from "./learner";
 import { recordStudy, newStudySession } from "./studyLog";
 import {
-  OFFICIAL_PAST_URL, roundList, roundLabel, answerFormat, qLabel, allQids, keyCount, grade,
+  OFFICIAL_PAST_URL, roundList, roundsWithRecords, roundLabel, answerFormat, qLabel, allQids, keyCount, grade,
   loadStore, getRound, setKeyAnswer, saveAttempt, loadDraft, saveDraft, parseAnswerString, setKeyBulk,
 } from "./eikenPastPaper";
 import { KINDS, addFiles, listFiles, deleteFile, countByRound, storageUsage, formatBytes, isImage } from "./pastPaperFiles";
@@ -392,9 +392,13 @@ export default function EikenPastPapers({ level, onExit }) {
   const [counts, setCounts] = useState({});
   const [usage, setUsage] = useState(null);
   const [nonce, setNonce] = useState(0);
-  const rounds = useMemo(() => roundList(), []);
   const format = useMemo(() => answerFormat(test), [test]);
   const store = useMemo(() => loadStore(learner), [learner, nonce]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 使う回だけ。一覧から外した回でも、記録やファイルが残っていれば出す（消えないように）
+  const rounds = useMemo(
+    () => roundList([...roundsWithRecords(store, level.level), ...Object.keys(counts).filter((id) => Object.values(counts[id] || {}).some((n) => n > 0))]),
+    [store, counts, level.level]
+  );
 
   useEffect(() => {
     if (test) return;
@@ -424,7 +428,7 @@ export default function EikenPastPapers({ level, onExit }) {
             アプリには問題そのものは入っていません。解答用紙で答えると、登録した正解で採点し、大問ごとの正答率を記録します。
           </div>
           <a className="pp-official" href={OFFICIAL_PAST_URL} target="_blank" rel="noopener noreferrer">🌐 英検 公式サイトの過去問ページを開く ↗</a>
-          <div className="pp-help small">公式サイトで公開されるのは直近の 3 回ぶんです。それより前の回は、市販の過去問題集を使い、「🔑 正解を登録」と「✏️ 解答する」だけ使えます。</div>
+          <div className="pp-help small">使う回（2026年度 第2回・第1回、2025年度 第3回）だけを出しています。</div>
           <div className="pp-rounds">
             {rounds.map((rd) => {
               const c = counts[rd.id] || {};
