@@ -39,6 +39,7 @@ import {
 } from "./eikenReview";
 import ScoreTrend from "./ScoreTrend.jsx";
 import { getTestResults } from "./eikenTestResults";
+import { isFullResult } from "./eikenTestScope";
 import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./eikenBackup";
 import {
   isSpeechSynthesisSupported,
@@ -1328,11 +1329,12 @@ function ProgressDashboard({ onBack }) {
         </div>
 
         <div className="eiken-sub-head">模擬テストの得点推移</div>
-        {LEVEL_META.every((lv) => !getTestResults(lv.level).length) ? (
+        {LEVEL_META.every((lv) => !getTestResults(lv.level).some(isFullResult)) ? (
           <div className="eiken-empty-note">まだ模擬テストを受けていません。</div>
         ) : (
           LEVEL_META.map((lv) => {
-            const list = getTestResults(lv.level);
+            const all = getTestResults(lv.level);
+            const list = all.filter(isFullResult);
             if (!list.length) return null;
             const best = list.reduce((b, r) => (r.percent > b.percent ? r : b), list[0]);
             return (
@@ -1435,14 +1437,17 @@ function TestSetPicker({ level, sets, onPick, onBack }) {
       </div>
       <div className="eiken-set-list">
         {sets.map((st) => {
-          const mine = results.filter((r) => (r.setId || level.level) === st.id);
+          const mineAll = results.filter((r) => (r.setId || level.level) === st.id);
+          const mine = mineAll.filter(isFullResult);
+          const parts = mineAll.length - mine.length;
           const best = mine.reduce((b, r) => (b == null || r.percent > b ? r.percent : b), null);
           return (
             <button key={st.id} className="eiken-set-card" style={{ "--c": level.color }} onClick={() => onPick(st.id)}>
               <div className="eiken-set-label">{st.label}</div>
               {st.sub && <div className="eiken-set-sub">{st.sub}</div>}
               <div className="eiken-set-score">
-                {mine.length ? `受験 ${mine.length}回・最高 ${best}%（前回 ${mine[0].percent}%）` : "まだ受けていません"}
+                {mine.length ? `受験 ${mine.length}回・最高 ${best}%（前回 ${mine[0].percent}%）` : parts ? "ぜんぶはまだ" : "まだ受けていません"}
+                {parts > 0 ? `・部分 ${parts}回` : ""}
               </div>
             </button>
           );
