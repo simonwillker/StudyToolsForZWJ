@@ -330,4 +330,71 @@ test("中文の読み上げ：記号を普通话で読める形にする", () =>
   );
 });
 
+/* ---------- 英語版の讲义（v1.71.0〜） ---------- */
+
+const lessonPick = await import("../src/claudeCert/lessonPick.js");
+const SECTION_IDS = audio.LESSON_SECTIONS.map((s) => s.id);
+const enCerts = readdirSync(certRoot).filter((id) => {
+  try {
+    readFileSync(join(certRoot, id, "lessons-en.json"));
+    return true;
+  } catch (e) {
+    return false;
+  }
+});
+
+test(`英語版の讲义がある資格：${enCerts.join("・")}`, () => {
+  assert.ok(enCerts.includes("ccaof"), "CCAO-F の lessons-en.json が無い");
+});
+
+enCerts.forEach((id) => {
+  const zh = JSON.parse(readFileSync(join(certRoot, id, "lessons.json"), "utf8")).lessons;
+  const en = JSON.parse(readFileSync(join(certRoot, id, "lessons-en.json"), "utf8")).lessons;
+
+  test(`${id}：English で全 ${zh.length} 讲义が読め、英語の step に漢字・かなが無い`, () => {
+    const tracks = audio.filterTracks(audio.lessonTracks(zh, { lang: "en", en }), ALL);
+    checkTracks(tracks, tracks.length);
+    tracks.forEach((t) => t.steps.forEach((s) => assert.equal(s.lang, "en", `${t.id}: ${s.lang} "${s.text.slice(0, 30)}"`)));
+    assert.deepEqual(tracks.filter((t) => t.record).map((t) => t.record.id), zh.map((l) => l.id));
+    // 中文版と同じ節の数
+    const zhTracks = audio.filterTracks(audio.lessonTracks(zh), ALL);
+    assert.deepEqual(tracks.map((t) => t.id), zhTracks.map((t) => t.id));
+  });
+
+  test(`${id}：中英对照は 1文ずつ English → 中文`, () => {
+    const tracks = audio.filterTracks(audio.lessonTracks(zh, { lang: "both", en }), ALL);
+    checkTracks(tracks, tracks.length);
+    const sum = tracks.find((t) => t.id === `l:${zh[0].id}:summary`);
+    assert.deepEqual(sum.steps.map((s) => s.lang), ["en", "en", "zh", "en", "zh"]);
+    assert.equal(sum.steps[3].text, en[zh[0].id].summary);
+    assert.equal(sum.steps[4].text, zh[0].summaryZh);
+  });
+});
+
+test("英語版が無い讲义は中文で読む・節をしぼれる", () => {
+  const l = lessons[0];
+  const noEn = audio.filterTracks(audio.lessonTracks([l], { lang: "en", en: {} }), ALL);
+  assert.deepEqual(noEn, audio.filterTracks(audio.lessonTracks([l]), ALL));
+  const en = JSON.parse(readFileSync(join(dataDir, "lessons-en.json"), "utf8")).lessons;
+  const only = audio.filterTracks(audio.lessonTracks([l], { lang: "en", en, sections: ["examTips", "concepts"] }), ALL);
+  assert.deepEqual(only.map((t) => t.id), [`l:${l.id}:concepts`, `l:${l.id}:examTips`]);
+  // 最後に読む節で「聞いた」に記録
+  assert.equal(only[0].record, null);
+  assert.deepEqual(only[1].record, { kind: "lesson", id: l.id });
+  assert.equal(only[0].subtitle, "Key concepts");
+});
+
+test("讲义の選択：壊れた値でも既定、無い id は捨てて讲义の順に", () => {
+  const all = ["D1-1", "D1-2", "D2-1"];
+  assert.deepEqual(lessonPick.normalizePick(null, all), { lang: "zh", sections: SECTION_IDS, ids: [] });
+  assert.deepEqual(lessonPick.normalizePick({ lang: "xx", sections: [], ids: ["D2-1", "D9-9", "D1-1"] }, all), { lang: "zh", sections: SECTION_IDS, ids: ["D1-1", "D2-1"] });
+  assert.deepEqual(lessonPick.normalizePick({ lang: "en", sections: ["practice", "summary"] }, all).sections, ["summary", "practice"]);
+  assert.deepEqual(lessonPick.toggleIds(["D2-1"], ["D1-2", "D1-1"], true, all), all);
+  assert.deepEqual(lessonPick.toggleIds(all, ["D1-2"], false, all), ["D1-1", "D2-1"]);
+  lessonPick.savePick({ lang: "both", sections: ["summary"], ids: ["D1-2"] });
+  assert.deepEqual(lessonPick.loadPick(all), { lang: "both", sections: ["summary"], ids: ["D1-2"] });
+  lessonPick.saveLessonLang("en");
+  assert.deepEqual(lessonPick.loadPick(all), { lang: "en", sections: ["summary"], ids: ["D1-2"] });
+});
+
 console.log(`\n✅ ${passed} 件すべて成功\n`);

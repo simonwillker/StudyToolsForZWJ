@@ -215,37 +215,112 @@ export function questionTracks(questions) {
 
 /* ---------- 考点讲义 ----------
    本文は中国語、用語は英語。節ごとに1トラック。
-   最後の節まで聞いたら、その讲义を聞いたことにする。 */
+   最後の節まで聞いたら、その讲义を聞いたことにする。
 
-export function lessonTracks(lessons) {
+   v1.71.0〜：英語版の讲义（lessons-en.json）があれば、読む言語を選べる。
+   - "zh"：中文（いままでどおり）
+   - "en"：English（英語版の無い讲义だけ中文で読む）
+   - "both"：中英对照。1文ずつ English → 中文
+   sections で読む節をしぼれる（省略で全部）。 */
+
+export const LESSON_SECTIONS = [
+  { id: "summary", zh: "概要", en: "Overview" },
+  { id: "concepts", zh: "核心概念", en: "Key concepts" },
+  { id: "example", zh: "正例与反例", en: "Good and bad examples" },
+  { id: "pitfalls", zh: "常见陷阱", en: "Common pitfalls" },
+  { id: "examTips", zh: "考试怎么考", en: "How the exam tests this" },
+  { id: "practice", zh: "实务应用", en: "In practice" },
+];
+
+export const LESSON_LANGS = [
+  { id: "zh", label: "中文" },
+  { id: "en", label: "English" },
+  { id: "both", label: "中英对照" },
+];
+
+/** 「Context（背景信息）」→「Context」。英語版の用語名が無いときに使う */
+export function englishTerm(term) {
+  return String(term || "").replace(/[（(][^）)]*[）)]/g, "").trim();
+}
+
+/**
+ * 讲义1つを「節 → 読む単位の列」にする。単位は { zh: step[], en: step[] }、
+ * shared は言語を問わず1回だけ読む（考点名の英語）。
+ */
+function lessonUnits(l, e) {
+  const u = (zh, en) => ({ zh: zh.filter(Boolean), en: (en || []).filter(Boolean) });
+  const head = (zh, en) => u([step("zh", zh, PAUSE.short)], [step("en", en, PAUSE.short)]);
+  const ex = l.example;
+  const eex = (e && e.example) || {};
+  const concepts = (l.concepts || []).map((c, i) => {
+    const ec = ((e && e.concepts) || [])[i] || {};
+    return u(
+      [...splitMixed(c.term, "zh").map((p) => step(p.lang, p.text, PAUSE.short)), step("zh", c.zh, PAUSE.long)],
+      [step("en", ec.term || englishTerm(c.term), PAUSE.short), step("en", ec.text, PAUSE.long)]
+    );
+  });
+  const list = (zhHead, enHead, zhs, ens) => [head(zhHead, enHead), ...(zhs || []).map((t, i) => u([step("zh", t, PAUSE.mid)], [step("en", (ens || [])[i], PAUSE.mid)]))];
+  return {
+    summary: [
+      { shared: [step("en", l.objective, PAUSE.mid)] },
+      u([step("zh", l.titleZh, PAUSE.mid)], [step("en", e && e.title, PAUSE.mid)]),
+      u([step("zh", l.summaryZh, PAUSE.long)], [step("en", e && e.summary, PAUSE.long)]),
+    ],
+    concepts,
+    example: ex
+      ? [
+          head("反例。", "Bad example."),
+          u([step("zh", ex.bad, PAUSE.mid)], [step("en", eex.bad, PAUSE.mid)]),
+          head("正例。", "Good example."),
+          u([step("zh", ex.good, PAUSE.mid)], [step("en", eex.good, PAUSE.mid)]),
+          u([step("zh", ex.whyZh, PAUSE.long)], [step("en", eex.why, PAUSE.long)]),
+        ]
+      : [],
+    pitfalls: list("常见陷阱。", "Common pitfalls.", l.pitfalls, e && e.pitfalls),
+    examTips: list("考试怎么考。", "How the exam tests this.", l.examTips, e && e.examTips),
+    practice: [head("实务应用。", "In practice."), u([step("zh", l.practiceZh, PAUSE.long)], [step("en", e && e.practice, PAUSE.long)])],
+  };
+}
+
+/** 単位の列を、読む言語に合わせた step の列にする（英語が無い単位は中文で読む） */
+function unitSteps(units, lang) {
+  const out = [];
+  units.forEach((x) => {
+    if (x.shared) return out.push(...x.shared.filter(Boolean));
+    const en = x.en.length ? x.en : null;
+    if (lang === "zh" || !en) out.push(...x.zh);
+    else if (lang === "en") out.push(...en);
+    else out.push(...en, ...x.zh);
+  });
+  return out;
+}
+
+/**
+ * @param {object[]} lessons
+ * @param {{ lang?: "zh"|"en"|"both", en?: Record<string, object>, sections?: string[] }} [opts]
+ *   en は lessons-en.json の lessons（id → 英語版）
+ */
+export function lessonTracks(lessons, opts = {}) {
+  const lang = LESSON_LANGS.some((x) => x.id === opts.lang) ? opts.lang : "zh";
+  const want = new Set(opts.sections && opts.sections.length ? opts.sections : LESSON_SECTIONS.map((s) => s.id));
   const out = [];
   lessons.forEach((l) => {
-    const sec = (key, title, steps) => out.push({ id: `l:${l.id}:${key}`, title: `${l.id} ${l.titleZh}`, subtitle: title, record: null, steps: steps.filter(Boolean) });
-    sec("summary", "概要", [step("en", l.objective, PAUSE.mid), step("zh", l.titleZh, PAUSE.mid), step("zh", l.summaryZh, PAUSE.long)]);
-    sec(
-      "concepts",
-      "核心概念",
-      (l.concepts || []).flatMap((c) => [
-        ...splitMixed(c.term, "zh").map((p) => step(p.lang, p.text, PAUSE.short)),
-        step("zh", c.zh, PAUSE.long),
-      ])
-    );
-    if (l.example) {
-      sec("example", "正例与反例", [
-        step("zh", "反例。", PAUSE.short),
-        step("zh", l.example.bad, PAUSE.mid),
-        step("zh", "正例。", PAUSE.short),
-        step("zh", l.example.good, PAUSE.mid),
-        step("zh", l.example.whyZh, PAUSE.long),
-      ]);
-    }
-    sec("pitfalls", "常见陷阱", [step("zh", "常见陷阱。", PAUSE.short), ...(l.pitfalls || []).map((t) => step("zh", t, PAUSE.mid))]);
-    sec("examTips", "考试怎么考", [step("zh", "考试怎么考。", PAUSE.short), ...(l.examTips || []).map((t) => step("zh", t, PAUSE.mid))]);
-    sec("practice", "实务应用", [step("zh", "实务应用。", PAUSE.short), step("zh", l.practiceZh, PAUSE.long)]);
-    const lastOfLesson = [...out].reverse().find((t) => t.id.startsWith(`l:${l.id}:`) && t.steps.length);
-    if (lastOfLesson) lastOfLesson.record = { kind: "lesson", id: l.id };
+    const e = lang === "zh" ? null : (opts.en || {})[l.id] || null;
+    const useEn = !!e;
+    const units = lessonUnits(l, e);
+    const title = useEn && lang === "en" ? `${l.id} ${e.title}` : `${l.id} ${l.titleZh}`;
+    const mine = [];
+    LESSON_SECTIONS.forEach((sec) => {
+      if (!want.has(sec.id)) return;
+      const steps = unitSteps(units[sec.id], useEn ? lang : "zh").filter(Boolean);
+      if (!steps.length) return;
+      const subtitle = !useEn ? sec.zh : lang === "en" ? sec.en : `${sec.zh} · ${sec.en}`;
+      mine.push({ id: `l:${l.id}:${sec.id}`, title, subtitle, record: null, steps });
+    });
+    if (mine.length) mine[mine.length - 1].record = { kind: "lesson", id: l.id };
+    out.push(...mine);
   });
-  return out.filter((t) => t.steps.length);
+  return out;
 }
 
 /**

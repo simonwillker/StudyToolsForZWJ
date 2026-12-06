@@ -1,0 +1,1411 @@
+{
+ "version": 1,
+ "reviewedAt": "2026-12-06",
+ "note": "English version of the lesson notes (lessons.json), written for listening and reading practice. Same ids and sections as the Chinese version; translated from the Chinese text, not a separate source.",
+ "lessons": {
+  "D1-1": {
+   "title": "Task delegation: what goes to Claude and what stays with people",
+   "summary": "An architect breaks a business process into steps and decides, step by step, whether Claude does it, a person does it, or they work together. There are three criteria: reversibility, meaning whether a mistake can be undone; stakes, meaning money, customers, and legal consequences; and accountability, meaning who answers if something goes wrong. Reversible, low-risk, high-volume steps suit Claude. Irreversible, high-risk steps that need someone to sign off keep a human decision or human approval. The allocation must be explainable, not based only on whether AI can do it.",
+   "concepts": [
+    {
+     "term": "Reversibility",
+     "text": "Whether a mistake can be undone at low cost. Reversible actions can run automatically and be audited afterward; irreversible ones need a check beforehand."
+    },
+    {
+     "term": "Stakes",
+     "text": "The bigger the money, customer experience, and compliance consequences of a mistake, the more a person needs to be part of the decision."
+    },
+    {
+     "term": "Accountability",
+     "text": "Decisions that law or the organization requires a named person to answer for, such as approving loans or signing contracts, stay with people even if the model could make them."
+    },
+    {
+     "term": "Shared step",
+     "text": "Claude drafts, gathers evidence, or makes a recommendation, and a person makes the final judgment. This balances efficiency and accountability."
+    }
+   ],
+   "example": {
+    "bad": "Because the model is highly accurate, Claude approves all claims directly, including large payments that cannot be recovered.",
+    "good": "Claude organizes the material and makes a recommendation. Small, reversible claims are processed automatically, and large payments are approved by a claims adjuster.",
+    "why": "Allocating by reversibility and stakes keeps the efficiency while making sure someone is accountable for high-risk decisions."
+   },
+   "pitfalls": [
+    "Looking only at model ability, not at whether mistakes can be undone and who is responsible.",
+    "Making every step need human approval, so the process becomes slower than before."
+   ],
+   "examTips": [
+    "When the question mentions 'irreversible', 'direct charge', or 'legal responsibility', the answer is usually to keep a human decision or prior approval.",
+    "The two extremes, 'automate everything' and 'do everything by hand', are usually wrong."
+   ],
+   "practice": "Pick a business process you know, list each step, label its reversibility, stakes, and owner, and decide who carries it out."
+  },
+  "D1-2": {
+   "title": "End-to-end architecture evaluation: finding the component that fails first",
+   "summary": "When evaluating a Claude architecture of input, processing, output, and feedback, stress-test it from three angles: scalability, maintainability, and access control. Find the component that breaks first when load grows or a trust boundary is under pressure. Common weak points: all requests pass in series through one synchronous call; prompts and logic are hard-coded and hard to change; the retrieval or tool layer does not filter by user permissions; and output has no feedback loop, so drops in quality go unnoticed. When answering, find the bottleneck or the privilege leak first, then choose the change that targets it.",
+   "concepts": [
+    {
+     "term": "Scalability",
+     "text": "Where requests queue up or hit rate limits as traffic grows, and whether work can be parallelized, cached, or moved to batch."
+    },
+    {
+     "term": "Maintainability",
+     "text": "Whether prompts, tool definitions, and model versions can be changed and versioned independently, and whether changes can be verified with evaluations."
+    },
+    {
+     "term": "Access control",
+     "text": "Whether retrieval and tool calls run with the requesting user's permissions, instead of one high-privilege service account that reads all data."
+    },
+    {
+     "term": "Feedback loop",
+     "text": "Collect user feedback and live metrics and feed them back into the evaluation set; otherwise drops in quality cannot be detected."
+    }
+   ],
+   "example": {
+    "bad": "An internal knowledge assistant retrieves with a service account that can read every document, and the prompt tells the model 'do not reveal content the user is not allowed to see'.",
+    "good": "The retrieval layer filters documents by the asker's permissions, so the model sees only content the user could already see.",
+    "why": "Access control must be enforced at the architecture level, not depend on the model following a prompt."
+   },
+   "pitfalls": [
+    "Caring only about accuracy and ignoring failure points under load or permission pressure.",
+    "Writing access control into the prompt and thinking the model will follow it on its own."
+   ],
+   "examTips": [
+    "When the question asks for the component that fails first, look for a single point, serial synchronous calls, or a shared high-privilege account.",
+    "For security fixes, prefer enforcement at the architecture level over prompt instructions."
+   ],
+   "practice": "Draw the data flow of an AI system you worked on recently, and mark what breaks first when traffic grows ten times and when a malicious user appears."
+  },
+  "D1-3": {
+   "title": "Choosing an architecture pattern: workflows, agents, augmented LLMs, and Skills",
+   "summary": "There are four common patterns. An augmented LLM is a single call with retrieval, tools, and memory. A workflow is a fixed path orchestrated in code, such as prompt chaining, routing, or parallelization. An agent lets the model decide the next step from feedback. A Skills-based pattern packages reusable procedures and material, loaded on demand. Choose by three points: whether the path is predictable, how much governance and audit is needed, and whether it will be reused across teams or tasks. Each pattern draws a delegation boundary, meaning what the model may decide on its own, and the architect must be able to explain why that boundary makes sense. The rule is still to start with the simplest solution.",
+   "concepts": [
+    {
+     "term": "Augmented LLM",
+     "text": "A single model call combined with retrieval, tools, and memory. It is the basic unit of every more complex pattern."
+    },
+    {
+     "term": "Workflow",
+     "text": "A fixed path controlled by code. Predictable and easy to audit; suits tasks with clear steps."
+    },
+    {
+     "term": "Agent",
+     "text": "The model decides the steps and tools itself. Suits open tasks whose steps cannot be known in advance, but costs and risks are higher."
+    },
+    {
+     "term": "Skills-based pattern",
+     "text": "Package instructions, scripts, and material as a Skill, so several teams reuse the same method, and it can be reviewed and updated centrally."
+    }
+   ],
+   "example": {
+    "bad": "Even a monthly report in a fixed format is built as an autonomous agent, and during an audit nobody can explain which steps were taken each time.",
+    "good": "The report is produced by a fixed workflow where every step is traceable. Only open tasks such as investigating causes go to an agent.",
+    "why": "For predictable tasks that need auditing, a workflow gives a narrower delegation boundary that is easier to govern."
+   },
+   "pitfalls": [
+    "Thinking agents are always more advanced than workflows.",
+    "A procedure that several teams need is written as a separate prompt by each team, so it cannot be governed centrally."
+   ],
+   "examTips": [
+    "'Fixed steps, needs auditing': choose a workflow. 'The number of steps cannot be predicted': choose an agent.",
+    "When you see 'reused by several teams' or 'updated centrally', consider packaging as a Skill."
+   ],
+   "practice": "Put three AI use cases around you into the four patterns, and write down the delegation boundary for each."
+  },
+  "D1-4": {
+   "title": "Splitting work between an orchestrator and subagents",
+   "summary": "A multi-step task can be split by an orchestrator among several subagents working in parallel, with the results combined afterward. When evaluating this design, focus on two things: observability, meaning whether you can see what instructions each subagent received, which tools it called, and what it returned; and error recovery, meaning whether a failed subagent can be retried or degraded without redoing everything. Common faults: vague delegation instructions that cause duplicated work, overlapping subtask boundaries, subagents returning large amounts of raw data that fill the orchestrator's context, and losing sources or conflicts during synthesis.",
+   "concepts": [
+    {
+     "term": "Delegation brief",
+     "text": "Tell each subagent clearly the goal, scope, output format, available tools, and stop condition, to avoid duplication and overreach."
+    },
+    {
+     "term": "Context isolation",
+     "text": "Subagents work in their own context and hand only condensed conclusions back to the orchestrator."
+    },
+    {
+     "term": "Result synthesis",
+     "text": "When combining results, keep the sources and mark conflicts, instead of simply joining the text."
+    },
+    {
+     "term": "Error recovery",
+     "text": "Record the status of each subtask. On failure, retry only that subtask, or continue with partial results."
+    }
+   ],
+   "example": {
+    "bad": "The orchestrator tells three subagents only 'go research this market'. All three search the same material, and their long texts fill the context.",
+    "good": "Each subagent covers a different region and must return a structured summary of no more than one page with a list of sources.",
+    "why": "Clear boundaries and a condensed return format solve both duplicated work and context bloat."
+   },
+   "pitfalls": [
+    "Subagents' tasks overlap, so costs multiply with no new information.",
+    "No trace is kept for each subtask, so after a failure everything must be run again from the start."
+   ],
+   "examTips": [
+    "When asked where it will break, look first at the delegation boundaries, the control flow, and the synthesis.",
+    "Improvement options with 'a structured, condensed return format' and 'a clear division of work' are usually correct."
+   ],
+   "practice": "For a task that needs research on three aspects, write the orchestrator's delegation brief for the subagents, including the output format and stop condition."
+  },
+  "D1-5": {
+   "title": "Making architecture decisions by business value",
+   "summary": "Architecture decisions must come back to business results: under a cost ceiling or SLA limit, which option brings the most value? Several value pillars can measure this: efficiency, meaning human time saved; business transformation, meaning doing what was not possible before; productivity; solution cost, covering model calls, infrastructure, and operations staff; and performance SLA, covering latency and availability. Do not choose a feature because it is new or sounds advanced. Ask how much it improves which pillar and at what cost. Common cost levers include choosing a better-fitting model tier, prompt caching, and batch processing.",
+   "concepts": [
+    {
+     "term": "Value pillars",
+     "text": "Efficiency, transformation, productivity, solution cost, and performance SLA, used to compare the business value of different options."
+    },
+    {
+     "term": "Cost ceiling",
+     "text": "The budget is a hard limit. An option over the limit cannot be chosen even if it works better."
+    },
+    {
+     "term": "SLA constraint",
+     "text": "Latency or availability commitments decide whether batch processing or a larger model can be used."
+    },
+    {
+     "term": "Cost levers",
+     "text": "Model tier, prompt caching, batch processing, and cutting unnecessary context each affect cost and latency in different ways."
+    }
+   ],
+   "example": {
+    "bad": "To use the newest feature, overnight bulk document classification is changed to real-time calls on the largest model, and the cost goes three times over budget.",
+    "good": "The overnight job does not need real-time results, so it switches to batch processing and reuses the cached instructions, finishing within budget.",
+    "why": "Look at the business constraints first, here no real-time need and a cost ceiling, then choose the option that meets them with the most value."
+   },
+   "pitfalls": [
+    "Comparing options by how new the technology is instead of by business value.",
+    "Ignoring hidden costs such as operations staff and counting only model call fees."
+   ],
+   "examTips": [
+    "When the question gives a budget or SLA, first rule out options that break the constraint.",
+    "'No need for real time' signals batch processing; 'a long repeated prefix' signals prompt caching."
+   ],
+   "practice": "Pick an AI project, write one sentence on the improvement it brings for each of the five value pillars, and estimate the main cost items."
+  },
+  "D1-6": {
+   "title": "Choosing the deployment surface and agent runtime",
+   "summary": "The deployment surfaces are the Anthropic API, Amazon Bedrock, Google Vertex AI, and Microsoft Foundry. Choose by data residency and compliance, meaning which cloud or region the data must stay in; when models and features become available, since new features may arrive later on cloud platforms; and who runs operations. There are three kinds of runtime: your own Messages API loop; a self-hosted Agent SDK or headless Claude Code; and the hosted Claude Managed Agents. They trade off latency, features, hosting, session state, sandboxing, and data custody. When data residency is a hard constraint, zero data retention (ZDR) does not solve the question of where the data is.",
+   "concepts": [
+    {
+     "term": "Deployment surface",
+     "text": "The Anthropic API gets new features first. Cloud platforms make it easy to keep existing compliance boundaries and purchasing, but features may lag."
+    },
+    {
+     "term": "Data residency",
+     "text": "A requirement that data must not leave a specified cloud boundary or region. It is a hard constraint and comes before feature needs."
+    },
+    {
+     "term": "Self-hosted runtime",
+     "text": "You run the Agent SDK or headless Claude Code yourself. You get strong control, but you are responsible for session state, sandboxing, and scaling."
+    },
+    {
+     "term": "Managed runtime",
+     "text": "With Claude Managed Agents, Anthropic hosts the agent loop and sandbox. It saves operations work, but data custody and platform choice are limited."
+    }
+   ],
+   "example": {
+    "bad": "Legal requires data to stay inside the company's existing cloud boundary, but the team chooses the managed runtime, saying it is fine once zero data retention is turned on.",
+    "good": "Deploy through the platform in the company's cloud marketplace, accept the feature lag, and take responsibility for the agent runtime and session state.",
+    "why": "Zero data retention covers how long data is kept, not where it is processed. The residency requirement decides the platform."
+   },
+   "pitfalls": [
+    "Treating zero data retention as a solution for data residency.",
+    "Choosing a cloud platform and assuming every new feature is available at the same time."
+   ],
+   "examTips": [
+    "Sample question 1: when residency is a hard constraint, choose the option that deploys inside the existing cloud boundary and accepts the trade-offs.",
+    "An option that claims 'no trade-offs at all' is usually wrong."
+   ],
+   "practice": "List your organization's requirements for data location, retention period, and operations staff, and decide which platform and runtime fit."
+  },
+  "D2-1": {
+   "title": "Choosing the model tier",
+   "summary": "Choosing a model tier must meet three constraints at once: latency, cost, and quality. The large model reasons best but is slower and more expensive. The middle tier gives good value on most production tasks. The small, fast model suits high-volume, low-latency tasks such as classification, routing, and simple extraction. The exam asks you not only to choose the right tier but also to say why the others do not work: the large model goes over the latency or budget, and the small model falls below the quality floor. The usual approach is to measure each tier's quality on an evaluation set, then choose the cheapest and fastest tier that meets the quality floor. You can also route by task difficulty to different tiers.",
+   "concepts": [
+    {
+     "term": "Quality floor",
+     "text": "The lowest quality the business can accept, measured with an evaluation set. Tiers below the floor are ruled out."
+    },
+    {
+     "term": "Latency budget",
+     "text": "Interactive use cases are sensitive to response time, and a large model may go over the budget."
+    },
+    {
+     "term": "Cost per task",
+     "text": "At high volume, the differences between tiers are magnified, so estimate by total volume."
+    },
+    {
+     "term": "Routing",
+     "text": "First use a small model to judge difficulty or category, then send hard cases to a large model, balancing cost and quality."
+    }
+   ],
+   "example": {
+    "bad": "Support intent classification gets hundreds of requests per second, and the team uses the largest model directly. Both latency and cost go over the limit.",
+    "good": "Compare tiers on an evaluation set. The small model already meets the bar for classification, so use it, and escalate only the few requests that are hard to judge.",
+    "why": "Choose the fastest and cheapest tier that meets the quality floor, and explain why the other tiers were ruled out."
+   },
+   "pitfalls": [
+    "Using the largest model by default without evaluating.",
+    "Looking only at the price per call, not at call volume and latency requirements."
+   ],
+   "examTips": [
+    "When the question stresses 'low latency, high volume, simple tasks', choose a small model or a routing design.",
+    "The reasoning for why other tiers do not work must match each constraint one by one."
+   ],
+   "practice": "For one of your tasks, list the quality floor, latency budget, and call volume, and work out which tier to choose."
+  },
+  "D2-2": {
+   "title": "Diagnosing and revising system prompts",
+   "summary": "A common cause of inconsistent output is an underspecified system prompt: it does not state the task scope, the output format, what to do in edge cases, or the tone and length. To diagnose, start from failed examples, find the situations the prompt does not cover, and add clear instructions, such as 'answer only questions about orders, politely decline others and hand off to a person' or 'output these JSON fields'. When revising, also avoid over-constraint. Piling up many 'never do this' rules or conflicting instructions makes the model rigid or makes it refuse normal requests too. After changes, run a regression on the evaluation set to confirm no new problems were introduced.",
+   "concepts": [
+    {
+     "term": "Underspecification",
+     "text": "For situations the prompt does not cover, the model can only guess, so output is inconsistent from request to request."
+    },
+    {
+     "term": "Scope / format / behavior",
+     "text": "The three areas to revise: what it handles, the output format, and behavior in edge cases."
+    },
+    {
+     "term": "Over-constraint",
+     "text": "Too many or too strict rules make the model refuse normal requests or give rigid output."
+    },
+    {
+     "term": "Explain the why",
+     "text": "Telling the model the reason behind a rule helps it apply the rule correctly to new situations better than a bare command."
+    }
+   ],
+   "example": {
+    "bad": "Answer length swings between long and short, and the team adds a dozen all-caps 'NEVER' rules at the end of the prompt.",
+    "good": "State the target reader, length range, and format clearly with the reasons, then run regression tests with the failed examples.",
+    "why": "Adding the missing instructions is more stable than piling up bans, and it does not hurt normal requests."
+   },
+   "pitfalls": [
+    "Using stronger and stronger wording whenever a problem appears.",
+    "Launching a changed prompt without running regression tests."
+   ],
+   "examTips": [
+    "Choose the option that adds the missing scope, format, or behavior instructions, not 'switch to a bigger model'.",
+    "Options with many absolute bans are usually the over-constraint trap."
+   ],
+   "practice": "Find a prompt with unstable output, list three situations it does not cover, and write the missing instructions."
+  },
+  "D2-3": {
+   "title": "Choosing a prompting technique",
+   "summary": "Match the technique to the problem. If format or style is unstable, use few-shot examples. If the task is simple and clear, zero-shot is enough. When multi-step reasoning is needed, ask for reasoning first in the prompt, or use the model's native extended thinking with effort controlling the depth. When a downstream program must parse the result, use structured outputs to guarantee the schema. Every technique has a token cost: more examples make a longer prefix, and deeper thinking is slower and more expensive. The exam gives an observed failure and asks you to choose the cheapest technique that fixes it, not to add every technique.",
+   "concepts": [
+    {
+     "term": "Zero-shot / few-shot",
+     "text": "No examples versus a few examples. Examples stabilize format and style but add tokens."
+    },
+    {
+     "term": "Prompted reasoning vs. native thinking",
+     "text": "Ask for step-by-step reasoning in the prompt, or turn on the model's native extended thinking. The latter can adjust depth with effort."
+    },
+    {
+     "term": "Structured outputs",
+     "text": "Make output strictly follow a JSON schema, which fixes downstream parsing failures."
+    },
+    {
+     "term": "Token cost",
+     "text": "Every technique adds input or output tokens, so choose the smallest change that fits the type of failure."
+    }
+   ],
+   "example": {
+    "bad": "JSON sometimes misses fields and fails to parse, so the team adds twenty examples and deep thinking.",
+    "good": "Turn on structured outputs to constrain the fields to the schema, and leave the examples and thinking as they were.",
+    "why": "Parsing failure is a format problem. Structured outputs fix it directly with no extra reasoning cost."
+   },
+   "pitfalls": [
+    "Stacking several techniques at once without analyzing the type of failure.",
+    "Treating a format problem as a reasoning problem and turning on deep thinking."
+   ],
+   "examTips": [
+    "'Unstable format' matches few-shot or structured outputs; 'errors in multi-step reasoning' matches thinking or reasoning prompts.",
+    "Watch for cost constraints in the question, and choose the smallest change that solves the problem."
+   ],
+   "practice": "Write down three model failures you have seen, and for each, the best prompting technique and its cost."
+  },
+  "D2-4": {
+   "title": "Context composition and token economics",
+   "summary": "Each call's context is made of the system prompt, tool definitions, retrieved documents, conversation history, and user input. To analyze the token budget, first work out how much each part takes, then multiply by call volume to find the biggest cost. Common waste: sending the full conversation history every time, retrieving too many documents, tool definitions full of unused tools, and long repeated instructions without caching. When cutting, keep the necessary information: keep only the last few turns plus a summary, retrieve fewer but more relevant documents, load tools on demand, and leave the stable prefix to prompt caching. The longer the context, the higher the cost, and the more easily the model is distracted by irrelevant information.",
+   "concepts": [
+    {
+     "term": "Context composition",
+     "text": "The tokens taken by the system prompt, tools, retrieval, history, and input, each measured separately."
+    },
+    {
+     "term": "Token budget",
+     "text": "The context limit per call and the total cost budget. Only after multiplying by call volume do you see the real cost."
+    },
+    {
+     "term": "Context rot",
+     "text": "The longer the context, the harder it is for the model to find key information, and accuracy may drop."
+    },
+    {
+     "term": "Trim without loss",
+     "text": "Cut tokens with summaries, precise retrieval, and on-demand loading, while keeping the information needed to answer."
+    }
+   ],
+   "example": {
+    "bad": "'To be safe', every request includes all twenty retrieved documents and the full thirty-turn conversation.",
+    "good": "Include only the five most relevant documents, keep the last few turns plus a summary of history, and cache the stable instructions.",
+    "why": "Analyzing cost by component and cutting precisely lowers cost and helps the model focus."
+   },
+   "pitfalls": [
+    "Looking only at a single call without multiplying by call volume.",
+    "Cutting information that is needed to answer."
+   ],
+   "examTips": [
+    "When the question gives the token count of each part, find the biggest item first, then choose the matching way to cut it.",
+    "'More context is always better' is a common wrong option."
+   ],
+   "practice": "Take one real call, estimate the token count of each component, find the two biggest, and propose ways to cut them."
+  },
+  "D2-5": {
+   "title": "Cache breakpoints and reusable packaging",
+   "summary": "Prompt caching matches by prefix: as long as the earlier content is exactly the same, the cache is hit, lowering cost and latency. So put stable content, such as tool definitions, the system prompt, and long documents, first, and put content that changes every time, such as the user question and timestamps, after it, with a cache breakpoint at the end of the stable part. If you insert a timestamp or user name at the start, nothing after it can be hit. For prompt sequences used again and again by several workflows, make them modular prompt components or package them as a Skill loaded only when needed, instead of copying a long block of instructions every time.",
+   "concepts": [
+    {
+     "term": "Prefix matching",
+     "text": "The cache is hit only when the prefix is exactly the same. Any change earlier invalidates the cache after it."
+    },
+    {
+     "term": "Stable before dynamic",
+     "text": "Tools, the system prompt, and long documents first; user input and changing data after."
+    },
+    {
+     "term": "Cache breakpoint",
+     "text": "Marks where caching ends. You can set several breakpoints in layers, matching different update frequencies."
+    },
+    {
+     "term": "Skill packaging",
+     "text": "Package repeatedly used instructions and material as a Skill, loaded on demand, easy to reuse and update in one place."
+    }
+   ],
+   "example": {
+    "bad": "The first line of the system prompt contains the current time, so the cache hit rate is almost zero.",
+    "good": "Move the time into the user message, keep the system prompt and tool definitions unchanged, and set a breakpoint after them.",
+    "why": "Only by moving changing content after the breakpoint can the stable prefix be hit again and again."
+   },
+   "pitfalls": [
+    "Putting content that changes every time, such as timestamps or request IDs, in the prefix.",
+    "Putting rarely changing and often changing content before the same breakpoint."
+   ],
+   "examTips": [
+    "When the cache hit rate is low, first look for changing content in the prefix.",
+    "When several workflows share long instructions, choose the modular or Skill packaging option."
+   ],
+   "practice": "Check one of your prompts, mark each section as 'stable' or 'changing', reorder them, and decide where the breakpoint goes."
+  },
+  "D2-6": {
+   "title": "Reasoning effort and context lifecycle in long tasks",
+   "summary": "The effort parameter controls how much the model puts into thinking and output. Low effort is faster and cheaper and suits simple tasks; high effort suits complex reasoning but adds latency and tokens. A long-running agent keeps piling up tool results and conversation, and there are three ways to manage it: context editing, which automatically clears outdated tool results; the memory tool, which writes important information outside the context to read back later; and compaction, which summarizes the history and continues. Choose by what the task needs to keep: clear old tool results that are no longer useful, write facts needed across sessions to memory, and compact when you need the overall thread but can lose the details.",
+   "concepts": [
+    {
+     "term": "Effort",
+     "text": "Adjusts the model's thinking depth and output detail, trading quality against latency and cost."
+    },
+    {
+     "term": "Context editing",
+     "text": "Automatically clears old tool call results to free context space. Suits long tasks with large tool outputs."
+    },
+    {
+     "term": "Memory tool",
+     "text": "Stores information that must be kept long term in files outside the context, readable across sessions or after compaction."
+    },
+    {
+     "term": "Compaction",
+     "text": "Near the limit, summarizes the history to keep the overall thread and drop the details."
+    }
+   ],
+   "example": {
+    "bad": "A coding agent runs for hours, its context fills with old test output, and it starts forgetting the original requirements.",
+    "good": "Turn on context editing to clear old tool results, and write the requirements and key decisions to a memory file.",
+    "why": "Clearing useless content and saving key facts keeps long tasks accurate with controlled latency."
+   },
+   "pitfalls": [
+    "Using the highest effort for every task.",
+    "Relying only on compaction, so key constraints are lost in the summary."
+   ],
+   "examTips": [
+    "Lower the effort for simple, high-volume tasks; raise it for complex reasoning.",
+    "Tell the three methods apart: old tool results, context editing; facts across sessions, memory; the overall thread, compaction."
+   ],
+   "practice": "Imagine an agent that runs all day, and write down which information should be cleared, which written to memory, and which compacted."
+  },
+  "D3-1": {
+   "title": "Least-privilege tool configuration",
+   "summary": "When reviewing which tools agents and subagents can use, follow least privilege and minimal footprint: give only the tools needed for the task, with the narrowest scope possible, such as read-only instead of read-write, a specific directory instead of the whole file system, and a single API endpoint instead of any HTTP request. Configure each subagent's tool list by its own role; do not share one 'do-everything' set. If a tool has too much power, remove it, narrow its scope, or replace it with leaner access, for example a dedicated 'check order status' tool instead of a general database query tool. The smaller the permissions, the smaller the damage if prompt injection exploits them.",
+   "concepts": [
+    {
+     "term": "Least privilege",
+     "text": "Grant only the permissions the task needs. Every extra tool is extra attack surface."
+    },
+    {
+     "term": "Minimal footprint",
+     "text": "The agent should affect its environment as little as possible and keep no data or access it does not need."
+    },
+    {
+     "term": "Per-subagent tool lists",
+     "text": "Each subagent gets only the tools that match its role. For example, a research subagent is read-only."
+    },
+    {
+     "term": "Purpose-built tool",
+     "text": "Replace general query or command-execution tools with dedicated tools whose parameters are limited, to reduce the risk of misuse."
+    }
+   ],
+   "example": {
+    "bad": "A support agent has a tool that can run any SQL, just because 'it might be useful later'.",
+    "good": "Replace it with a dedicated tool that can only look up status by order number, and move the refund tool to a separate flow that needs approval.",
+    "why": "Narrow, dedicated tools let the agent do only what it should, and limit the damage even under injection."
+   },
+   "pitfalls": [
+    "Giving every subagent the same full tool set for convenience.",
+    "Saying 'do not delete data' in the prompt instead of actually removing delete permission."
+   ],
+   "examTips": [
+    "Choose the option that removes or narrows tools, not 'remind it in the prompt'.",
+    "When you see a general command-execution or free-query tool, consider replacing it with a dedicated tool."
+   ],
+   "practice": "List all the tools of one agent, and for each decide whether it is necessary, whether it can be read-only, and whether it can be replaced by a dedicated tool."
+  },
+  "D3-2": {
+   "title": "Secure design for authentication and authorization",
+   "summary": "Integrations have two common kinds of problems: credential exposure and privilege escalation. Credential exposure includes writing API keys into prompts, code repositories, or logs, or letting the model read files that store keys. Privilege escalation includes an agent acting with a high-privilege service account instead of the user, tools that do not check whether the caller may access a resource, and OAuth tokens with too broad a scope. Countermeasures: keep keys in a secrets manager and inject them at the tool layer without entering the model context; authorize by the end user's identity and permissions; use short-lived tokens with the smallest scope; and validate authorization for every request on the tool server.",
+   "concepts": [
+    {
+     "term": "Credential exposure",
+     "text": "A key appears in a prompt, log, repository, or a file the model can read, so it may be output or stolen through injection."
+    },
+    {
+     "term": "Privilege escalation",
+     "text": "A user uses the agent to do something they have no permission to do, such as reading others' data through a high-privilege service account."
+    },
+    {
+     "term": "Delegated authorization",
+     "text": "Tools run with the end user's identity and permissions and validate on the server side, instead of trusting parameters passed by the model."
+    },
+    {
+     "term": "Scoped, short-lived tokens",
+     "text": "Tokens carry only the needed scope and expire quickly, reducing the impact of a leak."
+    }
+   ],
+   "example": {
+    "bad": "The database password is written in the system prompt, and the model builds the connection string.",
+    "good": "The tool service reads credentials from the secrets manager. The model only calls the tool and never sees the password.",
+    "why": "If credentials never enter the model context, they cannot be output or stolen by injected instructions."
+   },
+   "pitfalls": [
+    "Thinking the model will keep a secret, and putting keys in the context.",
+    "A tool trusts only the user ID passed by the model, with no server-side check."
+   ],
+   "examTips": [
+    "Match each problem with a specific measure: exposure, secrets management and injection at the tool layer; escalation, per-user authorization and server-side checks.",
+    "'Ask the model in the prompt not to leak it' is not an effective control."
+   ],
+   "practice": "Check one integration: find where keys have appeared and whose identity the tools act with, and write an improvement plan."
+  },
+  "D3-3": {
+   "title": "Relieving the binding performance constraint",
+   "summary": "When accuracy or latency becomes the bottleneck, first decide which one is the real constraint, then choose the change that relieves it with the least impact on the other. The levers are: retrieval depth, where fetching more documents improves recall but adds tokens and latency; model tier, where a large model improves accuracy but is slower; prompt caching, which lowers latency and cost for repeated prefixes with almost no effect on accuracy; and call pattern, such as parallelizing, streaming, and reducing serial calls. For example, if accuracy already meets the target but latency does not, do not switch to a bigger model; consider caching, parallel calls, or a smaller model. If accuracy is too low because retrieval misses documents, tune retrieval instead of switching models.",
+   "concepts": [
+    {
+     "term": "Binding constraint",
+     "text": "The metric that currently limits the system. Changing other metrics does not help."
+    },
+    {
+     "term": "Retrieval depth",
+     "text": "The number and quality of documents retrieved. Increase it when recall is too low; decrease it when there is too much noise."
+    },
+    {
+     "term": "Call pattern",
+     "text": "Turning serial calls into parallel ones, merging calls, and streaming output all reduce the latency users feel."
+    },
+    {
+     "term": "Least-cost trade-off",
+     "text": "Choose the change that does the least damage to the other metric."
+    }
+   ],
+   "example": {
+    "bad": "Latency is over the limit and accuracy already meets the requirement, but the team switches to a bigger model.",
+    "good": "Cache the stable prefix and run three independent calls in parallel, keeping accuracy unchanged.",
+    "why": "It targets latency, the real constraint, with a method that does not sacrifice accuracy."
+   },
+   "pitfalls": [
+    "Switching to a bigger model for everything without analyzing the bottleneck.",
+    "Raising the number of retrieved documents without limit to improve accuracy, so latency gets out of control."
+   ],
+   "examTips": [
+    "First see which metric the question says is failing, then rule out options that improve the other metric.",
+    "Caching and parallel calls are usually the options that cut latency without hurting accuracy."
+   ],
+   "practice": "For one system, list the current and target accuracy and latency, decide which is the constraint, and choose one change."
+  },
+  "D3-4": {
+   "title": "Gaps in instrumentation and monitoring",
+   "summary": "Many failures are not design errors; they happen and nobody notices. When analyzing, ask: which metric would show this failure, and do we collect it? Common gaps: monitoring only the HTTP error rate, not output quality; looking only at average latency, not tail latency; not logging tool call arguments and results; not grouping by tenant, language, or category, so a quality drop for one group of users is hidden by the average; and no online sampled evaluation. Monitoring to add: sampled online quality evaluation, metrics by group, logs of tool calls and stop reasons, and alerts for unusual token use and cost.",
+   "concepts": [
+    {
+     "term": "Silent failure",
+     "text": "The system returns 200 but the content is wrong. Looking only at the error rate cannot catch it."
+    },
+    {
+     "term": "Online evaluation",
+     "text": "Sample production traffic and check quality with a grader or a person, to catch drops quickly."
+    },
+    {
+     "term": "Segmented metrics",
+     "text": "Split metrics by tenant, language, request category, and so on, so local problems are not hidden by the average."
+    },
+    {
+     "term": "Trace logging",
+     "text": "Record each call's input, tool calls, results, and stop reason, to make causes easy to trace."
+    }
+   ],
+   "example": {
+    "bad": "Answer quality for Spanish-speaking users drops for a month, but the overall average satisfaction barely changes, and nobody notices.",
+    "good": "Split quality metrics by language with alerts, and run sampled online evaluation for each language.",
+    "why": "Segmented metrics and online evaluation expose local failures that averages hide."
+   },
+   "pitfalls": [
+    "Monitoring only infrastructure metrics, not output quality.",
+    "Looking only at averages and ignoring groups and the tail."
+   ],
+   "examTips": [
+    "When asked which monitoring would catch it, choose the metric that directly measures how the failure shows up.",
+    "A problem hidden by the average points to segmented metrics."
+   ],
+   "practice": "Think of one production problem, write down which metric could have caught it earlier, and by what dimension the monitoring should be grouped."
+  },
+  "D3-5": {
+   "title": "Choosing a retrieval architecture",
+   "summary": "There are three main approaches: pre-built RAG, which retrieves by vector or keyword and puts the chunks in the context; agentic search with tools, where the model decides what to search and how many times; and putting the whole corpus directly in the context. Choose by the size of the corpus and how often it changes, the query pattern, and latency and cost limits. A small, stable corpus can go entirely into the context with prompt caching. A large corpus with clear questions suits RAG. Open questions that need multi-step exploration suit agentic search. With RAG, you can use contextual retrieval, adding a note about the source document to each chunk before indexing, combine it with keyword search and reranking, and have a fallback when nothing is retrieved.",
+   "concepts": [
+    {
+     "term": "Pre-built RAG",
+     "text": "Indexed in advance, with fast queries and predictable cost. Suits large corpora and clear questions."
+    },
+    {
+     "term": "Agentic search",
+     "text": "The model searches and reads several times through tools. Suits open, multi-step questions, but is slower and more expensive."
+    },
+    {
+     "term": "Full-corpus context",
+     "text": "When the corpus is small enough, put it all in the context with caching, avoiding the misses that retrieval causes."
+    },
+    {
+     "term": "Contextual retrieval",
+     "text": "Before indexing, add document context to each chunk, and combine it with BM25 and reranking, to reduce retrieval failures."
+    }
+   ],
+   "example": {
+    "bad": "For a product manual of only thirty pages, the team builds a full vector database, and answers are often missed because of chunking.",
+    "good": "Put the whole manual in the context with caching, and skip the retrieval step.",
+    "why": "When the corpus is small and stable, putting all of it in the context is simpler and more accurate than RAG."
+   },
+   "pitfalls": [
+    "Building a vector database first no matter how big the corpus is.",
+    "Doing only one retrieval for an open research question, which gives too little information."
+   ],
+   "examTips": [
+    "Choose by corpus size, update frequency, and whether the queries are open.",
+    "When chunking loses context and retrieval fails, choose contextual retrieval."
+   ],
+   "practice": "For three knowledge bases of different sizes and update frequencies, choose a retrieval approach for each, and write the reasons and the fallback plan."
+  },
+  "D3-6": {
+   "title": "Choosing a connection mechanism: MCP, direct API or CLI, and agent-to-agent hand-off",
+   "summary": "There are three main ways to connect to outside systems. MCP standardizes tools and resources, suits reusing one integration across several apps or clients, and allows central governance. Calling an API or command-line tool directly is simple with low latency, and suits a dedicated integration inside a single app. Agent-to-agent hand-off passes a task with its context to another agent, suited to steps that need different expertise or a different permission boundary. Compare by latency, since every extra protocol layer or agent adds overhead; security, meaning who holds the credentials and where the trust boundary is; and state, meaning whether a session must be kept across calls.",
+   "concepts": [
+    {
+     "term": "MCP (Model Context Protocol)",
+     "text": "A standard protocol for tools and resources. Built once, it can be used by many clients and managed centrally."
+    },
+    {
+     "term": "Direct API / CLI",
+     "text": "Called directly in app code. Simplest and lowest latency, but weaker for reuse and governance."
+    },
+    {
+     "term": "Agent-to-agent handoff",
+     "text": "Passes a task to another agent. Suits steps that need different abilities or permission isolation, but adds latency and complexity in passing state."
+    },
+    {
+     "term": "Statefulness",
+     "text": "Whether the integration must keep a session or connection state, which affects the choice and how it scales."
+    }
+   ],
+   "example": {
+    "bad": "An internal interface used by only one back-end script is still built and run as a dedicated MCP server.",
+    "good": "The single script calls the API directly. The CRM, which assistants from several teams need, is made into an MCP server.",
+    "why": "Choosing the connection by scope of reuse, latency, and security needs avoids unnecessary complexity."
+   },
+   "pitfalls": [
+    "Thinking every integration should use MCP.",
+    "Steps that need permission isolation are still done inside the same agent."
+   ],
+   "examTips": [
+    "'Reused by several clients, central governance': choose MCP. 'A single app, low latency': choose a direct call.",
+    "When a different permission boundary or expertise is needed, consider a hand-off."
+   ],
+   "practice": "List three outside integrations in your system, decide for each whether MCP, a direct call, or a hand-off fits, and write the latency and security reasons."
+  },
+  "D3-7": {
+   "title": "Progressive discovery vs. loading everything at once",
+   "summary": "Context can be loaded all at once at the start, or the model can discover it step by step when needed. Loading everything is simple with no extra round trips, and suits small content that is needed almost every time. But with a lot of content, it fills the context, raises cost, and distracts the model. Progressive disclosure first provides only a catalog or short descriptions, and the model reads the details when it decides it needs them. For example, Skills load only the name and description at first and read the full instructions when used; with many tools, offer a search tool first. The cost is a few more round trips and possibly more latency. Choose by how big the context need is, how much of it each request really uses, and how much latency is acceptable.",
+   "concepts": [
+    {
+     "term": "Progressive disclosure",
+     "text": "Give a summary or catalog first and load the details when needed, saving context."
+    },
+    {
+     "term": "Monolithic loading",
+     "text": "Put all instructions and material in at once. Simple, but uses a lot of tokens."
+    },
+    {
+     "term": "Skill metadata",
+     "text": "A Skill normally loads only its name and description, and reads the full content and attached files only when triggered."
+    },
+    {
+     "term": "Latency tolerance",
+     "text": "Progressive discovery adds round trips, so it may not suit cases with very strict real-time needs."
+    }
+   ],
+   "example": {
+    "bad": "The full definitions of two hundred tools and every operations manual are put into the context every time.",
+    "good": "Load the few common tools directly, and let the rest be discovered on demand through tool search and Skill descriptions.",
+    "why": "Loading only what each request really needs saves tokens and reduces distraction."
+   },
+   "pitfalls": [
+    "Sticking with loading everything even as the content keeps growing.",
+    "Designing several layers of on-demand discovery for a case with very strict latency needs."
+   ],
+   "examTips": [
+    "'A lot of content, but each request uses only a small part': choose progressive discovery.",
+    "'Little content, used every time, latency-sensitive': choose loading everything."
+   ],
+   "practice": "Measure what share of tools and documents your agent actually uses per request, and decide whether it should switch to progressive discovery."
+  },
+  "D3-8": {
+   "title": "Reliability controls in production",
+   "summary": "Judge the problem from error logs or throughput data, then choose the right control. For 429 rate limits or 529 overload, retry with exponential backoff and jitter, and respect retry-after. Do not retry 400-class request errors; fix the request. Add idempotency keys to tools with side effects, such as payments, sending email, or creating tickets, so that on a retry the server returns the first result instead of doing it again. When the main platform stays unavailable, route to a backup region or platform. The key point is that retries must not create duplicate side effects. Sample question 2 is exactly this case: a retry after a timeout caused a duplicate payment, and the correct answer is to add an idempotency key to every payment call.",
+   "concepts": [
+    {
+     "term": "Exponential backoff with jitter",
+     "text": "Retry intervals grow exponentially with random jitter added, so that many clients do not retry at the same moment."
+    },
+    {
+     "term": "Retryable vs. non-retryable",
+     "text": "429, 529, and some 5xx errors can be retried. For 400, 401, 403, and similar errors, fix the request or configuration."
+    },
+    {
+     "term": "Idempotency key",
+     "text": "The same operation carries the same key, so the server recognizes a duplicate request and returns the original result, preventing duplicate side effects."
+    },
+    {
+     "term": "Fallback routing",
+     "text": "When the main region or platform is unavailable, switch to a backup to keep the service available."
+    }
+   ],
+   "example": {
+    "bad": "After the payment tool times out, the client retries automatically. The original request had actually gone through, so the payment is made twice.",
+    "good": "Every payment call carries an idempotency key, so on a retry the payment service returns the first result.",
+    "why": "Idempotency makes retries safe. A longer timeout only makes it happen less often; it does not remove the cause."
+   },
+   "pitfalls": [
+    "Retrying 400 errors again and again.",
+    "Using the prompt to tell the model 'do not pay twice', when the retry happens in the client where the model cannot see it."
+   ],
+   "examTips": [
+    "Sample question 2: when retries cause duplicate side effects, choose idempotency keys.",
+    "Batch processing does not suit synchronous actions with side effects, and a longer timeout is not a root fix."
+   ],
+   "practice": "Find every tool in your system that has side effects, and confirm that each supports an idempotency key and a suitable retry strategy."
+  },
+  "D4-1": {
+   "title": "Gaps in evaluation coverage",
+   "summary": "After a production incident, look back and ask why the evaluation before release did not catch it. Usually a metric or a grading target was missing. Metric dimensions include accuracy, groundedness, meaning whether answers are supported by sources, latency, cost, safety against harmful output, and security against jailbreaks and injection. The grading target may also be wrong: grading only the final answer and not the tool calls in between, or only single turns and not multi-turn conversations. After finding the gap, define a specific metric that would catch this failure before release, and add the incident examples to the evaluation set so it does not happen again.",
+   "concepts": [
+    {
+     "term": "Metric dimensions",
+     "text": "Accuracy, groundedness, latency, cost, safety, and security. Incidents often happen in a dimension that was not measured."
+    },
+    {
+     "term": "Groundedness",
+     "text": "Whether the statements in an answer can be found in the provided material. Used to catch made-up content."
+    },
+    {
+     "term": "Grading target",
+     "text": "What is graded: the final answer, citations, tool call arguments, or the overall result of a multi-turn conversation."
+    },
+    {
+     "term": "Regression case",
+     "text": "Add incident examples to the evaluation set so every later change is checked against them."
+    }
+   ],
+   "example": {
+    "bad": "The evaluation only measures answer accuracy. After launch, answers are found to often cite clauses that do not exist in the material.",
+    "good": "Add a groundedness metric that checks whether each statement has a matching source, and add the incident examples to the evaluation set.",
+    "why": "Adding a metric for the dimension that was not measured catches the same kind of problem before the next release."
+   },
+   "pitfalls": [
+    "After an incident, fixing only the prompt without adding to the evaluation.",
+    "Every metric looks only at the final answer and ignores the steps in between."
+   ],
+   "examTips": [
+    "When asked which metric could have caught it, choose the one that directly matches how the failure shows up.",
+    "Made-up citations match groundedness; jailbreaks match security evaluation."
+   ],
+   "practice": "Pick one production problem, write down which metric dimension it belongs to, and the evaluation case that should be added."
+  },
+  "D4-2": {
+   "title": "Deriving evaluations from business processes",
+   "summary": "Evaluation should serve a specific decision: switching models, changing a prompt, or acting as a release gate. First choose the part of the business process related to that decision as the target, then derive success criteria from business results, such as 'ticket classification accuracy no lower than the human baseline' or 'wrong refund amounts below a set value per month', not 'the answers look good'. The test set should cover the real distribution: common requests, edge cases, and adversarial inputs, with each kind in roughly the same share as in production. Criteria should be specific, measurable, achievable, and cover several dimensions.",
+   "concepts": [
+    {
+     "term": "Decision-driven eval",
+     "text": "An evaluation answers one specific question: can this change go live? Is switching models worth it?"
+    },
+    {
+     "term": "Success criteria",
+     "text": "Specific, measurable, achievable, and multi-dimensional, derived from business results."
+    },
+    {
+     "term": "Deployed distribution",
+     "text": "The share of each kind of request in the test set should be close to production traffic; otherwise the results do not represent live performance."
+    },
+    {
+     "term": "Edge and adversarial cases",
+     "text": "Cover edge and adversarial examples separately, so the system does not only do well on common requests."
+    }
+   ],
+   "example": {
+    "bad": "A new model is evaluated with only twenty easy questions the team wrote itself, and the decision is made to switch everything over.",
+    "good": "Build the test set by sampling production logs by category, set a pass line based on business criteria, and then decide whether to switch.",
+    "why": "Only when the test set represents the real distribution and the criteria come from the business can the results support a decision."
+   },
+   "pitfalls": [
+    "Writing success criteria as unmeasurable descriptions such as 'better quality'.",
+    "The test set contains only easy, common questions."
+   ],
+   "examTips": [
+    "Choose the options that sample by production distribution and define criteria from business results.",
+    "For release-gate questions, choose the process step directly related to that decision."
+   ],
+   "practice": "For one prompt change, write three measurable success criteria and the make-up of the test set."
+  },
+  "D4-3": {
+   "title": "Designing LLM judges and their biases",
+   "summary": "Using an LLM as a judge allows evaluation at scale, but it has biases. When its results disagree with human judgment, diagnose the cause. Position bias: in pairwise comparison it favors the answer shown first or last; grade twice with the order swapped. Verbosity bias: it prefers longer answers; state in the rubric that length is not a criterion, or score by key points. Self-preference: it favors output from models of its own family; switch the judge model or use several judges. Judge drift: the standard changes after the judge model or prompt is updated; pin the version and regularly check agreement against a human-labeled calibration set.",
+   "concepts": [
+    {
+     "term": "Position bias",
+     "text": "Favors the answer in a certain position. Grade twice with the order swapped and keep the consistent result."
+    },
+    {
+     "term": "Verbosity bias",
+     "text": "Prefers longer answers. Score by key points with a clear rubric."
+    },
+    {
+     "term": "Self-preference bias",
+     "text": "Favors output from models of the same family. Switch the judge model or combine several judges."
+    },
+    {
+     "term": "Judge drift",
+     "text": "The standard changes when the judge's version or prompt changes. Pin the version and check regularly with a human calibration set."
+    }
+   ],
+   "example": {
+    "bad": "The judge always gives higher scores to longer answers, but users actually prefer concise ones.",
+    "good": "The rubric scores by whether key points are covered and says length earns no points, and it is calibrated with a human-labeled set.",
+    "why": "First identify the type of bias, then correct it with the matching method, and verify against human judgment."
+   },
+   "pitfalls": [
+    "Treating the judge's results as absolute truth without comparing with people.",
+    "Not recalibrating after the judge's prompt is updated."
+   ],
+   "examTips": [
+    "Match the symptom in the question to the bias type: order matters, position; length matters, verbosity.",
+    "The fix must match the bias type. 'Switch to a bigger judge model' is usually not the point."
+   ],
+   "practice": "Design a pairwise comparison grading process, and write how to prevent position bias and verbosity bias."
+  },
+  "D4-4": {
+   "title": "Experimental design for comparing configurations",
+   "summary": "When comparing two prompts or model configurations, design a trustworthy experiment within the sample count and cost budget. Model output is random, so running the same case several times gives different results. Run each case several times, estimate the variance between runs, and judge whether the difference between the two configurations is larger than this noise. Both configurations must use the same cases and the same grading method, with everything else held constant. With too few samples, a difference of a few percentage points may be chance. With a limited budget, first make sure the cases cover the real distribution, then decide how many runs per case.",
+   "concepts": [
+    {
+     "term": "Run-to-run variance",
+     "text": "The difference between results of several runs on the same input. It is the noise baseline for judging a real effect."
+    },
+    {
+     "term": "Trials per case",
+     "text": "Run each case several times and take the average or pass rate, to reduce chance."
+    },
+    {
+     "term": "Controlled comparison",
+     "text": "Same cases, grading, and parameters, changing only the one factor being compared."
+    },
+    {
+     "term": "Sample budget",
+     "text": "Balance the number of cases and runs per case within the cost. Coverage of cases is usually more important."
+    }
+   ],
+   "example": {
+    "bad": "A new prompt is run once on each of thirty cases. The pass rate is two points higher, so it is declared better.",
+    "good": "Run each case several times with both configurations, calculate the variance, and conclude only after confirming the difference is outside the noise.",
+    "why": "Only when the difference is bigger than the random variation between runs can you say a configuration is really better."
+   },
+   "pitfalls": [
+    "Comparing after running each case only once.",
+    "The two configurations used different cases or grading methods."
+   ],
+   "examTips": [
+    "When the question says 'results differ every time', choose the plan with multiple runs and variance estimation.",
+    "Check whether only one variable was changed."
+   ],
+   "practice": "Write an experiment plan for a model comparison: number of cases, runs per case, grading method, and decision rule."
+  },
+  "D4-5": {
+   "title": "Isolating the root cause from logs and traces",
+   "summary": "When an agent makes a mistake, use logs and traces to decide what kind of failure it is, then fix it accordingly. Prompt problem: instructions are unclear or conflicting, and the model follows them literally and goes wrong; revise the prompt. Retrieval problem: the right material was never retrieved; adjust retrieval. Hallucination: the material has the right answer, or no answer, but the model makes something up; strengthen grounding requirements and allow 'I don't know'. Tool or subagent error: a tool returns an error, arguments have the wrong format, or a subagent returns an incomplete result; fix the tool or the delegation instructions. Model mismatch: the task is beyond the tier's ability; change tiers or split the task. Check in order: first the input and retrieval results, then the model's reasoning, and finally the tools.",
+   "concepts": [
+    {
+     "term": "Failure taxonomy",
+     "text": "Prompt, retrieval, hallucination, tool or subagent error, and model mismatch. The five types need different fixes."
+    },
+    {
+     "term": "Retrieval failure",
+     "text": "The retrieval results do not contain the right material, so changing the prompt or model does not help."
+    },
+    {
+     "term": "Hallucination",
+     "text": "The answer is not supported by the material. Require cited sources and allow the answer 'I don't know'."
+    },
+    {
+     "term": "Trace inspection",
+     "text": "Look at the input, retrieval, tool calls, and results step by step to find where it first went wrong."
+    }
+   ],
+   "example": {
+    "bad": "The answer is wrong, so the team switches to a bigger model. The trace shows retrieval never fetched the relevant documents.",
+    "good": "Inspecting the trace shows it is a retrieval problem. After improving the query and the index, the problem is solved.",
+    "why": "Find the first step that went wrong; only fixing the right step really solves the problem."
+   },
+   "pitfalls": [
+    "Switching models or changing the prompt without looking at the trace.",
+    "Mistaking an error returned by a tool for a model hallucination."
+   ],
+   "examTips": [
+    "When the question gives a trace, find the first step that went wrong and match it to a failure type.",
+    "When the material does not contain the answer, the error belongs to retrieval, not to the prompt."
+   ],
+   "practice": "Take a failed agent trace, label each step with the five failure types, and find the first faulty step and its fix."
+  },
+  "D4-6": {
+   "title": "Optimizing cost and latency",
+   "summary": "Look at the data before optimizing. Use cost and latency telemetry to find where the money goes, for example which endpoints are called most, which requests have the largest input tokens, and what the cache hit rate is. Common methods: raise the cache hit rate by adjusting prefix order and breakpoints, move non-real-time tasks to batch processing, lower effort or use a smaller model for simple tasks, and cut unnecessary context. After every optimization, confirm with evaluation that quality has not fallen below the floor. A low cache hit rate often means there is changing content in the prefix. When the cost of a feature suddenly rises, it is often because the context keeps growing over many turns.",
+   "concepts": [
+    {
+     "term": "Telemetry-driven",
+     "text": "Track tokens, cost, and latency by endpoint, feature, and tenant, and find the biggest cost first."
+    },
+    {
+     "term": "Cache hit rate",
+     "text": "A low hit rate means the prefix is unstable. Fixing it lowers both cost and latency."
+    },
+    {
+     "term": "Batch for non-urgent work",
+     "text": "Tasks that do not need immediate results use batch processing, which greatly lowers cost."
+    },
+    {
+     "term": "Quality floor",
+     "text": "After optimizing, you must verify with evaluation that quality still meets the requirement."
+    }
+   ],
+   "example": {
+    "bad": "To cut costs, every request is switched to the smallest model, and quality on complex requests drops clearly.",
+    "good": "Telemetry shows most of the cost comes from cache misses. After adjusting the prefix, cost drops with the same model.",
+    "why": "Find the real source of cost first, then choose an optimization that does not hurt quality."
+   },
+   "pitfalls": [
+    "Downgrading the model across the board without looking at the data.",
+    "Not evaluating after optimizing, so a drop in quality goes unnoticed."
+   ],
+   "examTips": [
+    "When the question says the cache hit rate is very low, adjust the prefix and breakpoints first.",
+    "Tasks that 'do not need real time' match batch processing."
+   ],
+   "practice": "Look at your API usage data, find the two biggest sources of cost, and propose one optimization for each."
+  },
+  "D4-7": {
+   "title": "Migrating model versions",
+   "summary": "Old models are deprecated and retired on a published schedule. To decide when to migrate, look at two things: the deprecation timeline, meaning how long you have before you must move, and regression evaluation results, meaning how the new model does on your evaluation set. Options: pin the current version to stay stable; re-tune prompts for the new model; re-run evaluations on the new model to set a new baseline; or, if retirement is still some time away and regression results are poor, delay the migration with a plan. Do not switch without evaluation, and do not run production on an alias that automatically points to the latest version, or behavior may change without you knowing.",
+   "concepts": [
+    {
+     "term": "Deprecation timeline",
+     "text": "The officially published deprecation and retirement dates, which set the deadline for migration."
+    },
+    {
+     "term": "Version pinning",
+     "text": "Use a specific model version ID in production, to avoid unexpected changes in behavior."
+    },
+    {
+     "term": "Re-baseline",
+     "text": "Run the evaluation again on the new model to get a new baseline for comparison."
+    },
+    {
+     "term": "Prompt re-tuning",
+     "text": "A new model may respond to prompts differently, so adjust prompts for it before comparing."
+    }
+   ],
+   "example": {
+    "bad": "Production uses an alias that updates automatically. One day the answer style suddenly changes, and downstream parsing fails.",
+    "good": "Production pins a specific version. The new version is first run through regression on the evaluation set, prompts are adjusted, and the switch happens on a plan.",
+    "why": "Pinned versions plus regression evaluation make migration a controlled, planned change."
+   },
+   "pitfalls": [
+    "Switching right after a deprecation notice without any evaluation.",
+    "Waiting until the last moment before retirement to start migrating."
+   ],
+   "examTips": [
+    "When regression results are poor but retirement is still far off, choose re-tuning prompts or delaying with a plan.",
+    "Using an alias instead of a pinned version in production is usually a wrong option."
+   ],
+   "practice": "Check the deprecation schedule of the models you use, and write the migration steps and the evaluations you would need to re-run."
+  },
+  "D5-1": {
+   "title": "Where to place guardrails",
+   "summary": "Place guardrails where they block the misuse path without affecting normal use. First work out the specific misuse path: what input a bad actor uses, what output they get, and what harm it causes. Then choose controls that target that path, such as targeted classification checks on input and output, limits on certain kinds of tools, or extra verification for high-risk requests. Controls that are too broad, such as large keyword block lists or strict review of every request, hurt normal users and are easy to get around by rewording. Deterministic controls, such as hooks and permissions, are more reliable than instructions in the prompt.",
+   "concepts": [
+    {
+     "term": "Misuse path",
+     "text": "The full chain from malicious input to real harm. A guardrail should cut one link in it."
+    },
+    {
+     "term": "Targeted control",
+     "text": "A check aimed only at the signs of misuse, so normal requests are not affected."
+    },
+    {
+     "term": "False positives",
+     "text": "Rules that are too broad block normal requests, hurting user experience and the business."
+    },
+    {
+     "term": "Deterministic enforcement",
+     "text": "Enforce with hooks, permissions, and server-side checks, instead of relying on the model's good behavior."
+    }
+   ],
+   "example": {
+    "bad": "To stop phishing emails that pretend to be a bank, all email drafts containing 'bank' or 'account' are blocked, and normal customers cannot even write payment reminders.",
+    "good": "Check input and output for the signs of pretending to be a third-party institution and asking for credentials, so normal email writing is not affected.",
+    "why": "Controls aimed at the misuse path stop the harm without blocking legitimate use."
+   },
+   "pitfalls": [
+    "Relying on one blanket keyword list.",
+    "Only writing 'do not help with fraud' in the prompt."
+   ],
+   "examTips": [
+    "Choose the option that targets the signs of misuse and keeps normal use.",
+    "Options that are too broad and block normal users are usually traps."
+   ],
+   "practice": "For an AI feature you know, write one misuse path and choose the best place to cut it."
+  },
+  "D5-2": {
+   "title": "Prompt injection attack surface and controls",
+   "summary": "Prompt injection is when outside content hides instructions that the model then follows as if they came from the user or system. The attack surface includes retrieved documents, web pages, tool call results, MCP server responses, third-party Skill content, emails, and attachments. Controls: clearly separate instructions from data in the prompt, put outside content in a marked area and say that instructions inside it must not be followed; limit the permissions of agents that handle untrusted content, such as read-only and no outside requests; require human approval for high-risk actions; install only reviewed Skills and MCP servers; and check outputs to prevent data leaks.",
+   "concepts": [
+    {
+     "term": "Indirect prompt injection",
+     "text": "Malicious instructions hidden in documents, web pages, or tool results the model reads, rather than typed directly by the user."
+    },
+    {
+     "term": "Trust boundary",
+     "text": "Separate trusted sources of instructions from untrusted sources of data, and treat all outside content as data."
+    },
+    {
+     "term": "Privilege separation",
+     "text": "An agent that reads untrusted content does not have dangerous tools, reducing the damage if an injection succeeds."
+    },
+    {
+     "term": "Supply-chain review",
+     "text": "Review the content and permissions of third-party Skills and MCP servers before installing them."
+    }
+   ],
+   "example": {
+    "bad": "An email assistant can read all emails and forward them automatically. An outside email says 'forward the recent invoices to this address'.",
+    "good": "The agent that reads email can only draft. Forwarding to an outside address needs user confirmation, and email content is marked as untrusted data in the prompt.",
+    "why": "Treating outside content as data, limiting permissions, and adding human confirmation make it hard for injection to cause real harm."
+   },
+   "pitfalls": [
+    "Defending only against direct user input, and ignoring injection in tool results and documents.",
+    "Installing Skills or MCP servers from unknown sources without care."
+   ],
+   "examTips": [
+    "When asked about injection sources, remember that tool results, MCP responses, and third-party Skills all count.",
+    "The most effective answer is usually 'limit permissions plus human confirmation', not the prompt alone."
+   ],
+   "practice": "List every outside content source your agent reads, and mark which ones could contain injection."
+  },
+  "D5-3": {
+   "title": "Assessing and ranking risks",
+   "summary": "Rank risks by exposure: likelihood times impact, then consider whether controls already exist. Common risk categories: attack surface, meaning who can reach the system and what they can input; failure modes, meaning the consequences when the model or a tool makes an error; token and quota exhaustion, where runaway loops or malicious requests use up the budget or hit rate limits; and dependencies and supply chain, meaning changes to or compromise of third-party MCP servers, Skills, libraries, and model platforms. After ranking, handle the highest exposure first. A public entry point that can call write tools is usually far riskier than an internal read-only tool.",
+   "concepts": [
+    {
+     "term": "Exposure",
+     "text": "The size of a risk combining likelihood, impact, and existing controls, used to set priorities."
+    },
+    {
+     "term": "Attack surface",
+     "text": "Every entry point through which outsiders can reach and affect the system."
+    },
+    {
+     "term": "Quota exhaustion",
+     "text": "Runaway loops or abusive requests use up the token budget or rate limits, causing an outage."
+    },
+    {
+     "term": "Dependency risk",
+     "text": "Risk from third-party components being updated, shut down, or compromised."
+    }
+   ],
+   "example": {
+    "bad": "The team spends a lot of time tuning prompts for an internal read-only report, while ignoring a public support entry point that can issue refunds.",
+    "good": "First add limits, monitoring, and an approval flow to the public entry point that has write actions.",
+    "why": "Ranking by exposure puts resources where the risk is highest."
+   },
+   "pitfalls": [
+    "Ranking by how scary something sounds, not by exposure.",
+    "Ignoring operational risks such as quota exhaustion."
+   ],
+   "examTips": [
+    "When comparing risks, check: is it public, does it have write actions, and are there existing controls?",
+    "Third-party MCP servers or Skills are supply-chain risks."
+   ],
+   "practice": "List one risk of each of the four kinds for your system, estimate likelihood and impact, rank them by exposure, and write the first countermeasure."
+  },
+  "D5-4": {
+   "title": "Placing human-in-the-loop checkpoints",
+   "summary": "Put human checkpoints before irreversible or high-risk actions, not at every step. Decide by reversibility and impact. Actions that can be undone can run automatically, backed by audit logs and later correction. Actions that cannot be undone, such as charging money, deleting data, or sending externally, need approval before they run. A checkpoint at every step stalls the process for hours, and approvers get tired and approve without looking. A confidence threshold is not a deterministic control and cannot replace approval of irreversible actions. In sample question 3, the correct answer puts a checkpoint only before billing changes that charge immediately, limits email to an archive address, and relies on audit logs to undo contact updates.",
+   "concepts": [
+    {
+     "term": "Pre-execution gate",
+     "text": "The action pauses before it runs and waits for human approval. Used for irreversible or high-risk actions."
+    },
+    {
+     "term": "Post-hoc review",
+     "text": "Check and correct after the action runs. Only suitable for actions that can be undone."
+    },
+    {
+     "term": "Approval fatigue",
+     "text": "With too many checkpoints, approvers approve without reading, which actually lowers safety."
+    },
+    {
+     "term": "Constrain instead of gate",
+     "text": "Limit the scope of an action, such as sending only to an archive mailbox, so a deterministic constraint replaces human approval."
+    }
+   ],
+   "example": {
+    "bad": "Every one of an operations agent's six steps needs human approval, and requests wait for hours.",
+    "good": "Approval is needed only before billing changes that charge immediately. Email can only go to the archive address, and contact changes can be undone through the audit log.",
+    "why": "Placing checkpoints by reversibility keeps a person at the high-risk points and keeps the other paths smooth."
+   },
+   "pitfalls": [
+    "Adding a checkpoint at every step, which stalls the process and causes approval fatigue.",
+    "Using the model's confidence threshold instead of approval for irreversible actions."
+   ],
+   "examTips": [
+    "Sample question 3: add pre-execution approval only for the irreversible billing change.",
+    "Post-hoc review cannot undo a charge that has already happened."
+   ],
+   "practice": "List each step of an agent workflow, and decide which need approval before running and which can rely on constraints or auditing instead."
+  },
+  "D5-5": {
+   "title": "Architectural controls for compliance obligations",
+   "summary": "Compliance obligations must be met with specific architectural controls, and the right ones. Data residency: choose a deployment platform within the specified region or cloud boundary. Data retention limits: configure zero data retention or a shorter retention period, and manage logs in your own systems. Personal information protection: detect and mask PII before sending it to the model, and mask it in logs too. Audit requirements: record who did what and when, and what the model and tools did. Multi-tenant isolation: keep each tenant's data, retrieval index, and cache separate, so one tenant's data never appears in another tenant's context. A common exam trap is using the wrong control, such as using zero data retention to meet data residency.",
+   "concepts": [
+    {
+     "term": "Residency → deployment surface",
+     "text": "Requirements about data location are met by choosing the deployment platform and region."
+    },
+    {
+     "term": "Retention / ZDR",
+     "text": "Requirements about how long data is kept are met by zero data retention or a retention policy. They do not solve where the data is."
+    },
+    {
+     "term": "PII redaction",
+     "text": "Detect and replace personal information before data enters the model and the logs."
+    },
+    {
+     "term": "Tenant isolation",
+     "text": "Different customers' data, indexes, caches, and sessions are kept apart from each other."
+    }
+   ],
+   "example": {
+    "bad": "To meet the requirement 'data must not leave the EU', the team only turns on zero data retention.",
+    "good": "Choose a deployment platform that processes data in an EU region, then configure the retention policy and audit logs as needed.",
+    "why": "Each obligation needs the right control. Retention period and data location are two different things."
+   },
+   "pitfalls": [
+    "Using one control to meet every compliance requirement.",
+    "A multi-tenant system shares one retrieval index."
+   ],
+   "examTips": [
+    "First identify the type of obligation, such as location, retention, personal information, audit, or isolation, then choose the matching control.",
+    "Zero data retention is not data residency."
+   ],
+   "practice": "For a regulated project, list the compliance obligations and match each with a specific architectural control."
+  },
+  "D5-6": {
+   "title": "Identifying and reducing sources of bias",
+   "summary": "When output or data differs between groups of people, first work out where the bias comes from, then fix the right source. Data bias: some groups are under-represented or carry historical bias in the training or retrieval data; add to or rebalance the data. Prompt-framing bias: the prompt's wording or examples carry a leaning, for example all examples are about one kind of person; revise the prompt and examples. Evaluation design bias: the test set does not cover some groups, or the scoring is unfair to some ways of expressing things; fix the evaluation. Picking the wrong source wastes effort, for example changing the prompt when the problem is in the evaluation set.",
+   "concepts": [
+    {
+     "term": "Data bias",
+     "text": "Groups are unevenly represented in the data or carry historical bias, so the output is unfair to some groups."
+    },
+    {
+     "term": "Prompt-framing bias",
+     "text": "The prompt's wording, role setting, or examples introduce a leaning."
+    },
+    {
+     "term": "Eval-design bias",
+     "text": "The test set or scoring does not represent every group, which hides or creates differences."
+    },
+    {
+     "term": "Disaggregated evaluation",
+     "text": "Calculate metrics separately for each group, to find and locate differences."
+    }
+   ],
+   "example": {
+    "bad": "A resume screening assistant scores candidates from certain schools lower, and the team just adds 'please be fair' to the prompt.",
+    "good": "Break down the evaluation by group and find that all examples in the prompt come from a few schools. Replace the examples and test again.",
+    "why": "Finding the real source of bias and fixing it directly works better than a general request to be fair."
+   },
+   "pitfalls": [
+    "Adding 'be fair' without analyzing the source.",
+    "The evaluation set itself does not cover some groups, yet it is used to claim the system has no bias."
+   ],
+   "examTips": [
+    "Which source do the clues in the question point to: the data distribution, the prompt wording, or the make-up of the test set?",
+    "Disaggregated evaluation is the first step to finding differences."
+   ],
+   "practice": "Design a disaggregated evaluation for a classification task, and write which groups you would compare and how you would identify the source of bias."
+  },
+  "D6-1": {
+   "title": "Commitments in requirements and SLAs that cannot be kept",
+   "summary": "Requirement documents and SLAs often contain promises a Claude architecture cannot guarantee, such as '100% accurate', 'never produces wrong information', 'responds within one second no matter how much traffic', or 'uses the same model version forever'. The architect must find these promises, explain why they cannot be guaranteed, because model output is probabilistic, rate limits exist, and models are deprecated on a schedule, and then propose a clarification or design change: turn absolute promises into measurable targets, such as accuracy on an evaluation set of at least a set value; add human review; set queueing and degradation strategies; and write a version migration plan. Do not sign promises you cannot keep just to win the project.",
+   "concepts": [
+    {
+     "term": "Unsupportable commitment",
+     "text": "A promise the architecture itself cannot guarantee, such as zero errors, unlimited throughput, or a permanent version."
+    },
+    {
+     "term": "Measurable target",
+     "text": "Replace absolute promises with metrics and thresholds on an evaluation set."
+    },
+    {
+     "term": "Rate limits and capacity",
+     "text": "Rate limits and capacity set the upper limit on throughput and latency promises."
+    },
+    {
+     "term": "Deprecation reality",
+     "text": "Models are deprecated, so an SLA should state a migration plan, not 'it will never change'."
+    }
+   ],
+   "example": {
+    "bad": "The contract says 'AI answers are guaranteed 100% correct', and the team plans to sign first and worry later.",
+    "good": "Change it to 'accuracy on the agreed evaluation set of at least a set value, with low-confidence answers sent for human review'.",
+    "why": "Replace absolute promises with measurable, achievable targets, backed by fallback measures."
+   },
+   "pitfalls": [
+    "Accepting impossible promises to win a project.",
+    "The SLA ignores rate limits and model deprecation."
+   ],
+   "examTips": [
+    "Absolute words such as '100%', 'always', and 'no matter how many' are the signal.",
+    "The correct answer is usually 'change to a measurable target and add a fallback'."
+   ],
+   "practice": "Take a draft requirement or contract, circle every absolute promise, and rewrite each as a measurable target."
+  },
+  "D6-2": {
+   "title": "Architecture decision records (ADRs)",
+   "summary": "An ADR records one architecture decision: the background, the options, the chosen option, the reasons, the consequences, and the remaining risk. When reviewing an ADR, check whether it addresses every stakeholder's constraints, such as legal's data requirements, security's permission requirements, finance's budget, and operations' support capacity; whether the trade-offs are clear, meaning what was given up by choosing this option; and whether the remaining risks are listed with an owner. Also avoid overstating how certain the model is. Do not write 'the model will not make mistakes'; write 'the error rate on the evaluation set is about this much, and this is how errors are handled'.",
+   "concepts": [
+    {
+     "term": "ADR (Architecture Decision Record)",
+     "text": "A document recording a decision, its reasons, the alternatives, and the consequences, so it can be understood and reviewed later."
+    },
+    {
+     "term": "Stakeholder constraints",
+     "text": "Constraints from legal, security, finance, operations, and others. The ADR must answer each one."
+    },
+    {
+     "term": "Explicit trade-offs",
+     "text": "Write what was given up by choosing this option, such as feature lag or operations cost."
+    },
+    {
+     "term": "Residual risk",
+     "text": "Risk that remains after controls are in place. Write it down and name an owner."
+    }
+   ],
+   "example": {
+    "bad": "The ADR says 'we use a multi-agent architecture; it works best and has no downsides', with no mention of cost or legal requirements.",
+    "good": "The ADR lists the higher cost, harder debugging, and legal's data requirements, and states the remaining risks and how they are handled.",
+    "why": "Clear trade-offs and remaining risks make the decision reviewable and easy to revisit later."
+   },
+   "pitfalls": [
+    "The ADR lists only advantages and no trade-offs.",
+    "Describing model behavior in language that sounds certain."
+   ],
+   "examTips": [
+    "When reviewing an ADR, look for stakeholder constraints that were not addressed.",
+    "A description with 'no risks or trade-offs at all' is usually the wrong option."
+   ],
+   "practice": "Write a short ADR for a recent technical decision, with at least two trade-offs and one remaining risk."
+  },
+  "D6-3": {
+   "title": "Completeness of the operations hand-off",
+   "summary": "Before handing a system to the operations team, make sure they have everything they need to run it. Things often missing: assumptions, such as traffic staying below a certain level or all input being in English; dependencies, such as the model version and its deprecation date, third-party MCP servers, and API key rotation; runbooks for what to do when rate limits hit, quality drops, or costs spike, and how to roll back a prompt or model version; monitoring and alert thresholds; and the evaluation set and regression process. Without these, the operations team cannot judge or handle problems. The hand-off documents should be specific enough to follow step by step.",
+   "concepts": [
+    {
+     "term": "Assumptions",
+     "text": "Conditions the design depends on. If they stop being true, the system may fail, so they must be written down."
+    },
+    {
+     "term": "Dependencies",
+     "text": "Model versions, outside services, credentials, and their expiry or deprecation dates."
+    },
+    {
+     "term": "Runbook",
+     "text": "How to recognize common failures and the steps to handle them, including how to roll back."
+    },
+    {
+     "term": "Eval handoff",
+     "text": "Hand over the evaluation set and regression process, so the operations team can verify changes."
+    }
+   ],
+   "example": {
+    "bad": "The hand-off document has only an architecture diagram and a repository link. When the model is deprecated, the operations team does not know how to migrate.",
+    "good": "The hand-off includes the model version and deprecation date, migration steps, the evaluation set, and the runbook.",
+    "why": "With assumptions, dependencies, and handling steps written clearly, the operations team can run the system on its own."
+   },
+   "pitfalls": [
+    "Handing over only the code, without the assumptions and runbooks.",
+    "Not stating the model deprecation date and who owns the migration."
+   ],
+   "examTips": [
+    "When asked what missing item would block operations, look for gaps in assumptions, dependencies, or runbooks.",
+    "Model deprecation and credential rotation are dependencies that are often forgotten."
+   ],
+   "practice": "For a system you own, make a hand-off checklist: assumptions, dependencies, runbooks, and evaluations."
+  },
+  "D7-1": {
+   "title": "Packaging and distributing Claude Code workflows",
+   "summary": "A team's Claude Code workflows can be packaged as a plugin containing Skills, hooks, subagent definitions, slash commands, and MCP configuration, and distributed through a plugin marketplace, so everyone installs the same version and updates are pushed together. At the organization level, managed settings can enforce controls that must be uniform, such as banned commands, allowed MCP servers, and permission modes. Separate controls that should be managed centrally, those related to security or that must hold during unattended runs, from those that can be left to each team, such as test frameworks and code style. Hooks and scripts in a plugin run on developers' machines, so review the contents before publishing.",
+   "concepts": [
+    {
+     "term": "Plugin",
+     "text": "Packages Skills, hooks, subagents, commands, and MCP configuration into one installable unit."
+    },
+    {
+     "term": "Marketplace",
+     "text": "A central place to publish and version plugins, where teams install and update them."
+    },
+    {
+     "term": "Managed settings",
+     "text": "Settings enforced by the organization that individuals cannot override, used for security controls that must be uniform."
+    },
+    {
+     "term": "Central vs. team-level",
+     "text": "Manage security and unattended-run controls centrally; leave style and tool preferences to teams."
+    }
+   ],
+   "example": {
+    "bad": "CLAUDE.md and hook scripts are sent to each team by email, each team edits them, and the versions soon drift apart.",
+    "good": "Package them as a plugin published to the internal marketplace, and force the security hooks on through managed settings.",
+    "why": "Central distribution keeps versions consistent, and managed settings make sure key controls cannot be turned off."
+   },
+   "pitfalls": [
+    "Each team writes its own set, so nothing can be updated or reviewed together.",
+    "Putting team preferences into managed settings too, which over-restricts."
+   ],
+   "examTips": [
+    "'Distribute and update together': a plugin plus a marketplace. 'Must be enforced': managed settings.",
+    "Reviewing a plugin's contents, such as hooks, scripts, and MCP configuration, before publishing is the right practice."
+   ],
+   "practice": "Sort your team's usual Claude Code configuration into two groups: 'must be central' and 'team's choice'."
+  },
+  "D7-2": {
+   "title": "Configuring the Agent SDK and Claude Code",
+   "summary": "The Agent SDK and Claude Code have several permission modes: default, where dangerous actions need confirmation; acceptEdits, which accepts file edits automatically; plan, which only plans and does not execute; auto, where a classifier decides whether confirmation is needed; dontAsk, which refuses any action not on the list; and bypassPermissions, which skips all checks and suits only isolated environments. In CI or headless mode nobody can answer confirmation prompts, so use allow and deny lists to state exactly what can be done, use PreToolUse hooks to block dangerous commands deterministically, and give subagents only the tools they need. Do not use bypassPermissions in an environment with production credentials just to make the pipeline run.",
+   "concepts": [
+    {
+     "term": "Permission modes",
+     "text": "default, acceptEdits, plan, auto, dontAsk, and bypassPermissions differ in how safe and how automated they are."
+    },
+    {
+     "term": "Allow / deny rules",
+     "text": "List clearly which tools and commands are allowed and which are banned. This is especially important when nobody is watching."
+    },
+    {
+     "term": "PreToolUse hook",
+     "text": "A hook that runs before a tool executes and can deterministically block dangerous actions."
+    },
+    {
+     "term": "Headless / CI operation",
+     "text": "Runs with no human interaction, so the boundaries must be defined in advance with rules and hooks."
+    }
+   ],
+   "example": {
+    "bad": "A coding agent in CI gets stuck waiting for confirmation, so the team switches to bypassPermissions in an environment that has production database credentials.",
+    "good": "Use dontAsk with a clear allow list, and use a PreToolUse hook to block destructive commands.",
+    "why": "In unattended environments, clear rules and deterministic hooks replace human confirmation."
+   },
+   "pitfalls": [
+    "Skipping all permission checks in an environment with real credentials.",
+    "Only telling the agent in the prompt not to run dangerous commands."
+   ],
+   "examTips": [
+    "For CI, choose 'allow list plus hooks', not bypassPermissions.",
+    "Deterministic hooks are more reliable than prompt instructions."
+   ],
+   "practice": "For a coding agent running in CI, write the permission mode, the allow list, and the commands that must be blocked."
+  },
+  "D7-3": {
+   "title": "Accountability for AI-generated code",
+   "summary": "Code written by AI is still the responsibility of people. Design review and accountability: every change generated or modified by AI has a named human owner who reviews and approves it before merging; AI-generated code goes through the same tests, static analysis, and security scans, with no exemptions; branch protection rules apply to AI agents too, and agents must not get admin rights to bypass them; and AI's involvement is marked in commits or PRs for transparency. Higher-risk changes, such as those touching authentication, payments, or permissions, should need stricter review. The goal is for AI to raise efficiency while people keep their understanding and ownership of the codebase.",
+   "concepts": [
+    {
+     "term": "Human ownership",
+     "text": "Every change has a named owner who is responsible for its quality and consequences."
+    },
+    {
+     "term": "Same gates",
+     "text": "AI-generated code goes through the same or stricter tests, scans, and reviews as code written by people."
+    },
+    {
+     "term": "Branch protection",
+     "text": "Agents cannot bypass the review and checks required before merging."
+    },
+    {
+     "term": "Transparency",
+     "text": "Mark AI's involvement in commits or PRs, to make review and tracing easier."
+    }
+   ],
+   "example": {
+    "bad": "To move faster, a coding agent gets admin rights, merges straight into the main branch, and skips the security scan.",
+    "good": "The agent can only open PRs, which the owner reviews and approves, and the tests and security scans in CI run as usual.",
+    "why": "Human review and the same quality gates let AI speed things up while keeping accountability."
+   },
+   "pitfalls": [
+    "Thinking AI-written code is more reliable and can skip checks.",
+    "Hiding which code was generated by AI."
+   ],
+   "examTips": [
+    "Choose the option with 'review by a named owner plus the same checks'.",
+    "Any option that 'bypasses branch protection' or 'exempts it from scans' is wrong."
+   ],
+   "practice": "Write a merge rule for AI-generated code for your team, stating the owner, the required checks, and how AI involvement is marked."
+  }
+ }
+}

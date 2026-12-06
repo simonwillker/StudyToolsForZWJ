@@ -1,0 +1,826 @@
+{
+ "version": 1,
+ "reviewedAt": "2026-12-06",
+ "note": "English version of the lesson notes (lessons.json), written for listening and reading practice. Same ids and sections as the Chinese version; translated from the Chinese text, not a separate source.",
+ "lessons": {
+  "D1-1": {
+   "title": "Writing effective prompts",
+   "summary": "A good prompt is not about writing harder. It gives conditions you can check: the goal, the audience, the scope, the format, and what to do in unusual cases. The model does not know your situation. Anything you leave out, it can only guess from what is usual.",
+   "concepts": [
+    {
+     "term": "Be clear and direct",
+     "text": "Treat Claude like a smart new colleague who knows nothing about the background. State the purpose of the task, the audience, and where the result will be used. Do not expect it to work these out by itself."
+    },
+    {
+     "term": "Context",
+     "text": "The purpose and the audience decide almost every other choice: word choice, length, whether to explain terms, and whether the conclusion comes first or last. Without this, the result goes off track no matter how many other conditions you add."
+    },
+    {
+     "term": "Verifiable criteria",
+     "text": "Word count, required items, an example of the tone, and a sign-off are all conditions you can use to judge pass or fail. 'Make it perfect' or 'don't make mistakes' are not conditions. You cannot check against them, so you cannot improve them."
+    },
+    {
+     "term": "Output format",
+     "text": "For prompts that are reused, or whose output goes to a downstream step, fix the output structure. Also say what to do when data is missing or a judgment cannot be made."
+    }
+   ],
+   "example": {
+    "bad": "'Summarize this meeting for me.' It does not say who will read it or what they will do next. Three runs give three different summaries, and none can be used as is.",
+    "good": "'For a department manager who did not attend: first list the three decisions, then the action items with owner and deadline, one line each, 200 words at most. Mark any action item without a deadline as \"deadline not set\".'",
+    "why": "The good version states the reader, purpose, structure, length, and how to handle exceptions, so the output can be checked item by item."
+   },
+   "pitfalls": [
+    "Thinking a role title such as 'You are a senior expert' can replace concrete conditions. A role can set the tone, but it cannot fill in missing information.",
+    "A reused prompt only covers the normal case and says nothing about missing data, so every exception needs a person to decide on the spot.",
+    "Using words like 'summarize', 'improve', or 'optimize' as the whole instruction. On their own they carry almost no information."
+   ],
+   "examTips": [
+    "When an option says 'add encouraging words', 'stress that it must be careful', or 'switch to a more expensive model', it is usually a distractor. It adds no information.",
+    "The correct answer is often the option that adds concrete information, such as the audience, the purpose, or the success criteria."
+   ],
+   "practice": "At work, keep a prompt checklist: purpose, audience, required content, length, format, and exception handling. Before writing an important prompt, go through the list and fill in anything missing. Save prompts you use often as templates, and change only the parts that vary next time."
+  },
+  "D1-2": {
+   "title": "Task decomposition and sequencing: break work into checkable steps and prompt by task type",
+   "summary": "If a complex request is done in one go, you cannot see the errors or tell which step caused them. Task decomposition, or prompt chaining, is not just about making tasks smaller. It creates checkpoints that can be accepted one at a time, ordered by their dependencies. Analysis, research, drafting, and brainstorming each define a good result differently, so after splitting, prompt each step for its own type.",
+   "concepts": [
+    {
+     "term": "Prompt chaining",
+     "text": "Split one large task into a series of subtasks, where the output of one step is the input to the next. Each step gets a simpler instruction, so Claude does it better."
+    },
+    {
+     "term": "Checkpoint",
+     "text": "Put the split where you need to confirm what is right. For example, first extract the numbers into a list and check it, then use the checked list to write the article."
+    },
+    {
+     "term": "Hand-off",
+     "text": "Pass the confirmed result to the next step exactly as it is. If the next step works everything out again from the raw material, the earlier check is wasted."
+    },
+    {
+     "term": "Sequencing by task type",
+     "text": "Go wide first, then strict. During brainstorming, ignore feasibility; during screening, apply criteria. Research must give sources; drafting builds on confirmed facts. If both kinds of demands are in the same step, they cancel each other out."
+    }
+   ],
+   "example": {
+    "bad": "'Read this 40-page report, find all the problems, and write an improved new version.'",
+    "good": "Step 1: list the key numbers and conclusions in the report as a table. Step 2: a person checks the table. Step 3: rewrite with 'reader is the board, change only chapters 2 and 4, rule is conclusion first'.",
+    "why": "After splitting, each step can be judged right or wrong on its own. Errors do not carry through to the end, and you can see which step caused them."
+   },
+   "pitfalls": [
+    "Doing extraction and writing in the same step. Once numbers are inside smooth prose, they are hard to check on their own.",
+    "Splitting too finely, so that no step has a checkable output. This only adds more back-and-forth.",
+    "Asking for 'data to support every point' while brainstorming new ideas, which only gives safe, ordinary results."
+   ],
+   "examTips": [
+    "When the question says the whole job was given to the model at once and the result was poor, the answer is often to split it by purpose, audience, and criteria and run it step by step.",
+    "First decide the task type (brainstorming, analysis, research, or drafting), then look for the option that matches what a good result means for that type."
+   ],
+   "practice": "For long documents or multi-step tasks, first write down which separate things you need to check. Each one becomes a step. Save the in-between outputs, such as lists, tables, and key points, and pass them on only after checking. When something goes wrong, you will know at once which step it was, and you only need to redo that step."
+  },
+  "D1-3": {
+   "title": "Diagnosing and iterating on prompts",
+   "summary": "When the output is poor, diagnose before you change anything. Do the instructions contradict each other? Is a key requirement buried in the middle of a long paragraph? Did you give only adjectives and no material? Once you find the cause, add the missing information or examples, change one thing at a time, and compare before and after with fixed test inputs. Stronger wording, piling on requirements, or simply switching models usually does not fix the problem.",
+   "concepts": [
+    {
+     "term": "Conflicting instructions",
+     "text": "If you give conditions that cannot all be true, such as 'explain in detail' and 'no more than 50 words', one of them will be broken."
+    },
+    {
+     "term": "Buried requirement",
+     "text": "A condition hidden in the middle of a long paragraph is easy to miss. Putting it on its own line and marking it as required often fixes the problem in one try."
+    },
+    {
+     "term": "Multishot / few-shot prompting",
+     "text": "One to three examples can show style, tone, and level of detail that are hard to describe in words. Examples should be representative and different from each other, so the model does not just copy the surface."
+    },
+    {
+     "term": "One change at a time",
+     "text": "If you change several things at once, you cannot tell which change worked. If the result gets worse, you do not know what to roll back."
+    },
+    {
+     "term": "Regression check",
+     "text": "After a fix, test with the cases that failed before plus a set of normal cases, to make sure you did not create a new problem somewhere else."
+    }
+   ],
+   "example": {
+    "bad": "The output is too vague, so you add 'Please be specific!!' at the end of the prompt.",
+    "good": "Add concrete material, such as product specs, the target customer, and how three competitors differ. Also name the clichés to avoid, for example 'Do not write vague phrases like \"improve efficiency\"'.",
+    "why": "Adding information, removing contradictions, and moving key items are more reliable fixes than stronger wording."
+   },
+   "pitfalls": [
+    "Switching to a more expensive model, or adding 'Be specific!!', as soon as there is a problem.",
+    "Only adding more requirements each round, so that by round three some of them can no longer be met together.",
+    "Checking only the case that failed, without checking whether other cases got worse."
+   ],
+   "examTips": [
+    "In v1.1 this skill has the most questions. The question describes a symptom and asks for the most likely cause or the first thing to do.",
+    "Repeating instructions, stronger wording, and simply switching models are usually distractors."
+   ],
+   "practice": "When the output is poor, check in order: one, do the instructions contradict each other; two, is a key requirement buried in the middle; three, is there enough material; four, is there an example. Keep a version history for prompts you use often, and keep a fixed set of test inputs, including cases that failed before. Run the set after every change before you decide to adopt it."
+  },
+  "D2-1": {
+   "title": "Evaluating whether output fits its purpose",
+   "summary": "Evaluate against the requirements, the source material, and professional standards, not by impression. Accuracy, meaning everything stated is true, and completeness, meaning everything needed is stated, are two different axes. Add relevance and fitness for the reader's use. Version 1.1 asks you to sort output into three outcomes: use as is, needs revision, or needs a person to correct it.",
+   "concepts": [
+    {
+     "term": "Accuracy",
+     "text": "Are the facts, numbers, citations, and reasoning correct? Go back to the source material or a trusted source to check. Do not let the output prove itself."
+    },
+    {
+     "term": "Completeness",
+     "text": "Is every item in the requirements covered? The only reliable way is to tick off the requirement list item by item."
+    },
+    {
+     "term": "Fitness for purpose",
+     "text": "Work backward from what the reader will do with the output. If an executive must make a decision, check whether the cost, risk, and options needed for that decision are present and correct. Format and wording cannot replace this step."
+    },
+    {
+     "term": "Three outcomes",
+     "text": "Use as is; needs revision, for example tone or structure; or needs a person to correct it against the sources, for example a factual error or a conflict with the contract. Do not pass everything, and do not redo everything."
+    }
+   ],
+   "example": {
+    "bad": "'Three of the four requirements are met, and the overall quality is high, so we can submit it.'",
+    "good": "Tick off the requirements one by one and find that the 'migration plan' item is missing entirely. Send it back to be written, then submit. Also check the sources of the three key numbers in the text.",
+    "why": "The missing item may be exactly what the decision depends on. Output that is fully correct but incomplete still fails."
+   },
+   "pitfalls": [
+    "Being convinced by fluent writing and not checking item by item.",
+    "After finding a gap, changing the requirements so the output passes, which bends the standard to fit the output.",
+    "When two outputs disagree, averaging them, voting, or picking the one that looks more detailed, instead of verifying."
+   ],
+   "examTips": [
+    "Options like 'most of the items are already met' or 'it reads very professionally' are usually traps.",
+    "The correct answer usually includes checking item by item against the original requirements, or going back to the source material.",
+    "Asking Claude to score its own output is not an independent evaluation."
+   ],
+   "practice": "Before submitting anything externally, copy the original requirements into a checklist and mark each item as covered, not covered, or partly covered. Then pick out the key numbers and check them against the source. Attach the checklist and the results to the submission record so others can review them."
+  },
+  "D2-2": {
+   "title": "Detecting hallucinations and verifying independently",
+   "summary": "A hallucination is content that sounds reasonable but is not true. It often appears in the most specific places: numbers, dates, names, clause numbers, quotations, and links. The rule of verification is to go back to the original, not to let the output prove itself. Rank by impact and check the claims with the worst consequences first. Give exact calculations to code execution instead of letting the model estimate.",
+   "concepts": [
+    {
+     "term": "Hallucination",
+     "text": "Specific numbers with no source, claims about events after the knowledge cutoff, and citations that cannot be opened are all high-risk signs. The more specific and confident a claim is, the more it needs checking."
+    },
+    {
+     "term": "Fabricated citations",
+     "text": "Links and references can also be made up. If you have not opened it, you have not verified it. When you cannot find it, do not cover it up by calling it 'internal material' or 'unpublished'."
+    },
+    {
+     "term": "Independent verification",
+     "text": "Asking 'are these numbers right?' in the same chat, or asking the same model again in another chat, is not independent verification. Compare against the cited material or an authoritative source. This is sample question 1 in v1.1."
+    },
+    {
+     "term": "Ground in sources",
+     "text": "Ask Claude to answer only from the documents provided, with a quotation from the original for every conclusion. Withdraw any conclusion that has no supporting quotation."
+    },
+    {
+     "term": "Prioritize by impact",
+     "text": "When time is short, first check what would hurt most if wrong: money amounts, legal clauses, promises to outside parties, and health or safety information."
+    }
+   ],
+   "example": {
+    "bad": "You ask Claude to 'check again whether your answer was correct'. It says 'Confirmed, no errors', and you treat the check as done.",
+    "good": "Ask: 'Answer only from the attached contract. For every conclusion, give the clause number and a quotation. If the contract does not cover something, answer \"not specified in the contract\".' Then spot-check that the quotations match the original.",
+    "why": "Letting the output prove itself is not checking. Going back to the original and requiring traceable quotations is."
+   },
+   "pitfalls": [
+    "Fixing only the one error you found, instead of checking all details of the same kind.",
+    "Letting the same model check itself, or comparing two outputs with each other, and calling it verified.",
+    "When exact numbers are needed, letting Claude estimate by reading a file instead of calculating with code execution."
+   ],
+   "examTips": [
+    "The correct answer is usually: go back to the original source, require quotations, and allow the model to say it does not know.",
+    "'The more specific, the more believable' is backwards. Specific clause numbers, figures, and quotations are exactly where hallucinations happen most."
+   ],
+   "practice": "When you get output, first mark every specific number, date, name, citation, and link, and check each one against its source. If you find one fabrication, recheck every detail of the same kind. In the prompt, write 'Answer only from the attachment, with quotations; write \"not mentioned\" for anything not in it'. This reduces the checking work from the start."
+  },
+  "D2-3": {
+   "title": "Choosing review depth and escalating when needed",
+   "summary": "How deeply to review depends not on how hard the content is, but on how bad an error would be, whether it can be undone, and who will rely on it. An internal draft can get a light check. Output that is published externally, or that involves money, law, health, or promises to others, needs careful review by someone with authority. When something is beyond your own judgment, hand it to the right expert.",
+   "concepts": [
+    {
+     "term": "Human in the loop",
+     "text": "Keep human judgment and sign-off at the steps with serious consequences. The model's output is a draft; the final decision is made by someone with authority."
+    },
+    {
+     "term": "Irreversibility",
+     "text": "Errors in health, law, money, and outside promises are hard to take back. Errors in an internal draft or a layout change can be fixed on the spot."
+    },
+    {
+     "term": "Accountability",
+     "text": "Responsibility does not move to the vendor or the tool because 'AI wrote it', 'there was a disclaimer', or 'it was only a draft'."
+    },
+    {
+     "term": "Review depth",
+     "text": "Grade by risk: internal reference, spot-check; external or used for decisions, check item by item; specialist fields such as law, medicine, or finance, review by an expert. If you review everything at the same depth, the important parts get less attention."
+    }
+   ],
+   "example": {
+    "bad": "You ask Claude to 'check again whether your answer was correct'. It says 'Confirmed, no errors', and you treat the check as done.",
+    "good": "Ask: 'Answer only from the attached contract. For every conclusion, give the clause number and a quotation. If the contract does not cover something, answer \"not specified in the contract\".' Then spot-check that the quotations match the original.",
+    "why": "Letting the output prove itself is not checking. Going back to the original and requiring traceable quotations is."
+   },
+   "pitfalls": [
+    "Letting the same model check itself, or comparing two outputs with each other, and calling it verified.",
+    "Reading everything evenly from start to finish, and spending time on parts that do not matter.",
+    "Content going to compliance, legal, or audit is not checked line by line against the original."
+   ],
+   "examTips": [
+    "Options that blame the vendor, rely on a disclaimer, or say 'this is only a draft' are common excuses. None of them hold.",
+    "The correct answer is often based on how serious and how reversible the consequences are.",
+    "When the recipient will not check again, you are the last gate, so review more deeply."
+   ],
+   "practice": "Write directly in the prompt: 'Answer only from the attachment, with a quotation for each conclusion; write \"not mentioned\" for anything not in it.' When you get the output, first check the highest-risk items, such as amounts, clauses, and promises. If time allows, spot-check the rest, and record what you checked."
+  },
+  "D2-4": {
+   "title": "Adapting output for the reader and choosing the format",
+   "summary": "The same content needs a different shape when the reader or the use changes. To shorten, first decide what to keep, based on the question the reader needs answered. Choose the format by who uses it next and how: a person reading needs prose or bullet points; a spreadsheet or program needs a fixed structure; something to deliver and edit again needs a file or artifact, such as a document, spreadsheet, or slide deck.",
+   "concepts": [
+    {
+     "term": "Audience adaptation",
+     "text": "The board wants to know whether to approve, so start with the decision. The delivery team wants steps and owners."
+    },
+    {
+     "term": "Single source of truth",
+     "text": "Several versions should come from the same set of confirmed conclusions, not be generated separately. Otherwise the numbers will not match."
+    },
+    {
+     "term": "Structured data",
+     "text": "When output goes to a spreadsheet, formula, macro, or program, the columns and fields must be fixed and the same every time. Consistency matters more than expression."
+    },
+    {
+     "term": "File outputs",
+     "text": "Claude can use code execution to create Word, Excel, PowerPoint, and PDF files directly, and can use a Skill to follow a company template. The numbers and content in the file still need checking before delivery."
+    }
+   ],
+   "example": {
+    "bad": "A support agent lets Claude reply directly to a customer's refund request. The reply promises 'a full refund plus shipping costs', and only later does the agent find this was beyond their authority.",
+    "good": "Claude drafts the reply and marks the parts about money and promises. A person with approval authority confirms them before it is sent.",
+    "why": "A number said to a customer already sets an expectation. Adding 'pending approval' afterward cannot take it back."
+   },
+   "pitfalls": [
+    "Generating from scratch for each reader, so the two versions have different numbers.",
+    "Output for a program has no fixed format, so the downstream step fails from time to time.",
+    "Thinking that a file made with a Skill or template does not need its content checked."
+   ],
+   "examTips": [
+    "When the question names a reader, such as the board, a customer, or a new employee, and asks for the best way to adapt, choose the option based on what that reader needs to decide.",
+    "Key questions: Will it be opened and used on its own later? Is the next user a person or a machine?"
+   ],
+   "practice": "When the same material goes to several readers, first write one set of confirmed conclusions and numbers, and build every version from it. At the end of the prompt, state the use, such as 'This will be pasted into the weekly report' or 'This table will be imported into Excel, with these fixed columns'. Open and check any file before you send it."
+  },
+  "D3-1": {
+   "title": "Choosing the right capability: Skills, code execution, connectors, and research",
+   "summary": "To choose a capability, ask two things first: where is the information, and what form must the output take? Latest outside information: research or web search. Exact calculation, data processing, or creating files: code execution. Data in company systems: connectors. A repeatable specialist process: a Skill. Background material and instructions used again and again: Projects. A one-off question: a normal chat.",
+   "concepts": [
+    {
+     "term": "Skills",
+     "text": "A folder of instructions, scripts, and resources that Claude loads only when it judges it relevant. This is called progressive disclosure. Skills suit repeatable tasks such as brand templates or fixed analysis steps, and work in any chat."
+    },
+    {
+     "term": "Code execution",
+     "text": "Runs code in a sandbox for exact calculation, data analysis, and creating files. Results calculated by code are more reliable than the model's estimates, but you still need to check which columns were used and how data was filtered."
+    },
+    {
+     "term": "Connectors",
+     "text": "Connect Claude to outside services and data through MCP. Connectors give Claude tools; Skills teach Claude how to use those tools. The two can be used together."
+    },
+    {
+     "term": "Projects",
+     "text": "A workspace with its own chat history, knowledge base, and project instructions. Good for material used again and again and for instructions shared by a team, so nobody has to paste them by hand, forget them, or use an old version."
+    },
+    {
+     "term": "Research",
+     "text": "For tasks that need finding and combining information from many sources. The output must be traceable to its sources, and a person still needs to verify the key conclusions."
+    }
+   ],
+   "example": {
+    "bad": "Each time the team writes a client proposal, they paste the company profile and style guide into a new chat. Someone pastes an old version.",
+    "good": "Create a 'Client proposals' Project. Put the company profile and style guide in the knowledge base, write the shared writing rules in the project instructions, and have everyone start new chats inside it.",
+    "why": "Keeping reused knowledge and instructions in a Project means you maintain only one copy, and nothing gets left out."
+   },
+   "pitfalls": [
+    "Writing a process into memory or pasting it by hand every time, instead of making it a Skill.",
+    "Letting the model estimate by reading when exact numbers are needed.",
+    "Thinking results from research mode can be used directly without verification."
+   ],
+   "examTips": [
+    "Match the keywords: repeatable process, Skill; exact calculation or creating files, code execution; company system data, connectors; latest outside information, research; reused material, Projects.",
+    "Product screens and available features change. Check the official help center for details."
+   ],
+   "practice": "List the work you repeat every week. Turn fixed processes into Skills, put fixed material in a Project, process data that needs calculating with code execution, add connectors for company system data, and use research for outside information while checking the sources. Ask other small questions in a normal chat."
+  },
+  "D3-2": {
+   "title": "Choosing the model and the effort level for the task",
+   "summary": "Model tier and effort level are trade-offs, not a ranking of good and bad. Fast, low-cost models suit large volumes of routine tasks. The most capable model suits complex reasoning and key tasks where the quality difference really shows. Higher effort means Claude thinks more deeply, but it is also slower and costs more. Check official pages for specific versions and prices.",
+   "concepts": [
+    {
+     "term": "Model tiers",
+     "text": "In general, Haiku is fast and cheap, Opus is the most capable, and Sonnet is in between. Choose by the volume of the task and the depth of reasoning, not one model for the whole company."
+    },
+    {
+     "term": "Effort",
+     "text": "For simple lookups and classification, lower effort is clearly faster with almost no loss in quality. Only multi-step reasoning or tasks with many trade-offs are worth higher effort."
+    },
+    {
+     "term": "Tiered routing",
+     "text": "A cheap model does the first pass and decides whether the case needs stronger judgment; hard cases go up a level. This is faster and cheaper than using the strongest model for everything, while keeping quality on hard cases."
+    },
+    {
+     "term": "Start cheap, measure",
+     "text": "For routine, high-volume tasks, start with a low-cost model and measure its accuracy. If it is good enough, there is no need to upgrade."
+    },
+    {
+     "term": "A/B comparison",
+     "text": "When you change models or settings, compare using the same test inputs and the same scoring rules. A drop in quality often brings no complaints; things just quietly get worse."
+    }
+   ],
+   "example": {
+    "bad": "'Quality matters most, so we will classify all 5,000 tickets a day with the strongest model.'",
+    "good": "Classify tickets with a fast, low-cost model and measure accuracy on samples. Send the few tickets marked complex or high-risk to a stronger model or a person.",
+    "why": "Model choice is made per task. Volume and depth of reasoning decide the answer, not which model the organization uses everywhere."
+   },
+   "pitfalls": [
+    "Reading the tiers as 'more expensive is better', and paying extra cost and waiting time on large numbers of simple tasks.",
+    "Using the highest effort for every question, so even a simple fact lookup takes a long time.",
+    "Memorizing specific prices or context limits. The exam tests how you choose; check official sources for numbers."
+   ],
+   "examTips": [
+    "High volume and simple: a fast model or low effort. A single item with complex reasoning: a stronger model or high effort.",
+    "The correct answer often includes testing first, or comparing with the same inputs and criteria."
+   ],
+   "practice": "Make a selection table for your team's common tasks: task, volume, depth of reasoning, suggested model and effort, and the last test result. Before changing models or settings, test with a sample set that has known answers, and compare cost, speed, and quality side by side before deciding."
+  },
+  "D3-3": {
+   "title": "Managing context and memory",
+   "summary": "The context window has a limit. In a long chat, old content that was later overruled can still affect answers, so when needed, write a summary and start again. Memory carries background from past chats into new ones. You can view, edit, and delete it in settings. Each project has its own separate memory. If you do not want something saved or do not want past memory to affect a chat, you can turn off memory for that chat or use an incognito chat.",
+   "concepts": [
+    {
+     "term": "Restart with summary",
+     "text": "When a chat gets long, changes direction, or starts to contradict itself, gather the settled decisions, numbers, and constraints into a summary and bring it to a new chat."
+    },
+    {
+     "term": "Memory review",
+     "text": "In settings you can see what Claude remembers, and edit or delete content that is out of date or wrong. Fixing the source is more reliable than correcting it in every chat."
+    },
+    {
+     "term": "Project-scoped memory",
+     "text": "Memories in different projects are not shared. Separating projects by client or workflow keeps information from leaking across them."
+    },
+    {
+     "term": "Incognito chat",
+     "text": "Not saved to history and not used for memory. In Team and Enterprise plans it is still subject to the organization's retention and export rules, so it does not mean you can freely enter sensitive data."
+    },
+    {
+     "term": "Relevance over volume",
+     "text": "Giving too much can make results worse. Unrelated content dilutes the parts that matter. Provide only the material the task needs."
+    }
+   ],
+   "example": {
+    "bad": "To save money, contract review is moved from a strong model to a cheap one and launched without testing. Three months later, the team finds that key risk clauses were missed.",
+    "good": "Prepare 30 sample contracts with known answers, run both models on them, score both with the same checklist, and then decide whether to switch.",
+    "why": "Only with comparison data can you judge whether the cost saving is worth the change in quality."
+   },
+   "pitfalls": [
+    "An old preference no longer applies, but you only say 'ignore earlier preferences' at the start of each chat instead of editing the memory.",
+    "Deleting all memory for the sake of one chat. Turning off memory for that chat or using incognito is enough.",
+    "Restarting with no background at all, and losing decisions that were already settled."
+   ],
+   "examTips": [
+    "Choose the smallest action that can be undone: edit one memory or turn off memory for this chat, not delete everything.",
+    "When the question says answers got worse or contradictory after a long chat, the correct answer is usually to summarize and restart."
+   ],
+   "practice": "Every so often, check in settings what Claude remembers and delete anything out of date. Create separate projects for different clients or workflows. Use incognito for private or one-off questions. When a long chat changes direction, first ask Claude to list the settled points, then open a new chat with that summary."
+  },
+  "D4-1": {
+   "title": "Designing end-to-end deliverable workflows",
+   "summary": "An end-to-end workflow chains several capabilities together, from the input all the way to a result you can deliver. First understand the current situation and the acceptance criteria, then work in stages, for example: upload data, analyze with code execution, check by a person, create a file, and check before delivery. Put checkpoints where an error would be carried into later stages.",
+   "concepts": [
+    {
+     "term": "Current-state analysis",
+     "text": "If you automate without understanding the current process, you also wipe out the hidden judgments people were making."
+    },
+    {
+     "term": "Evaluability",
+     "text": "A task suited to a model must have a clear definition of what good looks like. Set the criteria first, then talk about tools."
+    },
+    {
+     "term": "Chained capabilities",
+     "text": "Combine file upload, code execution, research, Skills, and connectors to produce one complete deliverable. Confirm the output of each stage before moving to the next."
+    },
+    {
+     "term": "Checkpoints",
+     "text": "Break the design into steps and confirm each step's output before going on. Errors can be located and do not travel all the way to the end."
+    },
+    {
+     "term": "Pre-defined criteria",
+     "text": "Write down the success criteria before a pilot starts. Otherwise any result can be explained away afterward."
+    }
+   ],
+   "example": {
+    "bad": "'Let's use Claude to handle all customer email automatically.' Then they write a prompt and launch it straight away.",
+    "good": "First have Claude help sort a week of sample emails: count each type and its handling time, and mark which need human judgment. Then pick one type that is high volume, fixed in format, and easy to check, and run a pilot on it.",
+    "why": "Analyzing before acting tells you what to automate and how to accept the result."
+   },
+   "pitfalls": [
+    "Writing a detailed prompt and running it before deciding what to automate.",
+    "Doing the whole job with one prompt and sending it straight to your manager, with no checks in between.",
+    "Checking only once at the end, after errors from earlier stages have spread through the whole document."
+   ],
+   "examTips": [
+    "The correct answer often includes setting criteria first, and working in stages with checks between them.",
+    "'Automate everything immediately' and 'let the model decide and carry it out on its own' are typical distractors."
+   ],
+   "practice": "Draw the workflow for a deliverable you make often: what the input is, which stages it goes through, which capability each stage uses, and who checks where. Run it once this way, record the time and problems at each stage, then decide where it can be simplified."
+  },
+  "D4-2": {
+   "title": "Deciding how much to delegate and redesigning workflows",
+   "summary": "What to give to Claude and what to keep for people depends on four dimensions: can it be undone, how big is the impact, does it need human judgment and empathy, and who is accountable. Low-risk work that can be revised, where a person makes the final choice, suits heavy delegation. For high-risk decisions, Claude can draft, but people review and carry them out. When you introduce Claude, augment first, then redesign based on data.",
+   "concepts": [
+    {
+     "term": "Delegation criteria",
+     "text": "Reversibility, size of impact, need for judgment and empathy, and accountability. Layoff notices, contract approval, and performance ratings are things you cannot fully delegate."
+    },
+    {
+     "term": "Over- / under-delegation",
+     "text": "Handing a decision someone must answer for to AI is over-delegation. Being afraid to hand over even formatting is under-delegation. Both reduce the benefit."
+    },
+    {
+     "term": "Augment first",
+     "text": "The model drafts, organizes, and does first screening; people keep checking and deciding. First build up data on how much review time dropped and what was caught."
+    },
+    {
+     "term": "Bottleneck shift",
+     "text": "Speeding up one step often just pushes the backlog to the next step. Measure the effect with end-to-end time, and find the cause of the new bottleneck."
+    }
+   ],
+   "example": {
+    "bad": "The pilot report only says 'processing speed up 60%' and does not mention that the error rate went up.",
+    "good": "The report says: speed up 60%, error rate up from 2% to 5%. The errors are mostly in return-related emails. If that type keeps human review, the error rate goes back to 2% and speed is still up 45%.",
+    "why": "Reporting only one side is misleading. Give decision-makers the trade-off and the conditions for improvement together."
+   },
+   "pitfalls": [
+    "Having no baseline, so you cannot prove any improvement afterward.",
+    "Treating the amount of output as the result.",
+    "Recording only success cases and throwing away the failure and correction cases, which carry the most information."
+   ],
+   "examTips": [
+    "When the question asks why something is over-delegation, choose the option that covers reversibility, impact, judgment, and accountability.",
+    "When one step got faster but the whole process did not, the question is testing bottleneck shift and end-to-end measurement."
+   ],
+   "practice": "Before a pilot, write one page: current data, success criteria, how you will measure, and who checks during the pilot. At the end, report against the same page, covering both speed and quality, with typical cases that people corrected and suggestions for next steps."
+  },
+  "D4-3": {
+   "title": "Designing repeatable workflows",
+   "summary": "A repeatable workflow must give the same result when someone else runs it. Put fixed steps and formats into a Skill or project instructions, bring in frequently changing data through connectors, and write a hand-off note: what input is needed, how to check, and who to contact for exceptions. A process that depends on one person's memory or ad-hoc prompts cannot be handed over.",
+   "concepts": [
+    {
+     "term": "Package the procedure",
+     "text": "Fix the steps and output format in a Skill or a shared project with instructions. Keep only one copy, so one update takes effect everywhere."
+    },
+    {
+     "term": "Live data via connectors",
+     "text": "Downloading and re-uploading data every week is tiring and easy to get the wrong version. With a connector, Claude reads the latest content directly."
+    },
+    {
+     "term": "Hand-off documentation",
+     "text": "Write down the inputs, steps, checkpoints, and owners. One person's memory is not shared with colleagues, so it cannot serve as a hand-off."
+    },
+    {
+     "term": "Measure first",
+     "text": "First find out where time is spent and where errors happen, then decide what to improve."
+    }
+   ],
+   "example": {
+    "bad": "A recruiter rewrites the screening prompt from memory every week. When they are on leave, a colleague's summaries come out in a different format with different standards.",
+    "good": "Turn the screening steps and summary format into a team Skill, with a one-page hand-off note: which inputs are needed, how to spot-check, and who to contact for exceptions.",
+    "why": "When the process lives in a shared place, anyone gets consistent results, and later changes are easy to make in one place."
+   },
+   "pitfalls": [
+    "Keeping the process only in your head or your personal memory.",
+    "Letting everyone write their own prompts, so the standards split.",
+    "Looking only at generation speed, not at rework and review time."
+   ],
+   "examTips": [
+    "'So colleagues get the same result' points to a Skill or shared project plus hand-off documentation.",
+    "'Download and upload every time' is testing the use of connectors for live data."
+   ],
+   "practice": "Pick a task you do every week. Write the steps on one page, try making it a Skill or project instructions, and ask a colleague to run it from the note. Compare your results, add anything that differs to the note, and repeat until someone else can produce the same output."
+  },
+  "D4-4": {
+   "title": "Explaining Claude's capabilities and limits accurately",
+   "summary": "The safe way to introduce Claude is to augment first, then consider redesign. Put the model before the human check to make drafts, and leave the check in place for now. Once you have real data, discuss whether to change the process. Judge the effect by end-to-end time, because bottlenecks move.",
+   "concepts": [
+    {
+     "term": "Value + limitations",
+     "text": "If you only say 'it is very accurate', you lose all trust the first time it makes a mistake. If you only say 'it is not perfect', people will reject the plan."
+    },
+    {
+     "term": "Evidence + no-go zones",
+     "text": "Reports to management need measured data, plus a clear list of where it must not be used, so it is not understood as 'it can do anything'."
+    },
+    {
+     "term": "Change communication",
+     "text": "Tell users exactly what is handed over, what stays, and what will be different from tomorrow. A vague 'nothing will change' destroys trust once it proves false."
+    },
+    {
+     "term": "Escalation",
+     "text": "An Associate handles process judgment, configuration, and model choice. API calls, error handling, deployment, and authentication belong to the Developer or Architect. With regulated data, first ask whether you should, then whether you can."
+    }
+   ],
+   "example": {
+    "bad": "On day one, Claude sends quotes straight to customers, and the old human check is removed.",
+    "good": "Claude drafts quotes from inquiry emails, and sales checks them before sending. After two months, the team uses the revision rate to decide which types can have a lighter check.",
+    "why": "Keeping the check in place keeps the risk low and builds the data needed to adjust the process."
+   },
+   "pitfalls": [
+    "Removing the human check from the start, treating 'slow' as 'unnecessary'.",
+    "Measuring only the speed of the optimized step, and ignoring the backlog downstream.",
+    "Adding more models while the bottleneck is human approval."
+   ],
+   "examTips": [
+    "Options like 'make drafts before the human check' are often correct.",
+    "When one step got faster but the whole process did not, the question is testing bottleneck shift and end-to-end measurement."
+   ],
+   "practice": "In the early stage, keep the existing checks and let Claude only draft or screen, while you record the human revision rate and review time. Look at end-to-end handling time once a month, find the new bottleneck, and then decide what to adjust next."
+  },
+  "D5-1": {
+   "title": "Configuring projects: instructions, knowledge, and Skills",
+   "summary": "For project configuration, first separate three things. Instructions say how Claude should act every time: tone, structure, and what to do when information is missing. Knowledge is stable material to refer to. A specialist process used across many projects and chats is better as a Skill. Put what is shared into the settings; keep what changes each time in the request.",
+   "concepts": [
+    {
+     "term": "Project instructions",
+     "text": "Ground rules for every chat in the project: audience, tone, format, and things not to do. Written once and shared by everyone."
+    },
+    {
+     "term": "Project knowledge",
+     "text": "Stable material that is referred to again and again and needs changing in only one place, such as product manuals and style guides. A one-time screenshot can stay in that chat."
+    },
+    {
+     "term": "Skill vs. project",
+     "text": "Project instructions work only inside that project. When the same process is needed in many places, a Skill means only one copy to maintain."
+    },
+    {
+     "term": "Common vs. variable",
+     "text": "Put common things in settings and variable things in the request. Copying a knowledge base to handle differences immediately creates the question 'which one is the latest?'."
+    },
+    {
+     "term": "Sensitive data",
+     "text": "Do not keep customer names, account numbers, and so on in the knowledge base for convenience. Everyone who can use the project can reach them indirectly. See D6."
+    }
+   ],
+   "example": {
+    "bad": "Uploading all emails and customer lists from the past three years to the knowledge base, 'just in case'.",
+    "good": "Upload only the current product manual and reply guidelines. The project instructions say: 'For customers, use polite language, and do not promise prices or delivery dates.'",
+    "why": "The knowledge base holds stable, necessary material, and the instructions hold requirements shared by every chat."
+   },
+   "pitfalls": [
+    "Putting material used only once into the knowledge base, which adds noise and the risk of going out of date.",
+    "Copying several almost identical projects for different clients, and missing some when you update.",
+    "Changing the project instructions without telling other users, who just feel that 'today's results are strange'."
+   ],
+   "examTips": [
+    "Key question: is this a rule or material? Rule: instructions. Material: knowledge. A process used across projects: a Skill.",
+    "Check the help center for exact screens and size limits. The exam tests what to put where."
+   ],
+   "practice": "When creating a project, first make two lists. Requirements that apply to every chat go in the project instructions; stable material looked up again and again goes in the knowledge base. Before uploading, make sure there is no unnecessary personal information, and record the project's purpose and owner in a team document."
+  },
+  "D5-2": {
+   "title": "Managing connectors and knowledge: upload or connect",
+   "summary": "An upload is a copy from one moment and goes out of date when the source changes. A connector reads the latest content from the source, but it also moves the permission boundary. Connect material that changes often; upload material that stays the same. Remove old versions that have been replaced. When old and new are both present, Claude cannot reliably tell which one to follow.",
+   "concepts": [
+    {
+     "term": "Upload vs. connect",
+     "text": "Manuals that change weekly and task-tracking data: connect. Signed contracts and final guidelines: upload."
+    },
+    {
+     "term": "Permission boundary",
+     "text": "Before turning it on, check who can use it, what it can read, and whether those people already have the right to see that data."
+    },
+    {
+     "term": "Read-only is not safe",
+     "text": "Read-only access can still cause incidents where people see things they should not."
+    },
+    {
+     "term": "Remove superseded files",
+     "text": "If the 2025 and 2026 versions of a policy are both in knowledge, Claude sometimes quotes the old limit. Deleting or archiving the old version is more reliable than an instruction to 'prefer the new one'."
+    }
+   ],
+   "example": {
+    "bad": "For convenience, the whole department's shared drive is connected to a project everyone can use, because 'it is read-only, so nothing can break'.",
+    "good": "Connect only the one folder this task needs, confirm that everyone who can use the project already has the right to see it, and review the scope and members every quarter.",
+    "why": "Connect the smallest scope, and regularly review the scope and the people."
+   },
+   "pitfalls": [
+    "Treating a connector as something you set up once and forget.",
+    "Leaving old and new versions in knowledge at the same time.",
+    "A copy uploaded to the knowledge base goes out of date and nobody notices. See D5-4."
+   ],
+   "examTips": [
+    "For connector questions, the first issue is always permissions and scope.",
+    "'It is read-only, so it is safe' is the most common wrong option."
+   ],
+   "practice": "Before turning on a connector, write down three things: the scope, meaning which folders or mailboxes; who can use it; and whether those people already have the right to see the data. Review the scope and members every quarter, and remove access when the work ends or people change roles."
+  },
+  "D5-3": {
+   "title": "Designing persistent instructions",
+   "summary": "Persistent instructions, such as project instructions, custom instructions, and system prompts, affect every chat. So they must be specific, free of contradictions, and cover exceptions: what to base answers on, where the scope ends, and what to do when it does not know. Conflicting instructions should be merged into a clear rule with conditions.",
+   "concepts": [
+    {
+     "term": "System-level instructions",
+     "text": "The role, audience, format, and rules that apply to every chat. Requirements for just one request stay in that prompt."
+    },
+    {
+     "term": "Concrete rules",
+     "text": "'Formal', 'professional', and 'concise' mean different things to different people. Change them into rules you can check, such as 'no abbreviations, no second person, no more than three sentences per paragraph', or give examples."
+    },
+    {
+     "term": "Edge cases",
+     "text": "Say what to do when information is missing, when a request is out of scope, or when a sensitive topic comes up."
+    },
+    {
+     "term": "Resolve conflicts",
+     "text": "If 'be concise' and 'always explain in detail' both exist, answers will swing between long and short. Change it to: 'Answer in two or three sentences first; explain in detail when asked or when the impact is large.'"
+    },
+    {
+     "term": "Two-reader test",
+     "text": "Show the instructions to two people and ask how they would follow them. If their answers differ, the model will also waver."
+    }
+   ],
+   "example": {
+    "bad": "Project instructions: 'Please answer professionally and concisely.'",
+    "good": "Project instructions: 'Readers are outside customers. Use polite language; put the conclusion in the first sentence; 150 words at most. Do not promise prices or delivery dates; for those questions, answer \"the person in charge will contact you separately\".'",
+    "why": "It is specific, checkable, and covers exceptions, so different people and different chats get consistent results."
+   },
+   "pitfalls": [
+    "Writing a temporary requirement into the system instructions, which later affects other work for no clear reason.",
+    "Expecting instructions to solve problems of checking, maintenance, or permission design. Those belong to other mechanisms.",
+    "Letting everyone keep their own copy of the instructions in their notes, so the copies drift apart after edits."
+   ],
+   "examTips": [
+    "Test: does it apply to every chat here? If yes, it is a system-level instruction.",
+    "Options like 'keep it in a shared document and copy it each time' leave a manual step and are usually not the best answer."
+   ],
+   "practice": "After writing project instructions, ask a colleague to read them and say how they would follow them. Wherever you understand them differently, change it into a concrete rule or add an example. Also say how to respond to out-of-scope requests, for example 'please contact the person in charge'."
+  },
+  "D5-4": {
+   "title": "Configuration lifecycle and degradation",
+   "summary": "Configuration quietly degrades over time with no warning. The output is still fluent; only the content is old. The cause can be in different layers: stale knowledge files, Skills that were not updated, project memory that built up, or changes in outside connections. Unchanged instructions do not mean the configuration is fine. Check layer by layer, and name an owner to review it regularly.",
+   "concepts": [
+    {
+     "term": "Degradation layers",
+     "text": "Knowledge files out of date, an old Skill version, old decisions piling up in memory, or a connected source that changed its structure. Sample question 2 in v1.1 tests checking layer by layer."
+    },
+    {
+     "term": "Owner + last reviewed",
+     "text": "Without these two, nobody knows who should update a file or which files need review. This app adds reviewedAt to every question for the same reason."
+    },
+    {
+     "term": "Review triggers",
+     "text": "Output that conflicts with the current source, and files nobody recognizes, are signals to review. Having many files, or files that have been there a long time, is not a signal on its own."
+    },
+    {
+     "term": "Change log & notice",
+     "text": "Record the previous state before a change, and notify users after it. Then when there is a problem you can find the difference and roll back quickly."
+    }
+   ],
+   "example": {
+    "bad": "The price list was updated, but the knowledge base still has the version uploaded six months ago. Claude quotes old prices and nobody notices.",
+    "good": "The knowledge base list records each file's owner and last review date. When the price list changes, the owner replaces the file, updates the date, and posts a notice in the team channel.",
+    "why": "Active maintenance plus notice is what prevents output that is fluent but out of date."
+   },
+   "pitfalls": [
+    "Adding an instruction 'please use the latest information' instead of updating the file. The model cannot know which copy is the latest.",
+    "Changing configuration without keeping a record, so later you cannot diagnose a change in quality.",
+    "The brand guidelines changed, but the team Skill was not updated, so generated files still use the old style."
+   ],
+   "examTips": [
+    "The correct answer often includes maintenance items such as an owner, a review date, and notifying users.",
+    "'It worked well a year ago, now it is worse, and the instructions did not change': check the knowledge files and accumulated memory."
+   ],
+   "practice": "Keep a list for projects and Skills: content, owner, source, and last review date. Agree on a review cycle. When the source material or guidelines change, replace the files and update the Skill at the same time, then actually generate an output to confirm it took effect. When needed, view and clean up project memory."
+  },
+  "D6-1": {
+   "title": "Judging whether a use case is appropriate",
+   "summary": "Version 1.1 asks you to sort use cases into three groups: appropriate as is, appropriate with safeguards, and not appropriate. Look at two clues: does it break the usage policy or a contract obligation, and will the output directly change a person's situation, as in hiring or credit? Also check the source and permissions of third-party Skills and connectors before using them.",
+   "concepts": [
+    {
+     "term": "Usage Policy",
+     "text": "Anthropic's usage policy lists uses that are prohibited and uses that need special care. Check the official text for the exact terms."
+    },
+    {
+     "term": "High-impact decisions",
+     "text": "Hiring, contract renewal, promotion, credit, insurance, and so on. The output changes a specific person's opportunities, so a person must review it and be able to explain the reason."
+    },
+    {
+     "term": "Three-way classification",
+     "text": "Internal draft: appropriate. Analysis involving personal information: appropriate after de-identification and human checking. Making major decisions about people with no human review: not appropriate."
+    },
+    {
+     "term": "Third-party trust",
+     "text": "A Skill may contain scripts that run, and a connector can access data. Before use, check the source, content, and permissions, and go through the organization's approval process."
+    },
+    {
+     "term": "Over-restriction",
+     "text": "'Never use it for HR topics' is also wrong. Low-risk uses such as drafting notices or organizing policy explanations still have value."
+    }
+   ],
+   "example": {
+    "bad": "Claude gives 'hire' or 'do not hire' directly from applicants' resumes and photos, and HR follows it.",
+    "good": "Claude organizes the relevant experience in each resume against job requirements published in advance. HR makes the judgment against those criteria and records the reasons.",
+    "why": "The model helps organize information, while the decision and the responsibility stay with people. The criteria are clear in advance and sensitive attributes are not used."
+   },
+   "pitfalls": [
+    "Thinking a note saying 'AI generated' makes a high-risk use acceptable.",
+    "Giving a third party's confidential information from a signed contract directly to an outside tool.",
+    "Banning a whole department from using it, and giving up useful low-risk cases."
+   ],
+   "examTips": [
+    "Questions often list several uses and ask which needs the most extra review. Choose the one that directly affects a person's situation or involves a third party's confidential information.",
+    "For a free Skill found online, the correct answer is to check its source and content and get approval first, not to give it to the whole team right away."
+   ],
+   "practice": "Your team can keep a red, yellow, and green table of use cases. Green: use directly, such as organizing public information or internal drafts. Yellow: needs human review and records, such as things affecting a person's situation or external publishing. Red: do not use, because it breaks policy or a contract. When unsure, treat it as yellow and ask the responsible department."
+  },
+  "D6-2": {
+   "title": "Protecting data in daily work",
+   "summary": "'I have permission to see it' does not mean 'I can take it out'. The order for handling data: first check the organization's policy, then give only the fields the task needs, and de-identify where possible before handing it to code execution or other tools for analysis. An incognito chat only skips history and memory; it is not disclosure control. Memory can be deleted later, but the safest way is still not to enter the data at all.",
+   "concepts": [
+    {
+     "term": "Data minimization",
+     "text": "Most analysis does not need names, ID numbers, or other identifying information. Provide only what is needed to finish the task."
+    },
+    {
+     "term": "De-identification",
+     "text": "Delete or replace names and identifying details before use. Splitting the data into several messages does not reduce the total amount."
+    },
+    {
+     "term": "Incognito ≠ disclosure control",
+     "text": "Once data is entered, it has been disclosed. An incognito chat does not go into history or memory, but in Team and Enterprise plans it is still subject to the organization's retention rules. This is sample question 3 in v1.1."
+    },
+    {
+     "term": "Synthetic data for testing",
+     "text": "Testing a prompt needs the shape of the problem, such as length, structure, and common ambiguities. Synthetic or de-identified examples can reproduce this fully; real people's data is not needed."
+    }
+   ],
+   "example": {
+    "bad": "An employee export with names, salaries, and national ID numbers is given to code execution as is, because 'running in a sandbox is safe'.",
+    "good": "First check the policy, then remove the names and ID numbers, keep only department, job title, and salary, and use code execution to find the gaps.",
+    "why": "Remove personal information the analysis does not need. Neither a sandbox nor incognito replaces data minimization."
+   },
+   "pitfalls": [
+    "Using 'it is for internal use' as a reason for an exception.",
+    "Thinking an instruction like 'please do not save this data' can replace the policy.",
+    "Not testing at all because of the risk, which makes the risk after launch even bigger."
+   ],
+   "examTips": [
+    "The most typical D6 question: the correct answer changes the approach so that it follows the policy and still meets the goal.",
+    "'Stop using it completely' and 'use it as usual' are usually the two extreme distractors."
+   ],
+   "practice": "Before giving data to Claude, ask three questions: does the policy allow it, are these fields needed for the task, and can names and identifying information be removed? When testing prompts, use synthetic samples you write yourself, and handle real data only when the policy allows."
+  },
+  "D6-3": {
+   "title": "Policy, ethics, and diligence",
+   "summary": "An organization's AI policy must be followed until it is formally changed. Where there is no specific AI policy, existing confidentiality duties still apply. Version 1.1 asks you to tell a policy gap, where there is no rule, from a training gap, where there is a rule but staff do not know it, and to treat each one properly. Diligence, one of the 4Ds, means people take responsibility for what they make with AI: verify it, follow the rules, and disclose AI's role when needed.",
+   "concepts": [
+    {
+     "term": "Policy compliance",
+     "text": "'Following it only when others can see' and 'deciding case by case for yourself' both become the biggest problems during an audit or an incident."
+    },
+    {
+     "term": "Policy gap vs. training gap",
+     "text": "No rule: first write down which tools and data may be used. A rule that nobody knows: training. Often both are present."
+    },
+    {
+     "term": "Diligence",
+     "text": "The 4Ds are Delegation, Description, Discernment, and Diligence. Diligence means: verify before sharing, follow policy, say that AI was used when the organization or readers expect it, and do not blame the tool for mistakes."
+    },
+    {
+     "term": "Incident reporting",
+     "text": "Report violations honestly. Excusing the motive, deleting things to hide them, or treating past cases as permission does not change the fact that a duty was broken."
+    },
+    {
+     "term": "Systemic bias at scale",
+     "text": "Human bias is scattered; automated bias is systematic. Speed itself is not the problem; the problem is that speed widens the impact."
+    }
+   ],
+   "example": {
+    "bad": "A colleague pasted a customer contract into an unapproved tool, and you suggest 'just delete the chat history and it will be fine'.",
+    "good": "Stop using it, report to the responsible department through the company process what happened and which data was involved, and help with the follow-up.",
+    "why": "The contractual confidentiality duty has already been affected. Only a report lets the organization respond in time."
+   },
+   "pitfalls": [
+    "When there is no AI policy, thinking 'no rule means it is allowed'.",
+    "When staff paste customer data into personal accounts, only punishing the person without fixing the rules and training.",
+    "Not telling readers that AI drafted the content, so they skip checks they should have done."
+   ],
+   "examTips": [
+    "The correct answer is often 'follow the current policy while giving feedback through official channels' or 'report to the responsible department'.",
+    "For ethics questions, the correct answer usually both explains the reason and offers an alternative."
+   ],
+   "practice": "Keep the company's AI policy and confidentiality rules in documents your team uses often. When unsure, check the policy first, then ask the responsible department. When you find a problem, report it honestly and decide whether a rule or training is missing. Before publishing AI-drafted content externally, verify it yourself and disclose AI's role as required."
+  }
+ }
+}

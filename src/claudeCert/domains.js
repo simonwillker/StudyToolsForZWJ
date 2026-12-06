@@ -25,6 +25,7 @@ const METAS = import.meta.glob("../data/claudeCert/*/meta.json", { eager: true, 
 /* 問題ファイルは d1-*.json〜。ファイル名の先頭の数字がドメイン番号（d1 → D1） */
 const ITEM_FILES = import.meta.glob("../data/claudeCert/*/d[0-9]*-*.json");
 const LESSON_FILES = import.meta.glob("../data/claudeCert/*/lessons.json");
+const LESSON_EN_FILES = import.meta.glob("../data/claudeCert/*/lessons-en.json");
 const VOCAB_FILES = import.meta.glob("../data/claudeCert/*/vocab.json");
 
 function certDir(id) {
@@ -46,12 +47,13 @@ export let SCENARIOS = [];
 
 let LOADERS = {};
 let lessonsLoader = null;
+let lessonsEnLoader = null;
 let vocabLoader = null;
 
 /* 資格ごとのキャッシュ（同じ "D1" でも資格が違えば別物） */
 const caches = new Map();
 function cacheFor(id) {
-  if (!caches.has(id)) caches.set(id, { items: new Map(), pending: new Map(), lessons: null, vocab: null });
+  if (!caches.has(id)) caches.set(id, { items: new Map(), pending: new Map(), lessons: null, lessonsEn: null, vocab: null });
   return caches.get(id);
 }
 
@@ -74,6 +76,7 @@ export function activateCert(id) {
     if (m) LOADERS[`D${m[1]}`] = ITEM_FILES[path];
   });
   lessonsLoader = LESSON_FILES[`${dir}lessons.json`] || null;
+  lessonsEnLoader = LESSON_EN_FILES[`${dir}lessons-en.json`] || null;
   vocabLoader = VOCAB_FILES[`${dir}vocab.json`] || null;
   return meta;
 }
@@ -91,6 +94,21 @@ export function loadLessons() {
       });
   }
   return c.lessons;
+}
+
+/** 英語版の讲义（lessons-en.json、v1.71.0〜）。id → 英語版。無い資格は {} */
+export function loadLessonsEn() {
+  const c = cacheFor(CERT_ID);
+  if (!c.lessonsEn) {
+    if (!lessonsEnLoader) return Promise.resolve({});
+    c.lessonsEn = lessonsEnLoader()
+      .then((mod) => (mod.default || mod).lessons || {})
+      .catch((e) => {
+        c.lessonsEn = null;
+        throw e;
+      });
+  }
+  return c.lessonsEn;
 }
 
 /** 頻出単語（vocab.json。scripts/buildClaudeCertVocab.mjs が生成） */

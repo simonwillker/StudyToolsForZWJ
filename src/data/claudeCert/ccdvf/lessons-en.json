@@ -1,0 +1,904 @@
+{
+ "version": 1,
+ "reviewedAt": "2026-12-06",
+ "note": "English version of the lesson notes (lessons.json), written for listening and reading practice. Same ids and sections as the Chinese version; translated from the Chinese text, not a separate source.",
+ "lessons": {
+  "D1-1": {
+   "title": "Choosing the architecture and runtime: workflows, agents, and managed runtimes",
+   "summary": "First decide what kind of task it is. If the steps are fixed and predictable, use a workflow orchestrated by code. Use an agent only when the number of steps and the path cannot be known in advance and must adjust to feedback. Complexity must be proven worthwhile by measurement, so always start with the simplest solution. Also consider error tolerance and audit requirements. For the runtime, build your own harness when you need full control; choose the hosted Claude Managed Agents when you want the platform to handle sandboxes, sessions, and scaling.",
+   "concepts": [
+    {
+     "term": "Workflow vs. Agent",
+     "text": "A workflow is controlled by code paths written in advance. An agent lets the model decide the next step and which tools to use, based on feedback from the environment."
+    },
+    {
+     "term": "Manager / Supervisor",
+     "text": "The orchestrator breaks down the task, writes clear delegation instructions for subagents, covering goal, scope, output format, and boundaries, and combines the results."
+    },
+    {
+     "term": "Subagents",
+     "text": "Subagents work in their own separate context and can handle independent subtasks in parallel. The cost is more total tokens."
+    },
+    {
+     "term": "Start simple",
+     "text": "First measure a baseline with a single call or a simple workflow. Add agents or multiple agents only when data shows an improvement."
+    },
+    {
+     "term": "Self-hosted vs. managed runtime",
+     "text": "A self-built harness is flexible, but you must run the containers, sessions, and scaling yourself. Claude Managed Agents provides a hosted sandbox runtime, suited to teams that do not want to run infrastructure."
+    }
+   ],
+   "example": {
+    "bad": "A fixed three-step email process, classify, extract, and create a ticket, is built as five cooperating agents. Information is often lost at the hand-offs.",
+    "good": "Use a workflow in code that chains three calls, and validate each step's output with a schema. Give only open-ended tasks, such as investigating a cause, to an agent.",
+    "why": "Choosing the architecture by the nature of the task reduces unnecessary points of failure and cost."
+   },
+   "pitfalls": [
+    "Thinking more agents means more advanced, and creating new problems such as information lost at hand-offs.",
+    "Delegating to a subagent with only one line like 'go research this', which leads to duplicated work."
+   ],
+   "examTips": [
+    "The option 'start with the simplest solution and add complexity as needed' is usually correct.",
+    "When you see 'fixed steps' or 'predictable', choose a workflow. When you see 'cannot know in advance how many steps', choose an agent."
+   ],
+   "practice": "Take three tasks from your work, decide for each whether a workflow or an agent fits, and write down why."
+  },
+  "D1-2": {
+   "title": "Building agents and hooks with the Agent SDK",
+   "summary": "There are three ways to build: write your own loop on the Messages API, use the Claude Agent SDK, which comes with a loop, built-in tools, permissions, and hooks, or use a hosted deployment. Actions that must always happen, such as auditing or blocking, should be done with hooks, not only written in the prompt.",
+   "concepts": [
+    {
+     "term": "Custom agent loop",
+     "text": "A loop you write yourself is driven by stop_reason. On tool_use, run the tool and send back a tool_result; stop only on end_turn. Also set a maximum number of turns."
+    },
+    {
+     "term": "Claude Agent SDK",
+     "text": "Provides the same agent loop as Claude Code, built-in tools for files and commands, context management, permission control, and subagents."
+    },
+    {
+     "term": "Self-hosted vs. managed",
+     "text": "Self-hosting is flexible and keeps data in your own environment, but you must run the sandbox yourself. A hosted deployment removes the operations work, but you must confirm data and compliance requirements."
+    },
+    {
+     "term": "Hooks",
+     "text": "Run your own code at points such as before and after a tool call. They can block, change, or log actions deterministically."
+    }
+   ],
+   "example": {
+    "bad": "The system prompt says 'remember to write an audit log after every edit', and sometimes the log is missed.",
+    "good": "Use a PostToolUse hook to write the audit log after every edit tool runs, and use a tool allowlist to limit which tools are available.",
+    "why": "Actions that must happen 100% of the time belong in code, not in the model's good intentions."
+   },
+   "pitfalls": [
+    "A hand-written loop decides it is finished just because the response contains text, which cuts off tool calls.",
+    "Forgetting to reference the tool_use_id when sending back tool results, or putting the results in the system prompt."
+   ],
+   "examTips": [
+    "For requirements like 'must happen every time' or 'no exceptions', the answer is usually hooks or permission settings.",
+    "When you do not want to write the loop and tools yourself, the answer is the Agent SDK."
+   ],
+   "practice": "Use the Agent SDK to write a small agent that can only read files and run tests, then add a PreToolUse hook that blocks delete commands."
+  },
+  "D1-3": {
+   "title": "Diagnosing missing or misused agent patterns",
+   "summary": "From a trace or a description, find the pattern that is missing or used wrongly: a tool loop with no stop condition, subagents that are not isolated, memory that is needed but not saved, or a context window that is not managed. Identify the pattern first, then choose the fix.",
+   "concepts": [
+    {
+     "term": "Tool-use loop",
+     "text": "Call the model, run the requested tool, send back the result, and repeat until the model is done. This is the base of every agent."
+    },
+    {
+     "term": "Loop termination",
+     "text": "Set a maximum number of turns and a retry limit, and tell the agent to stop and report when a tool keeps failing, to avoid endless loops."
+    },
+    {
+     "term": "Subagent isolation",
+     "text": "Parallel subagents should handle tasks that do not conflict, each in its own context, and return only a short result."
+    },
+    {
+     "term": "Memory",
+     "text": "For long tasks, write progress and decisions outside the context, in a file or a memory tool, and read them when a new session starts, because the model does not remember across sessions."
+    }
+   ],
+   "example": {
+    "bad": "A long-running agent keeps every tool output in its context, and after a few hours it starts forgetting the original goal.",
+    "good": "Clear tool results that are no longer needed, write progress to a progress file, and regularly restate the goal in a short summary.",
+    "why": "Only with the right pattern can an agent keep its direction and efficiency on long tasks."
+   },
+   "pitfalls": [
+    "Hiding tool errors from the model, so it keeps going on a wrong assumption.",
+    "Giving the agent dozens of overlapping tools 'to be safe'."
+   ],
+   "examTips": [
+    "'Call several times with the same input and vote' is parallelization. 'Generate, then have another call evaluate and give feedback' is evaluator-optimizer.",
+    "For long tasks across sessions, the answer is usually external memory or a progress file."
+   ],
+   "practice": "Draw a small diagram for each of the five workflow patterns, and write an example from your work for each one."
+  },
+  "D2-1": {
+   "title": "How the Messages API works",
+   "summary": "The Messages API is stateless: every request must include the history. Know the messages structure, the system parameter, max_tokens, stop_reason, the tool call flow, streaming with SSE, image and PDF input, extended thinking, prompt caching, the Batch API, and calling Claude through third-party platforms such as Bedrock and Vertex AI.",
+   "concepts": [
+    {
+     "term": "stop_reason",
+     "text": "end_turn means a normal finish; max_tokens means it was cut off; tool_use means it wants to call a tool; stop_sequence means it hit a stop sequence."
+    },
+    {
+     "term": "Streaming",
+     "text": "Returns output step by step as SSE events, such as content_block_delta. It reduces the wait users feel, but it does not reduce cost."
+    },
+    {
+     "term": "Batch vs. realtime",
+     "text": "For large jobs that are not urgent, use the Message Batches API, which is cheaper. For real-time interaction, use synchronous calls."
+    },
+    {
+     "term": "Thinking & caching",
+     "text": "When using extended thinking with tools, pass the thinking blocks back unchanged. Prompt caching works on a prefix that does not change."
+    },
+    {
+     "term": "SDK wraps REST",
+     "text": "The SDK sends the same requests as REST, and adds types, error classes, streaming helpers, and retries."
+    }
+   ],
+   "example": {
+    "bad": "To process 20,000 reviews overnight, the team sends thousands of synchronous requests at once. They keep hitting 429 errors, and the cost is no lower.",
+    "good": "Submit this job to the Batch API and collect the results the next morning. Use streaming output for the chat screen to improve the experience.",
+    "why": "Choosing real-time or batch by whether you need the result immediately is the core trade-off in API choice."
+   },
+   "pitfalls": [
+    "Using JSON that was cut off by max_tokens as if it were complete.",
+    "Thinking the API remembers the content of the previous request."
+   ],
+   "examTips": [
+    "Overnight, not urgent, cost first: Batch API. A user staring at a blank screen: streaming output.",
+    "Data must stay inside AWS or GCP: use Claude through Bedrock or Vertex AI."
+   ],
+   "practice": "Use the SDK to write one streaming example and one Batch API example, and look at stop_reason and usage in the responses."
+  },
+  "D2-2": {
+   "title": "Application boundaries and behavior on different surfaces",
+   "summary": "When designing, consider these points. Claude sees different system prompts and tools on different surfaces, such as Claude Code, desktop, claude.ai, and the API. Set content boundaries: which material to rely on and what to do when a question is out of scope. Also consider the output schema, session hygiene, and how plugins are managed and distributed. Before designing, write the requirements as checkable criteria, then judge whether the schema and session design meet them.",
+   "concepts": [
+    {
+     "term": "Interfaces",
+     "text": "Each surface has different built-in prompts, tools, and context, so the same instruction may behave differently. Your own API app has only what you provide."
+    },
+    {
+     "term": "Content boundaries",
+     "text": "State clearly the source of information and the scope. When no answer can be found, admit it or hand off to a person. This reduces hallucinations."
+    },
+    {
+     "term": "Schema design",
+     "text": "Use enums for fixed values, allow missing values, describe what each field means, and validate in code."
+    },
+    {
+     "term": "Session hygiene",
+     "text": "Start a new session for a different question and bring only the necessary summary, to avoid drift and rising cost from long history."
+    },
+    {
+     "term": "Success criteria",
+     "text": "Specific, measurable, and achievable, and say what data you test on. For example, 'at least 95% agreement on a 500-item test set'."
+    }
+   ],
+   "example": {
+    "bad": "A support app keeps months of very long chat history for each user and makes every field required. The result is drift and made-up data.",
+    "good": "Start a new session for a new question with a short summary. The schema allows null, and the prompt says to return null when the material does not contain the answer.",
+    "why": "Good application design lets the model work within clear boundaries, so programs can use its output reliably."
+   },
+   "pitfalls": [
+    "Putting the whole manual into every request instead of retrieving the relevant sections.",
+    "Team members each copy commands and settings by hand, instead of distributing them through a plugin."
+   ],
+   "examTips": [
+    "'Answer only from the provided documents, and say you do not know when you cannot find it' is usually correct.",
+    "Distributing commands, subagents, and hooks together: a plugin."
+   ],
+   "practice": "Design an output schema for your app with at least one enum field and one field that can be null, and write the validation code."
+  },
+  "D2-3": {
+   "title": "Configuration management and SDLC integration",
+   "summary": "Configuration to manage includes CLAUDE.md, settings.json, pinned model versions, prompt versioning, plugin dependencies, and CI. Prompts and model versions both change behavior, so version them like code, run regression evaluations in CI, release in a planned way, and judge which environments each change affects.",
+   "concepts": [
+    {
+     "term": "CLAUDE.md hierarchy",
+     "text": "Organization policy, then the project CLAUDE.md shared by the team, then the user's own ~/.claude/CLAUDE.md. Files in subdirectories are read when needed."
+    },
+    {
+     "term": "settings.json",
+     "text": "Managed policy has the highest priority. The shared project file .claude/settings.json is committed to the repository; the personal .claude/settings.local.json is not."
+    },
+    {
+     "term": "Version pinning",
+     "text": "Pin the model version in production, and upgrade in a planned way after testing, to avoid surprises when an alias switches automatically."
+    },
+    {
+     "term": "Regression evals",
+     "text": "Before and after changing a prompt or model, compare results on the same evaluation set to catch drops in quality."
+    },
+    {
+     "term": "Plugin dependencies",
+     "text": "Specify plugin versions clearly, and test the combination before rolling it out to the team."
+    }
+   ],
+   "example": {
+    "bad": "CLAUDE.md grows to thousands of lines and the important rules are buried. Permission rules are scattered across people's own computers.",
+    "good": "Keep CLAUDE.md short and put detailed procedures in Skills. Put shared permissions in .claude/settings.json and personal overrides in settings.local.json.",
+    "why": "A clear configuration hierarchy keeps team behavior consistent, and personal preferences have their own place."
+   },
+   "pitfalls": [
+    "Writing personal preferences into the project CLAUDE.md, which affects the whole team.",
+    "Putting rules that must be enforced only in personal settings, where developers can change them freely."
+   ],
+   "examTips": [
+    "'Shared by the team': a project file, committed. 'Personal, all projects': the user directory. 'Cannot be overridden': managed policy.",
+    "Reproducible means a pinned model version plus versioned prompts.",
+    "When you see 'before release' or 'before changing models', prefer 'run regression evaluations in CI'."
+   ],
+   "practice": "Check your project: is CLAUDE.md longer than 200 lines? Which parts could move into a Skill or an imported file?"
+  },
+  "D2-4": {
+   "title": "Integration resilience: streaming events, retries, and fallback",
+   "summary": "Find the defects in integration code that fails or degrades. Streaming must treat message_stop as the end event and read stop_reason from message_delta. Retry logic must tell apart rate limits (429), overload (529), invalid requests (400), and timeouts. When using the Files API for several formats, also check that the input is correct.",
+   "concepts": [
+    {
+     "term": "Terminal events",
+     "text": "content_block_stop ends only one content block; message_stop ends the whole message. stop_reason is in message_delta; use it to tell a normal finish from a max_tokens cut-off. This is sample question 1 in v1.1."
+    },
+    {
+     "term": "Retryable errors",
+     "text": "429 (check retry-after), 500, and 529 overload: use exponential backoff with jitter, with a limit and a fallback plan."
+    },
+    {
+     "term": "Non-retryable errors",
+     "text": "Retrying does not help with 400, 401, 403, and similar errors. Fix the request, the key, or the permissions."
+    },
+    {
+     "term": "Tool errors",
+     "text": "When a tool fails, return a tool_result with is_error: true and a clear reason, so the model can retry or try another way."
+    }
+   ],
+   "example": {
+    "bad": "The stream handler ends the response at the first content_block_stop, so long answers often stop mid-sentence. The team just raises max_tokens.",
+    "good": "End on message_stop, read stop_reason from message_delta, and when it is max_tokens, mark the answer as cut off and tell the user.",
+    "why": "Fix the defect in event handling, instead of making the symptom happen less often."
+   },
+   "pitfalls": [
+    "Retrying every error forever, including 400.",
+    "Returning an empty success result when a tool fails, so the model thinks everything is fine."
+   ],
+   "examTips": [
+    "429 and 529: back off and retry. 400 and 401: fix the request or credentials.",
+    "'The streamed answer stops halfway with no error': look at the end event and stop_reason."
+   ],
+   "practice": "Write a unit test for a stream handler: simulate an event sequence with several content blocks that ends with max_tokens, and confirm it ends only at message_stop and marks the cut-off correctly. Then write separate handling branches for 429, 529, and 400."
+  },
+  "D3-1": {
+   "title": "Operating Claude Code",
+   "summary": "Use Claude Code in the CLI, desktop, IDE, web, and mobile. Know session management (--continue and --resume), the levels and priority of CLAUDE.md, settings.json, permission modes, headless and streaming mode (claude -p), and common built-in commands (/init, /compact, /clear).",
+   "concepts": [
+    {
+     "term": "/init",
+     "text": "Analyzes the repository and creates a draft CLAUDE.md, which a person then trims."
+    },
+    {
+     "term": "Headless mode",
+     "text": "claude -p is for scripts and CI. Use it with --output-format json to get machine-readable results."
+    },
+    {
+     "term": "CLAUDE.md hierarchy",
+     "text": "Organization policy, then the project CLAUDE.md shared by the team, then the user's own ~/.claude/CLAUDE.md. Files in subdirectories are read when needed."
+    },
+    {
+     "term": "Permission modes",
+     "text": "Use allow, ask, and deny rules and permission modes to control which actions run automatically and which need confirmation. In CI, allow only the tools that are needed."
+    }
+   ],
+   "example": {
+    "bad": "Pasting the same review prompt by hand every day, and trying to open the interactive interface in CI.",
+    "good": "Turn the review process into a project slash command or Skill. In CI, use claude -p with JSON output, and limit tools with permission settings.",
+    "why": "Only by knowing the components and modes can you use Claude Code reliably in team and automated workflows."
+   },
+   "pitfalls": [
+    "Mixing up /clear, which clears the conversation, and /compact, which compresses the context.",
+    "Thinking subagents automatically share the full history of the main conversation."
+   ],
+   "examTips": [
+    "Non-interactive or CI: claude -p with JSON output.",
+    "'Shared by the team': a project file. 'Personal, all projects': the user directory. 'Cannot be overridden': managed policy."
+   ],
+   "practice": "Run /init in your project and trim the CLAUDE.md it creates. Then write a small script with claude -p and JSON output, and in settings.json allow only the tools it needs."
+  },
+  "D3-2": {
+   "title": "Customizing and extending Claude Code",
+   "summary": "Choose the right way to extend Claude Code for your team's repeatable processes, and package it for distribution. Processes and resources loaded on demand: a Skill. Rules that must always be followed: CLAUDE.md or Rules files. Actions that must definitely run: hooks. A specialist role with its own context: a subagent. A fixed prompt triggered by hand: a slash command. Several extensions distributed together: a plugin.",
+   "concepts": [
+    {
+     "term": "Skills & commands",
+     "text": "Make reusable processes into Skills or custom slash commands in the .claude directory and commit them. Skills are loaded on demand."
+    },
+    {
+     "term": "Subagents",
+     "text": "Defined in .claude/agents/, with their own prompt, tool allowlist, and separate context."
+    },
+    {
+     "term": "Hooks",
+     "text": "PreToolUse checks before a tool runs and can block it; PostToolUse formats or logs after it runs. They are run by code and do not depend on the model's good intentions."
+    },
+    {
+     "term": "Plugins",
+     "text": "Package Skills, commands, subagents, hooks, and MCP settings, and distribute them through a plugin marketplace. The team installs once and updates together."
+    }
+   ],
+   "example": {
+    "bad": "A release process hundreds of lines long is written into CLAUDE.md and loaded in every session. Each repository copies a set of commands and hooks by hand.",
+    "good": "Make the release process a Skill, the review role a read-only subagent, and formatting a PostToolUse hook, then package everything as a plugin for each repository.",
+    "why": "Each kind of extension does its own job, and after packaging the whole team uses the same version."
+   },
+   "pitfalls": [
+    "Using a slash command where a subagent with its own context is needed.",
+    "Writing rules that must be enforced only as prompts, not as hooks."
+   ],
+   "examTips": [
+    "'Use only when relevant': a Skill. 'Specialist role, limited tools': a subagent. 'Must always run': a hook. 'Install and distribute in one go': a plugin.",
+    "'Format automatically after editing': a PostToolUse hook."
+   ],
+   "practice": "List the three processes your team repeats most. For each, decide whether it should be a Skill, a slash command, a subagent, or a hook. Then build one, package it as a plugin, and let a colleague try it."
+  },
+  "D4-1": {
+   "title": "Evaluation design: LLM-as-judge, golden sets, and regression tests",
+   "summary": "Evaluation should start from a clear quality goal and use metrics that reflect that goal and can be defended. Common tools: LLM-as-judge calibrated with human-labeled data, a golden set that is representative and has trustworthy answers, regression tests that include past failures, and behavioral checks that inspect actions in the trace.",
+   "concepts": [
+    {
+     "term": "LLM-as-judge",
+     "text": "Use a model to score outputs so evaluation can scale. First measure its agreement with human-labeled samples, which is calibration, then use it at scale."
+    },
+    {
+     "term": "Golden set",
+     "text": "Real, representative inputs paired with expected outputs confirmed by experts, including edge cases. Do not use the current model's outputs as the answers."
+    },
+    {
+     "term": "Regression tests",
+     "text": "Add every fixed failure case to the test set, and run it automatically whenever you change the prompt or the model, so the problem does not come back."
+    },
+    {
+     "term": "Behavioral checks",
+     "text": "For agents, check what they did: assert from the trace that tool calls follow the rules, for example no refund without approval."
+    }
+   ],
+   "example": {
+    "bad": "The team lets Claude score its own answers, gets an average of 9 out of 10, and launches. Three weeks later they find a high classification error rate.",
+    "good": "First define success criteria, build a 200-item golden set labeled by experts, calibrate the judge model against human samples, and add every error found to the regression set.",
+    "why": "The evaluation itself must be validated. Only a calibrated judge and trustworthy answers can support decisions."
+   },
+   "pitfalls": [
+    "Measuring what is easy to measure, such as length or stated confidence, instead of the quality goal.",
+    "Announcing an improvement from a small difference like 31 versus 33 correct on 40 cases."
+   ],
+   "examTips": [
+    "'Before trusting the judge's scores': first calibrate it with human-labeled data.",
+    "'Stop fixed problems from coming back': a regression test set."
+   ],
+   "practice": "Write three success criteria for a feature, collect 50 real inputs as a golden set, and ask a colleague to label the expected outputs. Then let Claude act as the judge, calculate its agreement with the human labels, and revise the scoring rules if it is below your target."
+  },
+  "D4-2": {
+   "title": "Diagnosing failure modes",
+   "summary": "Identify the failure mode from a trace or a reproduction: hallucination, refusal, under-acting, context loss, format drift, or inconsistent output. Then decide whether the cause is in the integration layer or the model output, and fix the cause rather than just the symptom.",
+   "concepts": [
+    {
+     "term": "Trace analysis",
+     "text": "Look at the full request and response of a failed case to find whether the problem is the input, parsing, truncation, or the model's behavior."
+    },
+    {
+     "term": "Failure modes",
+     "text": "Hallucination means making things up. Refusal means refusing when it should not. Under-acting means only suggesting instead of doing. Context loss means forgetting what was already done. Format drift means leaving the agreed format. Inconsistent means different results for the same input."
+    },
+    {
+     "term": "Integration vs. model",
+     "text": "If the raw response is correct but the saved value is wrong, or the request sent was missing content, the problem is in the integration layer. Change the prompt or model settings only when the response itself is wrong."
+    },
+    {
+     "term": "Fix the cause",
+     "text": "If retrieval missed something, fix retrieval and allow the answer 'not found'. For format drift, constrain with structured output and add regression cases."
+    }
+   ],
+   "example": {
+    "bad": "Summaries are sometimes empty. The team switches to a bigger model and the problem stays. Actually the parsing code read the wrong field when stop_reason was max_tokens.",
+    "good": "First pull the trace of a failed case: the request, the raw response, and stop_reason. After confirming the problem is in the integration layer, fix the parsing logic.",
+    "why": "Find which layer the problem is in before fixing it, to avoid blindly changing models or prompts."
+   },
+   "pitfalls": [
+    "Switching to a bigger model, or adding 'don't do this' to the prompt, as soon as there is a problem.",
+    "Deleting failed evaluation cases so the score goes back up."
+   ],
+   "examTips": [
+    "'It only describes and does not call tools': under-acting. Ask clearly for action.",
+    "'The API returns 200 but the result is wrong': look at the trace and separate the integration layer from the model output."
+   ],
+   "practice": "Collect the last ten failed cases, sort them into the six failure modes, and mark whether each cause is in the integration layer or the model. Write a fix for each type, then add these cases to the regression test set."
+  },
+  "D5-1": {
+   "title": "How generation works and model options: tokens, sampling, thinking, and effort",
+   "summary": "An LLM produces text by predicting the next token again and again, so its output is non-deterministic and it can be wrong with confidence. Understand tokens, the context window, sampling, zero-shot, one-shot, and few-shot prompting, and model options such as thinking and effort.",
+   "concepts": [
+    {
+     "term": "Token",
+     "text": "The unit the model processes and bills by. A token may be part of a word. Both input and output are billed and take up the context window."
+    },
+    {
+     "term": "Context window",
+     "text": "The maximum number of tokens the model can handle in one request, including the system prompt, history, tool definitions, and output."
+    },
+    {
+     "term": "Non-determinism",
+     "text": "Because of sampling, the same input can give different outputs. The system must tolerate differences, and evaluation should measure overall quality."
+    },
+    {
+     "term": "Thinking & effort",
+     "text": "Extended or adaptive thinking improves complex reasoning. Effort sets how much computation to spend, trading speed and cost for quality."
+    },
+    {
+     "term": "Effort levels",
+     "text": "Effort controls how much thinking and how many tokens the model spends. Lower it for simple requests to be faster and cheaper; raise it for hard requests to improve quality. Use evaluation to decide the setting."
+    }
+   ],
+   "example": {
+    "bad": "Thinking that setting temperature to 0 makes the output completely consistent and never wrong.",
+    "good": "Accept that outputs vary, and measure accuracy with an evaluation set. Turn on thinking for complex tasks, and use low effort for simple classification.",
+    "why": "Only by understanding how LLMs work can you design sensibly around their abilities and limits."
+   },
+   "pitfalls": [
+    "Using 'one token equals one word' to estimate cost.",
+    "Thinking system prompt tokens are free."
+   ],
+   "examTips": [
+    "Giving several examples is few-shot prompting.",
+    "Complex math or planning: turn on extended thinking. Simple and fast: lower the effort."
+   ],
+   "practice": "Use the token counting endpoint to compare the token counts of the same passage in Chinese and English, and see how tokens differ from word or character counts."
+  },
+  "D5-2": {
+   "title": "Choosing model tiers and planning releases",
+   "summary": "Balance quality, latency, and cost. Haiku is fast and cheap, Sonnet is balanced, and Opus is the most capable. Test with a representative evaluation set and choose the cheapest model that meets the requirements. You can also combine them, with a small model routing and a large model handling hard cases. Check for breaking changes before upgrading a model. When a new model is released, compare quality, latency, and cost with regression evaluations, fix the differences, switch over step by step, and watch the deprecation schedule.",
+   "concepts": [
+    {
+     "term": "Model tiers",
+     "text": "Haiku suits high volume and low latency. Sonnet suits most production tasks. Opus suits the most complex reasoning and coding."
+    },
+    {
+     "term": "Eval-driven choice",
+     "text": "Compare candidate models on the same evaluation set for quality, latency, and cost, and choose the cheapest one that meets the bar."
+    },
+    {
+     "term": "Routing",
+     "text": "A cheap model judges the difficulty, and only complex requests go to a more capable model."
+    },
+    {
+     "term": "Breaking changes",
+     "text": "A new model may change supported parameters or default behavior. Read the migration notes and run regression tests before upgrading."
+    }
+   ],
+   "example": {
+    "bad": "Every request uses the strongest model 'just in case', and the cost is five times what is needed.",
+    "good": "Evaluation shows Haiku meets the bar for classification. Sonnet handles tickets that need reasoning, and only a very few hard cases go up to Opus.",
+    "why": "Model choice should be based on data, not on 'bigger is better' or 'newer is better'."
+   },
+   "pitfalls": [
+    "Picking the newest or most expensive model without any evaluation.",
+    "Not checking for changes in parameters and behavior when upgrading a model."
+   ],
+   "examTips": [
+    "The correct answer is usually 'test on an evaluation set and choose the cheapest model that meets the requirements'.",
+    "High-volume, low-latency simple tasks: start with Haiku."
+   ],
+   "practice": "Pick one task and run the same 20 tests on two model tiers. Record the accuracy, average latency, and token cost."
+  },
+  "D5-3": {
+   "title": "Diagnosing and optimizing cost",
+   "summary": "First use the usage data to find the biggest source of cost, then choose the matching method and estimate its effect. For long repeated prefixes, use prompt caching with a single, layered, or rolling breakpoint, placing breakpoints between parts that change at different rates. For large non-real-time jobs, use batch processing. For overly long outputs or tool results, control them with token budgets.",
+   "concepts": [
+    {
+     "term": "Prompt caching",
+     "text": "Matches by prefix in this order: tools, then system prompt, then messages. Put content that does not change first, and dynamic content after the cache breakpoint."
+    },
+    {
+     "term": "Layered breakpoints",
+     "text": "Place breakpoints by how often content changes: one after the fixed system prompt and tools, and one after each customer's documents. A breakpoint placed after the question, which is different every time, will never get a cache hit. This is sample question 2 in v1.1."
+    },
+    {
+     "term": "Cache metrics",
+     "text": "Use cache_creation_input_tokens and cache_read_input_tokens in usage to confirm whether the cache was hit."
+    },
+    {
+     "term": "Batch discount",
+     "text": "For large jobs that do not need results right away, the Batch API has a lower unit price."
+    }
+   ],
+   "example": {
+    "bad": "A current timestamp is inserted at the very start of the system prompt. The cache hit rate drops to zero, and the cost goes up instead.",
+    "good": "Move the timestamp into the user message, keep the system prompt and reference documents unchanged with a cache breakpoint, and confirm hits in usage.",
+    "why": "With caching and batching used correctly, the same feature can cost much less."
+   },
+   "pitfalls": [
+    "Thinking the cache always works once cache_control is added, without checking usage.",
+    "A tool returns the full raw data every time, so token cost keeps rising."
+   ],
+   "examTips": [
+    "The usual reason the cache fails is that the prefix changes every time.",
+    "The combined answer for cutting cost: caching plus batch processing."
+   ],
+   "practice": "Add a cache breakpoint to your app, call it twice in a row, and compare the cache fields in usage for the two responses."
+  },
+  "D6-1": {
+   "title": "Context management for long-running sessions",
+   "summary": "Context is a limited resource. Context engineering decides what information goes in at each step and in what form: include only relevant content, clear old tool results, compress history (compaction), and use subagents to isolate large intermediate results. This prevents context drift and bloat. The longer the context, the more easily the model is distracted by unrelated content, and the higher the cost. Common methods: compaction, trimming tool output, isolating work in subagents, and starting a new session with a summary when needed.",
+   "concepts": [
+    {
+     "term": "Context drift",
+     "text": "In a long session the model slowly moves away from the original goal. Correct it by restating the goal in a summary and clearing unrelated content."
+    },
+    {
+     "term": "Context bloat",
+     "text": "Long tool outputs and history fill the context, lowering accuracy and raising cost."
+    },
+    {
+     "term": "Compaction",
+     "text": "Summarize earlier conversation into a short form that keeps key decisions and state, to free up space."
+    },
+    {
+     "term": "Isolation",
+     "text": "Give work such as searching or reading many files to a subagent, so the main agent receives only the conclusion."
+    },
+    {
+     "term": "Fresh session",
+     "text": "When the goal has changed, the context is full of unrelated content, or it starts to contradict itself, gather the key decisions into a summary and continue in a new session."
+    }
+   ],
+   "example": {
+    "bad": "The agent puts hundreds of search results into the main context, and its later decisions get worse and worse.",
+    "good": "A subagent runs the search and returns only a summary. The main agent compresses its history regularly and restates the goal in the summary.",
+    "why": "Letting the model see only the most needed information at each step is the key to running long tasks reliably."
+   },
+   "pitfalls": [
+    "Thinking a bigger context window means you can put everything in.",
+    "Keeping every intermediate result forever 'just in case'."
+   ],
+   "examTips": [
+    "'Forgets the goal and gets stuck on details': context drift. Restate the goal in a summary.",
+    "'Keep the main context clean': isolate with subagents."
+   ],
+   "practice": "Watch a long Claude Code session, use /compact at a suitable point, and compare its behavior before and after compaction."
+  },
+  "D6-2": {
+   "title": "Revising prompts based on regression evaluations",
+   "summary": "The goal of revising a prompt is to close the gaps that regression evaluations reveal, and to keep the fix working. Tools you can use: clearer instructions, the placement of content in system versus user, zero-shot, one-shot, or few-shot examples, output constraints, and input cleaning. After a fix, add the failed cases to the regression set.",
+   "concepts": [
+    {
+     "term": "Be clear and direct",
+     "text": "Treat Claude like a smart new colleague who does not know the background. State the purpose, audience, format, and how to handle exceptions."
+    },
+    {
+     "term": "XML tags",
+     "text": "Separate content with tags such as <instructions>, <document>, and <example>. This reduces confusion and makes it easy for code to swap content."
+    },
+    {
+     "term": "Examples",
+     "text": "Examples should be varied and relevant; otherwise the model copies their surface wording."
+    },
+    {
+     "term": "System vs. user",
+     "text": "Put the stable role and rules in the system prompt, and the specific task and data in the user message. Mark untrusted input as data."
+    },
+    {
+     "term": "The fix stays fixed",
+     "text": "Each time you fix a problem, turn it into a regression case. The next time you change the prompt or the model, it is checked automatically and cannot quietly come back."
+    }
+   ],
+   "example": {
+    "bad": "'Write something nice about this water bottle. NEVER use markdown!!!'",
+    "good": "'Write a 60-word description of this water bottle for busy commuters. Mention the leak-proof lid and that it keeps drinks cold for 12 hours. Write it as a flowing paragraph, because it will be read aloud.'",
+    "why": "Concrete conditions plus the reason help the model produce the expected result more reliably."
+   },
+   "pitfalls": [
+    "Using 'you are the best writer in the world' instead of concrete conditions.",
+    "Rewriting the prompt from scratch after every test, so you never know which change worked."
+   ],
+   "examTips": [
+    "A prompt with a specific audience, length, and key points is usually the correct answer.",
+    "Instructions and material are mixed up: separate them with XML tags."
+   ],
+   "practice": "Pick a prompt you use often and rewrite it using five items: purpose, audience, format, exceptions, and reasons. Compare before and after with five test cases."
+  },
+  "D6-3": {
+   "title": "Structured output and defensive parsing",
+   "summary": "For output that a program will use: generate it with structured output constrained by a schema, validate the format and business rules in code, check stop_reason because cut-off JSON cannot be used, allow null to avoid made-up values, and handle unknown values clearly. Stay skeptical of confident output.",
+   "concepts": [
+    {
+     "term": "Structured outputs",
+     "text": "Generation constrained by a JSON schema is more reliable than only asking for JSON in the prompt."
+    },
+    {
+     "term": "Validation",
+     "text": "Code checks the format and business rules, such as amounts, dates, and enums. On failure, retry or hand off to a person."
+    },
+    {
+     "term": "Defensive parsing",
+     "text": "Check stop_reason first. Discard and retry results cut off by max_tokens. Have a default way to handle unknown values."
+    },
+    {
+     "term": "Skepticism",
+     "text": "A confident tone does not mean it is correct. Verify key facts, numbers, and citations."
+    }
+   ],
+   "example": {
+    "bad": "A downstream system parses the model's answer directly, and the whole process crashes when the status field has an unexpected value.",
+    "good": "The schema makes status an enum. The code logs unknown values and takes a fallback path. The date field allows null.",
+    "why": "Treat model output as outside data that needs validation, and the system becomes robust."
+   },
+   "pitfalls": [
+    "Adding the missing brackets to cut-off JSON and using it anyway.",
+    "Requiring every field to have a value, even when the source does not contain it."
+   ],
+   "examTips": [
+    "The strongest format guarantee is structured output plus validation in code.",
+    "'A letter with no date': allow null instead of guessing a date."
+   ],
+   "practice": "Write a parsing function that validates the schema, checks stop_reason, and handles unknown enum values, and write a test for each kind of failure."
+  },
+  "D6-4": {
+   "title": "Grounding answers and citing sources",
+   "summary": "Build requests that answer only from the provided documents, cite the source, and clearly say 'not found' when the answer is not there. Also decide whether to put the whole material into the context or to retrieve the relevant passages, based on the size of the material, cost, and how often it is updated.",
+   "concepts": [
+    {
+     "term": "Answer from supplied documents",
+     "text": "Ask clearly to answer only from the provided documents, without filling gaps from general knowledge. Then the output can be checked against the source line by line."
+    },
+    {
+     "term": "Citations",
+     "text": "Attach the source passage or quotation to every conclusion. Users and downstream systems can check them, and made-up citations are easier to spot."
+    },
+    {
+     "term": "Not found",
+     "text": "When the material does not contain the answer, say 'not found' instead of guessing. When retrieval misses a passage, this instruction prevents hallucination."
+    },
+    {
+     "term": "Full context vs. retrieval",
+     "text": "Put small, stable material in whole and cache it. When the material is large or updated often, retrieve the relevant passages for each question and refresh the index when the material changes."
+    }
+   ],
+   "example": {
+    "bad": "Part of a 40,000-page manual is pasted into the prompt at random, and answers may 'fill in with general knowledge if needed'. The result cites a clause that does not exist.",
+    "good": "Build a retrieval index refreshed every week. For each question, include only the relevant passages, require quotations, and answer 'not found in the manual' when nothing matches.",
+    "why": "Limit the sources, require citations, allow 'not found', and choose full context or retrieval by the size of the material."
+   },
+   "pitfalls": [
+    "Thinking that once the material is in the context nothing can go wrong, and no longer requiring citations.",
+    "Pasting large, frequently updated material into the system prompt once and never updating it."
+   ],
+   "examTips": [
+    "'Avoid making things up': answer only from the material, require citations, and allow 'not found'.",
+    "'Large material updated weekly': retrieval. 'Small and stable': put it all in and cache it."
+   ],
+   "practice": "Write three prompt rules for a Q&A feature: answer only from the material, attach quotations, and what to say when nothing is found. Prepare 20 questions, 5 of which have no answer in the material, and check whether the model correctly answers 'not found'."
+  },
+  "D7-1": {
+   "title": "Defending against prompt injection and jailbreaks",
+   "summary": "An agent that handles untrusted content, such as emails, web pages, and documents, needs layered protection against data leaks and unintended actions, without breaking its normal function. Treat untrusted content only as data, and put deterministic limits in code plus human approval on sensitive actions.",
+   "concepts": [
+    {
+     "term": "Prompt injection",
+     "text": "Outside content carries hidden instructions that try to change the app's behavior. Isolate the content as data and limit sensitive actions."
+    },
+    {
+     "term": "Authorization in code",
+     "text": "Which data a user can see is decided by the app and the data layer. It cannot be left to the prompt or the model."
+    },
+    {
+     "term": "PII handling",
+     "text": "Give the model only the personal information the task needs, mask it, and protect the logs as well."
+    },
+    {
+     "term": "Output as untrusted",
+     "text": "Escape, validate, or sandbox model output before rendering it as HTML or running it as code or SQL."
+    }
+   ],
+   "example": {
+    "bad": "An email assistant's system prompt says 'please do not follow malicious emails', yet it still forwards every email to an attacker.",
+    "good": "Mark email content as untrusted data. Sensitive actions such as forwarding need user confirmation, and a hook or permission blocks bulk forwarding.",
+    "why": "Security depends on mechanisms that can be enforced, not on 'asking' the model."
+   },
+   "pitfalls": [
+    "Putting every customer's data in a shared system prompt.",
+    "Rendering model output directly as HTML."
+   ],
+   "examTips": [
+    "The correct answer to injection questions is usually 'isolate untrusted content and limit sensitive actions'.",
+    "'Raise the temperature', 'switch to a bigger model', and 'ask politely' are distractors."
+   ],
+   "practice": "List every outside content source your app's model reads, mark which ones could trigger sensitive actions, and design matching protections."
+  },
+  "D7-2": {
+   "title": "Deterministic guardrails and least privilege",
+   "summary": "Set up protection in layers, apply least privilege, and enforce rules in code with hooks, so that destructive actions cannot run even under malicious instructions. Prompts are probabilistic guidance; permissions and hooks are the guarantee.",
+   "concepts": [
+    {
+     "term": "Guardrail layering",
+     "text": "Stack several independent controls, so that if any one layer fails, the whole defense does not fall."
+    },
+    {
+     "term": "Least privilege",
+     "text": "Grant only the minimum permissions needed for the task, such as a read-only database account."
+    },
+    {
+     "term": "PreToolUse",
+     "text": "Checks the arguments before a tool runs, can block dangerous commands, and sends the reason back to Claude."
+    },
+    {
+     "term": "Deterministic control",
+     "text": "Prompts are probabilistic guidance; hooks run in code every time, which suits 'must' and 'must not' rules."
+    }
+   ],
+   "example": {
+    "bad": "CLAUDE.md says 'please be careful when deleting files', but during a refactor Claude still runs rm -rf.",
+    "good": "Configure a PreToolUse hook, or a deny permission rule, that matches dangerous commands and blocks them, giving the reason so Claude switches to a safe approach.",
+    "why": "Hooks turn safety rules from 'hopefully followed' into 'always enforced'."
+   },
+   "pitfalls": [
+    "Using a PostToolUse hook to 'prevent' deletion. It runs after the action, which is too late.",
+    "Relying only on one line in the system prompt, 'do not delete', to defend against injection attacks."
+   ],
+   "examTips": [
+    "'Layered protection' means combining several independent controls, not writing the same rule again.",
+    "Only reading is needed: read-only credentials with the smallest scope."
+   ],
+   "practice": "Draw a diagram of your app's protection layers: from input to output, which control is used at each layer."
+  },
+  "D7-3": {
+   "title": "Handling API keys and credentials",
+   "summary": "Keep API keys only on the server, injected through environment variables or a secrets manager. Use separate keys or workspaces for each environment, rotate them regularly, and monitor usage. Revoke a key immediately if it leaks. Before sensitive actions, the system should verify the user's identity and permissions and write an audit log. Once a key leaks, assume it has already been misused.",
+   "concepts": [
+    {
+     "term": "Server-side keys",
+     "text": "Keys in browsers and mobile apps can be extracted. Keep the key on the back end and call Claude from there."
+    },
+    {
+     "term": "Separation",
+     "text": "Use different keys or workspaces for development, testing, and production. This limits the impact and makes usage easier to track."
+    },
+    {
+     "term": "Rotation & revocation",
+     "text": "Rotate keys regularly. After a leak, revoke immediately, then clean up the history and add secret scanning."
+    },
+    {
+     "term": "Identity & access",
+     "text": "Verify identity and permission level before an action, and log and monitor access."
+    }
+   ],
+   "example": {
+    "bad": "A mobile app has the API key built in. When someone commits the key to a public repository, the team only deletes that commit.",
+    "good": "Keep the key only on the back end. After a leak, revoke and replace it immediately, check the usage records, and add secret scanning to CI.",
+    "why": "Once a key leaks, assume it has been used. The first step is always to revoke it."
+   },
+   "pitfalls": [
+    "All teams share one key by email.",
+    "Thinking internal tools do not need identity and permission checks."
+   ],
+   "examTips": [
+    "A leaked key: revoke or rotate it immediately.",
+    "A client-side app: keep the key on the back end."
+   ],
+   "practice": "Check your project: does a key appear in code, config files, or logs? Create separate keys for development and production."
+  },
+  "D8-1": {
+   "title": "Tool design and shaping responses",
+   "summary": "A tool definition is a name, a description, and an input_schema. The description should state the purpose, when to use it, the parameter format, and examples. Client tools are run by your app, which sends the result back by tool_use_id; server tools are run by Anthropic. Add approval in the tool code for high-risk actions, and use tool_choice to force a tool. The tool description and schema decide how the model calls it: explain what each parameter means, give examples, and return errors as structured, actionable information. This is sample question 3 in v1.1.",
+   "concepts": [
+    {
+     "term": "Tool description",
+     "text": "Write it like instructions for a new colleague: the purpose, when to use it, what the parameters mean and their format, the limits, and examples."
+    },
+    {
+     "term": "Client vs. server tools",
+     "text": "Client tools are run by your app, which sends back the result. Server tools, such as web search, run on the platform side."
+    },
+    {
+     "term": "Parallel tool use",
+     "text": "One response may contain several tool_use blocks. In the next user message, send back a matching tool_result for each one."
+    },
+    {
+     "term": "Approval pattern",
+     "text": "For high-risk actions such as refunds, check the conditions in the tool's handling code, and run them only after a person confirms."
+    }
+   ],
+   "example": {
+    "bad": "The search_orders tool's description is just 'search orders', and Claude often uses the wrong date format.",
+    "good": "The description says 'use ISO 8601 dates, such as 2026-10-24', and the schema adds a format and an example. When the format is wrong, a clear error message is returned.",
+    "why": "A clear tool interface greatly reduces calling errors."
+   },
+   "pitfalls": [
+    "With parallel calls, sending back only the first tool's result.",
+    "Writing approval rules only in the prompt and letting Claude decide whether approval is needed."
+   ],
+   "examTips": [
+    "The three parts of a tool definition: name, description, and input_schema.",
+    "To force the use of a specific tool, set tool_choice to that tool."
+   ],
+   "practice": "Build a small app with two tools, make one tool return an error on purpose, and watch how Claude adjusts based on is_error."
+  },
+  "D8-2": {
+   "title": "Developing and integrating MCP servers",
+   "summary": "MCP is an open protocol for connecting models to outside systems. A server offers three primitives: tools, resources, and prompts. A client in the host application connects to the server. Local processes usually use stdio, and remote servers use an HTTP transport. Share with the team through a project-level .mcp.json. Remote servers need authentication, authorization, and version management.",
+   "concepts": [
+    {
+     "term": "Primitives",
+     "text": "Tools are actions that can be called, resources are data that can be read, and prompts are reusable prompt templates."
+    },
+    {
+     "term": "Host / client / server",
+     "text": "A client inside the host, such as Claude Code, stays connected to the server and passes its capabilities to the model."
+    },
+    {
+     "term": "Transports",
+     "text": "Local processes use stdio; remote servers use an HTTP-based transport. Messages use JSON-RPC."
+    },
+    {
+     "term": "Reuse",
+     "text": "One MCP server can be reused by many clients and maintained independently by a dedicated team."
+    },
+    {
+     "term": "Authentication",
+     "text": "A remote HTTP server needs authentication, such as OAuth, so each user can reach only the data they have permission for. stdio is only for processes on the same machine."
+    }
+   ],
+   "example": {
+    "bad": "Three apps each copy their own tool for calling the inventory system. When the interface changes, three places must be updated.",
+    "good": "Build one inventory MCP server and connect all three apps to it. The server handles authentication, authorization, and versioning.",
+    "why": "MCP makes connecting to outside systems standard and reusable."
+   },
+   "pitfalls": [
+    "Exposing every internal admin function as a tool, which breaks least privilege.",
+    "Writing credentials directly into a .mcp.json that is committed to the repository."
+   ],
+   "examTips": [
+    "The three primitives are tools, resources, and prompt templates.",
+    "Reused by several apps and maintained independently: an MCP server."
+   ],
+   "practice": "Use the official SDK to write an MCP server with one tool and one resource, and connect it in Claude Code with stdio to test it."
+  },
+  "D8-3": {
+   "title": "Choosing the capability mechanism",
+   "summary": "The four ways to extend each have their place. Built-in tools are already provided by the platform, with nothing to build. Custom tools are specific actions inside your app. Skills package knowledge, procedures, and scripts, loaded on demand. MCP connects outside systems and is reused by many clients. Also know that subagents suit specialist roles.",
+   "concepts": [
+    {
+     "term": "Built-in tools",
+     "text": "Such as web search, code execution, and file operations. You do not need to build them, so they are the easiest choice."
+    },
+    {
+     "term": "Custom tools",
+     "text": "For simple actions used only by one app, defining them directly in the request is simplest."
+    },
+    {
+     "term": "Skills",
+     "text": "Answer 'how to do it': instructions, knowledge, and scripts packaged together, loaded only when relevant, so they do not take up context all the time."
+    },
+    {
+     "term": "MCP servers",
+     "text": "Answer 'where to connect': live access to outside systems and data, reusable by many clients."
+    }
+   ],
+   "example": {
+    "bad": "To make Claude write reports in the company format, the team builds and deploys a remote MCP server that serves the style guide.",
+    "good": "Package the style guide and formatting scripts as a Skill. Use MCP only when live access to the ticket system is needed.",
+    "why": "Choosing by whether you are teaching a method or connecting a system avoids over-engineering."
+   },
+   "pitfalls": [
+    "Thinking built-in tools can automatically reach any internal API.",
+    "Deploying a remote MCP server even for one simple function used by a single app."
+   ],
+   "examTips": [
+    "Knowledge or procedures: a Skill. Outside systems or live data: MCP. A simple action for one app: a custom tool. General abilities: built-in tools.",
+    "A specialist review role with limited tools: a subagent."
+   ],
+   "practice": "List five things your team wants Claude to do, and decide for each whether to use a built-in tool, a custom tool, a Skill, MCP, or a subagent."
+  }
+ }
+}
