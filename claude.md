@@ -45,7 +45,8 @@
 - 読み取りに自信がない語は PR に書いて確認してもらう
 
 ## 状態
-- 最新バージョン：v1.70.0（2026-12-05）
+- 最新バージョン：v1.67.0（2026-12-06）
+- v1.67.0：スケジュール管理の「📋 前の週の項目名をこの週にコピー」：コピーするのは項目名（と科目の印）だけ。メモはコピーしない（空）、状態は未着手、時刻は空（`copyPreviousWeek`）
 - v1.70.0：Claude 認定に「📋 考前准备」と「🛠 动手练习」（中国語、資格を選ぶ画面の上のカードから）。考前准备は报名条件（Partner Network・公司邮箱・Partner Academy → Pearson VUE）・考试规则・账号与工具・环境搭建（確認コマンドつき）・官方资料（4 資格の Exam Guide など）・Anthropic Academy・英语准备の 31 項目にチェック。动手练习は CCDV-F v1.1 の 8 ドメインに対応する 10 本（API・構造化出力・ツール・キャッシュ・エラー処理・Claude Code・Hook・MCP・インジェクション、コードのコピー、要点と常见错误）。資格で絞りこみ。記録は `claudeCertPrepV1`（勉強者ごと、同期の対象に追加）。`src/claudeCert/CertPrep.jsx`・`prep.js`・`src/data/claudeCert/prep.json`・`labs.json`、`npm run test:cert-prep` で確認
 - v1.69.0：CCAR-P を 2026-12-07 発効の公式 Exam Guide v1.1 に合わせた。7 ドメイン（D1 18%・D2 13%・D3 21%・D4 17%・D5 16%・D6 7%・D7 8%）・39 skill、模擬試験は 70 問（うち採点 60 問）・120 分。v1.0 の 387 問は同じドメインの v1.1 の skill に振り分け直し（ドメインは変わらないので movedItems は不要）、PR #68 で作った v1.1 の新問 161 問（id `rp<ドメイン>-NNN`）を足して計 548 問。讲义は v1.1 の 39 篇（#68 のもの）、用語集は両方を合わせ、頻出単語は作り直し。難易度 1 が 15% を下回ったので、用語や目的を問う短い 20 問を難易度 1 にした。練習用ケース 7 つはそのまま。`npm run validate:ccarp`・`npm run test:ccaof-study` で確認
 - v1.68.0：CCDV-F を 2026-12-07 発効の公式 Exam Guide v1.1 に合わせた。8 ドメイン（17/20/8/10/12/15/8/10%）・24 skill、模擬試験は 70 問・120 分。v1.0 の 171 問は新しい skill に振り分け直し（ドメインが変わった 21 問は `meta.json` の `movedItems` で学習記録を移す。しくみは v1.44.0 の CCAO-F と同じ）、v1.1 で増えた内容の新問 44 問（id `ndv<ドメイン>-NNN`）で計 215 問。讲义は 24 篇に書き直し、頻出単語 145 語。`npm run validate:ccdvf`・`npm run test:ccaof-study` で確認
