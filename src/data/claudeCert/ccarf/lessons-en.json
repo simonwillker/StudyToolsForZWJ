@@ -1,0 +1,1101 @@
+{
+ "version": 1,
+ "reviewedAt": "2026-12-06",
+ "note": "English version of the lesson notes (lessons.json), written for listening and reading practice. Same ids and sections as the Chinese version; translated from the Chinese text, not a separate source.",
+ "lessons": {
+  "D1-1": {
+   "title": "Designing the agentic loop",
+   "summary": "An agentic loop is: send a request, check stop_reason, run tools, write the results back into the history, and send again. The loop is driven by the structured stop_reason: \"tool_use\" means continue, and \"end_turn\" means stop. Do not decide whether to stop based on what the model says.",
+   "concepts": [
+    {
+     "term": "stop_reason",
+     "text": "Every response has a stop reason. \"tool_use\" means the model asks to run a tool and the result must be sent back. \"end_turn\" means the model thinks this turn is done. \"max_tokens\" means it was cut off and must not be treated as done."
+    },
+    {
+     "term": "tool_result",
+     "text": "After running a tool, put the result as a tool_result block in a new user message, with the matching tool_use id. When one response has several calls, return all the results together. The API is stateless, so send the full history every time."
+    },
+    {
+     "term": "Model-driven",
+     "text": "Claude decides which tool to call next from the current context, instead of following a fixed order the developer wrote in advance. This suits open tasks that must adjust to what is found along the way."
+    },
+    {
+     "term": "Iteration cap",
+     "text": "You can set a loop limit as a safety guard against runaway loops, but it is not the normal way to stop. Using it as the main stop condition cuts off tasks that should continue."
+    }
+   ],
+   "example": {
+    "bad": "The loop checks the assistant text for words like 'done' or 'anything else I can help with' and stops if found. If there is no text, it treats the agent as still working.",
+    "good": "The loop only looks at stop_reason. On \"tool_use\", it runs all requested tools, appends the tool_results, and sends again. On \"end_turn\", it outputs the final answer. Other values such as \"max_tokens\" are handled separately.",
+    "why": "Text and tool calls can appear in the same response, and wording changes. Only the structured field is a reliable basis for branching."
+   },
+   "pitfalls": [
+    "Using natural-language signals, such as keywords, to decide when the loop ends. It breaks as soon as the wording changes.",
+    "Treating 'there is assistant text' as the finish signal, so the loop stops early when the model says 'let me check' along with a tool call.",
+    "Using a fixed iteration limit as the main stop mechanism, so complex tasks are cut off halfway."
+   ],
+   "examTips": [
+    "When an option uses 'parse the text', 'check whether there is text', or 'a fixed N times' as the main stop condition, it is almost always an anti-pattern.",
+    "The correct answer is usually: run the tools, append tool_result, and send again until end_turn."
+   ],
+   "practice": "Build a minimal loop yourself: define two or three tools and print each response's stop_reason and content blocks. On purpose, make one response contain both text and a tool call, and confirm the loop does not stop early. Then force a max_tokens cut-off and confirm it is handled separately."
+  },
+  "D1-2": {
+   "title": "Orchestrating coordinators and subagents",
+   "summary": "A multi-agent system uses a hub-and-spoke structure. The coordinator handles task breakdown, delegation, combining results, and all communication and error handling between subagents. Subagents do not talk to each other directly and do not share context automatically.",
+   "concepts": [
+    {
+     "term": "Hub-and-spoke",
+     "text": "All information and errors pass through the coordinator. The benefits are high observability, consistent error handling, and controlled information flow, so when something goes wrong you can trace what happened."
+    },
+    {
+     "term": "Dynamic selection",
+     "text": "The coordinator should analyze how complex the query is and call only the subagents that are really needed. A simple question does not need the full pipeline."
+    },
+    {
+     "term": "Scope partitioning",
+     "text": "Divide the research scope among subagents by subtopic or source type. This reduces duplication and ensures coverage. Splitting too narrowly misses important parts of a broad topic."
+    },
+    {
+     "term": "Iterative refinement",
+     "text": "The coordinator checks the combined result for gaps, sends out targeted search or analysis tasks again, and recombines until coverage is sufficient."
+    }
+   ],
+   "example": {
+    "bad": "'The impact of remote work' is split into three subtasks that are all about productivity metrics. Every query starts all four subagents. The search subagent sends results straight to the report subagent.",
+    "good": "The coordinator splits the work into non-overlapping subtopics such as productivity, employee well-being, cost, and hiring. Simple queries call only the needed subagents. All results return to the coordinator, which checks for gaps and assigns extra tasks.",
+    "why": "A good breakdown covers everything without duplication, and central routing keeps error handling and quality control in one place."
+   },
+   "pitfalls": [
+    "Splitting too narrowly, so the report covers only a small part of the topic.",
+    "Giving several subagents the same broad instruction, which leads to duplicated work.",
+    "Letting subagents talk to each other directly, which loses observability and unified error handling."
+   ],
+   "examTips": [
+    "For questions about finding gaps, the correct answer is usually to send targeted tasks for the gaps and recombine, not to start over or fill in from common knowledge.",
+    "Keywords for 'why route through the coordinator': observability, consistent error handling, and controlled information flow."
+   ],
+   "practice": "When designing a research task, first write the list of subtopics and check that they do not overlap and together cover the topic. Write 'done criteria' for the coordinator, used to judge whether the combined result still has gaps."
+  },
+  "D1-3": {
+   "title": "Invoking subagents, passing context, and spawning",
+   "summary": "Subagents are started through a dedicated tool call. The exam material calls it the Task tool; newer SDKs call it Agent. The coordinator's allowedTools must include it. A subagent starts with a fresh context, so any information it needs must be written into its prompt.",
+   "concepts": [
+    {
+     "term": "Task / Agent tool",
+     "text": "The mechanism for starting a subagent. If the coordinator is not allowed to use this tool, it cannot delegate and can only do the work itself."
+    },
+    {
+     "term": "AgentDefinition",
+     "text": "For each kind of subagent, define a description of when to use it, a prompt as its system prompt, and tools as its tool limits. Limiting tools by role reduces misuse."
+    },
+    {
+     "term": "Explicit context passing",
+     "text": "A subagent does not inherit the parent conversation and does not share memory between calls. Write the earlier agents' full findings, known file paths, and directions already ruled out directly into the prompt."
+    },
+    {
+     "term": "Parallel spawning",
+     "text": "For independent tasks, issue several subagent calls in the same coordinator response so they run in parallel, instead of waiting for them one by one across several turns."
+    }
+   ],
+   "example": {
+    "bad": "The coordinator tells the synthesis subagent 'please remember what the search agent found', and passes only a block of joined text with no source information.",
+    "good": "The coordinator puts the search results and document analysis into the synthesis subagent's prompt in a structured format, with claim, excerpt, source URL, document name, and page number, and explains the report's goal and quality standard.",
+    "why": "A subagent knows only what is in its prompt. Passing content and metadata separately keeps the sources all the way to the final report."
+   },
+   "pitfalls": [
+    "Thinking a subagent can see the parent conversation or other subagents' results.",
+    "Writing a dozen step-by-step instructions for a subagent, which fail as soon as the structure changes. Write the goal and quality standard instead.",
+    "Starting only one subagent per turn, which adds needless waiting time."
+   ],
+   "examTips": [
+    "'The coordinator never starts subagents': check whether allowedTools includes the tool that starts subagents.",
+    "'The subagent ignored earlier findings': write the findings directly into its prompt."
+   ],
+   "practice": "When writing an AgentDefinition for each kind of subagent, first list the fewest tools it needs. Then write a hand-off template that sets the fields the coordinator passes to subagents: goal, known facts, exclusions, output format, and quality standard."
+  },
+  "D1-4": {
+   "title": "Enforcement and hand-off in multi-step workflows",
+   "summary": "Rules in a prompt only raise the probability of compliance; there is still a non-zero failure rate. Any order or precondition that must be followed 100% of the time, such as verifying identity before a refund, must be guaranteed by a programmatic check. When handing off to a person midway, give them a structured hand-off summary.",
+   "concepts": [
+    {
+     "term": "Programmatic enforcement",
+     "text": "Use hooks or a gate to check whether earlier steps are done, and block later tool calls if not. For example, block process_refund until a verified customer ID is available."
+    },
+    {
+     "term": "Prompt-based guidance",
+     "text": "Suits matters that need judgment, such as tone, wording, and follow-up questions. It is probabilistic; passing many tests does not turn it into a guarantee."
+    },
+    {
+     "term": "Multi-concern decomposition",
+     "text": "When one message contains several issues, split them into separate items, investigate each using the shared customer context, in parallel where possible, and then give one combined reply."
+    },
+    {
+     "term": "Structured handoff",
+     "text": "The person taking over cannot see the conversation. The hand-off summary should include the customer ID, key facts such as amounts and dates, the root cause analysis, what was already tried, and the suggested action."
+    }
+   ],
+   "example": {
+    "bad": "The system prompt says 'always call get_customer before a refund'. When handing off to a person, it leaves only one line: 'Customer unhappy with statement, please help.'",
+    "good": "Code refuses process_refund until get_customer returns a verified ID. The hand-off says: 'Customer C-4471 (verified). Order 5521 on May 3 was charged $89 twice, probably a gateway retry. Suggest reversing it and confirming by email.'",
+    "why": "Code guarantees the key rules, and the hand-off lets a person act without investigating again."
+   },
+   "pitfalls": [
+    "Thinking programmatic control is unnecessary because the prompt 'always worked' in testing.",
+    "Handling only the first issue in a multi-issue message, or handing off to a person just because there are many issues.",
+    "Forwarding raw tool output or the full transcript at hand-off, so the key points are buried."
+   ],
+   "examTips": [
+    "When the question says 'must guarantee', 'must never', or 'compliance', the correct answer points to programmatic enforcement.",
+    "When the question says 'the person cannot see the conversation', the correct answer is a structured hand-off summary."
+   ],
+   "practice": "List your business rules in a table and mark each as 'must guarantee' or 'follow where possible'. Write the first kind as code checks or hooks, and the second kind in the prompt. Then design a hand-off JSON template so every escalation includes the same fields."
+  },
+  "D1-5": {
+   "title": "Intercepting and normalizing with Agent SDK hooks",
+   "summary": "Hooks are deterministic control points. PreToolUse fires before a tool runs and can inspect and reject a call that breaks the rules. PostToolUse fires after it runs and can process the result before the model sees it, for example unifying formats or trimming fields. Use hooks, not prompts, for rules that must be guaranteed.",
+   "concepts": [
+    {
+     "term": "PreToolUse",
+     "text": "Inspects the call about to run and can reject it with a reason, for example blocking refunds over $500 or commands that delete files outside the project. After rejecting, redirect the flow to another path, such as human approval."
+    },
+    {
+     "term": "PostToolUse",
+     "text": "Transforms results before they enter the context: unify Unix timestamps, ISO 8601, and numeric status codes into one format, or keep only the fields the task needs."
+    },
+    {
+     "term": "Deterministic vs probabilistic",
+     "text": "Hooks run every time, so they are deterministic. Prompt instructions are probabilistic. When a business rule must be guaranteed, choose a hook."
+    }
+   ],
+   "example": {
+    "bad": "The system prompt says 'never refund more than $500', and Claude is left to convert the different time formats returned by each tool.",
+    "good": "A PreToolUse hook blocks process_refund above $500, returns the reason, and redirects to escalate_to_human. A PostToolUse hook converts all times to ISO 8601.",
+    "why": "Rules and format conversion are handled by deterministic code, and the model handles only the parts that need judgment."
+   },
+   "pitfalls": [
+    "Using PostToolUse to 'prevent' an action. It fires after the action, which is too late.",
+    "The hook blocks a call silently, and the agent tells the customer the action succeeded.",
+    "Leaving format conversion to the model, which leads to occasional misreading of dates and units."
+   ],
+   "examTips": [
+    "'Block before running': PreToolUse. 'Process the result after running': PostToolUse.",
+    "When the question stresses 'guarantee' and an option says 'emphasize it in the prompt', that is a trap."
+   ],
+   "practice": "List the data formats every tool returns, and write a PostToolUse normalizing function for inconsistent fields. Then write a PreToolUse check for each rule about amounts or permissions, and confirm a clear reason is returned when a call is rejected."
+  },
+  "D1-6": {
+   "title": "Task decomposition strategies for complex workflows",
+   "summary": "Use prompt chaining, a fixed pipeline, for predictable tasks with fixed steps. Use dynamic decomposition for open-ended tasks that must adjust to what is found along the way. Split a large code review into per-file local reviews plus one cross-file integration review, to avoid attention dilution.",
+   "concepts": [
+    {
+     "term": "Prompt chaining",
+     "text": "Break the work into a series of focused steps, where each step takes the previous output as input. For example, a weekly report in a fixed format, or translate, then check terms, then lay out."
+    },
+    {
+     "term": "Dynamic decomposition",
+     "text": "Start with a broad investigation, then create follow-up subtasks based on what each step finds. Suits investigations where the cause is unknown, such as 'why did market share drop?'."
+    },
+    {
+     "term": "Attention dilution",
+     "text": "When too much material is handled at once, some parts get only shallow treatment, and the conclusions may even contradict each other. Divide and conquer plus a dedicated integration step helps."
+    },
+    {
+     "term": "Plan for open-ended work",
+     "text": "For a big task like 'add tests to a legacy codebase': first map the structure, find high-impact areas, make a plan ordered by priority, and adjust it as dependencies are discovered."
+    }
+   ],
+   "example": {
+    "bad": "Extraction, validation, and email writing are packed into one huge prompt. A 25-file PR is reviewed all at once.",
+    "good": "Chain extraction, validation, and drafting the email as three steps. For the PR, first find local issues file by file, then check cross-file interfaces and data flow separately.",
+    "why": "Each step does only one thing, so quality is more stable and you can check between steps."
+   },
+   "pitfalls": [
+    "Thinking dynamic decomposition is always better. For predictable tasks it only adds instability.",
+    "Using a fixed pipeline for an investigation with an unknown cause, and missing unexpected causes.",
+    "Starting a large open-ended task by handling files one by one in alphabetical order."
+   ],
+   "examTips": [
+    "When the question stresses 'the same every time' or 'fixed format': prompt chaining. When it stresses 'unknown', 'open-ended', or 'needs investigation': dynamic decomposition.",
+    "'Comments of uneven depth that contradict each other': per-file review plus an integration review."
+   ],
+   "practice": "Take a real task and first decide whether it is predictable. If it is, draw the fixed steps. If not, write the first investigation question and the rules for 'when X is found, what to do next'."
+  },
+  "D1-7": {
+   "title": "Session state, resuming, and forking",
+   "summary": "continue picks up the most recent session. resume restores a specific session by ID, or by session name in Claude Code. fork copies the original session's history into a new branch and leaves the original unchanged. If most of the earlier context is still valid, resume. If most tool results are out of date, start a new session and inject a structured summary.",
+   "concepts": [
+    {
+     "term": "Resume / --resume",
+     "text": "Restores a specific session. In Claude Code you can use claude --resume <session name> to restore a named session; in the SDK you need to track the session ID. With several sessions, you must use resume, not continue."
+    },
+    {
+     "term": "Fork / --fork-session",
+     "text": "Creates a new session starting from the original session's history. Good for comparing two approaches from the same analysis, such as two testing strategies or two ways to refactor."
+    },
+    {
+     "term": "Stale context",
+     "text": "A resumed session holds the tool results from that time. After files or outside information change, tell the agent clearly what changed, or start a new session and inject only the conclusions that still hold."
+    }
+   ],
+   "example": {
+    "bad": "A week later, after big code changes, the old session is resumed directly and its earlier analysis is trusted. To compare two approaches, both are tried one after the other in the same session.",
+    "good": "If only a few files changed, resume the session and say 'these three files were refactored, please analyze them again'. After big changes, start a new session with a structured summary. To compare approaches, fork two branches from the shared analysis.",
+    "why": "Choose resume or restart by how much of the context is still valid, and use fork to keep different lines of exploration separate."
+   },
+   "pitfalls": [
+    "Thinking a resumed session automatically notices file changes.",
+    "Treating continue as 'find the most relevant session'. It only finds the most recent one.",
+    "Thinking fork deletes or merges the original session."
+   ],
+   "examTips": [
+    "'Compare two approaches from the same baseline': fork. 'Go back to a specific session': resume. 'Pick up where the last one left off': continue.",
+    "'Most tool results are out of date': a new session plus a structured summary."
+   ],
+   "practice": "Name important investigation sessions, and before ending, write a short 'conclusions and to-dos' summary. When returning, first list the files changed since then, and then decide whether to resume, fork, or start a new session."
+  },
+  "D2-1": {
+   "title": "Designing clear tool interfaces",
+   "summary": "The tool description is the main basis the model uses to choose a tool. The description should state what it does, what input it accepts with format and examples, what it returns, where its boundaries are, and how it differs from similar tools. When functions overlap, rename and rewrite the descriptions, and if needed, split a general tool into tools with clear purposes.",
+   "concepts": [
+    {
+     "term": "Tool description",
+     "text": "A description that is too brief, such as 'get customer' or 'run query', makes the model guess between similar tools. Add the input format, example queries, edge cases, and when to use another tool instead."
+    },
+    {
+     "term": "Functional overlap",
+     "text": "If analyze_content and analyze_document have almost the same description, calls get misrouted. Renaming the first to extract_web_results and stating that it only handles web results removes the overlap."
+    },
+    {
+     "term": "Purpose-specific tools",
+     "text": "Split a do-everything analyze_document into extract_data_points, summarize_content, and verify_claim_against_source, each with a clear input and output contract."
+    },
+    {
+     "term": "Keyword-sensitive prompts",
+     "text": "Keyword instructions in the system prompt, such as 'search whenever a file is mentioned' or 'always verify before answering', can link to tool names in unexpected ways and override otherwise clear descriptions. When investigating wrong tool choices, check the system prompt too."
+    }
+   ],
+   "example": {
+    "bad": "search_docs: 'Search documents. Do not misuse.'",
+    "good": "search_docs: 'Search the internal engineering wiki, including design docs, runbooks, and onboarding guides. Use it for questions about processes or design intent. To search source code, use search_code.'",
+    "why": "A good description tells the model the target, the purpose, and the line between similar tools, instead of just giving orders."
+   },
+   "pitfalls": [
+    "Using promotional words like 'very important' or 'powerful and reliable' instead of concrete information.",
+    "Writing internal implementation details such as SQL or function names, but not when to use the tool.",
+    "Deleting a tool when it is chosen wrongly, instead of fixing its description or the system prompt."
+   ],
+   "examTips": [
+    "Common wrong options: stronger wording, capital letters, merging into one general tool, or changing temperature.",
+    "Keywords in the correct answer: separate purposes, inputs and outputs, examples, boundaries, rename, split."
+   ],
+   "practice": "Put all tool descriptions side by side and read them. If even you cannot tell which one to use, neither can the model. For each pair of similar tools, write one sentence: 'when to use me instead of it'."
+  },
+  "D2-2": {
+   "title": "Structured error responses for MCP tools",
+   "summary": "An MCP tool uses the isError flag to tell the agent a call failed, and should return structured metadata: the error category, whether it can be retried, and a readable explanation. A vague 'operation failed' leaves the agent unable to choose a recovery strategy. Also tell apart 'access failed' from 'a valid empty result'.",
+   "concepts": [
+    {
+     "term": "isError",
+     "text": "The flag in an MCP tool result that marks failure. In the Claude API, tool_result uses is_error. Errors should be returned to the model as results, not swallowed, and should not crash the whole agent."
+    },
+    {
+     "term": "Error categories",
+     "text": "Transient, such as a timeout or service unavailable, which can be retried. Validation, meaning invalid input, so fix the parameters and call again. Business rule, meaning it breaks a policy, cannot be retried, and must be explained to the customer. Permission, which cannot be retried and needs access to be requested."
+    },
+    {
+     "term": "isRetryable",
+     "text": "Mark clearly whether a retry is possible, to avoid useless retries on business rule or permission errors. Business errors should also include a friendly explanation that can be passed on to the customer."
+    },
+    {
+     "term": "Empty result ≠ failure",
+     "text": "A query that succeeds but finds no match is a valid answer and should be returned as a successful empty result. Treating it as an error causes needless retries."
+    }
+   ],
+   "example": {
+    "bad": "When the order service times out, it returns an empty order list. When the refund period has passed, it returns 'operation failed'.",
+    "good": "Timeout: isError, errorCategory \"transient\", isRetryable true. Period passed: isError, \"business\", isRetryable false, plus 'Our refund period is 90 days.'",
+    "why": "With this, the agent can decide whether to retry, fix the input, explain the policy, or escalate."
+   },
+   "pitfalls": [
+    "Disguising a failure as 'no data', so the agent gives a wrong answer.",
+    "Using the same message for every error, so it does not retry when it should and keeps retrying when it should not.",
+    "Treating a permission error as transient and retrying with backoff again and again."
+   ],
+   "examTips": [
+    "For questions about telling a timeout from no results, the correct answer uses two different return forms.",
+    "When a subagent hits a transient failure, it should first try to recover locally, and if that fails, report up with what it tried and any partial results."
+   ],
+   "practice": "List the possible failures for each tool, classify each one, and decide isRetryable and the user-facing message. Write tests that simulate a timeout, invalid input, a policy violation, and no permission, and confirm the agent reacts differently to each."
+  },
+  "D2-3": {
+   "title": "Distributing tools across agents and setting tool_choice",
+   "summary": "Too many tools, for example 18 instead of 4 or 5, make tool selection less reliable, and an agent with tools outside its specialty tends to misuse them. Limit tools by role, and meet frequent cross-role needs with narrowly scoped special tools. tool_choice controls whether a tool must be called and which one.",
+   "concepts": [
+    {
+     "term": "Scoped tool access",
+     "text": "A read-only investigation role gets only Read, Grep, and Glob; only a role that edits gets Edit and Write. A synthesis agent should not have a web search tool."
+    },
+    {
+     "term": "Constrained tools",
+     "text": "Replace a general fetch_url with load_document, which checks that the URL is an allowed document source, so going out of bounds is prevented by design."
+    },
+    {
+     "term": "tool_choice",
+     "text": "\"auto\": the model may call a tool or answer with text. \"any\": it must call a tool but can choose which. {\"type\": \"tool\", \"name\": \"...\"}: it must call the named tool. \"none\": it does not call tools."
+    },
+    {
+     "term": "Forced first step",
+     "text": "When a tool must run first, such as extract_metadata, force that tool on the first request, and handle later steps in later turns."
+    }
+   ],
+   "example": {
+    "bad": "Besides its 4 business tools, a support agent gets 14 admin tools 'for completeness', and a step that must produce structured output uses \"auto\".",
+    "good": "The support agent keeps only its business tools. A structured output step with an unknown schema uses \"any\". When metadata must be extracted first, extract_metadata is forced.",
+    "why": "Fewer, well-chosen tools make selection more reliable, and tool_choice turns 'must call' into a mechanism instead of a hope."
+   },
+   "pitfalls": [
+    "Thinking \"any\" guarantees a call to one specific tool.",
+    "Giving every subagent the same full tool set 'so they don't get stuck'.",
+    "Opening a full general tool for a cross-role need, instead of providing a restricted tool."
+   ],
+   "examTips": [
+    "Remember: text allowed, auto; must call but can choose, any; must call this one, force it by name.",
+    "For 'too many tools cause wrong choices', the correct answer is to reduce the tools, not to change the order or tune parameters."
+   ],
+   "practice": "Draw a role-by-tool matrix and tick only the tools each role needs. Then mark the few cross-role exceptions that are truly needed, and design special tools with very narrow inputs and outputs for them."
+  },
+  "D2-4": {
+   "title": "Connecting MCP servers to Claude Code and agents",
+   "summary": "Put MCP servers shared by the team in .mcp.json at the project root, which can be committed. Put personal or experimental servers in the user scope, ~/.claude.json. Reference credentials through environment variable expansion, and do not commit secrets. The tools of all configured servers are discovered at connection time and are all available at once.",
+   "concepts": [
+    {
+     "term": "Scopes",
+     "text": "local: only you, only the current project. project: .mcp.json, shared by the team, and needs approval before use. user: only you, all projects."
+    },
+    {
+     "term": "Env var expansion",
+     "text": ".mcp.json supports ${GITHUB_TOKEN} and ${VAR:-default}. The configuration can be shared, while each person supplies the secrets locally."
+    },
+    {
+     "term": "MCP resources",
+     "text": "Used to expose a catalog of content, such as document hierarchies, database schemas, or issue summaries. The agent looks at the catalog first and then fetches content, which reduces exploratory tool calls. Tools are for actions; resources are for content."
+    },
+    {
+     "term": "Community vs custom servers",
+     "text": "For standard integrations such as Jira, prefer existing community servers. Keep custom servers for processes unique to your team."
+    }
+   ],
+   "example": {
+    "bad": "A GitHub token is written directly into .mcp.json and committed. The Jira tool's description is one line, so the agent keeps using Grep to search ticket text.",
+    "good": ".mcp.json uses ${GITHUB_TOKEN}. The Jira tool's description says it can filter by status and assignee and returns structured tickets, and explains that it is better than Grep for finding tickets.",
+    "why": "Shared configuration does not leak secrets, and a detailed MCP tool description stops the agent from preferring built-in tools."
+   },
+   "pitfalls": [
+    "Adding a personal experimental server to the project .mcp.json, which affects the whole team.",
+    "Thinking only one server's tools can be enabled at a time.",
+    "Adding a server with the local scope and then wondering why it is not available in other projects."
+   ],
+   "examTips": [
+    "'Shared by the team and in version control': project-level .mcp.json. 'Personal and all projects': the user scope.",
+    "'Reduce exploratory calls': expose catalogs and schemas as resources."
+   ],
+   "practice": "Write a .mcp.json template for the team that only references environment variables and contains no secrets, and list in the README how to get each variable. After completing every MCP tool's description, watch whether the agent uses it instead of Grep."
+  },
+  "D2-5": {
+   "title": "Choosing the right built-in tool",
+   "summary": "Grep searches file contents, such as function names, error messages, and imports. Glob finds files by path pattern, such as **/*.test.tsx. Read reads a whole file. Edit makes a local change based on unique text. Write writes a whole file. Bash runs commands. To understand unfamiliar code, explore step by step: use Grep to find the entry point, then Read and follow the imports.",
+   "concepts": [
+    {
+     "term": "Grep vs Glob",
+     "text": "Grep looks at content; Glob looks at file names and paths. 'Which files call parseInvoice?' uses Grep. 'Find all test files' uses Glob."
+    },
+    {
+     "term": "Edit needs a unique match",
+     "text": "Edit needs the text to replace to be unique in the file. If it is not unique, give a longer anchor text, or Read the whole file and write it back with Write."
+    },
+    {
+     "term": "Incremental exploration",
+     "text": "Do not read every file at the start. First use Grep to find the entry point, then Read the relevant files, and follow the call chain as needed, keeping the context specific and relevant."
+    },
+    {
+     "term": "Wrapper modules",
+     "text": "When a function is re-exported under a new name, first find all names the module exports, then Grep each one, to find every use."
+    }
+   ],
+   "example": {
+    "bad": "To answer 'where is the retry logic?', it first Reads 60 files, and the answer gets vaguer and vaguer.",
+    "good": "Grep for names like retry and backoff, Read the relevant parts of the matching files, follow the imports to the real implementation, and use Edit to fix the faulty condition.",
+    "why": "Search, then read, then make a local change. This saves context and gives a specific answer."
+   },
+   "pitfalls": [
+    "Using Glob to find files that mention a certain word.",
+    "When Edit fails because the match is not unique, retrying it unchanged again and again.",
+    "Searching only the original function name and missing places that use it through an alias."
+   ],
+   "examTips": [
+    "Content: Grep. Path pattern: Glob. Run tests: Bash. A single change: Edit.",
+    "'Read everything first' is usually a wrong option."
+   ],
+   "practice": "Practice three small tasks: find every file that calls a certain function; list every test file of a certain kind; change a string that appears twice in one file. For each, note which tool you chose and why."
+  },
+  "D3-1": {
+   "title": "Levels, scope, and modular organization of CLAUDE.md",
+   "summary": "CLAUDE.md has three levels: user level, ~/.claude/CLAUDE.md, only for you and across projects; project level, ./CLAUDE.md or ./.claude/CLAUDE.md, shared by the team; and directory level, a CLAUDE.md in a subdirectory, loaded when files in that directory are handled. Use @imports and .claude/rules/ to stay modular, and use /memory to confirm what is loaded.",
+   "concepts": [
+    {
+     "term": "User vs project level",
+     "text": "If team standards are written in a user-level file, new colleagues never receive them. Team content must go at the project level and be committed. Personal preferences only for this project go in CLAUDE.local.md."
+    },
+    {
+     "term": "@import",
+     "text": "Use @path/to/file to bring in other files. Relative paths are based on the importing file, and imports can be nested. It helps organize content, but imported files are also loaded, so it does not save context."
+    },
+    {
+     "term": ".claude/rules/",
+     "text": "Split a bloated CLAUDE.md into topic files such as testing.md, api-conventions.md, and deployment.md. Rules without paths are loaded at startup."
+    },
+    {
+     "term": "/memory",
+     "text": "Shows and edits the memory files currently loaded. When 'some sessions follow it and some don't', use it first to check what is loaded."
+    }
+   ],
+   "example": {
+    "bad": "The tech lead writes the coding standards in their own ~/.claude/CLAUDE.md. Every package in the monorepo copies all the standards files.",
+    "good": "Put the standards in the project CLAUDE.md and commit it. Each package's CLAUDE.md uses @ to import only the standards relevant to that package.",
+    "why": "Only the right level can be shared, and importing on demand lets each package see only the relevant standards."
+   },
+   "pitfalls": [
+    "Thinking user-level settings sync to teammates through the account.",
+    "Thinking @imports reduce context usage.",
+    "When behavior is inconsistent, changing the wording first instead of checking with /memory whether it is loaded."
+   ],
+   "examTips": [
+    "'It only works for one person': a level problem, because it was written at the user level.",
+    "'CLAUDE.md is too long': split into .claude/rules/. 'Each package needs different standards': @imports."
+   ],
+   "practice": "In one repository, place a user-level, a project-level, and a subdirectory CLAUDE.md plus one rules file. Use /memory to see which files load from different working directories, and record the results."
+  },
+  "D3-2": {
+   "title": "Custom slash commands and skills",
+   "summary": "Project-level commands and skills go in the repository's .claude/commands/ or .claude/skills/<name>/SKILL.md and are shared through version control. Personal ones go under ~/.claude/. Skill frontmatter can set context: fork to run in an isolated subagent context, plus allowed-tools, argument-hint, and so on.",
+   "concepts": [
+    {
+     "term": "Project vs user scope",
+     "text": "Put /review-pr, which the whole team uses, in the project directory. Put personal variants in ~/.claude/skills/ with a different name, so they do not affect or get confused with the team version."
+    },
+    {
+     "term": "context: fork",
+     "text": "Runs the skill in an isolated context and brings only the result back to the main session. Suits codebase analysis with long output or exploratory brainstorming."
+    },
+    {
+     "term": "argument-hint / allowed-tools",
+     "text": "argument-hint shows the needed arguments during autocomplete, such as [migration-name]. allowed-tools declares in the frontmatter which tools the skill can use while running."
+    },
+    {
+     "term": "Skill vs CLAUDE.md",
+     "text": "General standards that always apply go in CLAUDE.md. Task-specific procedures called on demand become skills. For procedures with side effects, disable-model-invocation allows only manual triggering."
+    }
+   ],
+   "example": {
+    "bad": "/analyze-codebase dumps thousands of lines of exploration results straight into the main conversation. A teammate edits the shared /release directly to add their own steps.",
+    "good": "/analyze-codebase sets context: fork and returns only a summary. The teammate makes a personal variant in ~/.claude/skills/release-mine.",
+    "why": "Isolating long output protects the main context, and personal customization does not affect the team."
+   },
+   "pitfalls": [
+    "Writing a long procedure used only at release time into CLAUDE.md, where it takes up context every time.",
+    "Overriding a team skill with a personal skill of the same name, which causes confusion.",
+    "Thinking context: fork is for 'sharing with the team'."
+   ],
+   "examTips": [
+    "'The output is too long and pollutes the main conversation': context: fork.",
+    "'People often forget arguments when calling it': argument-hint. 'The whole team needs it': the project directory."
+   ],
+   "practice": "Turn the three most repeated team operations into project skills, each with a clear description and argument-hint. Add context: fork to the one with the most output, and compare how the main session's context changes."
+  },
+  "D3-3": {
+   "title": "Rules loaded by path",
+   "summary": "A rules file in .claude/rules/ can set paths, as glob patterns, in its YAML frontmatter. It is loaded only when Claude handles matching files. This reduces unrelated context and suits files of the same kind spread across many directories, such as test files.",
+   "concepts": [
+    {
+     "term": "paths frontmatter",
+     "text": "For example, paths: [\"terraform/**/*\"] or [\"**/*.test.tsx\"]. ** matches directories at any depth."
+    },
+    {
+     "term": "Conditional loading",
+     "text": "Loaded only when handling matching files. It does not appear in discussions that do not touch those files, such as pure design discussions. Do not add paths to content that must always apply."
+    },
+    {
+     "term": "Rules vs directory CLAUDE.md",
+     "text": "If the conventions are concentrated in one directory, a directory-level CLAUDE.md also works. If they follow a file type scattered everywhere, use a glob path rule; one rule covers them all."
+    }
+   ],
+   "example": {
+    "bad": "Front-end accessibility rules are written in the root CLAUDE.md, and the CI reviewer applies them to back-end Go files.",
+    "good": "Create .claude/rules/a11y.md with paths set to [\"web/**/*.tsx\"]. Put Python and Go conventions in separate rules with paths **/*.py and **/*.go.",
+    "why": "Rules appear only with relevant files, which reduces misuse and irrelevant comments."
+   },
+   "pitfalls": [
+    "Writing *.test.tsx instead of **/*.test.tsx, which matches only the root directory.",
+    "Adding paths to standards that must always apply, so they do not load in some situations.",
+    "Adding more and more 'does not apply to X' exceptions in the global CLAUDE.md."
+   ],
+   "examTips": [
+    "'Load only when editing a certain kind of file': a rules file with paths.",
+    "'Files of the same kind across directories': a glob path rule is better than a directory CLAUDE.md."
+   ],
+   "practice": "Pick out the sections of your current CLAUDE.md that apply only to certain kinds of files, and move each into a rules file with paths. Then edit one matching file and one non-matching file, and use /memory to confirm the difference in what is loaded."
+  },
+  "D3-4": {
+   "title": "Plan mode vs direct execution",
+   "summary": "In plan mode, Claude explores read-only and proposes a plan, without changing files until it is approved. This suits large, multi-file changes, changes with several possible approaches, or architecture changes. Small changes with a clear scope, such as a single-file fix or adding one check, can be done directly. A common combination is to plan first, then execute directly after approval.",
+   "concepts": [
+    {
+     "term": "Plan mode",
+     "text": "Explore and design safely, avoiding costly rework from finding out the approach is wrong after you have already made changes. You can switch to it during a session, or start with --permission-mode plan."
+    },
+    {
+     "term": "Direct execution",
+     "text": "Suits changes with a clear impact and only one approach, such as a null check at a line number already shown in a stack trace."
+    },
+    {
+     "term": "Explore subagent",
+     "text": "Put the long read-only discovery phase in an isolated subagent that returns only a summary, so multi-phase tasks do not use up the main context."
+    }
+   ],
+   "example": {
+    "bad": "A 45-file HTTP library migration starts with direct edits, and halfway through it turns out another migration strategy is better. To fix a typo, a multi-page design document is written first.",
+    "good": "For the library migration, investigate two strategies in plan mode and choose one, then execute directly after approval. Fix the typo directly.",
+    "why": "Choose the mode by the scope and uncertainty of the change. Agree on the approach for big changes, and do not waste time on small ones."
+   },
+   "pitfalls": [
+    "Thinking a 'mechanical change' needs no plan, even when it touches dozens of files.",
+    "When the plan does not meet the needs, giving no feedback and implementing it yourself after exiting, so the constraints never reach Claude.",
+    "Doing lots of exploration in the main session, so the context fills with search results."
+   ],
+   "examTips": [
+    "Keywords 'architecture', 'several approaches', '45+ files', or 'migration': plan mode.",
+    "Keywords 'single file', 'shown in the stack trace', or 'add one check': direct execution."
+   ],
+   "practice": "Score your last three tasks on scope and uncertainty, and decide which mode to use. For the plan-mode task, practice writing feedback on the plan, such as operations constraints, so Claude revises it before you approve."
+  },
+  "D3-5": {
+   "title": "Techniques for iterative refinement",
+   "summary": "When a written description is understood inconsistently, give two or three concrete input and output examples. Write tests first, then iterate, and feed the failure messages back to Claude. In an unfamiliar area, use the interview pattern so Claude asks questions first. Handle issues that affect each other together in one message, and iterate on independent issues one at a time.",
+   "concepts": [
+    {
+     "term": "Input/output examples",
+     "text": "They convey a transformation more accurately than words. To fix edge cases, give inputs that include special values such as null, together with the expected outputs."
+    },
+    {
+     "term": "Test-driven iteration",
+     "text": "First write tests that cover the expected behavior, edge cases, and performance needs, then implement, and use the specific failure output to guide the next change. Just saying 'still not working' gets nowhere."
+    },
+    {
+     "term": "Interview pattern",
+     "text": "Before implementing, have Claude ask questions about the requirements. This brings out points the developer had not thought of, such as cache invalidation, failure modes, and clock skew."
+    },
+    {
+     "term": "Interacting vs independent issues",
+     "text": "When fixing one issue affects another, explain them together at once. Handle unrelated issues separately, so each change is smaller and easier to review."
+    }
+   ],
+   "example": {
+    "bad": "'Handle dates a bit better.' After a test fails, the only reply is 'still failing'.",
+    "good": "Give three date examples of 'input, expected output', and attach the full output of the latest failure and what was changed.",
+    "why": "Concrete samples and failure evidence give every round of changes a clear target."
+   },
+   "pitfalls": [
+    "Repeating the same written instruction, or stressing it in capital letters.",
+    "Splitting fixes that affect each other into different sessions, causing repeated conflicts.",
+    "Skipping tests and deciding by feel that 'it should be fixed now'."
+   ],
+   "examTips": [
+    "'The written description is understood inconsistently': concrete input and output examples.",
+    "'An unfamiliar area, unsure what will come up': the interview pattern."
+   ],
+   "practice": "Next time before asking Claude to build a feature, have it ask you five questions first. After answering, write tests, then implement. Compare whether you needed less rework than when implementing directly."
+  },
+  "D3-6": {
+   "title": "Integrating Claude Code into CI/CD",
+   "summary": "In CI, run in non-interactive mode with -p (--print) to avoid hanging while waiting for input. Use --output-format json and --json-schema to get structured results a machine can parse. Write project context, such as test standards, fixtures, and review criteria, in CLAUDE.md. Reviews are best done by a separate instance.",
+   "concepts": [
+    {
+     "term": "-p / --print",
+     "text": "Runs non-interactively and prints the result. Without it, CI hangs waiting for input. --max-turns can serve as a safety guard against runaway runs."
+    },
+    {
+     "term": "--output-format json + --json-schema",
+     "text": "Makes review findings come out in a fixed structure, easy to post automatically as inline PR comments. Fields such as severity can be made required and validated."
+    },
+    {
+     "term": "Session context isolation",
+     "text": "The same session that wrote the code is unlikely to question its own decisions. A separate Claude Code call reviews better."
+    },
+    {
+     "term": "Avoid duplicates",
+     "text": "When reviewing again, pass in the earlier findings and report only new or still unresolved issues. When generating tests, provide the existing test files to avoid duplicate scenarios."
+    }
+   ],
+   "example": {
+    "bad": "Running claude directly in CI, and the job hangs. Every push posts dozens of old comments again.",
+    "good": "Use claude -p with --output-format json and --json-schema. Put the previous round's findings in the context and ask it to report only new or unresolved issues.",
+    "why": "Non-interactive mode plus structured output plus de-duplication makes automated review reliable and not annoying."
+   },
+   "pitfalls": [
+    "Letting the session that generated the code review its own changes.",
+    "Writing the standards CI needs in a developer's personal ~/.claude/CLAUDE.md.",
+    "Using grep on free-text output to judge whether the format is correct."
+   ],
+   "examTips": [
+    "'CI hangs': -p. 'Needs to be machine-parsable': --output-format json plus --json-schema.",
+    "'Duplicate comments': pass in the earlier findings. 'Duplicate tests': provide the existing test files."
+   ],
+   "practice": "Write a minimal JSON schema for PR review with file, line, issue, severity, and suggested fix. Get it working locally with -p, then put it in CI. On the second run, pass in the first run's results and confirm there are no duplicate comments."
+  },
+  "D4-1": {
+   "title": "Using explicit criteria to raise precision and cut false positives",
+   "summary": "Vague instructions like 'be conservative' or 'report only high-confidence findings' do little for precision. Define what to report and what to skip with concrete, checkable categories, and give criteria and code examples for each severity level. A category with many false positives drags down trust in the whole tool.",
+   "concepts": [
+    {
+     "term": "Explicit criteria",
+     "text": "'Flag a comment only when the behavior it claims contradicts what the code actually does' is easier to judge than 'check whether comments are accurate', and gives more consistent results."
+    },
+    {
+     "term": "Report vs skip categories",
+     "text": "Report: bugs that change behavior, security holes, and data loss risks. Skip: minor style preferences and code that follows local conventions. Writing team conventions into the skip list removes a whole class of false positives."
+    },
+    {
+     "term": "Severity definitions",
+     "text": "Write the conditions for each level with concrete code examples, so similar issues are graded consistently."
+    },
+    {
+     "term": "Trust and false positives",
+     "text": "A category with a high false-positive rate makes developers ignore all findings. You can pause the problem category, rewrite its criteria, test them on past PRs, and then bring it back, while keeping the accurate categories running."
+    }
+   ],
+   "example": {
+    "bad": "'Please be conservative and only report issues you are 90% sure about.'",
+    "good": "'Report: SQL built by concatenating user input, and data loss caused by unhandled exceptions. Skip: naming style, and error handling that follows the convention in utils/errors.ts.'",
+    "why": "Concrete categories tell the model where the line is, while self-reported confidence does not reliably filter false positives."
+   },
+   "pitfalls": [
+    "Pausing the accurate categories too, 'for consistency'.",
+    "Asking for more findings to 'improve coverage', which only brings more false positives.",
+    "Asking the model to report its own confidence and filtering by it, thinking this improves precision."
+   ],
+   "examTips": [
+    "'Conservative', 'high confidence', and 'be more careful' are usually wrong options.",
+    "'Developers start ignoring the reviews': pause the high false-positive category and improve its criteria."
+   ],
+   "practice": "Collect the last 20 rejected review comments and count them by category. For the category with the most false positives, write 'counts or does not count' conditions with one code example each, then test the new criteria on those 20 comments."
+  },
+  "D4-2": {
+   "title": "Using few-shot examples for consistency and quality",
+   "summary": "When detailed instructions still do not give a consistent format, few-shot examples are the most effective technique. Two to four targeted examples, ideally covering unclear or borderline cases and explaining why one option was chosen over another reasonable-looking one, let the model apply the judgment to new cases.",
+   "concepts": [
+    {
+     "term": "Format demonstration",
+     "text": "Showing the expected output structure, such as location, issue, severity, and suggested fix, makes output more consistent than writing the format instructions again."
+    },
+    {
+     "term": "Ambiguous cases",
+     "text": "The value of examples is in hard-to-judge cases, such as whether a missing branch is worth reporting, or which tool a vague request needs. Include the reasoning, so the model learns the way of judging."
+    },
+    {
+     "term": "Generalization",
+     "text": "Good examples let the model handle patterns it has not seen, not just match the listed cases. Contrasting acceptable code with real problems also reduces false positives."
+    },
+    {
+     "term": "Extraction examples",
+     "text": "With informal wording, such as 'about two and a half inches', and varied document structures, such as inline citations versus a reference list, examples reduce empty values and hallucinations."
+    }
+   ],
+   "example": {
+    "bad": "All three examples are clean printed invoices, while the real inputs include handwritten scans and multi-currency invoices.",
+    "good": "The examples include one handwritten scan and one multi-currency invoice, and show how to handle unclear fields: return null and explain why.",
+    "why": "Examples should represent the variety of real inputs, especially the hard cases."
+   },
+   "pitfalls": [
+    "Using only simple, obvious examples, so performance on hard cases does not improve.",
+    "Examples have answers but no reasons, so new cases cannot be generalized.",
+    "Thinking more examples are always better. Irrelevant examples waste context and scatter focus."
+   ],
+   "examTips": [
+    "'The format is still inconsistent after detailed instructions': few-shot examples.",
+    "'Judgment on unclear cases is unstable': two to four examples of unclear cases with reasoning."
+   ],
+   "practice": "From production logs, pick the three kinds of input the model gets wrong most often. Write one example for each with 'why it is handled this way', put them in the prompt, and test the effect on another batch of similar inputs."
+  },
+  "D4-3": {
+   "title": "Enforcing structured output with tool use and JSON schemas",
+   "summary": "Use the target JSON schema as the input schema of an extraction tool, and read the data from the input of the tool_use block. This removes JSON syntax errors. But a schema guarantees only structure, not meaning. Whether values are correct, or put in the wrong field, needs separate validation. Design the schema to allow missing values and leave room in categories.",
+   "concepts": [
+    {
+     "term": "tool_use as output",
+     "text": "The model fills in the 'call arguments' according to the schema, and those arguments are the structured result. This is far more reliable than asking for JSON in the prompt and parsing the text."
+    },
+    {
+     "term": "tool_choice for extraction",
+     "text": "When the document type is unknown and there are several extraction schemas, use \"any\". When a certain extraction must run first, such as extract_metadata, force it. \"auto\" may return text."
+    },
+    {
+     "term": "Nullable fields",
+     "text": "Make information that may be missing from the source optional or nullable, so the model does not make up values to fill required fields."
+    },
+    {
+     "term": "Enum design",
+     "text": "For categories that may grow, use \"other\" plus a detail field. When it truly cannot be judged, offer \"unclear\". Also write normalization rules in the prompt, such as the day and month order of dates."
+    }
+   ],
+   "example": {
+    "bad": "delivery_date is required, so orders with no delivery date get a made-up date. document_type has only three values, so a pro forma invoice is forced into invoice.",
+    "good": "delivery_date can be null. document_type adds \"other\" with document_type_detail, and \"unclear\". The prompt explains how to parse each supplier's date format.",
+    "why": "The schema handles structure and the prompt handles conversion rules. Together they give output that is both valid and true."
+   },
+   "pitfalls": [
+    "Thinking a strict schema prevents meaning errors such as line items not adding up to the total.",
+    "Making every field required 'for completeness'.",
+    "Still using tool_choice \"auto\" when structured output is required."
+   ],
+   "examTips": [
+    "'2% of responses fail to parse': switch to tool use with a JSON schema.",
+    "'It passes the schema but fills the wrong field': a meaning error, which needs field descriptions, examples, and semantic validation."
+   ],
+   "practice": "Design an extraction schema for one kind of document. Mark which fields may be missing, so they are nullable, and which categories need other or unclear. Prepare a few documents with missing fields and confirm the output is null, not a made-up value."
+  },
+  "D4-4": {
+   "title": "Validation, retries, and feedback loops",
+   "summary": "When extraction fails validation, send back the original document, the failed result, and the specific validation error together, to guide the model to correct itself. Retries only help with format and structure errors. When the information is simply not in the provided document, retrying only invites made-up answers. Use fields like detected_pattern to build a feedback loop and analyze false positives systematically.",
+   "concepts": [
+    {
+     "term": "Retry with error feedback",
+     "text": "The follow-up request includes the original document, the failed extraction, and the specific error, such as 'amount must be a number, got \"1.234,50\"'. Just saying 'try again' works poorly."
+    },
+    {
+     "term": "Limits of retry",
+     "text": "If the governing law is only in a master agreement that was not provided, or the signing date is on a page that was not uploaded, make the field nullable or go get the document. Do not retry."
+    },
+    {
+     "term": "Self-correction fields",
+     "text": "Extract both stated_total, the total printed on the document, and calculated_total, the sum of the line items, and flag them when they differ. When the source contradicts itself, record it with conflict_detected."
+    },
+    {
+     "term": "detected_pattern",
+     "text": "In each finding, record which structure or rule triggered it. Count developer rejections by pattern to find the rules that need improving."
+    }
+   ],
+   "example": {
+    "bad": "Every failure is retried five times unchanged. The cost is high, and many documents still fail.",
+    "good": "First classify the failures. Format or structure errors are retried with feedback. Missing information becomes null or goes to a person. Line items that do not match the total are flagged for review.",
+    "why": "Only by separating 'fixable by retry' from 'not fixable' can you save cost and keep quality."
+   },
+   "pitfalls": [
+    "Leaving out the original document or error message on retry to save tokens.",
+    "Asking the model to 'make the numbers match', which hides real differences.",
+    "Thinking the result is correct just because it passed the schema."
+   ],
+   "examTips": [
+    "'The information is not in the document': retrying does not help.",
+    "'Want to analyze which rules cause rejections': a detected_pattern field."
+   ],
+   "practice": "Write a classification table for your validation errors: which to retry with the error, which to send to a person, and which to set to null. After launch, count the share of each type every week, and see which errors should be reduced at the source by changing the prompt."
+  },
+  "D4-5": {
+   "title": "Efficient batch processing strategies",
+   "summary": "The Message Batches API costs less, about half the standard price, but it can take up to 24 hours to finish and has no latency guarantee. It suits non-blocking jobs such as overnight reports and weekly audits, not pre-merge checks that a developer waits for. Inside a single batch request, you cannot run a tool and send back the result.",
+   "concepts": [
+    {
+     "term": "Latency tolerance",
+     "text": "First ask: is someone blocked waiting for the result? If yes, use the synchronous API. If not, and the result is only needed the next day or this week, use batch."
+    },
+    {
+     "term": "custom_id",
+     "text": "Matches each result to its request. On failure, resubmit only the failed items by custom_id, and fix the cause, for example by splitting documents that exceed the context."
+    },
+    {
+     "term": "SLA calculation",
+     "text": "Worst case = time waiting to be submitted + maximum processing time. If the SLA is 28 hours and processing can take up to 24 hours, submit at least every 4 hours."
+    },
+    {
+     "term": "No in-request tool loops",
+     "text": "A flow that needs 'call a tool, get the result, keep reasoning' cannot fit in a single batch request. Split it into several requests and orchestrate them."
+    }
+   ],
+   "example": {
+    "bad": "One batch is submitted every midnight with a promise of reports within 30 hours. When 120 items in a batch fail, all 10,000 requests are resubmitted.",
+    "good": "From the SLA, work out that a batch must be submitted at least every 6 hours. Use custom_id to find the 120 failed items, fix the cause, and resubmit only those. Before large batches, refine the prompt on a sample set.",
+    "why": "Batching saves money only with the right submission frequency and precise failure handling."
+   },
+   "pitfalls": [
+    "Putting pre-merge checks into batch processing to save money.",
+    "Forgetting the time waiting to be submitted when calculating the SLA.",
+    "Submitting a large batch without first tuning on samples, which leads to many resubmissions."
+   ],
+   "examTips": [
+    "'Blocking, a developer is waiting': synchronous. 'Overnight, weekly': batch.",
+    "'Find and resubmit failed items': custom_id."
+   ],
+   "practice": "Run one round of synchronous requests on a small sample, for example 50 documents, fix the prompt, and then submit the batch. Record the first-pass success rate and the resubmission cost, to use for future estimates."
+  },
+  "D4-6": {
+   "title": "Multi-instance and multi-pass review architectures",
+   "summary": "When the generator reviews its own work in the same session, it carries its earlier reasoning and rarely questions its own decisions. Review by a separate instance, given only the diff and the requirements, is more effective. Split large multi-file reviews into per-file local passes and one cross-file integration pass, to avoid attention dilution and contradictory conclusions.",
+   "concepts": [
+    {
+     "term": "Self-review limits",
+     "text": "'Check it again' or 'be stricter' cannot escape the reasoning context from generation. Extended thinking alone may not replace an independent reviewer either."
+    },
+    {
+     "term": "Independent instance",
+     "text": "A second Claude instance does not inherit the generator's reasoning, so it finds subtle problems more easily. Put generation and verification in different instances."
+    },
+    {
+     "term": "Multi-pass review",
+     "text": "Per-file passes find local issues; the integration pass checks interfaces and cross-file data flow. When a problem in file A is caused by how file B calls it, only the integration pass will find it."
+    },
+    {
+     "term": "Confidence for routing",
+     "text": "In a checking pass, have the model give a confidence for each finding, to direct human attention. These scores must be calibrated against real outcomes, not treated as proof of correctness."
+    }
+   ],
+   "example": {
+    "bad": "The same conversation first generates a fix and then verifies it. The verifier approves a change it should have rejected.",
+    "good": "Generation happens in one call. A separate instance, given only the diff and requirements, verifies it. Large PRs also get a cross-file integration review.",
+    "why": "Separating writing from reviewing, and layering local and integration passes, improves both the depth and consistency of review."
+   },
+   "pitfalls": [
+    "Letting the generating session review itself to keep the context.",
+    "Giving the reviewer 30 files at once and expecting it to give them equal attention.",
+    "Auto-merging on high confidence without calibration."
+   ],
+   "examTips": [
+    "'The verifier keeps letting problems through': review with a separate instance.",
+    "'Comments of uneven depth that contradict each other': multi-pass review, per file plus integration."
+   ],
+   "practice": "In your pipeline, make the review step a separate call that receives only the diff, the requirements, and the project standards. Compare the number of issues found and false positives on the same set of past PRs before and after the change."
+  },
+  "D5-1": {
+   "title": "Keeping key information across long interactions",
+   "summary": "Progressive summaries compress amounts, dates, percentages, and promises to customers into vague wording. Keep the transaction facts in a 'case facts' block attached to every request. Trim irrelevant fields before tool results pile up. For long inputs, put the key summary at the start and organize with headings, to reduce the 'lost in the middle' effect.",
+   "concepts": [
+    {
+     "term": "Case facts block",
+     "text": "Facts such as order number, amount, dates, status, and promises are stored separately, attached unchanged, and not summarized. In a session with several issues, keep a structured record for each issue."
+    },
+    {
+     "term": "Trim tool output",
+     "text": "When an order lookup returns more than 40 fields but only 5 are needed, keep only the relevant fields before they enter the context. This saves tokens and reduces distraction."
+    },
+    {
+     "term": "Lost in the middle",
+     "text": "The model reliably uses the start and end of a long input, but the middle is easily overlooked. Put a summary of key findings at the top, and separate detailed results with clear section headings."
+    },
+    {
+     "term": "Upstream structure",
+     "text": "When downstream context is limited, change the upstream: have subagents return key facts, citations, relevance, and metadata such as dates, instead of long original text and reasoning chains."
+    }
+   ],
+   "example": {
+    "bad": "A rolling summary turns 'order 7781, refund of $132.40, promised by Friday' into 'the customer wants a refund soon'.",
+    "good": "The prompt always includes 'Case facts: order 7781 | refund $132.40 | promised by Friday | status: pending', and only the rest of the conversation is summarized.",
+    "why": "When facts are not compressed, later replies cannot get the amount or date wrong."
+   },
+   "pitfalls": [
+    "Summarizing more aggressively to save tokens, and losing even more detail.",
+    "Keeping every tool field 'just in case'.",
+    "Putting the most important facts in the middle of a long input."
+   ],
+   "examTips": [
+    "'The amount was wrong after summarizing': a persistent case facts block.",
+    "'Findings in the middle were missed': key summary at the top plus section headings."
+   ],
+   "practice": "Define a fixed-format facts block for your agent, as a list of fields, and update it automatically after each round of tool calls. Then write a function that puts only the needed fields from tool results into the context."
+  },
+  "D5-2": {
+   "title": "Escalation and handling ambiguity",
+   "summary": "Proper escalation triggers are: the customer clearly asks for a person, the policy has an exception or a gap, or no real progress can be made. A sentiment score or the model's self-reported confidence is not a reliable sign of complexity. When the customer asks for a person, escalate at once. When the customer is upset but the problem can be solved, acknowledge the feeling and solve it. When there are several matches, ask for an extra identifier.",
+   "concepts": [
+    {
+     "term": "Explicit request",
+     "text": "When the customer says 'I want a real person', hand off to a person immediately, without first trying to investigate or persuade."
+    },
+    {
+     "term": "Frustration ≠ complexity",
+     "text": "When the customer is angry but the problem is within the agent's ability, such as resending a tracking number, first acknowledge the feeling and offer a solution. Escalate only if the customer asks for a person again."
+    },
+    {
+     "term": "Policy gaps",
+     "text": "If the policy only covers price changes on our own site and the customer asks to match a competitor's price, the policy is silent, so escalate rather than approve or refuse on your own. Going beyond authority, such as an amount limit, is also a case for escalation."
+    },
+    {
+     "term": "Multiple matches",
+     "text": "When several customers with the same name are found, ask for an extra identifier such as an email or order number. Do not pick one by a rule of thumb like 'most recently active'."
+    }
+   ],
+   "example": {
+    "bad": "The prompt says 'escalate complex cases', and hands off to a person automatically when the sentiment score is negative.",
+    "good": "The prompt lists specific triggers, such as a clear request for a person, a policy gap or exception, or no progress after two attempts, and includes a few examples of 'escalate' versus 'solve it yourself'.",
+    "why": "Checkable conditions plus examples make escalation decisions consistent."
+   },
+   "pitfalls": [
+    "The customer clearly asks for a person, but the agent tries to solve it first.",
+    "Reading 'the policy does not say' as 'it is forbidden'.",
+    "Choosing the first result when there are several matches."
+   ],
+   "examTips": [
+    "Options that use emotion or self-reported confidence as the basis for escalation are usually wrong.",
+    "'The policy is silent' or 'beyond authority': escalate."
+   ],
+   "practice": "Collect 10 real or made-up support cases, and mark each as 'escalate' or 'solve it yourself' with a reason. Pick the 3 that are easiest to get wrong and write them as few-shot examples in the prompt."
+  },
+  "D5-3": {
+   "title": "Error propagation in multi-agent systems",
+   "summary": "A subagent first handles transient failures locally and reports up only what it cannot solve. When reporting, it attaches structured error context: the failure type, the query it tried, partial results, and possible alternatives. Tell access failures apart from valid empty results. Two anti-patterns: silently swallowing errors, and ending the whole process because of a single failure.",
+   "concepts": [
+    {
+     "term": "Structured error context",
+     "text": "For example: 'Query \"grid storage 2025\" to the journal database timed out; retried twice; got 4 of 10 results; suggest using a preprint server instead.' A vague 'search unavailable' hides this information."
+    },
+    {
+     "term": "Access failure vs empty result",
+     "text": "Timeouts and service outages need a retry or a decision about alternatives. A query that succeeds with no matches is a valid answer and should not be retried."
+    },
+    {
+     "term": "Local recovery",
+     "text": "A subagent handles transient failures it can fix and reports only problems it cannot solve, so the coordinator is not flooded with small failures."
+    },
+    {
+     "term": "Coverage annotations",
+     "text": "In the combined output, mark which findings are well supported and which areas have gaps because a source was unavailable, so readers know how reliable the conclusions are."
+    }
+   ],
+   "example": {
+    "bad": "When a source fails, it returns empty results and reports success. Or one of four search subagents times out, and the whole research job stops.",
+    "good": "The failed subagent returns a structured error and partial results. The coordinator continues with the results it has, and notes in the report the coverage gap caused by that source.",
+    "why": "Neither hide the failure nor throw away all the work because of a local failure."
+   },
+   "pitfalls": [
+    "Reporting 'nothing found' as an error, which triggers useless retries.",
+    "Retrying permission errors again and again.",
+    "Coverage in the report is incomplete, with no note about it."
+   ],
+   "examTips": [
+    "A vague message like 'search unavailable' is the example of what not to do.",
+    "The correct option usually includes both 'continue' and 'note the gap'."
+   ],
+   "practice": "Define one error object for subagents, with type, attempts, partial results, alternatives, and whether it can be retried, and write a handling branch for each type in the coordinator. Then simulate a timeout and check that the final report includes a coverage note."
+  },
+  "D5-4": {
+   "title": "Managing context when exploring large codebases",
+   "summary": "Context degrades in long sessions: answers become inconsistent, and the model starts citing 'typical patterns' instead of the specific classes it found earlier. Countermeasures: isolate long exploration in subagents, keep key findings in a scratchpad file, summarize between phases before injecting into the next, use /compact when needed, and use a state manifest for crash recovery on long tasks.",
+   "concepts": [
+    {
+     "term": "Context degradation",
+     "text": "After a long exploration, specific information found early is no longer used reliably. The symptoms are vaguer answers that contradict earlier ones."
+    },
+    {
+     "term": "Scratchpad file",
+     "text": "Write key findings, such as class names, file paths, and decisions, to a file, and consult it when answering later. This keeps information across context boundaries."
+    },
+    {
+     "term": "Subagent delegation",
+     "text": "Give specific questions, such as 'find all test files' or 'trace the dependencies of the refund flow', to subagents that return only short summaries. Write the details to files for reference."
+    },
+    {
+     "term": "/compact and manifest",
+     "text": "/compact summarizes the conversation to free space but loses detail, so save key facts first. In long multi-agent tasks, each agent exports its state, and the coordinator loads the manifest and injects it into the prompt when recovering."
+    }
+   ],
+   "example": {
+    "bad": "Reading many files at once; a subagent returns a 2,000-line raw report; after a crash, starting over from scratch.",
+    "good": "Subagents return only a structured summary of key modules, entry points, and risks. The main session keeps a scratchpad. Each phase ends with a summary passed to the next. State is written to a manifest regularly.",
+    "why": "The main context keeps only high-level understanding, and the details live in outside storage that can be checked at any time."
+   },
+   "pitfalls": [
+    "Not writing down key findings before running /compact.",
+    "Thinking the next phase's subagent automatically knows the previous phase's conclusions.",
+    "Pasting exploration results into CLAUDE.md, so every startup carries them."
+   ],
+   "examTips": [
+    "'Starts talking about \"typical patterns\"': context degradation. Use a scratchpad, subagents, or a new session with a summary.",
+    "'Do not want to redo work after a crash': state export plus a manifest."
+   ],
+   "practice": "Next time you do a long code investigation, keep findings.md from the start and write one line for each confirmed fact. When you start a new session partway through, give it only this file, and see whether answer quality recovers."
+  },
+  "D5-5": {
+   "title": "Human review workflows and confidence calibration",
+   "summary": "Overall accuracy, such as 97%, can hide poor performance on certain document types or fields. Before reducing human review, validate by document type and field. Use stratified random sampling to keep measuring the error rate of high-confidence results. Calibrate field-level confidence on a labeled validation set before using it to route limited reviewer time.",
+   "concepts": [
+    {
+     "term": "Segmented accuracy",
+     "text": "One supplier's invoices have 18% errors while the others are around 1%, so the overall rate is only 2%. Looking only at the overall number misses this problem."
+    },
+    {
+     "term": "Stratified sampling",
+     "text": "Sample separately within groups such as document type and field, keep measuring error rates, and catch new error patterns, for example after a new supplier format appears."
+    },
+    {
+     "term": "Calibration",
+     "text": "If values the model marks as high confidence are only 85% correct on labeled data, the threshold must be adjusted based on the labels, not accepted as is."
+    },
+    {
+     "term": "Review routing",
+     "text": "When reviewer time is limited, prioritize low-confidence fields and cases where the source document is unclear or contradicts itself. The latter has nothing to do with model confidence."
+    }
+   ],
+   "example": {
+    "bad": "Overall accuracy is 97%, so human review is removed completely. A new type of customs form is automated with the general threshold.",
+    "good": "First analyze by document type and field. Validate the customs form separately with labeled samples. After launch, keep stratified sampling, and send low-confidence cases and cases with contradictory source data to the review queue.",
+    "why": "How much to automate depends on actual performance in each segment, not on one average."
+   },
+   "pitfalls": [
+    "Sending only high-confidence cases to people, which is exactly backwards.",
+    "Never checking a threshold again once it is set, so new error patterns appear quietly.",
+    "Treating uncalibrated confidence as proof of correctness."
+   ],
+   "examTips": [
+    "'Overall accuracy is high and we want to remove review': do a segmented analysis first.",
+    "'How to keep measuring the error rate of high-confidence results': stratified random sampling."
+   ],
+   "practice": "Prepare a labeled sample stratified by document type. Calculate the accuracy and its relation to confidence for each type and each key field, set a separate review threshold for each field, and review them every month."
+  },
+  "D5-6": {
+   "title": "Provenance and uncertainty in multi-source synthesis",
+   "summary": "Every summary or merge can lose track of sources. Require subagents to output a structured claim-to-source mapping, with the claim, URL or document name, excerpt, and date, and keep it all the way downstream. When trusted sources conflict, list both and note the conflict; do not pick one at random or average them. Separate established conclusions from disputed ones, and choose the presentation by content type.",
+   "concepts": [
+    {
+     "term": "Claim-source mapping",
+     "text": "Each finding carries its source URL, document name, and relevant excerpt. When combining, merge the mappings instead of dropping them, so the final report can cite each point."
+    },
+    {
+     "term": "Conflict annotation",
+     "text": "When two trusted sources give different market sizes, list both values and sources. In the document analysis phase, keep everything and mark it, and let the coordinator decide how to reconcile."
+    },
+    {
+     "term": "Temporal data",
+     "text": "Require publication or collection dates. Two studies from 2019 and 2024 with different methods cannot directly support the conclusion 'it declined'. For contracts and amendments, dates also decide which value is in force."
+    },
+    {
+     "term": "Fit format to content",
+     "text": "Use tables for financial data, narrative for news, and structured lists for technical findings. Keep the source's original wording and strength of evidence; do not turn a blog post into 'research shows'."
+    }
+   ],
+   "example": {
+    "bad": "The synthesis subagent squeezes ten findings into one paragraph with a list of URLs at the end, and two conflicting numbers are averaged.",
+    "good": "The report has separate sections for 'established' and 'disputed'. Every claim has a source and date. Conflicting numbers are shown side by side with each one's method and timing.",
+    "why": "Readers can see the basis and reliability of each conclusion and judge for themselves."
+   },
+   "pitfalls": [
+    "Removing citations to make the report easier to read.",
+    "Dropping dates to 'simplify' merging, and mistaking a time difference for a contradiction.",
+    "Using the same format for all content."
+   ],
+   "examTips": [
+    "'Conflicting statistics': show them side by side with sources, not averaged or one chosen.",
+    "'Sources were lost': a structured claim-to-source mapping."
+   ],
+   "practice": "Set one output structure for research subagents: claim, evidence, source, date, and method. Write a merge function that checks whether every claim in the final report can be traced to at least one source."
+  }
+ }
+}

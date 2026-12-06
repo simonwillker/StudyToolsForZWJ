@@ -4,7 +4,9 @@ import CertVocab from "./CertVocab";
 import { activeCert } from "./certState";
 import { SpeakButton, AudioPlayer, AudioStyle, AudioUnsupported, useStopSpeechOn } from "./CertAudio";
 import { isSpeechSupported } from "./speech";
-import { questionTracks, lessonTracks, splitMixed } from "./audioCore";
+import { questionTracks, lessonTracks, splitMixed, LESSON_LANGS } from "./audioCore";
+import LessonListen from "./LessonListen";
+import { loadLessonLang, saveLessonLang } from "./lessonPick";
 import { recordListen, getListenSummary } from "./listen";
 import { getVocabSummary } from "./vocabProgress";
 import { analyseWeakness, pickFocusItems, MIN_ATTEMPTS } from "./weakness";
@@ -31,6 +33,7 @@ import {
   DOMAINS,
   OBJECTIVES,
   loadLessons,
+  loadLessonsEn,
   loadAllDomainItems,
   BLUEPRINT,
   EXAM_FORMAT,
@@ -673,22 +676,51 @@ function PredictionCard({ prediction, actions, loading }) {
    試験は英語なので、考点の見出しは公式 Exam Guide の英文のまま出す。
    ============================================================ */
 
-function LessonView({ lesson, stat, itemCount, color, onBack, onPractice, onListen }) {
+function LessonView({ lesson, en, lang, onLang, stat, itemCount, color, onBack, onPractice, onListen }) {
   const pct = pctOf(stat);
-  const zh = (t) => <SpeakButton text={t} lang="zh" />;
+  /* 表示する言語（v1.71.0〜）。英語版が無い讲义は中文だけ */
+  const mode = en ? lang : "zh";
+  const ee = en || {};
+  /* 1つの文を、表示言語に合わせて出す。中英对照は英語の下に中文を小さく */
+  const T = (zhText, enText) => {
+    if (mode === "zh" || !enText) return <>{zhText}<SpeakButton text={zhText} lang="zh" /></>;
+    if (mode === "en") return <>{enText}<SpeakButton text={enText} lang="en" /></>;
+    return (
+      <>
+        {enText}
+        <SpeakButton segments={[{ lang: "en", text: enText }, { lang: "zh", text: zhText }]} />
+        <span className="ccaof-lesson-zhsub">{zhText}</span>
+      </>
+    );
+  };
+  const h = (zhLabel, enLabel) => (mode === "zh" ? zhLabel : mode === "en" ? enLabel : `${zhLabel} · ${enLabel}`);
+  const ex = ee.example || {};
   return (
     <div className="ccaof-inner">
       <button className="ccaof-back-link" style={{ marginBottom: 12 }} onClick={onBack}>← 考点一覧にもどる</button>
       <div className="ccaof-title-block">
         <div className="ccaof-eyebrow">{lesson.id} · {findDomain(lesson.domain).labelEn}</div>
-        <h1 className="ccaof-serif ccaof-lesson-title">{lesson.titleZh}</h1>
+        <h1 className="ccaof-serif ccaof-lesson-title">{mode === "en" ? ee.title : lesson.titleZh}</h1>
+        {mode === "both" && <div className="ccaof-lead" style={{ marginTop: 4 }}>{ee.title}</div>}
         <div className="ccaof-under" />
         <div className="ccaof-lead ccaof-lesson-obj">{lesson.objective}<SpeakButton text={lesson.objective} /></div>
       </div>
 
+      {en && (
+        <div className="ccaof-lesson-langs" role="group" aria-label="讲义の言語">
+          {LESSON_LANGS.map((l) => (
+            <button key={l.id} className={"ccaof-lesson-lang" + (lang === l.id ? " on" : "")} style={{ "--c": color }} aria-pressed={lang === l.id} onClick={() => onLang(l.id)}>
+              {l.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="ccaof-lesson-actions" style={{ marginTop: 0, marginBottom: 12 }}>
         {isSpeechSupported() ? (
-          <button className="ccaof-btn" style={{ "--c": "#5B4B8A" }} onClick={onListen}>🎧 この讲义を聞く（ハンズフリー）</button>
+          <button className="ccaof-btn" style={{ "--c": "#5B4B8A" }} onClick={onListen}>
+            🎧 この讲义を聞く（{(LESSON_LANGS.find((l) => l.id === mode) || {}).label}）
+          </button>
         ) : (
           <AudioUnsupported />
         )}
@@ -698,33 +730,39 @@ function LessonView({ lesson, stat, itemCount, color, onBack, onPractice, onList
         {pct === null ? `この考点の問題 ${itemCount}問（まだ未学習）` : `この考点：正答率 ${pct}%（のべ ${stat.attempted}問）／ 問題 ${itemCount}問`}
       </div>
 
-      <div className="ccaof-lesson-box summary" style={{ "--c": color }}>{lesson.summaryZh}{zh(lesson.summaryZh)}</div>
+      <div className="ccaof-lesson-box summary" style={{ "--c": color }}>{T(lesson.summaryZh, ee.summary)}</div>
 
-      <div className="ccaof-lesson-h">核心概念</div>
+      <div className="ccaof-lesson-h">{h("核心概念", "Key concepts")}</div>
       <div className="ccaof-lesson-box">
-        {lesson.concepts.map((c) => (
-          <div className="ccaof-lesson-concept" key={c.term}>
-            <div className="ccaof-lesson-term" style={{ "--c": color }}>{c.term}</div>
-            <div className="ccaof-lesson-text">{c.zh}<SpeakButton segments={[...splitMixed(c.term, "zh"), { lang: "zh", text: c.zh }]} /></div>
-          </div>
-        ))}
+        {lesson.concepts.map((c, i) => {
+          const ec = (ee.concepts || [])[i];
+          const enMode = mode !== "zh" && ec;
+          return (
+            <div className="ccaof-lesson-concept" key={c.term}>
+              <div className="ccaof-lesson-term" style={{ "--c": color }}>{mode === "en" && ec ? ec.term : c.term}</div>
+              <div className="ccaof-lesson-text">
+                {enMode ? T(c.zh, ec.text) : <>{c.zh}<SpeakButton segments={[...splitMixed(c.term, "zh"), { lang: "zh", text: c.zh }]} /></>}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
-      <div className="ccaof-lesson-h">正例与反例</div>
+      <div className="ccaof-lesson-h">{h("正例与反例", "Good and bad examples")}</div>
       <div className="ccaof-lesson-box">
-        <div className="ccaof-lesson-ex bad"><span className="ccaof-lesson-tag">✕ 反例</span>{lesson.example.bad}{zh(lesson.example.bad)}</div>
-        <div className="ccaof-lesson-ex good"><span className="ccaof-lesson-tag">○ 正例</span>{lesson.example.good}{zh(lesson.example.good)}</div>
-        <div className="ccaof-lesson-text" style={{ marginTop: 8 }}>{lesson.example.whyZh}{zh(lesson.example.whyZh)}</div>
+        <div className="ccaof-lesson-ex bad"><span className="ccaof-lesson-tag">✕ {h("反例", "Bad")}</span>{T(lesson.example.bad, ex.bad)}</div>
+        <div className="ccaof-lesson-ex good"><span className="ccaof-lesson-tag">○ {h("正例", "Good")}</span>{T(lesson.example.good, ex.good)}</div>
+        <div className="ccaof-lesson-text" style={{ marginTop: 8 }}>{T(lesson.example.whyZh, ex.why)}</div>
       </div>
 
-      <div className="ccaof-lesson-h">常见陷阱</div>
-      <ul className="ccaof-lesson-list">{lesson.pitfalls.map((t) => <li key={t}>{t}{zh(t)}</li>)}</ul>
+      <div className="ccaof-lesson-h">{h("常见陷阱", "Common pitfalls")}</div>
+      <ul className="ccaof-lesson-list">{lesson.pitfalls.map((t, i) => <li key={t}>{T(t, (ee.pitfalls || [])[i])}</li>)}</ul>
 
-      <div className="ccaof-lesson-h">考试怎么考</div>
-      <ul className="ccaof-lesson-list">{lesson.examTips.map((t) => <li key={t}>{t}{zh(t)}</li>)}</ul>
+      <div className="ccaof-lesson-h">{h("考试怎么考", "How the exam tests this")}</div>
+      <ul className="ccaof-lesson-list">{lesson.examTips.map((t, i) => <li key={t}>{T(t, (ee.examTips || [])[i])}</li>)}</ul>
 
-      <div className="ccaof-lesson-h">实务应用</div>
-      <div className="ccaof-lesson-box"><div className="ccaof-lesson-text">{lesson.practiceZh}{zh(lesson.practiceZh)}</div></div>
+      <div className="ccaof-lesson-h">{h("实务应用", "In practice")}</div>
+      <div className="ccaof-lesson-box"><div className="ccaof-lesson-text">{T(lesson.practiceZh, ee.practice)}</div></div>
 
       <div className="ccaof-lesson-h">官方文档</div>
       <div className="ccaof-lesson-box">
@@ -772,6 +810,14 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
      （英検など他のアプリでは読まれない）。 */
   const [allItems, setAllItems] = useState(null);
   const [lessons, setLessons] = useState(null);
+  /* 英語版の讲义（v1.71.0〜）。読めなくても中文の讲义は使える */
+  const [lessonsEn, setLessonsEn] = useState(null);
+  const [lessonLang, setLessonLangState] = useState(loadLessonLang);
+  const [pickBack, setPickBack] = useState("domainSelect");
+  const setLessonLang = useCallback((l) => {
+    setLessonLangState(l);
+    saveLessonLang(l);
+  }, []);
   const [studyLoadError, setStudyLoadError] = useState(false);
   const [lessonDomainId, setLessonDomainId] = useState(DOMAINS[0].id);
   const [lessonId, setLessonId] = useState(null);
@@ -819,6 +865,9 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
       .catch(() => {
         if (alive) setStudyLoadError(true);
       });
+    loadLessonsEn()
+      .then((m) => alive && setLessonsEn(m))
+      .catch(() => alive && setLessonsEn({}));
     return () => {
       alive = false;
     };
@@ -887,13 +936,30 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
     /* その考点から、同じドメインの残りの讲义まで続けて読む */
     const same = (lessons || []).filter((x) => x.domain === l.domain);
     const rest = same.slice(same.findIndex((x) => x.id === fromId));
+    const lang = lessonsEn && lessonsEn[l.id] ? lessonLang : "zh";
     startAudio({
       title: rest.length > 1 ? `讲义 ${rest[0].id}〜${rest[rest.length - 1].id}` : `讲义 ${l.id}`,
       color: findDomain(l.domain).color,
-      tracks: lessonTracks(rest),
-      needLang: "zh",
+      tracks: lessonTracks(rest, { lang, en: lessonsEn || {} }),
+      needLang: lang === "en" ? "en" : "zh",
       returnTo,
       exitLabel: returnTo === "lesson" ? "讲义にもどる" : "讲义一覧にもどる",
+    });
+  };
+
+  /* 讲义を選んで聞く（v1.71.0〜）：チェックした讲义を、選んだ言語・節で */
+  const listenPicked = (pick) => {
+    const picked = (lessons || []).filter((l) => pick.ids.includes(l.id));
+    if (!picked.length) return;
+    setLessonLangState(pick.lang);
+    const langLabel = (LESSON_LANGS.find((x) => x.id === pick.lang) || {}).label;
+    startAudio({
+      title: `讲义 ${picked.length}篇（${langLabel}）`,
+      color: "#5B4B8A",
+      tracks: lessonTracks(picked, { lang: pick.lang, en: lessonsEn || {}, sections: pick.sections }),
+      needLang: pick.lang === "en" ? "en" : "zh",
+      returnTo: "lessonListen",
+      exitLabel: "讲义の選択にもどる",
     });
   };
 
@@ -1260,6 +1326,10 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
         .ccaof-lesson-list { background: #fff; border: 1px solid #E4E2DA; border-radius: 10px; padding: 10px 14px 10px 30px; margin: 0; list-style: disc; }
         .ccaof-lesson-list li { font-size: 14px; line-height: 1.85; color: #333; margin: 2px 0; }
         .ccaof-lesson-note { font-size: 12px; color: #9AA093; margin-top: 6px; }
+        .ccaof-lesson-zhsub { display: block; font-size: 12.5px; color: #8A8F84; line-height: 1.75; margin-top: 2px; }
+        .ccaof-lesson-langs { display: flex; gap: 6px; justify-content: center; margin: 0 0 12px; }
+        .ccaof-lesson-lang { border: 1px solid #D8D5CB; background: #fff; border-radius: 999px; padding: 5px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: #4B5563; }
+        .ccaof-lesson-lang.on { background: var(--c); border-color: var(--c); color: #fff; }
         .ccaof-lesson-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
         @media (max-width: 480px) {
           .ccaof-stat-name { width: 120px; }
@@ -1457,7 +1527,7 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
           <div className="ccaof-audio-card" style={{ maxWidth: 720, margin: "0 auto" }} data-testid="audio-card">
             <div className="ccaof-audio-card-title">🎧 疲れたときは耳で学習（ハンズフリー）</div>
             <div className="ccaof-audio-card-desc">
-              問題・讲义・頻出単語を自動で読み上げて、画面を見なくても次へ進みます。
+              問題・讲义・頻出単語を自動で読み上げて、画面を見なくても次へ進みます。讲义は聞くものを選べて、中文・English・中英对照で聞けます。
               一時停止／再開・前へ／次へ・速度（0.75〜1.25倍）・読む言語（英語／日本語／中文）を切り替えられます。
               問題は「問題文 → 選択肢 → 考える間 → 正解と解説」の順。各画面のテキストの横の🔊でも1つずつ読めます。
             </div>
@@ -1474,7 +1544,7 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
                 >
                   今日の復習を聞く{mistakeSummary && mistakeSummary.due > 0 ? `（${mistakeSummary.due}問）` : ""}
                 </button>
-                <button className="ccaof-btn-ghost" onClick={() => setScreen("lessonList")}>讲义を聞く</button>
+                <button className="ccaof-btn-ghost" onClick={() => { setPickBack("domainSelect"); setScreen("lessonListen"); }} disabled={!lessons}>讲义を選んで聞く（中文／English）</button>
                 <button className="ccaof-btn-ghost" onClick={() => setScreen("vocab")}>頻出単語を聞く</button>
               </div>
             ) : (
@@ -1871,10 +1941,11 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
               <>
                 <div className="ccaof-sub-head" style={{ color: d.color }}>{d.id} {d.label}（{d.weight}%）</div>
                 {lessons && isSpeechSupported() && (
-                  <div style={{ maxWidth: 720, margin: "0 auto 10px" }}>
+                  <div style={{ maxWidth: 720, margin: "0 auto 10px", display: "flex", gap: 8, flexWrap: "wrap" }}>
                     <button className="ccaof-btn-ghost" onClick={() => listenLessons(`${d.id}-1`, "lessonList")}>
                       🎧 {d.id} の讲义を続けて聞く
                     </button>
+                    <button className="ccaof-btn-ghost" onClick={() => { setPickBack("lessonList"); setScreen("lessonListen"); }}>🎧 选择讲义来听</button>
                   </div>
                 )}
                 {!lessons ? (
@@ -1912,6 +1983,9 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
         lessonById.get(lessonId) ? (
           <LessonView
             lesson={lessonById.get(lessonId)}
+            en={lessonsEn ? lessonsEn[lessonId] : null}
+            lang={lessonLang}
+            onLang={setLessonLang}
             stat={objectiveStats ? objectiveStats[lessonId] : null}
             itemCount={(itemsByObjective.get(lessonId) || []).length}
             color={findDomain(lessonId.split("-")[0]).color}
@@ -1922,6 +1996,14 @@ export default function CertApp({ onExitApp, onBackToCerts }) {
             onPractice={(limit) => startObjectivePractice(lessonId, limit)}
             onListen={() => listenLessons(lessonId)}
           />
+        ) : (
+          <DomainLoading label="讲义を読み込んでいます…" />
+        )
+      )}
+
+      {screen === "lessonListen" && (
+        lessons ? (
+          <LessonListen lessons={lessons} lessonsEn={lessonsEn} onStart={listenPicked} onBack={() => setScreen(pickBack)} />
         ) : (
           <DomainLoading label="讲义を読み込んでいます…" />
         )

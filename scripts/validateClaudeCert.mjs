@@ -274,6 +274,43 @@ if (lessonsDoc) {
   });
 }
 
+/* ---------- 英語版の讲义（lessons-en.json、v1.71.0〜。無い資格は中文だけ） ---------- */
+const lessonsEnPath = join(dataDir, "lessons-en.json");
+if (lessonsDoc && existsSync(lessonsEnPath)) {
+  let enDoc = null;
+  try {
+    enDoc = JSON.parse(readFileSync(lessonsEnPath, "utf8"));
+  } catch (e) {
+    errors.push(`lessons-en.json: 読めない（${e.message}）`);
+  }
+  if (enDoc) {
+    const en = enDoc.lessons || {};
+    const zh = Array.isArray(lessonsDoc.lessons) ? lessonsDoc.lessons : [];
+    const CJK = /[぀-ヿ㐀-鿿]/;
+    const zhIds = new Set(zh.map((l) => l.id));
+    Object.keys(en).forEach((id) => {
+      if (!zhIds.has(id)) errors.push(`lessons-en.json ${id}: lessons.json に無い讲义`);
+    });
+    zh.forEach((l) => {
+      const e = en[l.id];
+      const at = `lessons-en.json ${l.id}`;
+      if (!e) return warnings.push(`${at}: 英語版が無い（中文で読む）`);
+      ["title", "summary", "practice"].forEach((k) => {
+        if (!e[k]) errors.push(`${at}: ${k} が無い`);
+      });
+      [["concepts", l.concepts], ["pitfalls", l.pitfalls], ["examTips", l.examTips]].forEach(([k, src]) => {
+        if ((e[k] || []).length !== (src || []).length) errors.push(`${at}: ${k} の数が中文版（${(src || []).length}）と違う（${(e[k] || []).length}）`);
+      });
+      if (l.example && !(e.example && e.example.bad && e.example.good && e.example.why)) errors.push(`${at}: example（bad・good・why）が無い`);
+      const texts = [e.title, e.summary, e.practice, ...(e.pitfalls || []), ...(e.examTips || []), ...(e.concepts || []).flatMap((c) => [c.term, c.text]), ...Object.values(e.example || {})];
+      texts.forEach((t) => {
+        if (typeof t !== "string" || !t.trim()) errors.push(`${at}: 空の文がある`);
+        else if (CJK.test(t)) errors.push(`${at}: 英語版に漢字・かな「${t.slice(0, 30)}」`);
+      });
+    });
+  }
+}
+
 /* ---------- シナリオ形式の資格（CCAR-F）だけの検査 ---------- */
 const MIN_PER_DOMAIN = 75;
 const practiceCases = meta.scenarioMode === "practice";
