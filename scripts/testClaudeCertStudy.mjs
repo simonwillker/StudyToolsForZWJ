@@ -558,17 +558,17 @@ test("合格予測：小数の配点でも「配点の何%ぶん」は小数第 
   assert.equal(p.coveredWeight, 64.6);
 });
 
-/* ---------- CCAR-P（7 ドメイン・63 問。scenarios は練習用ケースで、模試は配点どおり） ---------- */
+/* ---------- CCAR-P（v1.1：7 ドメイン・39 skill・70 問。scenarios は練習用ケースで、模試は配点どおり） ---------- */
 const apDir = join(certRoot, "ccarp");
 const apMeta = JSON.parse(readFileSync(join(apDir, "meta.json"), "utf8"));
 const apItems = readdirSync(apDir)
   .filter((f) => /^d\d+-.*\.json$/.test(f))
   .flatMap((f) => JSON.parse(readFileSync(join(apDir, f), "utf8")).items);
 
-test("CCAR-P：63 問の内訳が配点どおり合計 63 になり、各ドメインに模試 3 回分以上の問題がある", () => {
+test("CCAR-P（v1.1）：70 問の内訳が配点どおり合計 70 になり、各ドメインに模試 3 回分以上の問題がある", () => {
   const c = core.blueprintCounts(apMeta.domains, apMeta.examFormat.items);
-  assert.equal(Object.values(c).reduce((a, b) => a + b, 0), 63);
-  assert.deepEqual(c, { D1: 11, D2: 8, D3: 12, D4: 10, D5: 9, D6: 9, D7: 4 });
+  assert.equal(Object.values(c).reduce((a, b) => a + b, 0), 70);
+  assert.deepEqual(c, { D1: 13, D2: 9, D3: 15, D4: 12, D5: 11, D6: 5, D7: 5 });
   apMeta.domains.forEach((d) => {
     const n = apItems.filter((i) => i.domain === d.id).length;
     assert.ok(n >= c[d.id] * 3, `${d.id}: ${n} 問（模試 3 回分 ${c[d.id] * 3} 問以上ほしい）`);
@@ -597,9 +597,9 @@ test("CCAR-P は選べる資格になっていて、記録は ccarp* の別キ�
   certState.setActiveCertState("ccaof");
 });
 
-test("CCAR-P の考点は 38 個で、id は D1-1〜D7-3", () => {
+test("CCAR-P の考点は 39 個（v1.1 の skill）で、id は D1-1〜D7-3", () => {
   const objectives = core.buildObjectives(apMeta);
-  assert.equal(objectives.length, 38);
+  assert.equal(objectives.length, 39);
   assert.equal(objectives[0].id, "D1-1");
   assert.equal(objectives[objectives.length - 1].id, "D7-3");
 });

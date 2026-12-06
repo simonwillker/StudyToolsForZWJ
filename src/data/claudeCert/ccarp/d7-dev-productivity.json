@@ -35,7 +35,7 @@
           "textZh": "只用 CLAUDE.md 文件，因为它们能表达任何规则。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/settings",
       "reviewedAt": "2026-11-29",
       "stemZh": "平台团队需要一些 Claude Code 规则适用于每位工程师，另一些规则可按仓库调整。配置应如何分层？",
@@ -75,7 +75,7 @@
           "textZh": "把服务器文档粘贴进 CLAUDE.md。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/mcp",
       "reviewedAt": "2026-11-29",
       "stemZh": "每个仓库都需要访问同样的内部 MCP 服务器，新工程师应自动获得这些配置。最好的方法是什么？",
@@ -115,7 +115,7 @@
           "textZh": "把所有内容放进一个巨大的 CLAUDE.md。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/plugins",
       "reviewedAt": "2026-11-29",
       "stemZh": "平台团队构建了一套很多团队都想要的自定义命令、子智能体、钩子和 MCP 配置。分发和更新它们的最好方式是什么？",
@@ -154,7 +154,7 @@
           "textZh": "由人每周运行一次清理脚本。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/hooks",
       "reviewedAt": "2026-11-29",
       "stemZh": "团队希望每次 Claude Code 编辑文件后都自动格式化代码，而不依赖 Claude 记得去做。他们应该配置什么？",
@@ -194,7 +194,7 @@
           "textZh": "不提供环境；永远不应减少权限确认。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/devcontainer",
       "reviewedAt": "2026-11-29",
       "stemZh": "一些团队希望在长时间自主任务中让 Claude Code 少弹权限确认。平台团队应提供什么样的环境？",
@@ -233,7 +233,7 @@
           "textZh": "记录计费信息。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/memory",
       "reviewedAt": "2026-11-29",
       "stemZh": "Claude Code 中项目 CLAUDE.md 文件的作用是什么？",
@@ -273,7 +273,7 @@
           "textZh": "在防火墙上封禁 Claude Code。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/llm-gateway",
       "reviewedAt": "2026-11-29",
       "stemZh": "公司希望所有 Claude Code 流量都经过一个中央网关，以便跟踪用量、控制预算和进行认证。哪个选项合适？",
@@ -312,7 +312,7 @@
           "textZh": "每次都写更长的用户提示词。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/sub-agents",
       "reviewedAt": "2026-11-29",
       "stemZh": "团队希望在 Claude Code 中有一个可复用的\"测试编写\"助手，它有自己的指令和有限的工具。他们应该创建什么？",
@@ -351,7 +351,7 @@
           "textZh": "使用更短的提示词。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/best-practices",
       "reviewedAt": "2026-11-29",
       "stemZh": "工程师反映 Claude Code 经常做出看起来正确但在 CI 中失败的修改。哪种工作流改动最能改善结果？",
@@ -391,7 +391,7 @@
           "textZh": "大型改动避免使用 Claude Code。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/common-workflows",
       "reviewedAt": "2026-11-29",
       "stemZh": "对于大型、不熟悉的改动，工程师发现 Claude Code 太快开始编辑，结果方向错误。推荐哪种工作流？",
@@ -431,7 +431,7 @@
           "textZh": "授予 Claude 组织的管理员权限。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/github-actions",
       "reviewedAt": "2026-11-29",
       "stemZh": "团队希望 Claude 自动审查拉取请求，并在有人在 PR 评论中提到它时作出回应。哪种集成合适？",
@@ -470,7 +470,7 @@
           "textZh": "允许所有工具和权限运行。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/headless",
       "reviewedAt": "2026-11-29",
       "stemZh": "团队希望在 CI 流水线中运行 Claude Code，对失败的测试进行分诊并生成机器可读的摘要。哪种使用方式合适？",
@@ -510,7 +510,7 @@
           "textZh": "询问经理们的印象。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/analytics",
       "reviewedAt": "2026-11-29",
       "stemZh": "管理层询问 Claude Code 推广是否提升了生产力。哪种衡量方法最可信？",
@@ -549,7 +549,7 @@
           "textZh": "忙的时候就跳过检查清单。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/skills",
       "reviewedAt": "2026-11-29",
       "stemZh": "团队每周都用 Claude Code 重复执行同一套多步骤发布检查清单。怎样让它更快、更一致？",
@@ -588,7 +588,7 @@
           "textZh": "不让它看到测试文件。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/best-practices",
       "reviewedAt": "2026-11-29",
       "stemZh": "让 Claude Code 做修改时，哪种做法通常效果更好？",
@@ -628,7 +628,7 @@
           "textZh": "频繁重启电脑。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/sub-agents",
       "reviewedAt": "2026-11-29",
       "stemZh": "在大型单体仓库中，长时间的 Claude Code 会话在大量探索后变慢且失去焦点。哪种做法最有帮助？",
@@ -668,7 +668,7 @@
           "textZh": "让这位工程师别再用 MCP。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/mcp",
       "reviewedAt": "2026-11-29",
       "stemZh": "一位工程师反映 Claude Code 无法使用某个内部 MCP 服务器的工具，而同事那边是正常的。最好的第一步排查是什么？",
@@ -707,7 +707,7 @@
           "textZh": "工程师的键盘坏了。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/settings",
       "reviewedAt": "2026-11-29",
       "stemZh": "Claude Code 不断请求工程师批准运行项目的测试命令，尽管团队本意是预先批准它。最可能的原因是什么？",
@@ -747,7 +747,7 @@
           "textZh": "在 CLAUDE.md 中告诉 Claude 忽略这个钩子。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/hooks",
       "reviewedAt": "2026-11-29",
       "stemZh": "平台团队添加了一个新钩子后，工程师反映一些文件编辑被意外拦截。最好的解决方式是什么？",
@@ -786,7 +786,7 @@
           "textZh": "换用另一个编辑器。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/overview",
       "reviewedAt": "2026-11-29",
       "stemZh": "一位工程师的 Claude Code 在更新后表现异常。哪个内置步骤有助于诊断安装和配置问题？",
@@ -826,7 +826,7 @@
           "textZh": "办公网络变慢了。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/monitoring-usage",
       "reviewedAt": "2026-11-29",
       "stemZh": "几位工程师反映 Claude Code 这周明显变慢、变贵。监控显示每个会话的输入 token 大幅增加。首先应检查的最可能原因是什么？",
@@ -865,7 +865,7 @@
           "textZh": "增加可用工具的数量。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/best-practices",
       "reviewedAt": "2026-11-29",
       "stemZh": "Claude Code 反复修不好一个缺陷，一直在尝试同一种方法。工程师应该怎么做？",
@@ -904,7 +904,7 @@
           "textZh": "屏幕分辨率是否足够高。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/mcp",
       "reviewedAt": "2026-11-29",
       "stemZh": "一次 MCP 工具调用因认证错误而失败。首先应检查什么？",
@@ -944,7 +944,7 @@
           "textZh": "用大写字母重命名子智能体。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/sub-agents",
       "reviewedAt": "2026-11-29",
       "stemZh": "某团队的自定义子智能体从未被自动使用，即使任务明显相关。最可能的修复是什么？",
@@ -990,7 +990,7 @@
           "textZh": "一个临时的个人实验。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/iam",
       "reviewedAt": "2026-11-29",
       "stemZh": "下列哪两项设置应放在面向全组织的 Claude Code 托管设置中？（选择 2 项）",
@@ -1035,7 +1035,7 @@
           "textZh": "要求一步完成尽可能大的修改。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/best-practices",
       "reviewedAt": "2026-11-29",
       "stemZh": "下列哪两项做法有助于 Claude Code 一次就产出能通过评审的修改？（选择 2 项）",
@@ -1080,7 +1080,7 @@
           "textZh": "使用该工具的团队数量。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/monitoring-usage",
       "reviewedAt": "2026-11-29",
       "stemZh": "在诊断某个基于智能体的开发工具为什么只对一个团队失败、对其他团队正常时，哪两类数据源最有用？（选择 2 项）",
@@ -1119,7 +1119,7 @@
           "textZh": "永久禁用所有工具。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/common-workflows",
       "reviewedAt": "2026-11-29",
       "stemZh": "Claude Code 中的\"计划模式（plan mode）\"有什么用？",
@@ -1158,7 +1158,7 @@
           "textZh": "一个邮件往来。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/settings",
       "reviewedAt": "2026-11-29",
       "stemZh": "一个仓库中团队共享的 Claude Code 权限规则应放在哪个文件里？",
@@ -1198,7 +1198,7 @@
           "textZh": "删除 CLAUDE.md 文件，以免内容过时。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/memory",
       "reviewedAt": "2026-11-29",
       "stemZh": "新工程师得到的结果不一致，因为有些仓库没有 CLAUDE.md，另一些则已过时。平台团队应该怎么做？",
@@ -1238,7 +1238,7 @@
           "textZh": "删除该仓库的设置文件。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/settings",
       "reviewedAt": "2026-11-29",
       "stemZh": "平台团队发现某个仓库的共享设置允许了组织策略禁止的命令。将来最稳健的预防措施是什么？",
@@ -1278,7 +1278,7 @@
           "textZh": "完全取代人工评审。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/sub-agents",
       "reviewedAt": "2026-11-29",
       "stemZh": "团队希望在人工评审之前，Claude Code 能提供一致且全面的代码审查。哪种设置最好？",
@@ -1318,7 +1318,7 @@
           "textZh": "给该任务所有仓库权限，确保它永不失败。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/headless",
       "reviewedAt": "2026-11-29",
       "stemZh": "团队希望在 CI 中每当 API 变更时，Claude Code 都能自动更新文档。哪种设计最恰当？",
@@ -1358,7 +1358,7 @@
           "textZh": "让所有人改用个人 API 密钥。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/iam",
       "reviewedAt": "2026-11-29",
       "stemZh": "通过公司云服务商使用 Claude Code 的工程师在一次凭据轮换后突然出现认证错误。最高效的修复是什么？",
@@ -1397,7 +1397,7 @@
           "textZh": "在该仓库中停止使用 Claude Code。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/best-practices",
       "reviewedAt": "2026-11-29",
       "stemZh": "在某个仓库中，Claude Code 的修改反复违反 CLAUDE.md 中记录的一条约定。最有效的应对是什么？",
@@ -1436,7 +1436,7 @@
           "textZh": "它取代了 CI 系统。"
         }
       ],
-      "objective": "Improve developer workflows using AI-assisted tooling",
+      "objective": "Packaging and Distributing Claude Code Workflows",
       "reference": "https://code.claude.com/docs/en/github-actions",
       "reviewedAt": "2026-11-29",
       "stemZh": "将 Claude Code 与 GitHub Actions 集成的一个好处是什么？",
@@ -1476,7 +1476,7 @@
           "textZh": "供应商的营销材料，因为模型能力足够强，能自行处理其余的边缘情况。好几家厂商都推荐把这作为合理的起点。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/monitoring-usage",
       "reviewedAt": "2026-11-29",
       "stemZh": "平台团队想找出为什么部分工程师的 Claude Code 会话很慢。哪类数据最有用？",
@@ -1515,7 +1515,7 @@
           "textZh": "放在源代码中的注释里。"
         }
       ],
-      "objective": "Configure Claude tools and environments for teams (e.g., Claude Code)",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/skills",
       "reviewedAt": "2026-11-29",
       "stemZh": "团队应把一个只在某类任务出现时才需要 Claude Code 遵循的可复用流程放在哪里？",
@@ -1554,11 +1554,479 @@
           "textZh": "仓库的提交太多。"
         }
       ],
-      "objective": "Support debugging and operational issue resolution",
+      "objective": "Agent SDK and Claude Code Configuration",
       "reference": "https://code.claude.com/docs/en/mcp",
       "reviewedAt": "2026-11-29",
       "stemZh": "一位工程师在 Claude Code 中看不到某个项目级 MCP 服务器的工具。可能的简单原因是什么？",
       "commentaryZh": "项目级 MCP 服务器通常需要用户批准后才会启用。先查服务器状态和批准情况。"
+    },
+    {
+      "id": "rp7-001",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A platform team wants every engineering team to get the same review Skill, security hooks, a reviewer subagent, and an MCP config, with updates in one place. What should they build?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "A plugin distributed through an internal marketplace, with security-critical settings enforced via managed settings.",
+          "correct": true,
+          "explain": "正解。プラグインで配布し、重要な統制は managed settings で中央管理する。",
+          "textZh": "做成插件，通过内部插件市场分发，安全关键的设置通过托管设置强制执行。"
+        },
+        {
+          "text": "Email the files to each team.",
+          "correct": false,
+          "explain": "不適。メール配布では更新がチームごとにばらつく。",
+          "textZh": "把文件通过邮件发给每个团队。"
+        },
+        {
+          "text": "Ask teams to write their own.",
+          "correct": false,
+          "explain": "不適。各チームが自作すると一貫性がない。",
+          "textZh": "让各团队自己写。"
+        },
+        {
+          "text": "Put everything in one huge CLAUDE.md.",
+          "correct": false,
+          "explain": "不適。フックやサブエージェントは配布できない。",
+          "textZh": "全部写进一个巨大的 CLAUDE.md。"
+        }
+      ],
+      "objective": "Packaging and Distributing Claude Code Workflows",
+      "reference": "https://code.claude.com/docs/en/plugins",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "平台团队希望每个工程团队都拿到同样的审查 Skill、安全钩子、审查子代理和 MCP 配置，并能在一处更新。应该做什么？",
+      "commentaryZh": "7.1：把团队工作流打包成插件（Skill、钩子、子代理、命令、MCP 配置），通过市场分发；并决定哪些控制集中管理（托管设置），哪些留给团队。"
+    },
+    {
+      "id": "rp7-002",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "Which control should be central (managed settings) rather than team-level when unattended Claude Code runs execute in CI?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Deny rules for destructive commands and access to secrets, which teams cannot override.",
+          "correct": true,
+          "explain": "正解。無人実行の安全に関わる統制は中央で固定する。",
+          "textZh": "针对破坏性命令和访问密钥的拒绝规则，各团队不能覆盖。"
+        },
+        {
+          "text": "The preferred code-comment style.",
+          "correct": false,
+          "explain": "不適。チームごとに任せてよい。",
+          "textZh": "偏好的代码注释风格。"
+        },
+        {
+          "text": "Which test framework a team uses.",
+          "correct": false,
+          "explain": "不適。テストフレームワーク選択はチームの裁量でよい。",
+          "textZh": "团队使用哪个测试框架。"
+        },
+        {
+          "text": "The team's slash-command names.",
+          "correct": false,
+          "explain": "不適。安全に関わらない。",
+          "textZh": "团队的斜杠命令名称。"
+        }
+      ],
+      "objective": "Packaging and Distributing Claude Code Workflows",
+      "reference": "https://code.claude.com/docs/en/settings",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "在 CI 中无人值守运行 Claude Code 时，哪项控制应集中管理（托管设置），而不是留给团队？",
+      "commentaryZh": "安全关键的规则（禁止破坏性命令、保护密钥）要通过托管设置集中强制；风格、工具偏好等可以留给团队。"
+    },
+    {
+      "id": "rp7-003",
+      "domain": "D7",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO practices make plugin distribution safe and maintainable?",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Version plugins and let teams pin or update deliberately.",
+          "correct": true,
+          "explain": "正解。予期しない変更を防ぐ。",
+          "textZh": "为插件做版本管理，让团队有意识地固定或更新版本。"
+        },
+        {
+          "text": "Review plugin contents (hooks, scripts, MCP configs) before publishing to the marketplace.",
+          "correct": true,
+          "explain": "正解。フックやMCP設定を配布前に審査する。",
+          "textZh": "在发布到插件市场之前审查插件内容（钩子、脚本、MCP 配置）。"
+        },
+        {
+          "text": "Auto-install unreviewed community plugins org-wide.",
+          "correct": false,
+          "explain": "不適。サプライチェーンのリスク。",
+          "textZh": "在全组织自动安装未经审查的社区插件。"
+        },
+        {
+          "text": "Let anyone overwrite the published plugin.",
+          "correct": false,
+          "explain": "不適。誰でも上書きできると配布の統制がない。",
+          "textZh": "允许任何人覆盖已发布的插件。"
+        }
+      ],
+      "objective": "Packaging and Distributing Claude Code Workflows",
+      "reference": "https://code.claude.com/docs/en/plugins",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "哪两项做法能让插件分发既安全又易于维护？",
+      "commentaryZh": "插件也是供应链的一部分：版本管理、发布前审查、受控的发布权限。"
+    },
+    {
+      "id": "rp7-004",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A team's release procedure is only needed occasionally but is long and detailed. How should it be packaged inside the plugin?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "As a Skill, so it loads only when the release task comes up.",
+          "correct": true,
+          "explain": "正解。必要な時だけ読み込む。",
+          "textZh": "做成 Skill，只在涉及发布任务时加载。"
+        },
+        {
+          "text": "In CLAUDE.md, so it is always loaded.",
+          "correct": false,
+          "explain": "不適。毎回文脈を圧迫する。",
+          "textZh": "写进 CLAUDE.md，这样总是会加载。"
+        },
+        {
+          "text": "As a PreToolUse hook.",
+          "correct": false,
+          "explain": "不適。手順の知識を教える仕組みではない。",
+          "textZh": "做成 PreToolUse 钩子。"
+        },
+        {
+          "text": "As an environment variable.",
+          "correct": false,
+          "explain": "不適。環境変数では複数手順の作業を表せない。",
+          "textZh": "做成环境变量。"
+        }
+      ],
+      "objective": "Packaging and Distributing Claude Code Workflows",
+      "reference": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "一个团队的发布流程只是偶尔需要，但又长又详细。在插件里应该如何打包它？",
+      "commentaryZh": "偶尔使用、内容较长的流程适合做成 Skill，按需加载；常驻的 CLAUDE.md 只放每次都要遵守的规则。"
+    },
+    {
+      "id": "rp7-005",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "A CI job runs Claude Code headlessly to fix lint errors. Which permission configuration is BEST?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "An explicit allowlist (file edits and the lint command) with deny rules for network, secrets, and git push; never bypassPermissions.",
+          "correct": true,
+          "explain": "正解。無人実行は許可リスト＋拒否ルールで最小権限にする。",
+          "textZh": "明确的白名单（文件编辑和 lint 命令），并对网络、密钥和 git push 设置拒绝规则；绝不使用 bypassPermissions。"
+        },
+        {
+          "text": "bypassPermissions so the job never stalls.",
+          "correct": false,
+          "explain": "不適。無人実行で全権限を与えるのは危険。",
+          "textZh": "使用 bypassPermissions，这样任务不会卡住。"
+        },
+        {
+          "text": "default mode, so a human approves each step in CI.",
+          "correct": false,
+          "explain": "不適。無人の CI では承認できない。",
+          "textZh": "使用 default 模式，在 CI 中由人逐步批准。"
+        },
+        {
+          "text": "plan mode, so it edits files.",
+          "correct": false,
+          "explain": "不適。plan モードは計画だけで編集しない。",
+          "textZh": "使用 plan 模式让它修改文件。"
+        }
+      ],
+      "objective": "Agent SDK and Claude Code Configuration",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "一个 CI 任务以无头模式运行 Claude Code 来修复 lint 错误。哪种权限配置最好？",
+      "commentaryZh": "7.2：权限模式包括 default、acceptEdits、plan、auto、dontAsk、bypassPermissions。无人值守的 CI 应使用明确的允许/拒绝规则，绝不跳过权限检查。"
+    },
+    {
+      "id": "rp7-006",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A developer wants Claude Code to propose an approach for a risky refactor without changing any files yet. Which permission mode fits?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "plan mode.",
+          "correct": true,
+          "explain": "正解。計画を立てるだけで変更しない。",
+          "textZh": "plan 模式。"
+        },
+        {
+          "text": "acceptEdits.",
+          "correct": false,
+          "explain": "不適。編集を自動で受け入れてしまう。",
+          "textZh": "acceptEdits。"
+        },
+        {
+          "text": "bypassPermissions.",
+          "correct": false,
+          "explain": "不適。すべてを許可してしまう。",
+          "textZh": "bypassPermissions。"
+        },
+        {
+          "text": "dontAsk with all tools allowed.",
+          "correct": false,
+          "explain": "不適。確認なしで実行される。",
+          "textZh": "dontAsk 并允许所有工具。"
+        }
+      ],
+      "objective": "Agent SDK and Claude Code Configuration",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "开发者希望 Claude Code 先为一项有风险的重构提出方案，但暂时不修改任何文件。哪种权限模式合适？",
+      "commentaryZh": "plan 模式让 Claude 先分析和规划，不执行修改；适合高风险变更前的方案讨论。"
+    },
+    {
+      "id": "rp7-007",
+      "domain": "D7",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO configurations make an Agent SDK agent safer in production?",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "A PreToolUse hook that blocks destructive commands deterministically.",
+          "correct": true,
+          "explain": "正解。PreToolUseフックで決定的に強制できる。",
+          "textZh": "一个确定性拦截破坏性命令的 PreToolUse 钩子。"
+        },
+        {
+          "text": "Subagent definitions with restricted tool lists.",
+          "correct": true,
+          "explain": "正解。サブエージェントのツールを絞る最小権限。",
+          "textZh": "工具列表受限的子代理定义。"
+        },
+        {
+          "text": "Granting every subagent all tools.",
+          "correct": false,
+          "explain": "不適。全ツール付与は権限が広すぎる。",
+          "textZh": "给每个子代理所有工具。"
+        },
+        {
+          "text": "Relying only on the system prompt for safety.",
+          "correct": false,
+          "explain": "不適。確率的な制御のみ。",
+          "textZh": "只依靠系统提示保证安全。"
+        }
+      ],
+      "objective": "Agent SDK and Claude Code Configuration",
+      "reference": "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "哪两项配置能让 Agent SDK 代理在生产中更安全？",
+      "commentaryZh": "生产环境中的安全来自确定性的控制：钩子拦截危险操作，子代理只拿必要的工具。"
+    },
+    {
+      "id": "rp7-008",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A nightly job must run Claude Code without a terminal and feed results into a dashboard. Which configuration fits BEST?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Headless mode (claude -p) with JSON output, explicit allowed tools, and a fixed working directory.",
+          "correct": true,
+          "explain": "正解。非対話・機械可読・最小権限。",
+          "textZh": "无头模式（claude -p），JSON 输出，明确允许的工具，以及固定的工作目录。"
+        },
+        {
+          "text": "An interactive session started by cron.",
+          "correct": false,
+          "explain": "不適。対話入力を待って止まる。",
+          "textZh": "用 cron 启动一个交互式会话。"
+        },
+        {
+          "text": "bypassPermissions with text output.",
+          "correct": false,
+          "explain": "不適。安全でなく、解析もしにくい。",
+          "textZh": "bypassPermissions 加文本输出。"
+        },
+        {
+          "text": "A developer running it by hand each night.",
+          "correct": false,
+          "explain": "不適。自動化になっていない。",
+          "textZh": "开发者每晚手动运行。"
+        }
+      ],
+      "objective": "Agent SDK and Claude Code Configuration",
+      "reference": "https://code.claude.com/docs/en/headless",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "一个夜间任务必须在没有终端的情况下运行 Claude Code，并把结果送入仪表盘。哪种配置最合适？",
+      "commentaryZh": "无人运行用无头模式和机器可读的输出，并配合最小权限；解析终端文本既不稳定也不安全。"
+    },
+    {
+      "id": "rp7-009",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A team merges large AI-generated pull requests with only a quick glance because \"tests pass.\" Which process change BEST preserves human ownership?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Require a named human reviewer who understands and approves each change, with PRs kept small enough to review.",
+          "correct": true,
+          "explain": "正解。責任を持つ人を明確にし、レビュー可能な単位にする。",
+          "textZh": "要求有一位具名的人类审阅者理解并批准每项改动，并把 PR 控制在可以审阅的大小。"
+        },
+        {
+          "text": "Let the AI approve its own PRs.",
+          "correct": false,
+          "explain": "不適。責任の所在がなくなる。",
+          "textZh": "让 AI 批准自己的 PR。"
+        },
+        {
+          "text": "Skip review when tests pass.",
+          "correct": false,
+          "explain": "不適。テストは意図や設計の妥当性を保証しない。",
+          "textZh": "测试通过就跳过审阅。"
+        },
+        {
+          "text": "Hide which code was AI-generated.",
+          "correct": false,
+          "explain": "不適。AI生成箇所を隠すのは透明性に反する。",
+          "textZh": "隐瞒哪些代码是 AI 生成的。"
+        }
+      ],
+      "objective": "Accountability for AI-Generated Code",
+      "reference": "https://code.claude.com/docs/en/security",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "团队只扫一眼就合并大型的 AI 生成拉取请求，理由是「测试通过了」。哪项流程改动最能保持人对代码的所有权？",
+      "commentaryZh": "7.3：AI 写的代码仍由人负责。要有具名的审阅者真正理解并批准改动，PR 要小到可以认真审查。"
+    },
+    {
+      "id": "rp7-010",
+      "domain": "D7",
+      "type": "multi",
+      "difficulty": 2,
+      "stem": "Which TWO practices support accountability for AI-generated code?",
+      "selectCount": 2,
+      "choices": [
+        {
+          "text": "Mark AI-assisted commits or PRs so reviewers know what to scrutinize.",
+          "correct": true,
+          "explain": "正解。透明性とレビューの焦点。",
+          "textZh": "标注 AI 辅助的提交或 PR，让审阅者知道重点检查什么。"
+        },
+        {
+          "text": "Keep CODEOWNERS and required reviews for sensitive paths regardless of author.",
+          "correct": true,
+          "explain": "正解。重要な箇所に責任者を残す。",
+          "textZh": "无论作者是谁，敏感路径都保留 CODEOWNERS 和必需审阅。"
+        },
+        {
+          "text": "Exempt AI-generated code from security scanning.",
+          "correct": false,
+          "explain": "不適。AI生成コードこそセキュリティスキャンが必要。",
+          "textZh": "让 AI 生成的代码免于安全扫描。"
+        },
+        {
+          "text": "Assign ownership of the code to the AI.",
+          "correct": false,
+          "explain": "不適。AI は責任を負えない。",
+          "textZh": "把代码的所有权分配给 AI。"
+        }
+      ],
+      "objective": "Accountability for AI-Generated Code",
+      "reference": "https://code.claude.com/docs/en/security",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "哪两项做法支持对 AI 生成代码的问责？",
+      "commentaryZh": "问责机制：透明标注 AI 参与、敏感路径保留代码负责人和必需审阅，AI 生成的代码同样要做安全扫描。"
+    },
+    {
+      "id": "rp7-011",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 3,
+      "stem": "An autonomous coding agent can open and merge its own PRs into main. What is the BEST control?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "Allow it to open PRs but require branch protection with human approval for merges.",
+          "correct": true,
+          "explain": "正解。マージという最終判断を人に残す。",
+          "textZh": "允许它创建 PR，但用分支保护要求人工批准才能合并。"
+        },
+        {
+          "text": "Let it merge if tests pass.",
+          "correct": false,
+          "explain": "不適。人の責任が消える。",
+          "textZh": "测试通过就让它合并。"
+        },
+        {
+          "text": "Remove tests to speed up merges.",
+          "correct": false,
+          "explain": "不適。品質の統制を失う。",
+          "textZh": "去掉测试来加快合并。"
+        },
+        {
+          "text": "Give it admin rights to bypass protection.",
+          "correct": false,
+          "explain": "不適。管理者権限で保護を回避するのは統制を破る。",
+          "textZh": "给它管理员权限绕过保护。"
+        }
+      ],
+      "objective": "Accountability for AI-Generated Code",
+      "reference": "https://code.claude.com/docs/en/settings",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "一个自主编程代理可以自己创建 PR 并合并到 main。最好的控制是什么？",
+      "commentaryZh": "AI 可以起草和提交，但合并到主干的决定和责任要留给人，用分支保护强制执行。"
+    },
+    {
+      "id": "rp7-012",
+      "domain": "D7",
+      "type": "mcq",
+      "difficulty": 2,
+      "stem": "A security incident traces to an AI-generated function. Who is accountable?",
+      "selectCount": 1,
+      "choices": [
+        {
+          "text": "The humans and team who reviewed, approved, and own that code under the team's process.",
+          "correct": true,
+          "explain": "正解。AI ではなく、レビューし承認した人とチームが責任を持つ。",
+          "textZh": "按照团队流程审阅、批准并拥有该代码的人和团队。"
+        },
+        {
+          "text": "The AI model.",
+          "correct": false,
+          "explain": "不適。AI は説明責任を負えない。",
+          "textZh": "AI 模型。"
+        },
+        {
+          "text": "No one, because the code was generated.",
+          "correct": false,
+          "explain": "不適。責任の空白を作る。",
+          "textZh": "没有人，因为代码是生成的。"
+        },
+        {
+          "text": "The model provider only.",
+          "correct": false,
+          "explain": "不適。利用側の責任は消えない。",
+          "textZh": "只有模型提供商。"
+        }
+      ],
+      "objective": "Accountability for AI-Generated Code",
+      "reference": "https://code.claude.com/docs/en/security",
+      "reviewedAt": "2026-11-21",
+      "stemZh": "一次安全事件追溯到一个 AI 生成的函数。谁应负责？",
+      "commentaryZh": "使用 AI 生成代码不改变责任归属：审阅、批准并维护代码的人和团队负责。流程设计要让这一点清晰。"
     }
   ]
 }
