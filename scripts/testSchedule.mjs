@@ -126,7 +126,7 @@ test("日ごと・週ごとの合計と達成率（完了の割合）", () => {
   assert.equal(S.weekSummary(S.emptyData(), "2026-11-30").rate, 0);
 });
 
-test("前の週の予定をコピー（同じ曜日、状態は未着手、時刻は空、今ある予定は残す）", () => {
+test("前の週の予定をコピー（同じ曜日、項目名だけ：メモは空・状態は未着手・時刻は空、今ある予定は残す）", () => {
   let d = S.emptyData();
   d = S.addItem(d, "2026-11-23", { title: "月の予定", subject: "eiken", memo: "m" });
   d = S.addItem(d, "2026-11-29", { title: "日の予定" });
@@ -140,7 +140,7 @@ test("前の週の予定をコピー（同じ曜日、状態は未着手、時�
   assert.equal(mon[1].status, "todo");
   assert.equal(mon[1].start, "");
   assert.equal(mon[1].subject, "eiken");
-  assert.equal(mon[1].memo, "m");
+  assert.equal(mon[1].memo, "");
   assert.notEqual(mon[1].id, first.id);
   assert.equal(S.itemsOf(r.data, "2026-12-06")[0].title, "日の予定");
   assert.equal(S.itemsOf(r.data, "2026-11-23")[0].status, "done", "前の週はそのまま");
