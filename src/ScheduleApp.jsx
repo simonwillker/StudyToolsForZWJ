@@ -329,12 +329,12 @@ export default function ScheduleApp({ learner, onBack }) {
   const handleCopy = () => {
     const thisCount = week.total;
     const q = thisCount
-      ? `前の週の予定（${prevWeekCount}項目）を、今の週の予定に足します（今ある ${thisCount} 項目はそのまま）。よろしいですか？`
-      : `前の週の予定（${prevWeekCount}項目）を、同じ曜日にコピーします。よろしいですか？`;
+      ? `前の週の予定（${prevWeekCount}項目）の項目名を、今の週の予定に足します（今ある ${thisCount} 項目はそのまま。メモ・時刻・状態はコピーしません）。よろしいですか？`
+      : `前の週の予定（${prevWeekCount}項目）の項目名を、同じ曜日にコピーします（メモ・時刻・状態はコピーしません）。よろしいですか？`;
     if (!window.confirm(q)) return;
     const r = copyPreviousWeek(data, monday);
     commit(r.data);
-    setMsg({ kind: "ok", text: `${r.added} 項目をコピーしました（状態は未着手、時刻は空）。` });
+    setMsg({ kind: "ok", text: `${r.added} 項目をコピーしました（項目名だけ。メモ・時刻は空、状態は未着手）。` });
   };
 
   const handleExport = () => {
@@ -528,7 +528,7 @@ export default function ScheduleApp({ learner, onBack }) {
         </div>
 
         {prevWeekCount > 0 && (
-          <button className="sc-copy" onClick={handleCopy}>📋 前の週の予定をこの週にコピー（{prevWeekCount}項目）</button>
+          <button className="sc-copy" onClick={handleCopy}>📋 前の週の項目名をこの週にコピー（{prevWeekCount}項目）</button>
         )}
         {msg && (
           <div className={`sc-msg ${msg.kind}`}>
