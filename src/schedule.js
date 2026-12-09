@@ -284,7 +284,7 @@ export function finishItem(data, date, id, status = "done", now = new Date()) {
 }
 
 /** 前の週の予定を、同じ曜日にコピー（今週の予定に足す）。足した数を返す。
-    v1.67.0〜 コピーするのは項目名（と科目の印）だけ。メモ・状態・時刻はコピーしない（未着手・空） */
+    v1.71.0〜 コピーするのは項目名（と科目の印）だけ。メモ・状態・時刻はコピーしない（未着手・空） */
 export function copyPreviousWeek(data, mondayStr) {
   const prev = addDays(mondayStr, -7);
   let next = data;
