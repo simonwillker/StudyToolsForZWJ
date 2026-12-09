@@ -126,6 +126,36 @@ test("日ごと・週ごとの合計と達成率（完了の割合）", () => {
   assert.equal(S.weekSummary(S.emptyData(), "2026-11-30").rate, 0);
 });
 
+test("毎日の学習時間：時刻のある項目だけ足す・分類ごと・期間のまとめ（平均は今日まで）", () => {
+  let d = S.emptyData();
+  const add = (date, f) => {
+    d = S.addItem(d, date, f);
+    const items = S.itemsOf(d, date);
+    if (f.start) d = S.updateItem(d, date, items[items.length - 1].id, { start: f.start, end: f.end, status: "done" });
+  };
+  add("2026-12-07", { title: "英単語", subject: "eiken", start: "09:00", end: "09:30" });
+  add("2026-12-07", { title: "算数", subject: "sapix", start: "10:00", end: "11:15" });
+  add("2026-12-07", { title: "時刻なし", subject: "eiken" });
+  add("2026-12-08", { title: "読書", start: "20:00", end: "20:20" });
+  add("2026-12-10", { title: "先の日", subject: "eiken", start: "09:00", end: "10:00" });
+  const day = S.dayMinutes(S.itemsOf(d, "2026-12-07"));
+  assert.deepEqual(day, { minutes: 105, bySubject: { eiken: 30, sapix: 75 } });
+  assert.deepEqual(S.dayMinutes(S.itemsOf(d, "2026-12-08")).bySubject, { "": 20 });
+  const list = S.dailyTotals(d, "2026-12-07", "2026-12-13");
+  assert.equal(list.length, 7);
+  assert.deepEqual(list.map((x) => x.minutes), [105, 20, 0, 60, 0, 0, 0]);
+  const sum = S.totalsSummary(list, "2026-12-09");
+  assert.equal(sum.minutes, 125, "先の日（12/10）は数えない");
+  assert.equal(sum.days, 3);
+  assert.equal(sum.studiedDays, 2);
+  assert.equal(sum.avg, 42);
+  assert.deepEqual(sum.best, { date: "2026-12-07", minutes: 105 });
+  assert.deepEqual(sum.bySubject, { eiken: 30, sapix: 75, "": 20 });
+  const empty = S.totalsSummary(S.dailyTotals(S.emptyData(), "2026-12-01", "2026-12-03"), "2026-12-09");
+  assert.equal(empty.avg, 0);
+  assert.equal(empty.best, null);
+});
+
 test("前の週の予定をコピー（同じ曜日、項目名だけ：メモは空・状態は未着手・時刻は空、今ある予定は残す）", () => {
   let d = S.emptyData();
   d = S.addItem(d, "2026-11-23", { title: "月の予定", subject: "eiken", memo: "m" });

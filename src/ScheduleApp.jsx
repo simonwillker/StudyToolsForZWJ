@@ -8,6 +8,7 @@ import {
   loadSchedule, saveSchedule,
   isDayOpen, setDayOpen, setWeekOpen, loadFolds, saveFolds,
   loadBoard, saveBoard, BOARD_MAX_LENGTH,
+  dailyTotals, totalsSummary,
 } from "./schedule";
 import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./scheduleBackup";
 import { getSyncConfig, getSyncStatus, onSyncStatus, syncNow } from "./cloudSync";
@@ -225,6 +226,89 @@ function BulletinBoard({ board, onSave }) {
   );
 }
 
+/** 📊 毎日の学習時間（v1.73.0〜）：日ごとの合計を、分類の色で積んだ横棒で並べる。期間は表示中の週・直近 30 日 */
+const TIME_RANGES = [
+  { id: "week", label: "この週" },
+  { id: "30", label: "直近30日" },
+];
+const TIME_OPEN_KEY = "studyToolsScheduleTimeOpenV1";
+
+function StudyTimeLog({ data, monday, today }) {
+  const [open, setOpen] = useState(() => {
+    try {
+      return window.localStorage.getItem(TIME_OPEN_KEY) !== "0";
+    } catch (e) {
+      return true;
+    }
+  });
+  const [range, setRange] = useState("week");
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    try {
+      window.localStorage.setItem(TIME_OPEN_KEY, next ? "1" : "0");
+    } catch (e) {
+      // 覚えられなくても動く
+    }
+  };
+  const list = useMemo(() => {
+    if (range === "30") return dailyTotals(data, addDays(today, -29), today).reverse();
+    return dailyTotals(data, monday, addDays(monday, 6));
+  }, [data, monday, today, range]);
+  const sum = useMemo(() => totalsSummary(list, today), [list, today]);
+  const max = Math.max(60, ...list.map((x) => x.minutes));
+  const subjects = SUBJECTS.filter((sb) => sum.bySubject[sb.id]);
+
+  return (
+    <div className="sc-time">
+      <button className="sc-time-head" onClick={toggle} aria-expanded={open}>
+        <span>{open ? "▾" : "▸"} 📊 毎日の学習時間</span>
+        <span className="sc-time-head-sum">
+          {range === "week" ? "この週" : "30日"} 合計 <b>{formatMinutes(sum.minutes)}</b>
+        </span>
+      </button>
+      {open && (
+        <div className="sc-time-body">
+          <div className="sc-time-ranges">
+            {TIME_RANGES.map((r) => (
+              <button key={r.id} className={`sc-time-range ${range === r.id ? "on" : ""}`} onClick={() => setRange(r.id)}>{r.label}</button>
+            ))}
+          </div>
+          <div className="sc-time-stats">
+            <div><small>合計</small><b>{formatMinutes(sum.minutes)}</b></div>
+            <div><small>1日平均</small><b>{formatMinutes(sum.avg)}</b></div>
+            <div><small>勉強した日</small><b>{sum.studiedDays}<span>／{sum.days}日</span></b></div>
+            <div><small>いちばん長い日</small><b>{sum.best ? formatMinutes(sum.best.minutes) : "—"}</b>{sum.best && <span className="sc-time-best">{dayLabel(sum.best.date)}</span>}</div>
+          </div>
+          <div className="sc-time-rows">
+            {list.map((x) => (
+              <div key={x.date} className={`sc-time-row ${x.date === today ? "today" : ""} ${x.date > today ? "future" : ""}`}>
+                <div className="sc-time-date">{dayLabel(x.date)}</div>
+                <div className="sc-time-track" aria-hidden="true">
+                  {SUBJECTS.map((sb) =>
+                    x.bySubject[sb.id] ? (
+                      <span key={sb.id} style={{ width: `${(x.bySubject[sb.id] / max) * 100}%`, background: sb.color || "#9AA093" }} />
+                    ) : null
+                  )}
+                </div>
+                <div className="sc-time-min">{x.minutes ? formatMinutes(x.minutes) : x.date > today ? "" : "0分"}</div>
+              </div>
+            ))}
+          </div>
+          {subjects.length > 0 && (
+            <div className="sc-time-legend">
+              {subjects.map((sb) => (
+                <span key={sb.id}><i style={{ background: sb.color || "#9AA093" }} />{sb.label} {formatMinutes(sum.bySubject[sb.id])}</span>
+              ))}
+            </div>
+          )}
+          <div className="sc-time-note">開始と終了の時刻を記録した項目の時間を、日ごとに足しています（「▶ 開始」「■ 終了」か「✎ 編集」で時刻を入れた項目）。</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ScheduleApp({ learner, onBack }) {
   const [data, setData] = useState(() => loadSchedule(learner));
   const [board, setBoard] = useState(() => loadBoard(learner));
@@ -379,6 +463,32 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-nav button { background: #fff; border: 1.5px solid #D8DCD3; border-radius: 10px; padding: 7px 12px; cursor: pointer; font-size: 14px; white-space: nowrap; color: #2B2E28; }
         .sc-nav-today { text-align: center; margin-bottom: 12px; min-height: 22px; }
         .sc-nav-today button { background: none; border: none; color: var(--c); font-weight: 800; text-decoration: underline; cursor: pointer; font-size: 13px; }
+        .sc-time { background: #fff; border: 1px solid #E4E2DA; border-radius: 12px; margin-bottom: 12px; }
+        .sc-time-head { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; background: none; border: none; padding: 12px 16px; font-size: 15px; font-weight: 800; color: #2B2E28; cursor: pointer; text-align: left; font-family: inherit; }
+        .sc-time-head-sum { font-size: 13px; font-weight: 400; color: #6B7280; }
+        .sc-time-head-sum b { color: #2F7A4F; font-size: 15px; }
+        .sc-time-body { padding: 0 16px 14px; }
+        .sc-time-ranges { display: flex; gap: 8px; margin-bottom: 10px; }
+        .sc-time-range { border: 1.5px solid #2F7A4F; background: #fff; color: #2F7A4F; border-radius: 999px; padding: 5px 14px; font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit; }
+        .sc-time-range.on { background: #2F7A4F; color: #fff; }
+        .sc-time-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+        @media (max-width: 560px) { .sc-time-stats { grid-template-columns: repeat(2, 1fr); } }
+        .sc-time-stats > div { background: #F7F6F2; border-radius: 10px; padding: 8px 10px; }
+        .sc-time-stats small { display: block; font-size: 11.5px; color: #6B7280; }
+        .sc-time-stats b { font-size: 17px; color: #2B2E28; }
+        .sc-time-stats b span { font-size: 12px; font-weight: 400; color: #6B7280; }
+        .sc-time-best { display: block; font-size: 11.5px; color: #6B7280; }
+        .sc-time-rows { display: flex; flex-direction: column; gap: 4px; }
+        .sc-time-row { display: grid; grid-template-columns: 7.5em 1fr 6.5em; align-items: center; gap: 8px; font-size: 13px; }
+        .sc-time-row.today .sc-time-date { font-weight: 800; color: #2F7A4F; }
+        .sc-time-row.future { opacity: .45; }
+        .sc-time-date { white-space: nowrap; color: #4B5563; }
+        .sc-time-track { height: 14px; background: #F0EFE9; border-radius: 999px; overflow: hidden; display: flex; }
+        .sc-time-track span { height: 100%; }
+        .sc-time-min { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .sc-time-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 12px; color: #4B5563; }
+        .sc-time-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+        .sc-time-note { margin-top: 8px; font-size: 11.5px; color: #9AA093; }
         .sc-sum { background: #fff; border: 1px solid #E4E2DA; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
         .sc-sum-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
         .sc-sum-rate { font-size: 28px; font-weight: 800; color: var(--c); font-variant-numeric: tabular-nums; }
@@ -526,6 +636,8 @@ export default function ScheduleApp({ learner, onBack }) {
             ))}
           </div>
         </div>
+
+        <StudyTimeLog data={data} monday={monday} today={today} />
 
         {prevWeekCount > 0 && (
           <button className="sc-copy" onClick={handleCopy}>📋 前の週の項目名をこの週にコピー（{prevWeekCount}項目）</button>
