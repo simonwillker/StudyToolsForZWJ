@@ -6,7 +6,8 @@
 
    - 保存：localStorage の scheduleV1（勉強者ごと。ZWJ は名前なし、ほかは "::ZY" など）
      { version: 1, days: { "2026-11-30": { items: [項目…] } }, removed: { 項目id: 消した時刻(ms) }, updatedAt }
-     項目：{ id, title, memo, subject, status, start: "HH:MM" | "", end: "HH:MM" | "", u: 最後に変えた時刻(ms) }
+     項目：{ id, title, memo, subject, status, start: "HH:MM" | "", end: "HH:MM" | "", plan: "HH:MM" | "", planMin, u: 最後に変えた時刻(ms) }
+     start・end は実際にやった時刻、plan・planMin は「🧱 ブロック」で置いた予定の時刻と長さ（v1.74.0〜）
    - 端末をまたいだ同期（v1.48.1〜）は項目ごとに合わせる（mergeScheduleData）。
      同じ項目は u が新しいほう、消した項目は removed に残して、ほかの端末から生き返らないようにする
    - GitHub 同期（cloudSync.js の対象キー）とバックアップ（scheduleBackup.js）の対象
@@ -205,6 +206,91 @@ export function totalsSummary(list, today) {
   return { minutes, days: past.length, studiedDays, avg: past.length ? Math.round(minutes / past.length) : 0, best, bySubject };
 }
 
+/* ---------- 🧱 ブロック：時間割に置く予定（v1.74.0〜） ---------- */
+
+/** 時間割の範囲（分）と 1 マス（分） */
+export const GRID_START = 6 * 60;
+export const GRID_END = 24 * 60;
+export const SLOT_MIN = 15;
+export const DEFAULT_PLAN_MIN = 30;
+export const MAX_PLAN_MIN = 4 * 60;
+
+export function clampPlanMin(v) {
+  const n = Math.round(Number(v) / SLOT_MIN) * SLOT_MIN;
+  if (!Number.isFinite(n) || n < SLOT_MIN) return DEFAULT_PLAN_MIN;
+  return Math.min(MAX_PLAN_MIN, n);
+}
+
+/** "HH:MM" → 分（置いていなければ null） */
+export function planStartMin(item) {
+  return toMinutes(item && item.plan);
+}
+
+/** 分 → "HH:MM" */
+export function minToClock(min) {
+  return `${pad(Math.floor(min / 60))}:${pad(min % 60)}`;
+}
+
+/** 時間割に置いた項目（開始の早い順） */
+export function placedItems(items) {
+  return (items || []).filter((it) => planStartMin(it) !== null).sort((a, b) => planStartMin(a) - planStartMin(b));
+}
+
+/** まだ置いていない項目（並びはそのまま） */
+export function unplacedItems(items) {
+  return (items || []).filter((it) => planStartMin(it) === null);
+}
+
+/**
+ * 長さ len の項目を want（分）のあたりに置ける開始時刻。ほかのブロックと重ねない。
+ * want から下（あと）へ詰めて探し、入らなければ上（まえ）へ。どこにも入らなければ null
+ */
+export function findFreeStart(items, id, want, len) {
+  const busy = placedItems(items)
+    .filter((it) => it.id !== id)
+    .map((it) => [planStartMin(it), planStartMin(it) + clampPlanMin(it.planMin)]);
+  const fits = (s) => s >= GRID_START && s + len <= GRID_END && busy.every(([a, b]) => s + len <= a || s >= b);
+  const w = Math.min(Math.max(GRID_START, Math.round(want / SLOT_MIN) * SLOT_MIN), GRID_END - len);
+  for (let s = w; s + len <= GRID_END; s += SLOT_MIN) if (fits(s)) return s;
+  for (let s = w - SLOT_MIN; s >= GRID_START; s -= SLOT_MIN) if (fits(s)) return s;
+  return null;
+}
+
+/** 項目を時間割に置く（動かす）。入らなければ data をそのまま返す。{ data, placedAt: 分 | null } */
+export function placeItem(data, date, id, want, len) {
+  const items = itemsOf(data, date);
+  const it = items.find((x) => x.id === id);
+  if (!it) return { data, placedAt: null };
+  const size = clampPlanMin(len || it.planMin);
+  const at = findFreeStart(items, id, want, size);
+  if (at === null) return { data, placedAt: null };
+  return { data: updateItem(data, date, id, { plan: minToClock(at), planMin: size }), placedAt: at };
+}
+
+/** 長さを変える（15 分ずつ）。下のブロックにぶつかるなら、入る長さまで */
+export function resizeItem(data, date, id, len) {
+  const items = itemsOf(data, date);
+  const it = items.find((x) => x.id === id);
+  if (!it) return data;
+  const size = clampPlanMin(len);
+  const s = planStartMin(it);
+  if (s === null) return updateItem(data, date, id, { planMin: size });
+  for (let L = size; L >= SLOT_MIN; L -= SLOT_MIN) {
+    if (findFreeStart(items, id, s, L) === s) return updateItem(data, date, id, { planMin: L });
+  }
+  return data;
+}
+
+/** 時間割から外す（トレーにもどす） */
+export function unplaceItem(data, date, id) {
+  return updateItem(data, date, id, { plan: "" });
+}
+
+/** その日に置いた予定の合計（分） */
+export function plannedMinutes(items) {
+  return placedItems(items).reduce((n, it) => n + clampPlanMin(it.planMin), 0);
+}
+
 /* ---------- データ（変更はすべて新しいオブジェクトを返す） ---------- */
 
 export function emptyData() {
@@ -233,6 +319,8 @@ export function normalize(raw) {
         status: statusOf(it.status).id,
         start: normClock(it.start),
         end: normClock(it.end),
+        plan: normClock(it.plan),
+        planMin: clampPlanMin(it.planMin),
         u: Number(it.u) > 0 ? Number(it.u) : 0,
       }));
     if (items.length) out.days[date] = { items };
@@ -277,6 +365,8 @@ export function addItem(data, date, fields) {
     status: "todo",
     start: "",
     end: "",
+    plan: "",
+    planMin: DEFAULT_PLAN_MIN,
     u: stamp(),
   };
   return withItems(data, date, [...itemsOf(data, date), item]);
@@ -289,9 +379,10 @@ export function updateItem(data, date, id, patch) {
     if (patch.title !== undefined) next.title = String(patch.title).trim() || it.title;
     if (patch.subject !== undefined) next.subject = subjectOf(patch.subject).id;
     if (patch.status !== undefined) next.status = statusOf(patch.status).id;
-    ["start", "end"].forEach((k) => {
+    ["start", "end", "plan"].forEach((k) => {
       if (patch[k] !== undefined) next[k] = normClock(patch[k]);
     });
+    if (patch.planMin !== undefined) next.planMin = clampPlanMin(patch.planMin);
     return next;
   });
   return withItems(data, date, items);
@@ -336,7 +427,7 @@ export function copyPreviousWeek(data, mondayStr) {
     const from = itemsOf(data, addDays(prev, i));
     if (!from.length) continue;
     const date = addDays(mondayStr, i);
-    const copies = from.map((it) => ({ id: newId(), title: it.title, memo: "", subject: it.subject, status: "todo", start: "", end: "", u: stamp() }));
+    const copies = from.map((it) => ({ id: newId(), title: it.title, memo: "", subject: it.subject, status: "todo", start: "", end: "", plan: "", planMin: DEFAULT_PLAN_MIN, u: stamp() }));
     next = withItems(next, date, [...itemsOf(next, date), ...copies]);
     added += copies.length;
   }

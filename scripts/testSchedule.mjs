@@ -126,6 +126,69 @@ test("日ごと・週ごとの合計と達成率（完了の割合）", () => {
   assert.equal(S.weekSummary(S.emptyData(), "2026-11-30").rate, 0);
 });
 
+test("🧱 ブロック：時間割に置く・重ねない（あとへ詰める、入らなければまえ）・長さ・外す・同期で残る", () => {
+  const D = "2026-12-10";
+  let d = S.emptyData();
+  ["英単語", "算数", "読書", "漢字"].forEach((t) => (d = S.addItem(d, D, { title: t })));
+  const [a, b, c, k] = S.itemsOf(d, D);
+  assert.equal(a.plan, "");
+  assert.equal(a.planMin, 30);
+  assert.equal(S.unplacedItems(S.itemsOf(d, D)).length, 4);
+  // 18:00 に 30 分
+  let r = S.placeItem(d, D, a.id, 18 * 60, 30);
+  d = r.data;
+  assert.equal(r.placedAt, 18 * 60);
+  assert.equal(S.itemsOf(d, D)[0].plan, "18:00");
+  // 18:10 あたりに 45 分 → 重なるので 18:30 へ詰める（15 分にそろえる）
+  r = S.placeItem(d, D, b.id, 18 * 60 + 10, 45);
+  d = r.data;
+  assert.equal(S.itemsOf(d, D)[1].plan, "18:30");
+  // 23:30 に 60 分 → 下に入らないので上（22:45 以前で、空いている 23:00）へ
+  r = S.placeItem(d, D, c.id, 23 * 60 + 30, 60);
+  d = r.data;
+  assert.equal(S.itemsOf(d, D)[2].plan, "23:00");
+  assert.deepEqual(S.placedItems(S.itemsOf(d, D)).map((x) => x.title), ["英単語", "算数", "読書"]);
+  assert.equal(S.plannedMinutes(S.itemsOf(d, D)), 135);
+  // 動かす：英単語を 18:30 へ → 算数とぶつかるので 19:15
+  d = S.placeItem(d, D, a.id, 18 * 60 + 30).data;
+  assert.equal(S.itemsOf(d, D)[0].plan, "19:15");
+  assert.equal(S.itemsOf(d, D)[0].planMin, 30, "長さはそのまま");
+  // 長さ：算数（18:30〜19:15）を 90 分に → 19:15 に英単語があるので 45 分のまま
+  d = S.resizeItem(d, D, b.id, 90);
+  assert.equal(S.itemsOf(d, D)[1].planMin, 45);
+  d = S.resizeItem(d, D, b.id, 15);
+  assert.equal(S.itemsOf(d, D)[1].planMin, 15);
+  // 外す
+  d = S.unplaceItem(d, D, c.id);
+  assert.equal(S.itemsOf(d, D)[2].plan, "");
+  assert.equal(S.unplacedItems(S.itemsOf(d, D)).map((x) => x.title).join(), "読書,漢字");
+  // 範囲外の値はそろえる
+  assert.equal(S.clampPlanMin(7), 30);
+  assert.equal(S.clampPlanMin(500), 240);
+  assert.equal(S.clampPlanMin(50), 45);
+  // 1 日がいっぱいなら置けない
+  let full = S.emptyData();
+  full = S.addItem(full, D, { title: "長い" });
+  full = S.addItem(full, D, { title: "入らない" });
+  const [l1, l2] = S.itemsOf(full, D);
+  for (let h = 6; h < 24; h += 4) {
+    full = S.addItem(full, D, { title: `枠${h}` });
+    const it = S.itemsOf(full, D).at(-1);
+    full = S.placeItem(full, D, it.id, h * 60, 240).data;
+  }
+  full = S.placeItem(full, D, l1.id, 22 * 60, 120).data;
+  const none = S.placeItem(full, D, l2.id, 12 * 60, 15);
+  assert.equal(none.placedAt, null);
+  assert.equal(none.data, full);
+  // 保存・同期で plan と planMin が残る
+  const n = S.normalize(JSON.parse(JSON.stringify(d)));
+  assert.equal(S.itemsOf(n, D)[1].plan, "18:30");
+  assert.equal(S.itemsOf(n, D)[1].planMin, 15);
+  const m = S.mergeScheduleData(d, S.normalize({ days: {} }));
+  assert.equal(S.itemsOf(m, D)[0].plan, "19:15");
+  void k;
+});
+
 test("毎日の学習時間：時刻のある項目だけ足す・分類ごと・期間のまとめ（平均は今日まで）", () => {
   let d = S.emptyData();
   const add = (date, f) => {

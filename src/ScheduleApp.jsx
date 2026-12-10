@@ -9,7 +9,9 @@ import {
   isDayOpen, setDayOpen, setWeekOpen, loadFolds, saveFolds,
   loadBoard, saveBoard, BOARD_MAX_LENGTH,
   dailyTotals, totalsSummary,
+  placeItem, resizeItem, unplaceItem, plannedMinutes, planStartMin, minToClock, clampPlanMin,
 } from "./schedule";
+import ScheduleBlocks from "./ScheduleBlocks";
 import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./scheduleBackup";
 import { getSyncConfig, getSyncStatus, onSyncStatus, syncNow } from "./cloudSync";
 import CloudSyncPanel from "./CloudSyncPanel";
@@ -20,6 +22,16 @@ import CloudSyncPanel from "./CloudSyncPanel";
    ============================================================ */
 
 const FONT = "'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif";
+
+/** 表示のしかた（📋 リスト／🧱 ブロック）。端末ごとに覚える（v1.74.0〜） */
+const VIEW_KEY = "studyToolsScheduleViewV1";
+function loadView() {
+  try {
+    return window.localStorage.getItem(VIEW_KEY) === "blocks" ? "blocks" : "list";
+  } catch (e) {
+    return "list";
+  }
+}
 
 function todayStr() {
   return ymd(new Date());
@@ -105,6 +117,9 @@ function ItemRow({ item, index, count, editing, finishing, actions }) {
             <span>{item.title}</span>
           </div>
           {item.memo && <div className="sc-item-memo">{item.memo}</div>}
+          {planStartMin(item) !== null && (
+            <div className="sc-item-plan">🧱 予定 {item.plan}〜{minToClock(planStartMin(item) + clampPlanMin(item.planMin))}</div>
+          )}
           <div className="sc-item-time">
             {item.start || item.end ? `${item.start || "--:--"}〜${item.end || (item.status === "doing" ? "（進行中）" : "--:--")}` : "時刻の記録なし"}
             {dur !== null && <b>　{formatMinutes(dur)}</b>}
@@ -315,6 +330,15 @@ export default function ScheduleApp({ learner, onBack }) {
   const [monday, setMonday] = useState(() => weekStart(todayStr()));
   const [today, setToday] = useState(todayStr);
   const [editing, setEditing] = useState(null); // "date|id"
+  const [view, setView] = useState(loadView);
+  const changeView = (v) => {
+    setView(v);
+    try {
+      window.localStorage.setItem(VIEW_KEY, v);
+    } catch (e) {
+      // 覚えられなくても動く
+    }
+  };
   const [finishing, setFinishing] = useState(null); // "date|id"
   const [msg, setMsg] = useState(null);
   // 日ごとの折りたたみ（v1.52.0〜）。既定は今日だけ開く。開け閉めはこの端末に覚える
@@ -404,6 +428,14 @@ export default function ScheduleApp({ learner, onBack }) {
       commit(finishItem(data, date, id, status));
       setFinishing(null);
     },
+    place: (id, want, len) => {
+      const r = placeItem(data, date, id, want, len);
+      if (r.placedAt === null) return false;
+      commit(r.data);
+      return true;
+    },
+    resize: (id, len) => commit(resizeItem(data, date, id, len)),
+    unplace: (id) => commit(unplaceItem(data, date, id)),
     openEdit: (id) => { setEditing(`${date}|${id}`); setFinishing(null); },
     closeEdit: () => setEditing(null),
     openFinish: (id) => setFinishing(`${date}|${id}`),
@@ -513,6 +545,11 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-day-dots { flex-basis: 100%; display: flex; gap: 4px; padding-left: 18px; }
         .sc-day-dots i { width: 10px; height: 10px; border-radius: 3px; }
         .sc-fold-all { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+        .sc-fold-all { flex-wrap: wrap; align-items: center; }
+        .sc-item-plan { font-size: 12.5px; color: var(--c); font-weight: 700; margin-top: 2px; }
+        .sc-view { display: inline-flex; margin-right: auto; border: 1.5px solid var(--c); border-radius: 999px; overflow: hidden; }
+        .sc-fold-all .sc-view button { border: none; border-radius: 0; min-height: 36px; background: #fff; color: var(--c); }
+        .sc-fold-all .sc-view button.on { background: var(--c); color: #fff; }
         .sc-fold-all .sc-to-today { margin-right: auto; }
         .sc-fold-all button { min-height: 36px; background: #fff; border: 1.5px solid #D8DCD3; border-radius: 8px; padding: 4px 10px; font-size: 12.5px; font-weight: 700; color: #4B5563; cursor: pointer; font-family: inherit; }
         .sc-day-date { font-weight: 800; font-size: 16px; }
@@ -650,6 +687,10 @@ export default function ScheduleApp({ learner, onBack }) {
         )}
 
         <div className="sc-fold-all">
+          <div className="sc-view" role="group" aria-label="表示のしかた">
+            <button className={view === "list" ? "on" : ""} onClick={() => changeView("list")}>📋 リスト</button>
+            <button className={view === "blocks" ? "on" : ""} onClick={() => changeView("blocks")}>🧱 ブロック</button>
+          </div>
           {isThisWeek && <button className="sc-to-today" onClick={scrollToToday}>↓ 今日へ</button>}
           <button onClick={() => changeFolds(setWeekOpen(folds, days, true, today))}>▾ すべて開く</button>
           <button onClick={() => changeFolds(setWeekOpen(folds, days, false, today))}>▸ すべて閉じる</button>
@@ -675,7 +716,10 @@ export default function ScheduleApp({ learner, onBack }) {
                   {date === today && <span className="sc-today-badge">今日</span>}
                 </div>
                 {sum.total > 0 ? (
-                  <div className="sc-day-total">完了 <b>{sum.done}</b>／{sum.total}　合計 <b>{formatMinutes(sum.minutes)}</b></div>
+                  <div className="sc-day-total">
+                    完了 <b>{sum.done}</b>／{sum.total}　合計 <b>{formatMinutes(sum.minutes)}</b>
+                    {plannedMinutes(items) > 0 && <>　🧱 予定 <b>{formatMinutes(plannedMinutes(items))}</b></>}
+                  </div>
                 ) : (
                   !open && <div className="sc-day-total">予定なし</div>
                 )}
@@ -687,7 +731,20 @@ export default function ScheduleApp({ learner, onBack }) {
                   </div>
                 )}
               </button>
-              {open && <>
+              {open && view === "blocks" && <>
+              <ScheduleBlocks
+                date={date}
+                items={items}
+                isToday={date === today}
+                onPlace={actions.place}
+                onResize={actions.resize}
+                onUnplace={actions.unplace}
+                onStart={actions.start}
+                onFinish={actions.finish}
+              />
+              <AddForm onAdd={(f) => commit(addItem(data, date, f))} />
+              </>}
+              {open && view === "list" && <>
               {items.length === 0 && <div className="sc-empty">まだ予定がありません。</div>}
               {items.map((it, i) => (
                 <ItemRow
