@@ -108,4 +108,12 @@ test("Claude 認定：選んだ選択肢と正解（複数選択は ／ でつ�
   assert.equal(cert.missDetail(q, []).a, "（未回答）");
 });
 
+test("1日の回は新しい順（降順）、第N回は古い順に数える、内訳なしは最後", () => {
+  mem.clear();
+  const mk = (label, h) => ({ app: "英検マスター", label, startAt: `2026-12-10T0${h}:00:00.000Z`, endAt: `2026-12-10T0${h}:10:00.000Z`, attempted: 1, correct: 1, marks: "o" });
+  mem.set("studyLogV1", JSON.stringify({ days: { "2026-12-10": { sessions: [mk("単語", 1), mk("文法", 2), mk("単語", 3)] } } }));
+  const s = getDailySummaries()[0].sessions;
+  assert.deepEqual(s.map((x) => `${x.label}${x.round}`), ["単語2", "文法1", "単語1"]);
+});
+
 console.log(`\n勉強履歴（まちがえた問題）：${passed} 件 OK`);

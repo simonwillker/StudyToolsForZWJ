@@ -201,7 +201,7 @@ function entriesToSessions(entries) {
 }
 
 /**
- * 画面表示用：新しい日から順に、その日の回の一覧と合計。
+ * 画面表示用：新しい日から順に、その日の回の一覧（新しい回から）と合計。
  * 各回には、その日のうちで同じ内容を何回目にやったか（round）をつける。
  */
 export function getDailySummaries(learner) {
@@ -231,6 +231,9 @@ export function getDailySummaries(learner) {
         rounds[k] = (rounds[k] || 0) + 1;
         x.round = rounds[k];
       });
+      // 表示は新しい回から（降順、v1.75.0〜）。「第N回」は古い順に数えたまま。時刻のない「内訳なし」は最後
+      const timed = sessions.filter((x) => x.startAt).reverse();
+      sessions.splice(0, sessions.length, ...timed, ...sessions.filter((x) => !x.startAt));
       const attempted = sessions.reduce((n, x) => n + x.attempted, 0);
       const correct = sessions.reduce((n, x) => n + x.correct, 0);
       const firstAt = sessions.reduce((m, x) => (x.startAt && (!m || x.startAt < m) ? x.startAt : m), null);
