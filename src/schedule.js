@@ -162,6 +162,49 @@ export function weekSummary(data, mondayStr) {
   return { total, done: counts.done, counts, minutes, rate };
 }
 
+/* ---------- 毎日の学習時間（v1.73.0〜） ---------- */
+
+/** その日の学習時間（分）と、分類ごとの内訳。開始・終了の両方がある項目だけ数える */
+export function dayMinutes(items) {
+  const bySubject = {};
+  let minutes = 0;
+  (items || []).forEach((it) => {
+    const m = durationMinutes(it);
+    if (!m) return;
+    minutes += m;
+    const sub = subjectOf(it.subject).id;
+    bySubject[sub] = (bySubject[sub] || 0) + m;
+  });
+  return { minutes, bySubject };
+}
+
+/** from〜to（両端ふくむ、古い順）の毎日の学習時間 [{ date, minutes, bySubject }] */
+export function dailyTotals(data, from, to) {
+  const out = [];
+  for (let d = from, i = 0; d <= to && i < 400; d = addDays(d, 1), i += 1) {
+    out.push({ date: d, ...dayMinutes(itemsOf(data, d)) });
+  }
+  return out;
+}
+
+/**
+ * 期間のまとめ。平均は今日までの日数で割る（先の日は数えない）
+ * { minutes, days, studiedDays, avg, best: { date, minutes } | null, bySubject }
+ */
+export function totalsSummary(list, today) {
+  const past = (list || []).filter((x) => x.date <= today);
+  const bySubject = {};
+  let minutes = 0;
+  let best = null;
+  past.forEach((x) => {
+    minutes += x.minutes;
+    Object.entries(x.bySubject || {}).forEach(([k, v]) => (bySubject[k] = (bySubject[k] || 0) + v));
+    if (x.minutes > 0 && (!best || x.minutes > best.minutes)) best = { date: x.date, minutes: x.minutes };
+  });
+  const studiedDays = past.filter((x) => x.minutes > 0).length;
+  return { minutes, days: past.length, studiedDays, avg: past.length ? Math.round(minutes / past.length) : 0, best, bySubject };
+}
+
 /* ---------- データ（変更はすべて新しいオブジェクトを返す） ---------- */
 
 export function emptyData() {
