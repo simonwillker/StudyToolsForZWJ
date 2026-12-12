@@ -160,6 +160,12 @@ test("✅ 確認済み：終わった項目だけ・だれが・取り消し・�
   assert.equal(S.itemsOf(S.normalize({ days: { [D]: { items: [{ id: "x", title: "古い", status: "done" }] } } }), D)[0].checkedAt, 0);
 });
 
+test("分類に「柏小学」（v1.78.0〜）：えらべる・保存で残る", () => {
+  assert.equal(S.subjectOf("kashiwa").label, "柏小学");
+  let d = S.addItem(S.emptyData(), "2026-12-12", { title: "音読", subject: "kashiwa" });
+  assert.equal(S.itemsOf(S.normalize(JSON.parse(JSON.stringify(d))), "2026-12-12")[0].subject, "kashiwa");
+});
+
 test("🧱 ブロック：時間割に置く・重ねない（あとへ詰める、入らなければまえ）・長さ・外す・同期で残る", () => {
   const D = "2026-12-10";
   let d = S.emptyData();
