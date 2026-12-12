@@ -132,7 +132,7 @@ function ItemRow({ item, index, count, editing, finishing, actions }) {
   }
   const st = statusOf(item.status);
   return (
-    <div className={`sc-item ${isChecked(item) ? "checked" : ""}`} style={{ "--st": st.color, "--stbg": st.bg }}>
+    <div className={`sc-item ${isChecked(item) ? "checked" : canCheck(item) ? "waiting" : ""}`} style={{ "--st": st.color, "--stbg": st.bg }}>
       <div className="sc-item-top">
         <div className="sc-item-main">
           <div className="sc-item-title">
@@ -582,7 +582,12 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-btn.check { border-color: #2F7A4F; color: #2F7A4F; font-weight: 800; }
         .sc-checked { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; background: #DCFCE7; color: #166534; border-radius: 8px; padding: 4px 8px; font-size: 13px; font-weight: 800; }
         .sc-checked .sc-btn.link { font-size: 12px; font-weight: 400; min-height: 0; padding: 0 4px; }
-        .sc-item.checked { box-shadow: inset 4px 0 0 #22C55E; }
+        /* v1.77.0〜 終わって確認まち＝全体ピンク、確認済み＝全体緑 */
+        .sc-item.waiting, .sc-item.checked { border-radius: 10px; padding-right: 10px; margin: 6px 0 6px -4px; border-top: none; }
+        .sc-item.waiting { background: #FCE7F3; border-left-color: #EC4899; }
+        .sc-item.checked { background: #DCFCE7; border-left-color: #22C55E; }
+        .sc-item.waiting .sc-btn, .sc-item.checked .sc-btn { background: rgba(255,255,255,.85); }
+        .sc-item.checked .sc-checked { background: #fff; }
         .sc-item-plan { font-size: 12.5px; color: var(--c); font-weight: 700; margin-top: 2px; }
         .sc-view { display: inline-flex; margin-right: auto; border: 1.5px solid var(--c); border-radius: 999px; overflow: hidden; }
         .sc-fold-all .sc-view button { border: none; border-radius: 0; min-height: 36px; background: #fff; color: var(--c); }
