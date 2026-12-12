@@ -189,7 +189,7 @@ export default function ScheduleBlocks({ date, items, isToday, onPlace, onResize
             return (
               <div
                 key={it.id}
-                className={`sb-block ${selected === it.id ? "sel" : ""} ${drag && drag.id === it.id ? "lifting" : ""} ${it.status}`}
+                className={`sb-block ${selected === it.id ? "sel" : ""} ${drag && drag.id === it.id ? "lifting" : ""} ${it.status} ${isChecked(it) ? "checked" : it.status === "done" ? "waiting" : ""}`}
                 style={{ top: ((s - GRID_START) / SLOT_MIN) * ROW_PX, height: (len / SLOT_MIN) * ROW_PX, "--b": colorOf(it) }}
                 {...dragProps(it)}
               >
@@ -295,6 +295,8 @@ const CSS = `
 .sb-block.sel { outline: 3px solid #FDE68A; outline-offset: 1px; z-index: 4; }
 .sb-block.lifting { opacity: .35; }
 .sb-block.done { filter: saturate(.55) brightness(1.05); }
+.sb-block.waiting { border-color: #EC4899; border-width: 3px; }
+.sb-block.checked { border-color: #22C55E; border-width: 3px; filter: none; }
 .sb-block.doing { animation: sb-pulse 1.4s ease-in-out infinite; }
 .sb-block.skipped { opacity: .55; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 6px, transparent 6px 12px); }
 @keyframes sb-pulse { 50% { outline: 3px solid #93C5FD; } }
