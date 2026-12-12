@@ -8,6 +8,8 @@
      { version: 1, days: { "2026-11-30": { items: [項目…] } }, removed: { 項目id: 消した時刻(ms) }, updatedAt }
      項目：{ id, title, memo, subject, status, start: "HH:MM" | "", end: "HH:MM" | "", plan: "HH:MM" | "", planMin, u: 最後に変えた時刻(ms) }
      start・end は実際にやった時刻、plan・planMin は「🧱 ブロック」で置いた予定の時刻と長さ（v1.74.0〜）
+     checkedAt・checkedBy は「✅ 確認済み」（v1.76.0〜）：おうちの人が終わった宿題を確かめた時刻(ms、0 は未確認)と、
+     確かめた人（家族の伝言板の「この端末はだれ？」の papa・mama など。わからなければ ""）
    - 端末をまたいだ同期（v1.48.1〜）は項目ごとに合わせる（mergeScheduleData）。
      同じ項目は u が新しいほう、消した項目は removed に残して、ほかの端末から生き返らないようにする
    - GitHub 同期（cloudSync.js の対象キー）とバックアップ（scheduleBackup.js）の対象
@@ -145,7 +147,9 @@ export function daySummary(items) {
     counts[statusOf(it.status).id] += 1;
     minutes += durationMinutes(it) || 0;
   });
-  return { total: list.length, done: counts.done, counts, minutes };
+  const checkable = list.filter(canCheck).length;
+  const checked = list.filter((it) => canCheck(it) && isChecked(it)).length;
+  return { total: list.length, done: counts.done, counts, minutes, checkable, checked };
 }
 
 /** 週の合計。達成率は「完了」の数 ÷ 予定の数 */
@@ -321,6 +325,8 @@ export function normalize(raw) {
         end: normClock(it.end),
         plan: normClock(it.plan),
         planMin: clampPlanMin(it.planMin),
+        checkedAt: Number(it.checkedAt) > 0 ? Number(it.checkedAt) : 0,
+        checkedBy: typeof it.checkedBy === "string" ? it.checkedBy.slice(0, 20) : "",
         u: Number(it.u) > 0 ? Number(it.u) : 0,
       }));
     if (items.length) out.days[date] = { items };
@@ -367,6 +373,8 @@ export function addItem(data, date, fields) {
     end: "",
     plan: "",
     planMin: DEFAULT_PLAN_MIN,
+    checkedAt: 0,
+    checkedBy: "",
     u: stamp(),
   };
   return withItems(data, date, [...itemsOf(data, date), item]);
@@ -383,6 +391,12 @@ export function updateItem(data, date, id, patch) {
       if (patch[k] !== undefined) next[k] = normClock(patch[k]);
     });
     if (patch.planMin !== undefined) next.planMin = clampPlanMin(patch.planMin);
+    if (patch.checkedAt !== undefined) next.checkedAt = Number(patch.checkedAt) > 0 ? Number(patch.checkedAt) : 0;
+    // 終わっていない状態にもどしたら、確認は取り消す
+    if (patch.status !== undefined && !CHECKABLE_STATUSES.includes(next.status)) {
+      next.checkedAt = 0;
+      next.checkedBy = "";
+    }
     return next;
   });
   return withItems(data, date, items);
@@ -406,7 +420,33 @@ export function moveItem(data, date, id, dir) {
 
 /** 「開始」：今の時刻を開始に入れて進行中に（終了はいったん消す） */
 export function startItem(data, date, id, now = new Date()) {
-  return updateItem(data, date, id, { start: clockOf(now), end: "", status: "doing" });
+  // やり直すときは確認も取り消す
+  return updateItem(data, date, id, { start: clockOf(now), end: "", status: "doing", checkedAt: 0, checkedBy: "" });
+}
+
+/* ---------- ✅ 確認済み（v1.76.0〜） ---------- */
+
+/** 確認できる状態（終わったもの：完了・一部完了） */
+export const CHECKABLE_STATUSES = ["done", "partial"];
+
+export function canCheck(item) {
+  return !!item && CHECKABLE_STATUSES.includes(item.status);
+}
+
+export function isChecked(item) {
+  return !!item && Number(item.checkedAt) > 0;
+}
+
+/** 確認済みにする（by：確かめた人の id）。終わっていない項目はそのまま */
+export function checkItem(data, date, id, by = "", now = Date.now()) {
+  const it = itemsOf(data, date).find((x) => x.id === id);
+  if (!canCheck(it)) return data;
+  return updateItem(data, date, id, { checkedAt: now, checkedBy: by || "" });
+}
+
+/** 確認を取り消す */
+export function uncheckItem(data, date, id) {
+  return updateItem(data, date, id, { checkedAt: 0, checkedBy: "" });
 }
 
 /** 「終了」：今の時刻を終了に入れて、えらんだ状態に（既定は完了）。開始が無ければ終了と同じ時刻 */
@@ -427,7 +467,7 @@ export function copyPreviousWeek(data, mondayStr) {
     const from = itemsOf(data, addDays(prev, i));
     if (!from.length) continue;
     const date = addDays(mondayStr, i);
-    const copies = from.map((it) => ({ id: newId(), title: it.title, memo: "", subject: it.subject, status: "todo", start: "", end: "", plan: "", planMin: DEFAULT_PLAN_MIN, u: stamp() }));
+    const copies = from.map((it) => ({ id: newId(), title: it.title, memo: "", subject: it.subject, status: "todo", start: "", end: "", plan: "", planMin: DEFAULT_PLAN_MIN, checkedAt: 0, checkedBy: "", u: stamp() }));
     next = withItems(next, date, [...itemsOf(next, date), ...copies]);
     added += copies.length;
   }
