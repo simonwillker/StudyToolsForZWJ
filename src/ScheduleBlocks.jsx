@@ -189,7 +189,7 @@ export default function ScheduleBlocks({ date, items, isToday, onPlace, onResize
             return (
               <div
                 key={it.id}
-                className={`sb-block ${selected === it.id ? "sel" : ""} ${drag && drag.id === it.id ? "lifting" : ""} ${it.status} ${isChecked(it) ? "checked" : canCheck(it) ? "waiting" : ""}`}
+                className={`sb-block ${selected === it.id ? "sel" : ""} ${drag && drag.id === it.id ? "lifting" : ""} ${it.status} ${isChecked(it) ? "checked" : it.status === "done" ? "waiting" : ""}`}
                 style={{ top: ((s - GRID_START) / SLOT_MIN) * ROW_PX, height: (len / SLOT_MIN) * ROW_PX, "--b": colorOf(it) }}
                 {...dragProps(it)}
               >
