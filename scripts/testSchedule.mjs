@@ -126,6 +126,40 @@ test("日ごと・週ごとの合計と達成率（完了の割合）", () => {
   assert.equal(S.weekSummary(S.emptyData(), "2026-11-30").rate, 0);
 });
 
+test("✅ 確認済み：終わった項目だけ・だれが・取り消し・やり直しや未着手にもどすと消える・集計・保存で残る", () => {
+  const D = "2026-12-12";
+  let d = S.emptyData();
+  d = S.addItem(d, D, { title: "漢字ドリル" });
+  d = S.addItem(d, D, { title: "英単語" });
+  const [a, b] = S.itemsOf(d, D);
+  assert.equal(S.isChecked(a), false);
+  // 未着手は確認できない
+  assert.equal(S.checkItem(d, D, a.id, "mama"), d);
+  d = S.finishItem(d, D, a.id, "done");
+  d = S.finishItem(d, D, b.id, "partial");
+  assert.equal(S.daySummary(S.itemsOf(d, D)).checkable, 2);
+  d = S.checkItem(d, D, a.id, "mama", 1700000000000);
+  let it = S.itemsOf(d, D)[0];
+  assert.equal(S.isChecked(it), true);
+  assert.equal(it.checkedBy, "mama");
+  assert.equal(it.checkedAt, 1700000000000);
+  assert.deepEqual([S.daySummary(S.itemsOf(d, D)).checked, S.daySummary(S.itemsOf(d, D)).checkable], [1, 2]);
+  // 保存・同期で残る
+  const n = S.normalize(JSON.parse(JSON.stringify(d)));
+  assert.equal(S.itemsOf(n, D)[0].checkedBy, "mama");
+  assert.equal(S.itemsOf(S.mergeScheduleData(d, S.emptyData()), D)[0].checkedAt, 1700000000000);
+  // 取り消し
+  assert.equal(S.isChecked(S.itemsOf(S.uncheckItem(d, D, a.id), D)[0]), false);
+  // 状態を未着手にもどすと消える。一部完了→完了は残る
+  assert.equal(S.isChecked(S.itemsOf(S.updateItem(d, D, a.id, { status: "todo" }), D)[0]), false);
+  d = S.checkItem(d, D, b.id, "", 1700000000001);
+  assert.equal(S.isChecked(S.itemsOf(S.updateItem(d, D, b.id, { status: "done" }), D)[1]), true);
+  // やり直し（開始）で消える
+  assert.equal(S.isChecked(S.itemsOf(S.startItem(d, D, a.id), D)[0]), false);
+  // 古いデータ（checkedAt なし）は未確認
+  assert.equal(S.itemsOf(S.normalize({ days: { [D]: { items: [{ id: "x", title: "古い", status: "done" }] } } }), D)[0].checkedAt, 0);
+});
+
 test("🧱 ブロック：時間割に置く・重ねない（あとへ詰める、入らなければまえ）・長さ・外す・同期で残る", () => {
   const D = "2026-12-10";
   let d = S.emptyData();

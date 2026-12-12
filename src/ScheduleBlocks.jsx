@@ -3,6 +3,7 @@ import {
   GRID_START, GRID_END, SLOT_MIN, MAX_PLAN_MIN,
   FINISH_STATUSES, subjectOf, statusOf, formatMinutes, clampPlanMin,
   placedItems, unplacedItems, planStartMin, minToClock, findFreeStart, plannedMinutes,
+  canCheck, isChecked,
 } from "./schedule";
 
 /* ============================================================
@@ -38,7 +39,7 @@ function Cells({ min }) {
   );
 }
 
-export default function ScheduleBlocks({ date, items, isToday, onPlace, onResize, onUnplace, onStart, onFinish }) {
+export default function ScheduleBlocks({ date, items, isToday, onPlace, onResize, onUnplace, onStart, onFinish, onCheck, onUncheck }) {
   const [selected, setSelected] = useState(null);
   const [finishing, setFinishing] = useState(false);
   const [drag, setDrag] = useState(null); // { id, len, x, y, dy, moved }
@@ -193,7 +194,7 @@ export default function ScheduleBlocks({ date, items, isToday, onPlace, onResize
                 {...dragProps(it)}
               >
                 <div className={`sb-block-in ${small ? "small" : ""}`}>
-                  <span className="sb-block-title">{it.status === "done" ? "✓ " : ""}{it.title}</span>
+                  <span className="sb-block-title">{isChecked(it) ? "✅ " : it.status === "done" ? "✓ " : ""}{it.title}</span>
                   <span className="sb-block-time">{minToClock(s)}〜{minToClock(s + len)}{st.id !== "todo" ? `・${st.label}` : ""}</span>
                 </div>
               </div>
@@ -227,6 +228,9 @@ export default function ScheduleBlocks({ date, items, isToday, onPlace, onResize
             ) : (
               <button className="go" onClick={() => onStart(sel)}>▶ 開始</button>
             )}
+            {canCheck(sel) && (isChecked(sel)
+              ? <button className="checked" onClick={() => onUncheck(sel)}>✅ 確認済み（取り消す）</button>
+              : <button className="go" onClick={() => onCheck(sel)}>✔ 確認する</button>)}
             <button onClick={() => { setSelected(null); setFinishing(false); }}>閉じる</button>
           </div>
           {finishing && sel.status === "doing" && (
@@ -304,6 +308,7 @@ const CSS = `
 .sb-tools-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .sb-tools-btns button { min-height: 40px; min-width: 44px; padding: 0 12px; border: 1.5px solid #D8DCD3; border-radius: 8px; background: #fff; font-size: 14px; cursor: pointer; font-family: inherit; }
 .sb-tools-btns button.go { border-color: var(--c); color: var(--c); font-weight: 800; }
+.sb-tools-btns button.checked { background: #DCFCE7; border-color: #22C55E; color: #166534; font-weight: 800; }
 .sb-tools-btns button:disabled { opacity: .4; cursor: default; }
 .sb-tools-q { align-self: center; font-size: 13px; color: #4B5563; }
 .sb-note { margin-top: 6px; font-size: 12.5px; color: #92400E; background: #FEF3C7; border-radius: 8px; padding: 6px 10px; }

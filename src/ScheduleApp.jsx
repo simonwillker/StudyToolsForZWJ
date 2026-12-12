@@ -10,7 +10,9 @@ import {
   loadBoard, saveBoard, BOARD_MAX_LENGTH,
   dailyTotals, totalsSummary,
   placeItem, resizeItem, unplaceItem, plannedMinutes, planStartMin, minToClock, clampPlanMin,
+  canCheck, isChecked, checkItem, uncheckItem,
 } from "./schedule";
+import { getMe, memberOf } from "./familyBoard";
 import ScheduleBlocks from "./ScheduleBlocks";
 import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./scheduleBackup";
 import { getSyncConfig, getSyncStatus, onSyncStatus, syncNow } from "./cloudSync";
@@ -95,6 +97,27 @@ function ItemEditor({ item, onSave, onCancel, onDelete }) {
   );
 }
 
+/** ✅ 確認済みの表示（だれが・いつ）。v1.76.0〜 */
+function checkedLabel(item) {
+  const who = memberOf(item.checkedBy);
+  const d = new Date(item.checkedAt);
+  const when = `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
+  return `✅ 確認済み${who ? `（${who.icon} ${who.label}・${when}）` : `（${when}）`}`;
+}
+
+function CheckButton({ item, actions }) {
+  if (!canCheck(item)) return null;
+  if (isChecked(item)) {
+    return (
+      <div className="sc-checked">
+        <span>{checkedLabel(item)}</span>
+        <button className="sc-btn link" onClick={() => actions.uncheck(item)}>取り消す</button>
+      </div>
+    );
+  }
+  return <button className="sc-btn check" onClick={() => actions.check(item)}>✔ 確認する</button>;
+}
+
 function ItemRow({ item, index, count, editing, finishing, actions }) {
   const dur = durationMinutes(item);
   if (editing) {
@@ -109,7 +132,7 @@ function ItemRow({ item, index, count, editing, finishing, actions }) {
   }
   const st = statusOf(item.status);
   return (
-    <div className="sc-item" style={{ "--st": st.color, "--stbg": st.bg }}>
+    <div className={`sc-item ${isChecked(item) ? "checked" : ""}`} style={{ "--st": st.color, "--stbg": st.bg }}>
       <div className="sc-item-top">
         <div className="sc-item-main">
           <div className="sc-item-title">
@@ -149,6 +172,7 @@ function ItemRow({ item, index, count, editing, finishing, actions }) {
             <button className="sc-btn" onClick={() => actions.start(item)}>▶ 開始</button>
           )}
           <button className="sc-btn" onClick={() => actions.openEdit(item.id)}>✎ 編集</button>
+          <CheckButton item={item} actions={actions} />
           <button className="sc-btn icon" onClick={() => actions.move(item.id, -1)} disabled={index === 0} aria-label="上へ">↑</button>
           <button className="sc-btn icon" onClick={() => actions.move(item.id, 1)} disabled={index === count - 1} aria-label="下へ">↓</button>
         </div>
@@ -435,6 +459,15 @@ export default function ScheduleApp({ learner, onBack }) {
       return true;
     },
     resize: (id, len) => commit(resizeItem(data, date, id, len)),
+    check: (item) => {
+      const me = getMe();
+      if (me === "child" && !window.confirm("この端末は「こども」になっています。おうちの人が確かめましたか？")) return;
+      commit(checkItem(data, date, item.id, me || ""));
+    },
+    uncheck: (item) => {
+      if (!window.confirm(`「${item.title}」の確認を取り消します。よろしいですか？`)) return;
+      commit(uncheckItem(data, date, item.id));
+    },
     unplace: (id) => commit(unplaceItem(data, date, id)),
     openEdit: (id) => { setEditing(`${date}|${id}`); setFinishing(null); },
     closeEdit: () => setEditing(null),
@@ -546,6 +579,10 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-day-dots i { width: 10px; height: 10px; border-radius: 3px; }
         .sc-fold-all { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
         .sc-fold-all { flex-wrap: wrap; align-items: center; }
+        .sc-btn.check { border-color: #2F7A4F; color: #2F7A4F; font-weight: 800; }
+        .sc-checked { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; background: #DCFCE7; color: #166534; border-radius: 8px; padding: 4px 8px; font-size: 13px; font-weight: 800; }
+        .sc-checked .sc-btn.link { font-size: 12px; font-weight: 400; min-height: 0; padding: 0 4px; }
+        .sc-item.checked { box-shadow: inset 4px 0 0 #22C55E; }
         .sc-item-plan { font-size: 12.5px; color: var(--c); font-weight: 700; margin-top: 2px; }
         .sc-view { display: inline-flex; margin-right: auto; border: 1.5px solid var(--c); border-radius: 999px; overflow: hidden; }
         .sc-fold-all .sc-view button { border: none; border-radius: 0; min-height: 36px; background: #fff; color: var(--c); }
@@ -719,6 +756,7 @@ export default function ScheduleApp({ learner, onBack }) {
                   <div className="sc-day-total">
                     完了 <b>{sum.done}</b>／{sum.total}　合計 <b>{formatMinutes(sum.minutes)}</b>
                     {plannedMinutes(items) > 0 && <>　🧱 予定 <b>{formatMinutes(plannedMinutes(items))}</b></>}
+                    {sum.checkable > 0 && <>　✅ 確認 <b>{sum.checked}</b>／{sum.checkable}</>}
                   </div>
                 ) : (
                   !open && <div className="sc-day-total">予定なし</div>
@@ -741,6 +779,8 @@ export default function ScheduleApp({ learner, onBack }) {
                 onUnplace={actions.unplace}
                 onStart={actions.start}
                 onFinish={actions.finish}
+                onCheck={actions.check}
+                onUncheck={actions.uncheck}
               />
               <AddForm onAdd={(f) => commit(addItem(data, date, f))} />
               </>}
