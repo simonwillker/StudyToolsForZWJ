@@ -128,7 +128,7 @@ export default function ClaudeCertApp({ onExitApp, initialCert = null }) {
         <button className="cc-back" onClick={onExitApp}>他のアプリへ</button>
         <div className="cc-title-block">
           <div className="cc-eyebrow">CLAUDE CERTIFICATION PROGRAM</div>
-          <h1 className="cc-title">Claude 認定</h1>
+          <h1 className="cc-title">Claude勉強</h1>
           <div className="cc-under" />
           <div className="cc-lead">
             資格を選んでください。どの資格も、ドメイン別練習・模擬試験・考点讲义・考点別の成績と弱点練習・

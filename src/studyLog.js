@@ -22,6 +22,15 @@ export const EIKEN_MODE_LABELS = {
   test: "模擬テスト",
 };
 
+/**
+ * 勉強履歴に出すアプリ名（v1.79.0〜）。保存してある名前はそのまま（同期・ZY への写し・回の続きが変わらないように）、
+ * 画面に出すときだけ Claude 認定の回（"CCAO-F 対策" など）を「Claude勉強（CCAO-F）」と出す。
+ */
+export function displayAppName(app) {
+  const m = /^(CCAO-F|CCAR-F|CCDV-F|CCAR-P) 対策$/.exec(app || "");
+  return m ? `Claude勉強（${m[1]}）` : app;
+}
+
 const STORAGE_KEY = "studyLogV1";
 /** これより古い日の記録は捨てる */
 const MAX_DAYS = 365;
