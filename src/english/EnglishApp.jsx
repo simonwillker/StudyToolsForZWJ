@@ -11,7 +11,12 @@
    ============================================================ */
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import VOCAB from "../data/english/vocab.json";
+import BOOK_LIST from "../data/english/books.json";
+import VOCAB_CET6 from "../data/english/vocab.json";
+import VOCAB_CET4 from "../data/english/vocab-cet4.json";
+import VOCAB_BIZ from "../data/english/vocab-business.json";
+import VOCAB_IT from "../data/english/vocab-it.json";
+import VOCAB_DAILY from "../data/english/vocab-daily.json";
 import LISTENING from "../data/english/listening.json";
 import READING from "../data/english/reading.json";
 import DIALOGUE from "../data/english/dialogue.json";
@@ -26,10 +31,23 @@ import {
 
 const APP_VERSION = typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "";
 const ACCENT = "#2F5D8A";
-const UNIT = VOCAB.unitSize || 20;
 const L_UNIT = LISTENING.unitSize || 20;
 
-const WORDS = VOCAB.vocab;
+/* 単語帳（books.json の順）。単語の id の頭で単語帳がわかる */
+const VOCAB_FILES = { "vocab.json": VOCAB_CET6, "vocab-cet4.json": VOCAB_CET4, "vocab-business.json": VOCAB_BIZ, "vocab-it.json": VOCAB_IT, "vocab-daily.json": VOCAB_DAILY };
+const BOOKS = BOOK_LIST.books
+  .map((b) => ({ ...b, unit: VOCAB_FILES[b.file].unitSize || 20, words: VOCAB_FILES[b.file].vocab, title: VOCAB_FILES[b.file].meta.title }))
+  .filter((b) => b.words.length);
+const BOOK_OF = (id) => BOOKS.find((b) => String(id).startsWith(b.prefix));
+const WORDS = BOOKS.flatMap((b) => b.words);
+const BOOK_KEY = "englishVocabBookV1";
+function loadBook() {
+  try {
+    const v = window.localStorage.getItem(BOOK_KEY);
+    if (BOOKS.some((b) => b.id === v)) return v;
+  } catch {}
+  return BOOKS.some((b) => b.id === BOOK_LIST.default) ? BOOK_LIST.default : BOOKS[0].id;
+}
 const LISTEN = LISTENING.listening;
 const ARTICLES = READING.reading;
 const SCENES = DIALOGUE.dialogue;
@@ -54,8 +72,9 @@ function toChoices(choices, answer, explainRight, explainWrong) {
 
 /* ---------- 単語のクイズ ---------- */
 function distractors(word, key, n = 3) {
-  const same = WORDS.filter((w) => w.id !== word.id && w.pos === word.pos && w[key] !== word[key]);
-  const other = WORDS.filter((w) => w.id !== word.id && w.pos !== word.pos && w[key] !== word[key]);
+  const pool = (BOOK_OF(word.id) || { words: WORDS }).words;
+  const same = pool.filter((w) => w.id !== word.id && w.pos === word.pos && w[key] !== word[key]);
+  const other = pool.filter((w) => w.id !== word.id && w.pos !== word.pos && w[key] !== word[key]);
   const picked = [];
   const seen = new Set([word[key]]);
   [...shuffle(same), ...shuffle(other)].forEach((w) => {
@@ -427,10 +446,19 @@ function ModeCard({ icon, label, desc, onClick, testid, disabled }) {
 }
 
 function VocabPart({ state, onAnswer }) {
+  const [bookId, setBookId] = useState(loadBook);
   const [unit, setUnit] = useState(0);
   const [mode, setMode] = useState(null);
-  const words = useMemo(() => WORDS.slice(unit * UNIT, (unit + 1) * UNIT), [unit]);
-  const wrongIds = mistakeIds(state, "vocab");
+  const book = BOOKS.find((b) => b.id === bookId) || BOOKS[0];
+  const UNIT = book.unit;
+  const BOOK_WORDS = book.words;
+  const words = useMemo(() => BOOK_WORDS.slice(unit * UNIT, (unit + 1) * UNIT), [BOOK_WORDS, UNIT, unit]);
+  const wrongIds = mistakeIds(state, "vocab").filter((id) => id.startsWith(book.prefix));
+  const chooseBook = (id) => {
+    setBookId(id);
+    setUnit(0);
+    try { window.localStorage.setItem(BOOK_KEY, id); } catch {}
+  };
   const items = useMemo(() => {
     if (mode === "en2zh" || mode === "zh2en" || mode === "listen") return shuffle(words).map((w) => vocabItem(w, mode));
     if (mode === "mistakes") return shuffle(wrongIds.filter((id) => WORD_BY_ID[id])).map((id) => vocabItem(WORD_BY_ID[id], "en2zh"));
@@ -443,9 +471,15 @@ function VocabPart({ state, onAnswer }) {
   if (mode) return <><Back onClick={() => setMode(null)} label="← 返回单词" /><Quiz items={items} onAnswer={onAnswer} onExit={() => setMode(null)} exitLabel="返回单词" /></>;
   return (
     <>
-      <PartTitle eyebrow="CET-6 VOCABULARY" title="单词：英语六级" />
-      <UnitSelect value={unit} onChange={setUnit} count={unitCount(WORDS.length, UNIT)} size={UNIT} n={WORDS.length} />
-      <div className="en-sub">本组已练习 {learned} / {words.length} 词 · 共收录 {WORDS.length} 词</div>
+      <PartTitle eyebrow={book.eyebrow} title={`单词：${book.label}`} />
+      <div className="en-chips" data-testid="vocab-books">
+        {BOOKS.map((b) => (
+          <button key={b.id} className={`eiken-word-chip en-chip ${b.id === book.id ? "active" : ""}`} style={{ "--c": ACCENT }} onClick={() => chooseBook(b.id)} data-testid={`book-${b.id}`}>{b.label}</button>
+        ))}
+      </div>
+      <div className="en-sub">{book.title}</div>
+      <UnitSelect key={book.id} value={unit} onChange={setUnit} count={unitCount(BOOK_WORDS.length, UNIT)} size={UNIT} n={BOOK_WORDS.length} />
+      <div className="en-sub">本组已练习 {learned} / {words.length} 词 · 本词库共收录 {BOOK_WORDS.length} 词</div>
       <div className="eiken-mode-grid">
         <ModeCard icon="📇" label="单词卡片" desc="看单词、听发音，翻开看释义和例句，标记认识／不认识" onClick={() => setMode("cards")} testid="mode-cards" />
         <ModeCard icon="🇬🇧→🇨🇳" label="英 → 中" desc="看英文单词，选中文意思" onClick={() => setMode("en2zh")} testid="mode-en2zh" />
@@ -702,7 +736,7 @@ function BackupPanel({ state, setAndSave }) {
 }
 
 const PART_META = [
-  { id: "vocab", icon: "📖", title: "单词：英语六级（CET-6）", desc: "六级核心・高频词，20 词一组。单词卡片、英→中、中→英、听音选词、错词本", ids: WORDS.map((w) => w.id), unitWord: "词" },
+  { id: "vocab", icon: "📖", title: `单词：${BOOKS.map((b) => b.short).join("・")}`, desc: "四级・六级・商务英语・IT 英语・日常英语 5 个词库，20 词一组。单词卡片、英→中、中→英、听音选词、错词本", ids: WORDS.map((w) => w.id), unitWord: "词", extra: `${BOOKS.length} 个词库` },
   { id: "listening", icon: "🎧", title: "听力：日常水平", desc: "日常对话、广播通知、语音留言。听后作答，看原文、中文翻译和解说", ids: LISTEN.map((l) => l.id), unitWord: "题" },
   { id: "reading", icon: "📰", title: "阅读：财经・IT", desc: "300–500 词的财经・IT 文章，全文中文翻译、重要语汇、解说和练习题", ids: Object.keys(READQ_BY_ID), unitWord: "题", extra: `${ARTICLES.length} 篇` },
   { id: "dialogue", icon: "💬", title: "会话：日常水平", desc: "打招呼、购物、餐厅、交通、医院、工作、电话、旅行等场景。会话朗读、重要表达、练习", ids: Object.keys(PRACT_BY_ID), unitWord: "题", extra: `${SCENES.length} 个场景` },

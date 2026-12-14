@@ -5,7 +5,12 @@ ZY（中国語話者の大人）向けの英語学習アプリ「📘 英语学�
 
 | ファイル | 内容 | 目標 |
 |---|---|---|
-| `vocab.json` | 单词：英语六级（CET-6）の核心・高频词。20 語 1 組（`unitSize`） | 約 2000 語 |
+| `books.json` | 単語帳の一覧（id・id の頭・ファイル・表示名）。画面の単語帳の順もこの順 | — |
+| `vocab-cet4.json` | 单词：英语四级（CET-4）の核心・高频词（id `cet4-`） | 約 2000 語（いま 200） |
+| `vocab.json` | 单词：英语六级（CET-6）の核心・高频词（id `cet6-`）。20 語 1 組（`unitSize`） | 約 2000 語 |
+| `vocab-business.json` | 单词：商务英语（会議・メール・貿易・財務・人事など、id `biz-`） | 600 語（いま 200） |
+| `vocab-it.json` | 单词：IT 英语（開発・ネットワーク・データ・セキュリティなど、id `it-`） | 600 語（いま 200） |
+| `vocab-daily.json` | 单词：日常英语（飲食・買い物・交通・住まい・健康・天気など、id `day-`） | 600 語（いま 200） |
 | `listening.json` | 听力：日常水平（対話・広播・留言・短文）。20 問 1 組 | 200 問 |
 | `reading.json` | 阅读：财经・IT（各 300〜500 語、設問 3〜5） | 40 篇（财经 20・IT 20） |
 | `dialogue.json` | 会话：日常水平の場面（会話・重要表达・練習） | 80 場面 |
@@ -14,12 +19,14 @@ ZY（中国語話者の大人）向けの英語学習アプリ「📘 英语学�
 
 ## 単語を追加する（第 2 期など）
 
+単語帳を増やすときは `books.json` に 1 行足し（id の頭はほかと重ならないように）、`src/english/progress.js` の `PREFIX` と `EnglishApp.jsx` の `VOCAB_FILES` にも足す。
+
 1. 1 行 1 語の「|」区切りのテキストを作る（`#` で始まる行と空行は飛ばす）。JSON 配列でもよい
 
    ```
    word|音标（前後の / なし）|词性（n. v. adj. adv. など、複数は n./v.）|中文释义|英文例句|例句的中文翻译
    ```
-2. `node scripts/addEnglishVocab.mjs <ファイル>`（`npm run add:english-vocab -- <ファイル>`）で末尾に追加。id（`cet6-0001`〜）は自動で続きを振り、今ある語と同じ語は飛ばして知らせる
+2. `node scripts/addEnglishVocab.mjs --book <cet4|cet6|biz|it|daily> <ファイル>`（`npm run add:english-vocab -- --book biz <ファイル>`。`--book` なしは cet6）で、その単語帳の末尾に追加。id（`cet4-0001`・`biz-0001` など）は自動で続きを振り、同じ単語帳にある語は飛ばして知らせる（ほかの単語帳と同じ語は入れてよい）
 3. `npm run validate:english` と `npm run build` を通す
 
 - 配列の順がそのまま組の区切り（20 語ずつ）。途中に差しこむと後ろの組がずれ、学習記録（id ごと）は語と合わなくなるので、**必ず末尾に追加**し、既存の id は振り直さない

@@ -1,0 +1,2210 @@
+{
+  "meta": {
+    "title": "IT 英语：软件・网络・数据・安全常用词",
+    "note": "软件开发、网络、数据、云、信息安全等 IT 工作中的常用词。例句和翻译全部为原创。",
+    "target": 600
+  },
+  "unitSize": 20,
+  "vocab": [
+    {
+      "id": "it-0001",
+      "word": "software",
+      "phonetic": "ˈsɒftweə",
+      "pos": "n.",
+      "meaning": "软件",
+      "example": {
+        "en": "We use this software to manage our projects.",
+        "zh": "我们用这款软件管理项目。"
+      }
+    },
+    {
+      "id": "it-0002",
+      "word": "hardware",
+      "phonetic": "ˈhɑːdweə",
+      "pos": "n.",
+      "meaning": "硬件",
+      "example": {
+        "en": "The problem is with the hardware, not the program.",
+        "zh": "问题出在硬件上，而不是程序。"
+      }
+    },
+    {
+      "id": "it-0003",
+      "word": "application",
+      "phonetic": "ˌæplɪˈkeɪʃn",
+      "pos": "n.",
+      "meaning": "应用程序；申请",
+      "example": {
+        "en": "The application crashes when I open a large file.",
+        "zh": "我打开大文件时这个应用就崩溃。"
+      }
+    },
+    {
+      "id": "it-0004",
+      "word": "program",
+      "phonetic": "ˈprəʊɡræm",
+      "pos": "n./v.",
+      "meaning": "程序；编程",
+      "example": {
+        "en": "She learned to program in Python at university.",
+        "zh": "她在大学学会了用 Python 编程。"
+      }
+    },
+    {
+      "id": "it-0005",
+      "word": "code",
+      "phonetic": "kəʊd",
+      "pos": "n./v.",
+      "meaning": "代码；编写代码",
+      "example": {
+        "en": "Please comment your code so others can understand it.",
+        "zh": "请给代码加注释，方便别人理解。"
+      }
+    },
+    {
+      "id": "it-0006",
+      "word": "developer",
+      "phonetic": "dɪˈveləpə",
+      "pos": "n.",
+      "meaning": "开发人员",
+      "example": {
+        "en": "Our team has five front-end developers.",
+        "zh": "我们团队有五名前端开发人员。"
+      }
+    },
+    {
+      "id": "it-0007",
+      "word": "programmer",
+      "phonetic": "ˈprəʊɡræmə",
+      "pos": "n.",
+      "meaning": "程序员",
+      "example": {
+        "en": "He has worked as a programmer for ten years.",
+        "zh": "他做程序员已经十年了。"
+      }
+    },
+    {
+      "id": "it-0008",
+      "word": "algorithm",
+      "phonetic": "ˈælɡərɪðəm",
+      "pos": "n.",
+      "meaning": "算法",
+      "example": {
+        "en": "The algorithm sorts the list in less than a second.",
+        "zh": "这个算法不到一秒就能把列表排好序。"
+      }
+    },
+    {
+      "id": "it-0009",
+      "word": "function",
+      "phonetic": "ˈfʌŋkʃn",
+      "pos": "n.",
+      "meaning": "函数；功能",
+      "example": {
+        "en": "This function returns the total price.",
+        "zh": "这个函数返回总价。"
+      }
+    },
+    {
+      "id": "it-0010",
+      "word": "variable",
+      "phonetic": "ˈveəriəbl",
+      "pos": "n.",
+      "meaning": "变量",
+      "example": {
+        "en": "Store the user's name in a variable.",
+        "zh": "把用户名存到一个变量里。"
+      }
+    },
+    {
+      "id": "it-0011",
+      "word": "loop",
+      "phonetic": "luːp",
+      "pos": "n.",
+      "meaning": "循环",
+      "example": {
+        "en": "The loop runs until the counter reaches ten.",
+        "zh": "循环一直运行到计数器达到十。"
+      }
+    },
+    {
+      "id": "it-0012",
+      "word": "syntax",
+      "phonetic": "ˈsɪntæks",
+      "pos": "n.",
+      "meaning": "语法",
+      "example": {
+        "en": "There is a syntax error on line 12.",
+        "zh": "第十二行有语法错误。"
+      }
+    },
+    {
+      "id": "it-0013",
+      "word": "compile",
+      "phonetic": "kəmˈpaɪl",
+      "pos": "v.",
+      "meaning": "编译",
+      "example": {
+        "en": "It takes two minutes to compile the whole project.",
+        "zh": "编译整个项目需要两分钟。"
+      }
+    },
+    {
+      "id": "it-0014",
+      "word": "debug",
+      "phonetic": "ˌdiːˈbʌɡ",
+      "pos": "v.",
+      "meaning": "调试；排除故障",
+      "example": {
+        "en": "I spent all afternoon debugging the login page.",
+        "zh": "我花了一整个下午调试登录页面。"
+      }
+    },
+    {
+      "id": "it-0015",
+      "word": "bug",
+      "phonetic": "bʌɡ",
+      "pos": "n.",
+      "meaning": "程序错误；漏洞",
+      "example": {
+        "en": "We found a bug in the payment module.",
+        "zh": "我们在支付模块里发现了一个错误。"
+      }
+    },
+    {
+      "id": "it-0016",
+      "word": "error",
+      "phonetic": "ˈerə",
+      "pos": "n.",
+      "meaning": "错误",
+      "example": {
+        "en": "An error message appeared on the screen.",
+        "zh": "屏幕上出现了一条错误信息。"
+      }
+    },
+    {
+      "id": "it-0017",
+      "word": "crash",
+      "phonetic": "kræʃ",
+      "pos": "v./n.",
+      "meaning": "崩溃；死机",
+      "example": {
+        "en": "My computer crashed and I lost my work.",
+        "zh": "我的电脑死机了，做的东西全丢了。"
+      }
+    },
+    {
+      "id": "it-0018",
+      "word": "freeze",
+      "phonetic": "friːz",
+      "pos": "v.",
+      "meaning": "卡住；死机",
+      "example": {
+        "en": "The screen sometimes freezes during video calls.",
+        "zh": "视频通话时屏幕有时会卡住。"
+      }
+    },
+    {
+      "id": "it-0019",
+      "word": "reboot",
+      "phonetic": "ˌriːˈbuːt",
+      "pos": "v.",
+      "meaning": "重启",
+      "example": {
+        "en": "Try rebooting the router first.",
+        "zh": "先试试重启路由器。"
+      }
+    },
+    {
+      "id": "it-0020",
+      "word": "install",
+      "phonetic": "ɪnˈstɔːl",
+      "pos": "v.",
+      "meaning": "安装",
+      "example": {
+        "en": "You need to install the latest driver.",
+        "zh": "你需要安装最新的驱动程序。"
+      }
+    },
+    {
+      "id": "it-0021",
+      "word": "uninstall",
+      "phonetic": "ˌʌnɪnˈstɔːl",
+      "pos": "v.",
+      "meaning": "卸载",
+      "example": {
+        "en": "I uninstalled the app because it was too slow.",
+        "zh": "这个应用太慢，我把它卸载了。"
+      }
+    },
+    {
+      "id": "it-0022",
+      "word": "update",
+      "phonetic": "ˈʌpdeɪt",
+      "pos": "n./v.",
+      "meaning": "更新",
+      "example": {
+        "en": "A new update is available for your phone.",
+        "zh": "你的手机有新的更新可用。"
+      }
+    },
+    {
+      "id": "it-0023",
+      "word": "upgrade",
+      "phonetic": "ˈʌpɡreɪd",
+      "pos": "n./v.",
+      "meaning": "升级",
+      "example": {
+        "en": "We plan to upgrade our servers next month.",
+        "zh": "我们计划下个月升级服务器。"
+      }
+    },
+    {
+      "id": "it-0024",
+      "word": "version",
+      "phonetic": "ˈvɜːʃn",
+      "pos": "n.",
+      "meaning": "版本",
+      "example": {
+        "en": "Which version of the software are you using?",
+        "zh": "你用的是哪个版本的软件？"
+      }
+    },
+    {
+      "id": "it-0025",
+      "word": "release",
+      "phonetic": "rɪˈliːs",
+      "pos": "n./v.",
+      "meaning": "发布；发行版",
+      "example": {
+        "en": "The new release fixes several security problems.",
+        "zh": "新版本修复了几个安全问题。"
+      }
+    },
+    {
+      "id": "it-0026",
+      "word": "feature",
+      "phonetic": "ˈfiːtʃə",
+      "pos": "n.",
+      "meaning": "功能；特点",
+      "example": {
+        "en": "The app's best feature is offline maps.",
+        "zh": "这个应用最好的功能是离线地图。"
+      }
+    },
+    {
+      "id": "it-0027",
+      "word": "interface",
+      "phonetic": "ˈɪntəfeɪs",
+      "pos": "n.",
+      "meaning": "界面；接口",
+      "example": {
+        "en": "The new interface is much easier to use.",
+        "zh": "新界面好用多了。"
+      }
+    },
+    {
+      "id": "it-0028",
+      "word": "user",
+      "phonetic": "ˈjuːzə",
+      "pos": "n.",
+      "meaning": "用户",
+      "example": {
+        "en": "The app now has over a million users.",
+        "zh": "这个应用现在有一百多万用户。"
+      }
+    },
+    {
+      "id": "it-0029",
+      "word": "login",
+      "phonetic": "ˈlɒɡɪn",
+      "pos": "n.",
+      "meaning": "登录；登录名",
+      "example": {
+        "en": "Enter your login and password.",
+        "zh": "输入你的用户名和密码。"
+      }
+    },
+    {
+      "id": "it-0030",
+      "word": "password",
+      "phonetic": "ˈpɑːswɜːd",
+      "pos": "n.",
+      "meaning": "密码",
+      "example": {
+        "en": "Never share your password with anyone.",
+        "zh": "永远不要把密码告诉任何人。"
+      }
+    },
+    {
+      "id": "it-0031",
+      "word": "account",
+      "phonetic": "əˈkaʊnt",
+      "pos": "n.",
+      "meaning": "账户；账号",
+      "example": {
+        "en": "Create an account to save your settings.",
+        "zh": "创建一个账户来保存你的设置。"
+      }
+    },
+    {
+      "id": "it-0032",
+      "word": "authentication",
+      "phonetic": "ɔːˌθentɪˈkeɪʃn",
+      "pos": "n.",
+      "meaning": "身份验证",
+      "example": {
+        "en": "Two-factor authentication makes your account safer.",
+        "zh": "双重身份验证让你的账户更安全。"
+      }
+    },
+    {
+      "id": "it-0033",
+      "word": "permission",
+      "phonetic": "pəˈmɪʃn",
+      "pos": "n.",
+      "meaning": "权限；许可",
+      "example": {
+        "en": "You don't have permission to edit this file.",
+        "zh": "你没有编辑这个文件的权限。"
+      }
+    },
+    {
+      "id": "it-0034",
+      "word": "administrator",
+      "phonetic": "ədˈmɪnɪstreɪtə",
+      "pos": "n.",
+      "meaning": "管理员",
+      "example": {
+        "en": "Ask the system administrator to reset your password.",
+        "zh": "请系统管理员帮你重置密码。"
+      }
+    },
+    {
+      "id": "it-0035",
+      "word": "database",
+      "phonetic": "ˈdeɪtəbeɪs",
+      "pos": "n.",
+      "meaning": "数据库",
+      "example": {
+        "en": "All customer records are kept in a database.",
+        "zh": "所有客户记录都存在数据库里。"
+      }
+    },
+    {
+      "id": "it-0036",
+      "word": "query",
+      "phonetic": "ˈkwɪəri",
+      "pos": "n./v.",
+      "meaning": "查询",
+      "example": {
+        "en": "This query returns all orders from last week.",
+        "zh": "这条查询返回上周的所有订单。"
+      }
+    },
+    {
+      "id": "it-0037",
+      "word": "table",
+      "phonetic": "ˈteɪbl",
+      "pos": "n.",
+      "meaning": "（数据库）表",
+      "example": {
+        "en": "Add a new column to the users table.",
+        "zh": "在用户表里添加一个新列。"
+      }
+    },
+    {
+      "id": "it-0038",
+      "word": "record",
+      "phonetic": "ˈrekɔːd",
+      "pos": "n.",
+      "meaning": "记录",
+      "example": {
+        "en": "The database contains over two million records.",
+        "zh": "数据库里有两百多万条记录。"
+      }
+    },
+    {
+      "id": "it-0039",
+      "word": "field",
+      "phonetic": "fiːld",
+      "pos": "n.",
+      "meaning": "字段；输入栏",
+      "example": {
+        "en": "The email field cannot be empty.",
+        "zh": "邮箱栏不能为空。"
+      }
+    },
+    {
+      "id": "it-0040",
+      "word": "data",
+      "phonetic": "ˈdeɪtə",
+      "pos": "n.",
+      "meaning": "数据",
+      "example": {
+        "en": "We collect data on how users use the app.",
+        "zh": "我们收集用户如何使用应用的数据。"
+      }
+    },
+    {
+      "id": "it-0041",
+      "word": "backup",
+      "phonetic": "ˈbækʌp",
+      "pos": "n.",
+      "meaning": "备份",
+      "example": {
+        "en": "Always keep a backup of important files.",
+        "zh": "重要文件一定要有备份。"
+      }
+    },
+    {
+      "id": "it-0042",
+      "word": "restore",
+      "phonetic": "rɪˈstɔː",
+      "pos": "v.",
+      "meaning": "恢复",
+      "example": {
+        "en": "We restored the database from last night's backup.",
+        "zh": "我们用昨晚的备份恢复了数据库。"
+      }
+    },
+    {
+      "id": "it-0043",
+      "word": "storage",
+      "phonetic": "ˈstɔːrɪdʒ",
+      "pos": "n.",
+      "meaning": "存储（空间）",
+      "example": {
+        "en": "My phone is running out of storage.",
+        "zh": "我的手机存储空间快不够了。"
+      }
+    },
+    {
+      "id": "it-0044",
+      "word": "file",
+      "phonetic": "faɪl",
+      "pos": "n.",
+      "meaning": "文件",
+      "example": {
+        "en": "Save the file before you close the program.",
+        "zh": "关闭程序前先保存文件。"
+      }
+    },
+    {
+      "id": "it-0045",
+      "word": "folder",
+      "phonetic": "ˈfəʊldə",
+      "pos": "n.",
+      "meaning": "文件夹",
+      "example": {
+        "en": "Put all the photos in one folder.",
+        "zh": "把所有照片放到一个文件夹里。"
+      }
+    },
+    {
+      "id": "it-0046",
+      "word": "download",
+      "phonetic": "ˌdaʊnˈləʊd",
+      "pos": "v./n.",
+      "meaning": "下载",
+      "example": {
+        "en": "You can download the report as a PDF.",
+        "zh": "你可以把报告下载为 PDF。"
+      }
+    },
+    {
+      "id": "it-0047",
+      "word": "upload",
+      "phonetic": "ˌʌpˈləʊd",
+      "pos": "v./n.",
+      "meaning": "上传",
+      "example": {
+        "en": "Upload your photo to complete your profile.",
+        "zh": "上传照片以完善个人资料。"
+      }
+    },
+    {
+      "id": "it-0048",
+      "word": "network",
+      "phonetic": "ˈnetwɜːk",
+      "pos": "n.",
+      "meaning": "网络",
+      "example": {
+        "en": "The office network is down this morning.",
+        "zh": "办公室网络今天上午断了。"
+      }
+    },
+    {
+      "id": "it-0049",
+      "word": "server",
+      "phonetic": "ˈsɜːvə",
+      "pos": "n.",
+      "meaning": "服务器",
+      "example": {
+        "en": "The website is slow because the server is busy.",
+        "zh": "服务器繁忙，所以网站很慢。"
+      }
+    },
+    {
+      "id": "it-0050",
+      "word": "router",
+      "phonetic": "ˈruːtə",
+      "pos": "n.",
+      "meaning": "路由器",
+      "example": {
+        "en": "The router is in the corner of the living room.",
+        "zh": "路由器在客厅角落里。"
+      }
+    },
+    {
+      "id": "it-0051",
+      "word": "bandwidth",
+      "phonetic": "ˈbændwɪdθ",
+      "pos": "n.",
+      "meaning": "带宽",
+      "example": {
+        "en": "Video calls use a lot of bandwidth.",
+        "zh": "视频通话很占带宽。"
+      }
+    },
+    {
+      "id": "it-0052",
+      "word": "connection",
+      "phonetic": "kəˈnekʃn",
+      "pos": "n.",
+      "meaning": "连接",
+      "example": {
+        "en": "My internet connection keeps dropping.",
+        "zh": "我的网络连接总是断。"
+      }
+    },
+    {
+      "id": "it-0053",
+      "word": "wireless",
+      "phonetic": "ˈwaɪələs",
+      "pos": "adj.",
+      "meaning": "无线的",
+      "example": {
+        "en": "The café offers free wireless internet.",
+        "zh": "这家咖啡馆提供免费无线网络。"
+      }
+    },
+    {
+      "id": "it-0054",
+      "word": "cloud",
+      "phonetic": "klaʊd",
+      "pos": "n.",
+      "meaning": "云（计算）",
+      "example": {
+        "en": "We moved all our files to the cloud.",
+        "zh": "我们把所有文件都迁到了云上。"
+      }
+    },
+    {
+      "id": "it-0055",
+      "word": "browser",
+      "phonetic": "ˈbraʊzə",
+      "pos": "n.",
+      "meaning": "浏览器",
+      "example": {
+        "en": "Clear your browser's cache and try again.",
+        "zh": "清除浏览器缓存后再试一次。"
+      }
+    },
+    {
+      "id": "it-0056",
+      "word": "website",
+      "phonetic": "ˈwebsaɪt",
+      "pos": "n.",
+      "meaning": "网站",
+      "example": {
+        "en": "Visit our website for more information.",
+        "zh": "欲了解更多信息，请访问我们的网站。"
+      }
+    },
+    {
+      "id": "it-0057",
+      "word": "domain",
+      "phonetic": "dəˈmeɪn",
+      "pos": "n.",
+      "meaning": "域名；领域",
+      "example": {
+        "en": "We bought a new domain for the online shop.",
+        "zh": "我们为网店买了一个新域名。"
+      }
+    },
+    {
+      "id": "it-0058",
+      "word": "link",
+      "phonetic": "lɪŋk",
+      "pos": "n.",
+      "meaning": "链接",
+      "example": {
+        "en": "Click the link in the email to reset your password.",
+        "zh": "点击邮件中的链接重置密码。"
+      }
+    },
+    {
+      "id": "it-0059",
+      "word": "cache",
+      "phonetic": "kæʃ",
+      "pos": "n.",
+      "meaning": "缓存",
+      "example": {
+        "en": "The page loads faster because of the cache.",
+        "zh": "因为有缓存，页面加载更快。"
+      }
+    },
+    {
+      "id": "it-0060",
+      "word": "security",
+      "phonetic": "sɪˈkjʊərəti",
+      "pos": "n.",
+      "meaning": "安全",
+      "example": {
+        "en": "We take data security very seriously.",
+        "zh": "我们非常重视数据安全。"
+      }
+    },
+    {
+      "id": "it-0061",
+      "word": "firewall",
+      "phonetic": "ˈfaɪəwɔːl",
+      "pos": "n.",
+      "meaning": "防火墙",
+      "example": {
+        "en": "The firewall blocked the suspicious connection.",
+        "zh": "防火墙拦截了这个可疑连接。"
+      }
+    },
+    {
+      "id": "it-0062",
+      "word": "virus",
+      "phonetic": "ˈvaɪrəs",
+      "pos": "n.",
+      "meaning": "病毒",
+      "example": {
+        "en": "An antivirus program can remove the virus.",
+        "zh": "杀毒软件可以清除这个病毒。"
+      }
+    },
+    {
+      "id": "it-0063",
+      "word": "malware",
+      "phonetic": "ˈmælweə",
+      "pos": "n.",
+      "meaning": "恶意软件",
+      "example": {
+        "en": "Don't open attachments from unknown senders; they may contain malware.",
+        "zh": "不要打开陌生人发来的附件，里面可能有恶意软件。"
+      }
+    },
+    {
+      "id": "it-0064",
+      "word": "encrypt",
+      "phonetic": "ɪnˈkrɪpt",
+      "pos": "v.",
+      "meaning": "加密",
+      "example": {
+        "en": "All messages are encrypted before they are sent.",
+        "zh": "所有消息在发送前都会加密。"
+      }
+    },
+    {
+      "id": "it-0065",
+      "word": "vulnerability",
+      "phonetic": "ˌvʌlnərəˈbɪləti",
+      "pos": "n.",
+      "meaning": "漏洞；弱点",
+      "example": {
+        "en": "Hackers used a vulnerability in the old version.",
+        "zh": "黑客利用了旧版本中的一个漏洞。"
+      }
+    },
+    {
+      "id": "it-0066",
+      "word": "hacker",
+      "phonetic": "ˈhækə",
+      "pos": "n.",
+      "meaning": "黑客",
+      "example": {
+        "en": "A hacker stole data from the company's server.",
+        "zh": "一名黑客从公司服务器窃取了数据。"
+      }
+    },
+    {
+      "id": "it-0067",
+      "word": "patch",
+      "phonetic": "pætʃ",
+      "pos": "n.",
+      "meaning": "补丁",
+      "example": {
+        "en": "Install the security patch as soon as possible.",
+        "zh": "请尽快安装安全补丁。"
+      }
+    },
+    {
+      "id": "it-0068",
+      "word": "framework",
+      "phonetic": "ˈfreɪmwɜːk",
+      "pos": "n.",
+      "meaning": "框架",
+      "example": {
+        "en": "We built the website with a popular JavaScript framework.",
+        "zh": "我们用一个流行的 JavaScript 框架搭建了网站。"
+      }
+    },
+    {
+      "id": "it-0069",
+      "word": "library",
+      "phonetic": "ˈlaɪbrəri",
+      "pos": "n.",
+      "meaning": "（代码）库",
+      "example": {
+        "en": "This library makes it easy to draw charts.",
+        "zh": "这个库让画图表变得很简单。"
+      }
+    },
+    {
+      "id": "it-0070",
+      "word": "API",
+      "phonetic": "ˌeɪ piː ˈaɪ",
+      "pos": "n.",
+      "meaning": "应用程序接口",
+      "example": {
+        "en": "The app gets weather data through an API.",
+        "zh": "这个应用通过 API 获取天气数据。"
+      }
+    },
+    {
+      "id": "it-0071",
+      "word": "open source",
+      "phonetic": "ˌəʊpən ˈsɔːs",
+      "pos": "adj.",
+      "meaning": "开源的",
+      "example": {
+        "en": "Linux is a well-known open source operating system.",
+        "zh": "Linux 是一个著名的开源操作系统。"
+      }
+    },
+    {
+      "id": "it-0072",
+      "word": "operating system",
+      "phonetic": "ˈɒpəreɪtɪŋ ˌsɪstəm",
+      "pos": "n.",
+      "meaning": "操作系统",
+      "example": {
+        "en": "Which operating system does your laptop run?",
+        "zh": "你的笔记本电脑用的是什么操作系统？"
+      }
+    },
+    {
+      "id": "it-0073",
+      "word": "repository",
+      "phonetic": "rɪˈpɒzətri",
+      "pos": "n.",
+      "meaning": "（代码）仓库",
+      "example": {
+        "en": "Clone the repository to your computer first.",
+        "zh": "先把代码仓库克隆到你的电脑上。"
+      }
+    },
+    {
+      "id": "it-0074",
+      "word": "commit",
+      "phonetic": "kəˈmɪt",
+      "pos": "n./v.",
+      "meaning": "提交（代码）",
+      "example": {
+        "en": "Write a clear message for each commit.",
+        "zh": "每次提交都要写清楚说明。"
+      }
+    },
+    {
+      "id": "it-0075",
+      "word": "branch",
+      "phonetic": "brɑːntʃ",
+      "pos": "n.",
+      "meaning": "分支",
+      "example": {
+        "en": "Create a new branch for this feature.",
+        "zh": "为这个功能新建一个分支。"
+      }
+    },
+    {
+      "id": "it-0076",
+      "word": "merge",
+      "phonetic": "mɜːdʒ",
+      "pos": "v.",
+      "meaning": "合并",
+      "example": {
+        "en": "We merged the two branches after testing.",
+        "zh": "测试后我们合并了这两个分支。"
+      }
+    },
+    {
+      "id": "it-0077",
+      "word": "deploy",
+      "phonetic": "dɪˈplɔɪ",
+      "pos": "v.",
+      "meaning": "部署",
+      "example": {
+        "en": "We deploy new code to production every Friday.",
+        "zh": "我们每周五把新代码部署到生产环境。"
+      }
+    },
+    {
+      "id": "it-0078",
+      "word": "test",
+      "phonetic": "test",
+      "pos": "n./v.",
+      "meaning": "测试",
+      "example": {
+        "en": "Run the tests before you push your code.",
+        "zh": "推送代码之前先运行测试。"
+      }
+    },
+    {
+      "id": "it-0079",
+      "word": "requirement",
+      "phonetic": "rɪˈkwaɪəmənt",
+      "pos": "n.",
+      "meaning": "需求",
+      "example": {
+        "en": "The client changed the requirements again.",
+        "zh": "客户又改了需求。"
+      }
+    },
+    {
+      "id": "it-0080",
+      "word": "specification",
+      "phonetic": "ˌspesɪfɪˈkeɪʃn",
+      "pos": "n.",
+      "meaning": "规格说明",
+      "example": {
+        "en": "The specification describes how the system should work.",
+        "zh": "规格说明描述了系统应该如何运行。"
+      }
+    },
+    {
+      "id": "it-0081",
+      "word": "documentation",
+      "phonetic": "ˌdɒkjumenˈteɪʃn",
+      "pos": "n.",
+      "meaning": "文档",
+      "example": {
+        "en": "Read the documentation before you use the tool.",
+        "zh": "使用这个工具前先读一下文档。"
+      }
+    },
+    {
+      "id": "it-0082",
+      "word": "configure",
+      "phonetic": "kənˈfɪɡə",
+      "pos": "v.",
+      "meaning": "配置",
+      "example": {
+        "en": "You need to configure the printer before you use it.",
+        "zh": "使用打印机之前需要先配置。"
+      }
+    },
+    {
+      "id": "it-0083",
+      "word": "setting",
+      "phonetic": "ˈsetɪŋ",
+      "pos": "n.",
+      "meaning": "设置",
+      "example": {
+        "en": "You can change the language in Settings.",
+        "zh": "你可以在“设置”里更改语言。"
+      }
+    },
+    {
+      "id": "it-0084",
+      "word": "default",
+      "phonetic": "dɪˈfɔːlt",
+      "pos": "n./adj.",
+      "meaning": "默认（值）",
+      "example": {
+        "en": "The default font size is 12.",
+        "zh": "默认字号是12。"
+      }
+    },
+    {
+      "id": "it-0085",
+      "word": "compatible",
+      "phonetic": "kəmˈpætəbl",
+      "pos": "adj.",
+      "meaning": "兼容的",
+      "example": {
+        "en": "Is this app compatible with older phones?",
+        "zh": "这个应用兼容旧手机吗？"
+      }
+    },
+    {
+      "id": "it-0086",
+      "word": "performance",
+      "phonetic": "pəˈfɔːməns",
+      "pos": "n.",
+      "meaning": "性能",
+      "example": {
+        "en": "The new chip greatly improves performance.",
+        "zh": "新芯片大大提升了性能。"
+      }
+    },
+    {
+      "id": "it-0087",
+      "word": "optimize",
+      "phonetic": "ˈɒptɪmaɪz",
+      "pos": "v.",
+      "meaning": "优化",
+      "example": {
+        "en": "We optimized the images so the page loads faster.",
+        "zh": "我们优化了图片，让页面加载更快。"
+      }
+    },
+    {
+      "id": "it-0088",
+      "word": "latency",
+      "phonetic": "ˈleɪtənsi",
+      "pos": "n.",
+      "meaning": "延迟",
+      "example": {
+        "en": "High latency makes online games hard to play.",
+        "zh": "高延迟让网络游戏很难玩。"
+      }
+    },
+    {
+      "id": "it-0089",
+      "word": "scalable",
+      "phonetic": "ˈskeɪləbl",
+      "pos": "adj.",
+      "meaning": "可扩展的",
+      "example": {
+        "en": "We need a scalable system that can handle more users.",
+        "zh": "我们需要一个能应对更多用户的可扩展系统。"
+      }
+    },
+    {
+      "id": "it-0090",
+      "word": "processor",
+      "phonetic": "ˈprəʊsesə",
+      "pos": "n.",
+      "meaning": "处理器",
+      "example": {
+        "en": "This laptop has a fast processor.",
+        "zh": "这台笔记本电脑的处理器很快。"
+      }
+    },
+    {
+      "id": "it-0091",
+      "word": "memory",
+      "phonetic": "ˈmeməri",
+      "pos": "n.",
+      "meaning": "内存；记忆",
+      "example": {
+        "en": "The program uses too much memory.",
+        "zh": "这个程序占用了太多内存。"
+      }
+    },
+    {
+      "id": "it-0092",
+      "word": "device",
+      "phonetic": "dɪˈvaɪs",
+      "pos": "n.",
+      "meaning": "设备",
+      "example": {
+        "en": "You can use the app on any device.",
+        "zh": "你可以在任何设备上使用这个应用。"
+      }
+    },
+    {
+      "id": "it-0093",
+      "word": "keyboard shortcut",
+      "phonetic": "ˌkiːbɔːd ˈʃɔːtkʌt",
+      "pos": "n.",
+      "meaning": "键盘快捷键",
+      "example": {
+        "en": "Ctrl+C is the keyboard shortcut for copy.",
+        "zh": "Ctrl+C 是复制的快捷键。"
+      }
+    },
+    {
+      "id": "it-0094",
+      "word": "screenshot",
+      "phonetic": "ˈskriːnʃɒt",
+      "pos": "n.",
+      "meaning": "截图",
+      "example": {
+        "en": "Please send me a screenshot of the error.",
+        "zh": "请把错误截图发给我。"
+      }
+    },
+    {
+      "id": "it-0095",
+      "word": "artificial intelligence",
+      "phonetic": "ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns",
+      "pos": "n.",
+      "meaning": "人工智能",
+      "example": {
+        "en": "Artificial intelligence can translate text in seconds.",
+        "zh": "人工智能可以在几秒内翻译文本。"
+      }
+    },
+    {
+      "id": "it-0096",
+      "word": "machine learning",
+      "phonetic": "məˌʃiːn ˈlɜːnɪŋ",
+      "pos": "n.",
+      "meaning": "机器学习",
+      "example": {
+        "en": "Machine learning helps the app recommend songs.",
+        "zh": "机器学习帮助这个应用推荐歌曲。"
+      }
+    },
+    {
+      "id": "it-0097",
+      "word": "dataset",
+      "phonetic": "ˈdeɪtəset",
+      "pos": "n.",
+      "meaning": "数据集",
+      "example": {
+        "en": "We trained the model on a large dataset.",
+        "zh": "我们用一个大数据集训练了模型。"
+      }
+    },
+    {
+      "id": "it-0098",
+      "word": "model",
+      "phonetic": "ˈmɒdl",
+      "pos": "n.",
+      "meaning": "模型",
+      "example": {
+        "en": "The new model gives more accurate answers.",
+        "zh": "新模型给出的答案更准确。"
+      }
+    },
+    {
+      "id": "it-0099",
+      "word": "automation",
+      "phonetic": "ˌɔːtəˈmeɪʃn",
+      "pos": "n.",
+      "meaning": "自动化",
+      "example": {
+        "en": "Automation saves us hours of repetitive work.",
+        "zh": "自动化为我们省下了大量重复劳动的时间。"
+      }
+    },
+    {
+      "id": "it-0100",
+      "word": "script",
+      "phonetic": "skrɪpt",
+      "pos": "n.",
+      "meaning": "脚本",
+      "example": {
+        "en": "I wrote a script to rename all the files.",
+        "zh": "我写了一个脚本来批量重命名文件。"
+      }
+    },
+    {
+      "id": "it-0101",
+      "word": "terminal",
+      "phonetic": "ˈtɜːmɪnl",
+      "pos": "n.",
+      "meaning": "终端",
+      "example": {
+        "en": "Open a terminal and type the command.",
+        "zh": "打开终端，输入这个命令。"
+      }
+    },
+    {
+      "id": "it-0102",
+      "word": "command",
+      "phonetic": "kəˈmɑːnd",
+      "pos": "n.",
+      "meaning": "命令；指令",
+      "example": {
+        "en": "This command lists all files in the folder.",
+        "zh": "这条命令会列出文件夹里的所有文件。"
+      }
+    },
+    {
+      "id": "it-0103",
+      "word": "parameter",
+      "phonetic": "pəˈræmɪtə",
+      "pos": "n.",
+      "meaning": "参数",
+      "example": {
+        "en": "The function takes two parameters.",
+        "zh": "这个函数接受两个参数。"
+      }
+    },
+    {
+      "id": "it-0104",
+      "word": "string",
+      "phonetic": "strɪŋ",
+      "pos": "n.",
+      "meaning": "字符串",
+      "example": {
+        "en": "Convert the number to a string first.",
+        "zh": "先把数字转换成字符串。"
+      }
+    },
+    {
+      "id": "it-0105",
+      "word": "integer",
+      "phonetic": "ˈɪntɪdʒə",
+      "pos": "n.",
+      "meaning": "整数",
+      "example": {
+        "en": "The age field must be an integer.",
+        "zh": "年龄字段必须是整数。"
+      }
+    },
+    {
+      "id": "it-0106",
+      "word": "array",
+      "phonetic": "əˈreɪ",
+      "pos": "n.",
+      "meaning": "数组",
+      "example": {
+        "en": "Store the scores in an array.",
+        "zh": "把分数存在一个数组里。"
+      }
+    },
+    {
+      "id": "it-0107",
+      "word": "object",
+      "phonetic": "ˈɒbdʒɪkt",
+      "pos": "n.",
+      "meaning": "对象",
+      "example": {
+        "en": "Each user is represented as an object.",
+        "zh": "每个用户都用一个对象来表示。"
+      }
+    },
+    {
+      "id": "it-0108",
+      "word": "class",
+      "phonetic": "klɑːs",
+      "pos": "n.",
+      "meaning": "类",
+      "example": {
+        "en": "The Car class has a method called start.",
+        "zh": "Car 类有一个叫 start 的方法。"
+      }
+    },
+    {
+      "id": "it-0109",
+      "word": "method",
+      "phonetic": "ˈmeθəd",
+      "pos": "n.",
+      "meaning": "方法",
+      "example": {
+        "en": "Call the save method to store the data.",
+        "zh": "调用 save 方法来保存数据。"
+      }
+    },
+    {
+      "id": "it-0110",
+      "word": "module",
+      "phonetic": "ˈmɒdjuːl",
+      "pos": "n.",
+      "meaning": "模块",
+      "example": {
+        "en": "The payment module was written by another team.",
+        "zh": "支付模块是另一个团队写的。"
+      }
+    },
+    {
+      "id": "it-0111",
+      "word": "component",
+      "phonetic": "kəmˈpəʊnənt",
+      "pos": "n.",
+      "meaning": "组件",
+      "example": {
+        "en": "Each button on the page is a separate component.",
+        "zh": "页面上的每个按钮都是一个独立组件。"
+      }
+    },
+    {
+      "id": "it-0112",
+      "word": "input",
+      "phonetic": "ˈɪnpʊt",
+      "pos": "n.",
+      "meaning": "输入",
+      "example": {
+        "en": "The program checks the user's input for errors.",
+        "zh": "程序会检查用户输入是否有误。"
+      }
+    },
+    {
+      "id": "it-0113",
+      "word": "output",
+      "phonetic": "ˈaʊtpʊt",
+      "pos": "n.",
+      "meaning": "输出",
+      "example": {
+        "en": "The output is saved to a text file.",
+        "zh": "输出结果保存到一个文本文件中。"
+      }
+    },
+    {
+      "id": "it-0114",
+      "word": "format",
+      "phonetic": "ˈfɔːmæt",
+      "pos": "n./v.",
+      "meaning": "格式；格式化",
+      "example": {
+        "en": "Save the document in PDF format.",
+        "zh": "把文档保存为 PDF 格式。"
+      }
+    },
+    {
+      "id": "it-0115",
+      "word": "convert",
+      "phonetic": "kənˈvɜːt",
+      "pos": "v.",
+      "meaning": "转换",
+      "example": {
+        "en": "This tool converts images to JPEG.",
+        "zh": "这个工具可以把图片转换成 JPEG。"
+      }
+    },
+    {
+      "id": "it-0116",
+      "word": "export",
+      "phonetic": "ɪkˈspɔːt",
+      "pos": "v.",
+      "meaning": "导出",
+      "example": {
+        "en": "Export the table as a spreadsheet.",
+        "zh": "把表格导出为电子表格。"
+      }
+    },
+    {
+      "id": "it-0117",
+      "word": "import",
+      "phonetic": "ɪmˈpɔːt",
+      "pos": "v.",
+      "meaning": "导入",
+      "example": {
+        "en": "You can import contacts from your phone.",
+        "zh": "你可以从手机导入联系人。"
+      }
+    },
+    {
+      "id": "it-0118",
+      "word": "sync",
+      "phonetic": "sɪŋk",
+      "pos": "v.",
+      "meaning": "同步",
+      "example": {
+        "en": "My notes sync across all my devices.",
+        "zh": "我的笔记会在所有设备之间同步。"
+      }
+    },
+    {
+      "id": "it-0119",
+      "word": "spreadsheet",
+      "phonetic": "ˈspredʃiːt",
+      "pos": "n.",
+      "meaning": "电子表格",
+      "example": {
+        "en": "I keep my budget in a spreadsheet.",
+        "zh": "我用电子表格记预算。"
+      }
+    },
+    {
+      "id": "it-0120",
+      "word": "template",
+      "phonetic": "ˈtempleɪt",
+      "pos": "n.",
+      "meaning": "模板",
+      "example": {
+        "en": "Use this template for all weekly reports.",
+        "zh": "所有周报都用这个模板。"
+      }
+    },
+    {
+      "id": "it-0121",
+      "word": "plugin",
+      "phonetic": "ˈplʌɡɪn",
+      "pos": "n.",
+      "meaning": "插件",
+      "example": {
+        "en": "Install this plugin to check your spelling.",
+        "zh": "安装这个插件可以检查拼写。"
+      }
+    },
+    {
+      "id": "it-0122",
+      "word": "extension",
+      "phonetic": "ɪkˈstenʃn",
+      "pos": "n.",
+      "meaning": "扩展程序；扩展名",
+      "example": {
+        "en": "The browser extension blocks pop-up ads.",
+        "zh": "这个浏览器扩展可以屏蔽弹窗广告。"
+      }
+    },
+    {
+      "id": "it-0123",
+      "word": "notification",
+      "phonetic": "ˌnəʊtɪfɪˈkeɪʃn",
+      "pos": "n.",
+      "meaning": "通知",
+      "example": {
+        "en": "Turn off notifications during meetings.",
+        "zh": "开会时关掉通知。"
+      }
+    },
+    {
+      "id": "it-0124",
+      "word": "pop-up",
+      "phonetic": "ˈpɒp ʌp",
+      "pos": "n.",
+      "meaning": "弹出窗口",
+      "example": {
+        "en": "A pop-up asked me to accept cookies.",
+        "zh": "一个弹窗让我接受 cookie。"
+      }
+    },
+    {
+      "id": "it-0125",
+      "word": "cursor",
+      "phonetic": "ˈkɜːsə",
+      "pos": "n.",
+      "meaning": "光标",
+      "example": {
+        "en": "Move the cursor to the end of the line.",
+        "zh": "把光标移到行尾。"
+      }
+    },
+    {
+      "id": "it-0126",
+      "word": "click",
+      "phonetic": "klɪk",
+      "pos": "v./n.",
+      "meaning": "点击",
+      "example": {
+        "en": "Click the button to submit the form.",
+        "zh": "点击按钮提交表单。"
+      }
+    },
+    {
+      "id": "it-0127",
+      "word": "scroll",
+      "phonetic": "skrəʊl",
+      "pos": "v.",
+      "meaning": "滚动",
+      "example": {
+        "en": "Scroll down to see more results.",
+        "zh": "向下滚动查看更多结果。"
+      }
+    },
+    {
+      "id": "it-0128",
+      "word": "drag",
+      "phonetic": "dræɡ",
+      "pos": "v.",
+      "meaning": "拖动",
+      "example": {
+        "en": "Drag the file into this folder.",
+        "zh": "把文件拖进这个文件夹。"
+      }
+    },
+    {
+      "id": "it-0129",
+      "word": "select",
+      "phonetic": "sɪˈlekt",
+      "pos": "v.",
+      "meaning": "选择",
+      "example": {
+        "en": "Select all the text and copy it.",
+        "zh": "选中全部文本并复制。"
+      }
+    },
+    {
+      "id": "it-0130",
+      "word": "delete",
+      "phonetic": "dɪˈliːt",
+      "pos": "v.",
+      "meaning": "删除",
+      "example": {
+        "en": "I accidentally deleted an important email.",
+        "zh": "我不小心删除了一封重要邮件。"
+      }
+    },
+    {
+      "id": "it-0131",
+      "word": "recover",
+      "phonetic": "rɪˈkʌvə",
+      "pos": "v.",
+      "meaning": "恢复；找回",
+      "example": {
+        "en": "Can you recover the deleted photos?",
+        "zh": "你能找回被删除的照片吗？"
+      }
+    },
+    {
+      "id": "it-0132",
+      "word": "format the disk",
+      "phonetic": "ˈfɔːmæt ðə dɪsk",
+      "pos": "v.",
+      "meaning": "格式化磁盘",
+      "example": {
+        "en": "Formatting the disk will erase all data.",
+        "zh": "格式化磁盘会清除所有数据。"
+      }
+    },
+    {
+      "id": "it-0133",
+      "word": "log out",
+      "phonetic": "ˌlɒɡ ˈaʊt",
+      "pos": "v.",
+      "meaning": "退出登录",
+      "example": {
+        "en": "Remember to log out on shared computers.",
+        "zh": "在公用电脑上记得退出登录。"
+      }
+    },
+    {
+      "id": "it-0134",
+      "word": "sign up",
+      "phonetic": "ˌsaɪn ˈʌp",
+      "pos": "v.",
+      "meaning": "注册",
+      "example": {
+        "en": "Sign up with your email address.",
+        "zh": "用你的邮箱地址注册。"
+      }
+    },
+    {
+      "id": "it-0135",
+      "word": "verify",
+      "phonetic": "ˈverɪfaɪ",
+      "pos": "v.",
+      "meaning": "验证；核实",
+      "example": {
+        "en": "Please verify your phone number.",
+        "zh": "请验证您的手机号码。"
+      }
+    },
+    {
+      "id": "it-0136",
+      "word": "username",
+      "phonetic": "ˈjuːzəneɪm",
+      "pos": "n.",
+      "meaning": "用户名",
+      "example": {
+        "en": "Your username must be at least six characters.",
+        "zh": "用户名至少要六个字符。"
+      }
+    },
+    {
+      "id": "it-0137",
+      "word": "profile",
+      "phonetic": "ˈprəʊfaɪl",
+      "pos": "n.",
+      "meaning": "个人资料",
+      "example": {
+        "en": "Update your profile picture.",
+        "zh": "更新你的头像。"
+      }
+    },
+    {
+      "id": "it-0138",
+      "word": "privacy",
+      "phonetic": "ˈprɪvəsi",
+      "pos": "n.",
+      "meaning": "隐私",
+      "example": {
+        "en": "Check your privacy settings regularly.",
+        "zh": "定期检查你的隐私设置。"
+      }
+    },
+    {
+      "id": "it-0139",
+      "word": "cookie",
+      "phonetic": "ˈkʊki",
+      "pos": "n.",
+      "meaning": "（网站的）cookie",
+      "example": {
+        "en": "The website uses cookies to remember your choices.",
+        "zh": "网站用 cookie 记住你的选择。"
+      }
+    },
+    {
+      "id": "it-0140",
+      "word": "phishing",
+      "phonetic": "ˈfɪʃɪŋ",
+      "pos": "n.",
+      "meaning": "网络钓鱼",
+      "example": {
+        "en": "That email is a phishing attempt.",
+        "zh": "那封邮件是钓鱼诈骗。"
+      }
+    },
+    {
+      "id": "it-0141",
+      "word": "spam",
+      "phonetic": "spæm",
+      "pos": "n.",
+      "meaning": "垃圾邮件",
+      "example": {
+        "en": "The filter moves spam to a separate folder.",
+        "zh": "过滤器会把垃圾邮件移到单独的文件夹。"
+      }
+    },
+    {
+      "id": "it-0142",
+      "word": "breach",
+      "phonetic": "briːtʃ",
+      "pos": "n.",
+      "meaning": "（数据）泄露；违反",
+      "example": {
+        "en": "The data breach affected thousands of customers.",
+        "zh": "这次数据泄露影响了数千名客户。"
+      }
+    },
+    {
+      "id": "it-0143",
+      "word": "token",
+      "phonetic": "ˈtəʊkən",
+      "pos": "n.",
+      "meaning": "令牌",
+      "example": {
+        "en": "The access token expires after one hour.",
+        "zh": "访问令牌一小时后失效。"
+      }
+    },
+    {
+      "id": "it-0144",
+      "word": "key",
+      "phonetic": "kiː",
+      "pos": "n.",
+      "meaning": "密钥；键",
+      "example": {
+        "en": "Keep your API key secret.",
+        "zh": "请对你的 API 密钥保密。"
+      }
+    },
+    {
+      "id": "it-0145",
+      "word": "certificate",
+      "phonetic": "səˈtɪfɪkət",
+      "pos": "n.",
+      "meaning": "证书",
+      "example": {
+        "en": "The site's security certificate has expired.",
+        "zh": "这个网站的安全证书已过期。"
+      }
+    },
+    {
+      "id": "it-0146",
+      "word": "protocol",
+      "phonetic": "ˈprəʊtəkɒl",
+      "pos": "n.",
+      "meaning": "协议",
+      "example": {
+        "en": "HTTPS is a secure protocol for websites.",
+        "zh": "HTTPS 是一种安全的网站协议。"
+      }
+    },
+    {
+      "id": "it-0147",
+      "word": "IP address",
+      "phonetic": "ˌaɪ ˈpiː əˌdres",
+      "pos": "n.",
+      "meaning": "IP 地址",
+      "example": {
+        "en": "Every device on the internet has an IP address.",
+        "zh": "互联网上的每台设备都有一个 IP 地址。"
+      }
+    },
+    {
+      "id": "it-0148",
+      "word": "host",
+      "phonetic": "həʊst",
+      "pos": "n./v.",
+      "meaning": "主机；托管",
+      "example": {
+        "en": "We host our website on a cloud server.",
+        "zh": "我们把网站托管在云服务器上。"
+      }
+    },
+    {
+      "id": "it-0149",
+      "word": "hosting",
+      "phonetic": "ˈhəʊstɪŋ",
+      "pos": "n.",
+      "meaning": "托管服务",
+      "example": {
+        "en": "Web hosting costs about fifty yuan a month.",
+        "zh": "网站托管每月约五十元。"
+      }
+    },
+    {
+      "id": "it-0150",
+      "word": "outage",
+      "phonetic": "ˈaʊtɪdʒ",
+      "pos": "n.",
+      "meaning": "停机；中断",
+      "example": {
+        "en": "The service outage lasted three hours.",
+        "zh": "服务中断持续了三个小时。"
+      }
+    },
+    {
+      "id": "it-0151",
+      "word": "downtime",
+      "phonetic": "ˈdaʊntaɪm",
+      "pos": "n.",
+      "meaning": "停机时间",
+      "example": {
+        "en": "We schedule maintenance at night to reduce downtime.",
+        "zh": "我们把维护安排在夜间以减少停机时间。"
+      }
+    },
+    {
+      "id": "it-0152",
+      "word": "maintenance",
+      "phonetic": "ˈmeɪntənəns",
+      "pos": "n.",
+      "meaning": "维护",
+      "example": {
+        "en": "The system will be down for maintenance on Sunday.",
+        "zh": "系统周日将停机维护。"
+      }
+    },
+    {
+      "id": "it-0153",
+      "word": "monitor",
+      "phonetic": "ˈmɒnɪtə",
+      "pos": "v./n.",
+      "meaning": "监控；显示器",
+      "example": {
+        "en": "We monitor the servers 24 hours a day.",
+        "zh": "我们全天二十四小时监控服务器。"
+      }
+    },
+    {
+      "id": "it-0154",
+      "word": "log",
+      "phonetic": "lɒɡ",
+      "pos": "n.",
+      "meaning": "日志",
+      "example": {
+        "en": "Check the error log to find the problem.",
+        "zh": "查看错误日志来找出问题。"
+      }
+    },
+    {
+      "id": "it-0155",
+      "word": "alert",
+      "phonetic": "əˈlɜːt",
+      "pos": "n.",
+      "meaning": "警报；提醒",
+      "example": {
+        "en": "The system sends an alert when the disk is full.",
+        "zh": "磁盘满了系统会发出警报。"
+      }
+    },
+    {
+      "id": "it-0156",
+      "word": "load",
+      "phonetic": "ləʊd",
+      "pos": "n./v.",
+      "meaning": "负载；加载",
+      "example": {
+        "en": "The page takes ten seconds to load.",
+        "zh": "这个页面要十秒钟才能加载出来。"
+      }
+    },
+    {
+      "id": "it-0157",
+      "word": "traffic",
+      "phonetic": "ˈtræfɪk",
+      "pos": "n.",
+      "meaning": "流量",
+      "example": {
+        "en": "Website traffic doubled after the campaign.",
+        "zh": "活动之后网站流量翻了一倍。"
+      }
+    },
+    {
+      "id": "it-0158",
+      "word": "response time",
+      "phonetic": "rɪˈspɒns taɪm",
+      "pos": "n.",
+      "meaning": "响应时间",
+      "example": {
+        "en": "We reduced the response time to under one second.",
+        "zh": "我们把响应时间降到了一秒以内。"
+      }
+    },
+    {
+      "id": "it-0159",
+      "word": "front end",
+      "phonetic": "ˈfrʌnt end",
+      "pos": "n.",
+      "meaning": "前端",
+      "example": {
+        "en": "She works on the front end of the website.",
+        "zh": "她负责网站的前端。"
+      }
+    },
+    {
+      "id": "it-0160",
+      "word": "back end",
+      "phonetic": "ˈbæk end",
+      "pos": "n.",
+      "meaning": "后端",
+      "example": {
+        "en": "The back end handles payments and user data.",
+        "zh": "后端负责处理支付和用户数据。"
+      }
+    },
+    {
+      "id": "it-0161",
+      "word": "full-stack",
+      "phonetic": "ˌfʊl ˈstæk",
+      "pos": "adj.",
+      "meaning": "全栈的",
+      "example": {
+        "en": "We are hiring a full-stack developer.",
+        "zh": "我们正在招聘一名全栈开发人员。"
+      }
+    },
+    {
+      "id": "it-0162",
+      "word": "user experience",
+      "phonetic": "ˌjuːzər ɪkˈspɪəriəns",
+      "pos": "n.",
+      "meaning": "用户体验",
+      "example": {
+        "en": "Good user experience keeps people using the app.",
+        "zh": "好的用户体验能让人们持续使用应用。"
+      }
+    },
+    {
+      "id": "it-0163",
+      "word": "layout",
+      "phonetic": "ˈleɪaʊt",
+      "pos": "n.",
+      "meaning": "布局",
+      "example": {
+        "en": "The layout looks different on mobile phones.",
+        "zh": "这个布局在手机上看起来不一样。"
+      }
+    },
+    {
+      "id": "it-0164",
+      "word": "responsive",
+      "phonetic": "rɪˈspɒnsɪv",
+      "pos": "adj.",
+      "meaning": "响应式的；反应快的",
+      "example": {
+        "en": "A responsive website works well on any screen size.",
+        "zh": "响应式网站在任何尺寸的屏幕上都能正常显示。"
+      }
+    },
+    {
+      "id": "it-0165",
+      "word": "mobile app",
+      "phonetic": "ˌməʊbaɪl ˈæp",
+      "pos": "n.",
+      "meaning": "手机应用",
+      "example": {
+        "en": "Our mobile app has a five-star rating.",
+        "zh": "我们的手机应用评分为五星。"
+      }
+    },
+    {
+      "id": "it-0166",
+      "word": "platform",
+      "phonetic": "ˈplætfɔːm",
+      "pos": "n.",
+      "meaning": "平台",
+      "example": {
+        "en": "The game is available on all major platforms.",
+        "zh": "这款游戏在所有主流平台上都能玩。"
+      }
+    },
+    {
+      "id": "it-0167",
+      "word": "integration",
+      "phonetic": "ˌɪntɪˈɡreɪʃn",
+      "pos": "n.",
+      "meaning": "集成",
+      "example": {
+        "en": "The integration with the payment system took a week.",
+        "zh": "和支付系统的集成花了一周时间。"
+      }
+    },
+    {
+      "id": "it-0168",
+      "word": "migrate",
+      "phonetic": "maɪˈɡreɪt",
+      "pos": "v.",
+      "meaning": "迁移",
+      "example": {
+        "en": "We migrated our data to a new database.",
+        "zh": "我们把数据迁移到了新的数据库。"
+      }
+    },
+    {
+      "id": "it-0169",
+      "word": "virtual",
+      "phonetic": "ˈvɜːtʃuəl",
+      "pos": "adj.",
+      "meaning": "虚拟的",
+      "example": {
+        "en": "We held the meeting in a virtual room.",
+        "zh": "我们在虚拟会议室里开了会。"
+      }
+    },
+    {
+      "id": "it-0170",
+      "word": "virtual machine",
+      "phonetic": "ˌvɜːtʃuəl məˈʃiːn",
+      "pos": "n.",
+      "meaning": "虚拟机",
+      "example": {
+        "en": "You can test the software on a virtual machine.",
+        "zh": "你可以在虚拟机上测试软件。"
+      }
+    },
+    {
+      "id": "it-0171",
+      "word": "container",
+      "phonetic": "kənˈteɪnə",
+      "pos": "n.",
+      "meaning": "容器",
+      "example": {
+        "en": "Each service runs in its own container.",
+        "zh": "每个服务都运行在自己的容器里。"
+      }
+    },
+    {
+      "id": "it-0172",
+      "word": "pipeline",
+      "phonetic": "ˈpaɪplaɪn",
+      "pos": "n.",
+      "meaning": "流水线",
+      "example": {
+        "en": "The build pipeline runs all tests automatically.",
+        "zh": "构建流水线会自动运行所有测试。"
+      }
+    },
+    {
+      "id": "it-0173",
+      "word": "version control",
+      "phonetic": "ˈvɜːʃn kənˌtrəʊl",
+      "pos": "n.",
+      "meaning": "版本控制",
+      "example": {
+        "en": "Version control lets us see every change to the code.",
+        "zh": "版本控制让我们能看到代码的每一处改动。"
+      }
+    },
+    {
+      "id": "it-0174",
+      "word": "code review",
+      "phonetic": "ˈkəʊd rɪˌvjuː",
+      "pos": "n.",
+      "meaning": "代码评审",
+      "example": {
+        "en": "Every change needs a code review before merging.",
+        "zh": "每次修改在合并前都需要代码评审。"
+      }
+    },
+    {
+      "id": "it-0175",
+      "word": "refactor",
+      "phonetic": "ˌriːˈfæktə",
+      "pos": "v.",
+      "meaning": "重构",
+      "example": {
+        "en": "We refactored the old code to make it easier to read.",
+        "zh": "我们重构了旧代码，让它更易读。"
+      }
+    },
+    {
+      "id": "it-0176",
+      "word": "legacy",
+      "phonetic": "ˈleɡəsi",
+      "pos": "adj.",
+      "meaning": "遗留的；旧的",
+      "example": {
+        "en": "The bank still uses a legacy system from the 1990s.",
+        "zh": "这家银行仍在使用九十年代的旧系统。"
+      }
+    },
+    {
+      "id": "it-0177",
+      "word": "technical debt",
+      "phonetic": "ˌteknɪkl ˈdet",
+      "pos": "n.",
+      "meaning": "技术债务",
+      "example": {
+        "en": "Quick fixes often create technical debt.",
+        "zh": "临时修补往往会造成技术债务。"
+      }
+    },
+    {
+      "id": "it-0178",
+      "word": "sprint",
+      "phonetic": "sprɪnt",
+      "pos": "n.",
+      "meaning": "（敏捷开发的）冲刺周期",
+      "example": {
+        "en": "We plan our work in two-week sprints.",
+        "zh": "我们以两周为一个冲刺周期来规划工作。"
+      }
+    },
+    {
+      "id": "it-0179",
+      "word": "ticket",
+      "phonetic": "ˈtɪkɪt",
+      "pos": "n.",
+      "meaning": "工单；任务单",
+      "example": {
+        "en": "I opened a ticket for the login problem.",
+        "zh": "我为登录问题提了一个工单。"
+      }
+    },
+    {
+      "id": "it-0180",
+      "word": "estimate",
+      "phonetic": "ˈestɪmeɪt",
+      "pos": "n./v.",
+      "meaning": "估算",
+      "example": {
+        "en": "How long do you estimate this task will take?",
+        "zh": "你估计这个任务要多久？"
+      }
+    },
+    {
+      "id": "it-0181",
+      "word": "prototype",
+      "phonetic": "ˈprəʊtətaɪp",
+      "pos": "n.",
+      "meaning": "原型",
+      "example": {
+        "en": "We built a quick prototype to show the client.",
+        "zh": "我们做了一个简单的原型给客户看。"
+      }
+    },
+    {
+      "id": "it-0182",
+      "word": "beta",
+      "phonetic": "ˈbiːtə",
+      "pos": "n./adj.",
+      "meaning": "测试版",
+      "example": {
+        "en": "The beta version is open to all users.",
+        "zh": "测试版向所有用户开放。"
+      }
+    },
+    {
+      "id": "it-0183",
+      "word": "feedback",
+      "phonetic": "ˈfiːdbæk",
+      "pos": "n.",
+      "meaning": "反馈",
+      "example": {
+        "en": "User feedback helped us fix many bugs.",
+        "zh": "用户反馈帮我们修复了很多错误。"
+      }
+    },
+    {
+      "id": "it-0184",
+      "word": "analytics",
+      "phonetic": "ˌænəˈlɪtɪks",
+      "pos": "n.",
+      "meaning": "数据分析",
+      "example": {
+        "en": "Analytics show that most users visit at night.",
+        "zh": "数据分析显示大多数用户在晚上访问。"
+      }
+    },
+    {
+      "id": "it-0185",
+      "word": "dashboard",
+      "phonetic": "ˈdæʃbɔːd",
+      "pos": "n.",
+      "meaning": "仪表盘；控制面板",
+      "example": {
+        "en": "The dashboard shows today's sales in real time.",
+        "zh": "仪表盘实时显示今天的销售额。"
+      }
+    },
+    {
+      "id": "it-0186",
+      "word": "real-time",
+      "phonetic": "ˈriːəl taɪm",
+      "pos": "adj.",
+      "meaning": "实时的",
+      "example": {
+        "en": "The app gives real-time traffic updates.",
+        "zh": "这个应用提供实时路况更新。"
+      }
+    },
+    {
+      "id": "it-0187",
+      "word": "offline",
+      "phonetic": "ˌɒfˈlaɪn",
+      "pos": "adj./adv.",
+      "meaning": "离线的",
+      "example": {
+        "en": "You can read saved articles offline.",
+        "zh": "你可以离线阅读已保存的文章。"
+      }
+    },
+    {
+      "id": "it-0188",
+      "word": "online",
+      "phonetic": "ˌɒnˈlaɪn",
+      "pos": "adj./adv.",
+      "meaning": "在线的",
+      "example": {
+        "en": "More people now shop online.",
+        "zh": "现在越来越多的人在网上购物。"
+      }
+    },
+    {
+      "id": "it-0189",
+      "word": "digital",
+      "phonetic": "ˈdɪdʒɪtl",
+      "pos": "adj.",
+      "meaning": "数字的",
+      "example": {
+        "en": "The company is going through a digital transformation.",
+        "zh": "公司正在进行数字化转型。"
+      }
+    },
+    {
+      "id": "it-0190",
+      "word": "chip",
+      "phonetic": "tʃɪp",
+      "pos": "n.",
+      "meaning": "芯片",
+      "example": {
+        "en": "The new phone uses a faster chip.",
+        "zh": "新手机用了更快的芯片。"
+      }
+    },
+    {
+      "id": "it-0191",
+      "word": "battery",
+      "phonetic": "ˈbætri",
+      "pos": "n.",
+      "meaning": "电池",
+      "example": {
+        "en": "My laptop battery lasts about eight hours.",
+        "zh": "我的笔记本电脑电池能用大约八个小时。"
+      }
+    },
+    {
+      "id": "it-0192",
+      "word": "charger",
+      "phonetic": "ˈtʃɑːdʒə",
+      "pos": "n.",
+      "meaning": "充电器",
+      "example": {
+        "en": "I forgot my phone charger at home.",
+        "zh": "我把手机充电器忘在家里了。"
+      }
+    },
+    {
+      "id": "it-0193",
+      "word": "peripheral",
+      "phonetic": "pəˈrɪfərəl",
+      "pos": "n.",
+      "meaning": "外部设备",
+      "example": {
+        "en": "Printers and mice are computer peripherals.",
+        "zh": "打印机和鼠标是电脑外设。"
+      }
+    },
+    {
+      "id": "it-0194",
+      "word": "printer",
+      "phonetic": "ˈprɪntə",
+      "pos": "n.",
+      "meaning": "打印机",
+      "example": {
+        "en": "The printer is out of paper.",
+        "zh": "打印机没纸了。"
+      }
+    },
+    {
+      "id": "it-0195",
+      "word": "monitor screen",
+      "phonetic": "ˈmɒnɪtə skriːn",
+      "pos": "n.",
+      "meaning": "显示屏",
+      "example": {
+        "en": "A larger monitor screen makes coding easier.",
+        "zh": "更大的显示屏让写代码更方便。"
+      }
+    },
+    {
+      "id": "it-0196",
+      "word": "resolution",
+      "phonetic": "ˌrezəˈluːʃn",
+      "pos": "n.",
+      "meaning": "分辨率",
+      "example": {
+        "en": "The photo has a very high resolution.",
+        "zh": "这张照片分辨率很高。"
+      }
+    },
+    {
+      "id": "it-0197",
+      "word": "pixel",
+      "phonetic": "ˈpɪksl",
+      "pos": "n.",
+      "meaning": "像素",
+      "example": {
+        "en": "The icon is 64 by 64 pixels.",
+        "zh": "这个图标是64×64像素。"
+      }
+    },
+    {
+      "id": "it-0198",
+      "word": "bug report",
+      "phonetic": "ˈbʌɡ rɪˌpɔːt",
+      "pos": "n.",
+      "meaning": "错误报告",
+      "example": {
+        "en": "Please include a screenshot in your bug report.",
+        "zh": "请在错误报告中附上截图。"
+      }
+    },
+    {
+      "id": "it-0199",
+      "word": "workaround",
+      "phonetic": "ˈwɜːkəraʊnd",
+      "pos": "n.",
+      "meaning": "临时解决办法",
+      "example": {
+        "en": "Until the fix is ready, here is a workaround.",
+        "zh": "在修复好之前，这里有一个临时解决办法。"
+      }
+    },
+    {
+      "id": "it-0200",
+      "word": "shortcut",
+      "phonetic": "ˈʃɔːtkʌt",
+      "pos": "n.",
+      "meaning": "快捷方式；捷径",
+      "example": {
+        "en": "Create a shortcut to the app on your desktop.",
+        "zh": "在桌面上创建这个应用的快捷方式。"
+      }
+    }
+  ]
+}
