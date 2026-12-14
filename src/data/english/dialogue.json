@@ -9,11 +9,22 @@
     "shopping": "购物",
     "restaurant": "餐厅",
     "transport": "交通",
+    "directions": "问路",
     "hospital": "医院・药店",
+    "bank": "银行",
+    "post": "邮局・快递",
     "work": "工作",
+    "meeting": "会议",
     "phone": "电话",
-    "travel": "旅行・酒店",
-    "life": "生活服务"
+    "housing": "租房",
+    "travel": "旅行",
+    "hotel": "酒店",
+    "airport": "机场",
+    "weather": "天气",
+    "hobby": "兴趣・爱好",
+    "invite": "邀请・拒绝",
+    "complaint": "投诉",
+    "thanks": "道歉・感谢"
   },
   "dialogue": [
     {
@@ -115,6 +126,1882 @@
       "practice": [
         { "id": "ed-004-p1", "type": "fill", "q": "It's about a ten-minute ___.", "qZh": "走路大约十分钟。", "choices": ["walk", "walking", "walks", "walked"], "answer": 0, "explain": "a ten-minute walk 中 ten-minute 作形容词，walk 是名词“步行路程”。" },
         { "id": "ed-004-p2", "type": "respond", "q": "Is it far from here?", "qZh": "离这儿远吗？", "choices": ["Not really. It's about a ten-minute walk.", "Yes, turn it on.", "It's a far station, thanks.", "No, I'm not from here."], "answer": 0, "explain": "问距离时，用 Not really. + 所需时间 来回答最自然。" }
+      ]
+    },
+    {
+      "id": "ed-005",
+      "category": "greeting",
+      "title": "Introducing Yourself at a New Job",
+      "titleZh": "在新公司做自我介绍",
+      "setting": "入职第一天，在办公室",
+      "lines": [
+        { "speaker": "A", "en": "Good morning, everyone. I'm Wang Fang. I'm joining the marketing team today.", "zh": "大家早上好。我叫王芳，今天加入市场部。" },
+        { "speaker": "B", "en": "Welcome aboard, Wang Fang! I'm Tom, the team leader.", "zh": "欢迎加入，王芳！我是汤姆，团队负责人。" },
+        { "speaker": "A", "en": "Nice to meet you, Tom. I'm looking forward to working with you.", "zh": "很高兴认识你，汤姆。期待和你一起工作。" },
+        { "speaker": "B", "en": "Same here. Where were you working before?", "zh": "我也是。你之前在哪里工作？" },
+        { "speaker": "A", "en": "I worked at a small advertising company for three years.", "zh": "我在一家小广告公司工作了三年。" },
+        { "speaker": "B", "en": "Great. Let me show you around the office first.", "zh": "太好了。我先带你参观一下办公室。" }
+      ],
+      "expressions": [
+        { "en": "Welcome aboard!", "zh": "欢迎加入！", "note": "欢迎新同事、新成员时常用" },
+        { "en": "I'm looking forward to working with you.", "zh": "期待和你一起工作。" },
+        { "en": "Let me show you around.", "zh": "我带你四处看看。", "note": "show sb around = 带某人参观" }
+      ],
+      "practice": [
+        { "id": "ed-005-p1", "type": "fill", "q": "Let me show you ___ the office first.", "qZh": "我先带你参观一下办公室。", "choices": ["around", "through", "about", "over"], "answer": 0, "explain": "show sb around (a place) 表示“带某人参观某地”。" },
+        { "id": "ed-005-p2", "type": "respond", "q": "Nice to meet you. I'm looking forward to working with you.", "qZh": "很高兴认识你，期待和你一起工作。", "choices": ["Same here.", "Never mind.", "Yes, I'm working.", "You're welcome."], "answer": 0, "explain": "Same here. 表示“我也是”，用来回应对方同样的心情。You're welcome 用于回应感谢。" }
+      ]
+    },
+    {
+      "id": "ed-006",
+      "category": "greeting",
+      "title": "Running into an Old Friend",
+      "titleZh": "偶遇老朋友",
+      "setting": "在商场里",
+      "lines": [
+        { "speaker": "A", "en": "Li Ming? Is that you?", "zh": "李明？是你吗？" },
+        { "speaker": "B", "en": "Anna! Wow, long time no see! How have you been?", "zh": "安娜！哇，好久不见！你最近怎么样？" },
+        { "speaker": "A", "en": "I've been great, thanks. I changed jobs last year. What about you?", "zh": "挺好的，谢谢。我去年换了工作。你呢？" },
+        { "speaker": "B", "en": "Not bad. I got married in the spring.", "zh": "还不错。我春天结婚了。" },
+        { "speaker": "A", "en": "Congratulations! We should catch up over coffee sometime.", "zh": "恭喜！我们找时间一起喝杯咖啡聊聊吧。" },
+        { "speaker": "B", "en": "Definitely. Let me give you my new number.", "zh": "一定。我把新号码给你。" }
+      ],
+      "expressions": [
+        { "en": "Long time no see!", "zh": "好久不见！" },
+        { "en": "How have you been?", "zh": "你最近怎么样？", "note": "用于很久没见的人，比 How are you? 更自然" },
+        { "en": "catch up", "zh": "叙旧；聊聊近况", "note": "catch up over coffee = 边喝咖啡边叙旧" }
+      ],
+      "practice": [
+        { "id": "ed-006-p1", "type": "fill", "q": "We should ___ up over coffee sometime.", "qZh": "我们找时间一起喝咖啡聊聊吧。", "choices": ["hold", "take", "catch", "make"], "answer": 2, "explain": "catch up 表示“叙旧、了解近况”。" },
+        { "id": "ed-006-p2", "type": "respond", "q": "Long time no see! How have you been?", "qZh": "好久不见！你最近怎么样？", "choices": ["It's been raining.", "I've been great, thanks.", "Yes, I see you.", "I've been to Beijing."], "answer": 1, "explain": "回答 How have you been? 时，用 I've been great / fine / busy 等描述近况。" }
+      ]
+    },
+    {
+      "id": "ed-007",
+      "category": "greeting",
+      "title": "Making Small Talk at a Party",
+      "titleZh": "在聚会上闲聊",
+      "setting": "朋友家的生日聚会",
+      "lines": [
+        { "speaker": "A", "en": "Hi, I'm David. How do you know Lisa?", "zh": "你好，我是大卫。你和丽莎是怎么认识的？" },
+        { "speaker": "B", "en": "We went to university together. And you?", "zh": "我们是大学同学。你呢？" },
+        { "speaker": "A", "en": "We work in the same office. So, what do you do?", "zh": "我们在同一个办公室工作。那你是做什么的？" },
+        { "speaker": "B", "en": "I'm a nurse at the city hospital. It keeps me busy.", "zh": "我是市医院的护士，挺忙的。" },
+        { "speaker": "A", "en": "That must be hard work, but very rewarding.", "zh": "那一定很辛苦，但也很有意义。" },
+        { "speaker": "B", "en": "It is. Oh, sorry, I need to say hello to someone. It was nice talking to you.", "zh": "是的。哦，抱歉，我得去和一个人打个招呼。很高兴和你聊天。" }
+      ],
+      "expressions": [
+        { "en": "How do you know ...?", "zh": "你和……是怎么认识的？", "note": "聚会上开启话题的常用问句" },
+        { "en": "What do you do?", "zh": "你是做什么工作的？" },
+        { "en": "It was nice talking to you.", "zh": "很高兴和你聊天。", "note": "礼貌地结束对话" }
+      ],
+      "practice": [
+        { "id": "ed-007-p1", "type": "fill", "q": "It was nice ___ to you.", "qZh": "很高兴和你聊天。", "choices": ["talk", "to talk", "talking", "talked"], "answer": 2, "explain": "It was nice talking to you. 是结束闲聊的固定说法，用动名词 talking。" },
+        { "id": "ed-007-p2", "type": "respond", "q": "So, what do you do?", "qZh": "那你是做什么的？", "choices": ["I do it every day.", "I'm doing my homework now.", "I'm fine, thank you.", "I'm a nurse at the city hospital."], "answer": 3, "explain": "What do you do? 问的是职业，不是“正在做什么”。" }
+      ]
+    },
+    {
+      "id": "ed-008",
+      "category": "shopping",
+      "title": "Trying On Shoes",
+      "titleZh": "试鞋",
+      "setting": "在鞋店",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, do you have these sneakers in size 38?", "zh": "打扰一下，这双运动鞋有38码的吗？" },
+        { "speaker": "B", "en": "Let me check in the back. ... Here you are.", "zh": "我去后面看一下。……给您。" },
+        { "speaker": "A", "en": "Thanks. Hmm, they're a little tight around the toes.", "zh": "谢谢。嗯，脚趾那里有点紧。" },
+        { "speaker": "B", "en": "Would you like to try a half size bigger?", "zh": "您要不要试试大半码的？" },
+        { "speaker": "A", "en": "Yes, please. ... Oh, these fit perfectly.", "zh": "好的。……哦，这双正合适。" },
+        { "speaker": "B", "en": "Great. They're also on sale this week, twenty percent off.", "zh": "太好了。这周还在打折，八折。" }
+      ],
+      "expressions": [
+        { "en": "Do you have these in size ...?", "zh": "这个有……码的吗？" },
+        { "en": "They're a little tight.", "zh": "有点紧。", "note": "反义：a little loose 有点松" },
+        { "en": "on sale / ... percent off", "zh": "打折／减价百分之……", "note": "twenty percent off = 打八折" }
+      ],
+      "practice": [
+        { "id": "ed-008-p1", "type": "fill", "q": "They're on sale this week, twenty percent ___.", "qZh": "这周在打折，八折。", "choices": ["less", "out", "off", "down"], "answer": 2, "explain": "... percent off 表示“减价百分之……”，twenty percent off 就是八折。" },
+        { "id": "ed-008-p2", "type": "respond", "q": "Would you like to try a half size bigger?", "qZh": "您要不要试试大半码的？", "choices": ["It's half past ten.", "Yes, please.", "Yes, I'm bigger.", "No, I don't try."], "answer": 1, "explain": "接受对方的提议时用 Yes, please.；拒绝可以说 No, thank you." }
+      ]
+    },
+    {
+      "id": "ed-009",
+      "category": "shopping",
+      "title": "Paying at the Supermarket",
+      "titleZh": "在超市结账",
+      "setting": "超市收银台",
+      "lines": [
+        { "speaker": "A", "en": "Hi, did you find everything you needed?", "zh": "您好，需要的东西都找到了吗？" },
+        { "speaker": "B", "en": "Yes, thanks. Can I pay by card?", "zh": "找到了，谢谢。可以刷卡吗？" },
+        { "speaker": "A", "en": "Of course. Do you need a bag? It's ten cents.", "zh": "当然。需要袋子吗？一毛钱一个。" },
+        { "speaker": "B", "en": "No, thanks. I brought my own.", "zh": "不用，谢谢。我自己带了。" },
+        { "speaker": "A", "en": "Would you like your receipt?", "zh": "您要收据吗？" },
+        { "speaker": "B", "en": "Yes, please. Thank you, have a nice day.", "zh": "要的，谢谢。祝你愉快。" }
+      ],
+      "expressions": [
+        { "en": "Can I pay by card?", "zh": "可以刷卡吗？", "note": "pay in cash = 付现金" },
+        { "en": "Do you need a bag?", "zh": "需要袋子吗？" },
+        { "en": "I brought my own.", "zh": "我自己带了。" }
+      ],
+      "practice": [
+        { "id": "ed-009-p1", "type": "fill", "q": "Can I pay ___ card?", "qZh": "可以刷卡吗？", "choices": ["by", "on", "in", "with a"], "answer": 0, "explain": "pay by card 表示“刷卡支付”，pay in cash 表示“付现金”。" },
+        { "id": "ed-009-p2", "type": "respond", "q": "Do you need a bag?", "qZh": "需要袋子吗？", "choices": ["No, I don't bag.", "I'm not hungry.", "Yes, I need a bank.", "No, thanks. I brought my own."], "answer": 3, "explain": "不需要时说 No, thanks.，并可以说明原因 I brought my own." }
+      ]
+    },
+    {
+      "id": "ed-010",
+      "category": "shopping",
+      "title": "Asking for a Discount at a Market",
+      "titleZh": "在集市上讲价",
+      "setting": "周末的跳蚤市场",
+      "lines": [
+        { "speaker": "A", "en": "How much is this lamp?", "zh": "这盏灯多少钱？" },
+        { "speaker": "B", "en": "It's thirty dollars. It's in very good condition.", "zh": "三十美元。成色很好。" },
+        { "speaker": "A", "en": "It's nice, but that's a bit more than I wanted to spend. Could you do twenty?", "zh": "挺好看的，但比我想花的多一点。二十卖吗？" },
+        { "speaker": "B", "en": "Hmm, how about twenty-five?", "zh": "嗯，二十五怎么样？" },
+        { "speaker": "A", "en": "If I buy this vase as well, would you take thirty-five for both?", "zh": "如果我把这个花瓶也买了，两个三十五行吗？" },
+        { "speaker": "B", "en": "OK, it's a deal.", "zh": "好吧，成交。" }
+      ],
+      "expressions": [
+        { "en": "How much is ...?", "zh": "……多少钱？" },
+        { "en": "Could you do ...?", "zh": "……（价钱）可以吗？", "note": "讲价时的口语说法" },
+        { "en": "It's a deal.", "zh": "成交。" }
+      ],
+      "practice": [
+        { "id": "ed-010-p1", "type": "fill", "q": "OK, it's a ___.", "qZh": "好吧，成交。", "choices": ["sale", "buy", "price", "deal"], "answer": 3, "explain": "It's a deal. 是“成交、就这么定了”的固定说法。" },
+        { "id": "ed-010-p2", "type": "respond", "q": "Could you do twenty dollars?", "qZh": "二十美元可以吗？", "choices": ["How about twenty-five?", "Twenty is a number.", "I don't do dollars.", "Yes, I can do it myself."], "answer": 0, "explain": "讲价时可以用 How about ...? 提出一个折中的价格。" }
+      ]
+    },
+    {
+      "id": "ed-011",
+      "category": "restaurant",
+      "title": "Making a Reservation",
+      "titleZh": "预订餐位",
+      "setting": "打电话给餐厅",
+      "lines": [
+        { "speaker": "A", "en": "Good afternoon, Green Garden Restaurant.", "zh": "下午好，绿园餐厅。" },
+        { "speaker": "B", "en": "Hi, I'd like to book a table for four this Saturday evening.", "zh": "你好，我想预订这周六晚上四个人的位子。" },
+        { "speaker": "A", "en": "Certainly. What time would you like?", "zh": "好的。您想订几点？" },
+        { "speaker": "B", "en": "Around seven, if possible.", "zh": "如果可以的话，七点左右。" },
+        { "speaker": "A", "en": "We have a table at seven thirty. Would that be all right?", "zh": "七点半有位子，可以吗？" },
+        { "speaker": "B", "en": "That's fine. The name is Chen, and could we have a table by the window?", "zh": "可以。名字是陈，能给我们靠窗的位子吗？" }
+      ],
+      "expressions": [
+        { "en": "I'd like to book a table for ...", "zh": "我想预订……人的位子。" },
+        { "en": "Would that be all right?", "zh": "那样可以吗？" },
+        { "en": "a table by the window", "zh": "靠窗的位子" }
+      ],
+      "practice": [
+        { "id": "ed-011-p1", "type": "fill", "q": "I'd like to ___ a table for four this Saturday.", "qZh": "我想预订这周六四个人的位子。", "choices": ["hold", "book", "make", "take"], "answer": 1, "explain": "book a table 表示“订餐位”，也可以说 reserve a table。" },
+        { "id": "ed-011-p2", "type": "respond", "q": "We have a table at seven thirty. Would that be all right?", "qZh": "七点半有位子，可以吗？", "choices": ["No, the table is wrong.", "That's fine.", "Yes, it's all right now.", "I'm thirty."], "answer": 1, "explain": "接受对方的安排时说 That's fine. / That works.。" }
+      ]
+    },
+    {
+      "id": "ed-012",
+      "category": "restaurant",
+      "title": "Asking About the Menu",
+      "titleZh": "询问菜单",
+      "setting": "在一家意大利餐厅",
+      "lines": [
+        { "speaker": "A", "en": "Are you ready to order?", "zh": "您准备点菜了吗？" },
+        { "speaker": "B", "en": "Not yet. Could you tell me what's in the house pasta?", "zh": "还没有。能告诉我招牌意面里有什么吗？" },
+        { "speaker": "A", "en": "It comes with mushrooms, chicken and a cream sauce.", "zh": "里面有蘑菇、鸡肉和奶油酱。" },
+        { "speaker": "B", "en": "Is it very rich? I don't really like heavy food.", "zh": "很腻吗？我不太喜欢太油腻的东西。" },
+        { "speaker": "A", "en": "It's quite creamy. You might prefer the tomato and basil pasta. It's lighter.", "zh": "是挺浓的。您可能更喜欢番茄罗勒意面，比较清淡。" },
+        { "speaker": "B", "en": "Then I'll have that, and a glass of sparkling water, please.", "zh": "那我就要那个，再来一杯气泡水。" }
+      ],
+      "expressions": [
+        { "en": "Are you ready to order?", "zh": "您准备点菜了吗？" },
+        { "en": "What's in ...?", "zh": "……里面有什么？" },
+        { "en": "I'll have ...", "zh": "我要……", "note": "点菜时最常用的说法" }
+      ],
+      "practice": [
+        { "id": "ed-012-p1", "type": "fill", "q": "Then I'll ___ that, and a glass of sparkling water.", "qZh": "那我就要那个，再来一杯气泡水。", "choices": ["have", "make", "get to", "eat"], "answer": 0, "explain": "点菜时说 I'll have ...，表示“我要……”。" },
+        { "id": "ed-012-p2", "type": "respond", "q": "Are you ready to order?", "qZh": "您准备点菜了吗？", "choices": ["Yes, I'm ready to cook.", "Not yet. Could we have a few more minutes?", "I'm always ready.", "No, I ordered yesterday."], "answer": 1, "explain": "还没决定时可以说 Not yet. Could we have a few more minutes?" }
+      ]
+    },
+    {
+      "id": "ed-013",
+      "category": "restaurant",
+      "title": "Asking for the Bill",
+      "titleZh": "买单",
+      "setting": "吃完饭，在餐厅",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, could we have the bill, please?", "zh": "打扰一下，可以买单吗？" },
+        { "speaker": "B", "en": "Of course. Would you like to pay together or separately?", "zh": "好的。你们是一起付还是分开付？" },
+        { "speaker": "A", "en": "Separately, please.", "zh": "分开付，谢谢。" },
+        { "speaker": "B", "en": "No problem. I'll bring two bills.", "zh": "没问题，我拿两张账单来。" },
+        { "speaker": "A", "en": "Thanks. Is service included?", "zh": "谢谢。包含服务费吗？" },
+        { "speaker": "B", "en": "Yes, a ten percent service charge is already on the bill.", "zh": "是的，账单上已经包含了百分之十的服务费。" },
+        { "speaker": "A", "en": "Great. Everything was delicious, thank you.", "zh": "好的。每道菜都很好吃，谢谢。" }
+      ],
+      "expressions": [
+        { "en": "Could we have the bill, please?", "zh": "可以买单吗？", "note": "美式英语常说 check" },
+        { "en": "pay together / separately", "zh": "一起付／分开付" },
+        { "en": "Is service included?", "zh": "包含服务费吗？" }
+      ],
+      "practice": [
+        { "id": "ed-013-p1", "type": "fill", "q": "Could we have the ___, please?", "qZh": "可以买单吗？", "choices": ["note", "ticket", "bill", "receipt"], "answer": 2, "explain": "在餐厅买单说 the bill（英式）或 the check（美式）；receipt 是付款后的收据。" },
+        { "id": "ed-013-p2", "type": "respond", "q": "Would you like to pay together or separately?", "qZh": "你们一起付还是分开付？", "choices": ["Separately, please.", "We'd like to eat.", "Yes, we would.", "Together is a word."], "answer": 0, "explain": "选择疑问句不能用 Yes/No 回答，要直接说出选择。" }
+      ]
+    },
+    {
+      "id": "ed-014",
+      "category": "transport",
+      "title": "Buying a Train Ticket",
+      "titleZh": "买火车票",
+      "setting": "火车站售票窗口",
+      "lines": [
+        { "speaker": "A", "en": "Hi, a ticket to Hangzhou on the next train, please.", "zh": "你好，买一张下一班去杭州的票。" },
+        { "speaker": "B", "en": "One way or return?", "zh": "单程还是往返？" },
+        { "speaker": "A", "en": "Return, please. I'm coming back on Sunday.", "zh": "往返，我周日回来。" },
+        { "speaker": "B", "en": "The next train leaves at 10:15 from platform 3. Would you like a window seat?", "zh": "下一班10点15分从3号站台出发。要靠窗的座位吗？" },
+        { "speaker": "A", "en": "Yes, please. How long does it take?", "zh": "好的。路上要多久？" },
+        { "speaker": "B", "en": "About an hour. Here's your ticket.", "zh": "大约一个小时。这是您的票。" }
+      ],
+      "expressions": [
+        { "en": "One way or return?", "zh": "单程还是往返？", "note": "美式常说 round trip" },
+        { "en": "The train leaves from platform ...", "zh": "火车从……号站台出发。" },
+        { "en": "How long does it take?", "zh": "需要多长时间？" }
+      ],
+      "practice": [
+        { "id": "ed-014-p1", "type": "fill", "q": "The next train leaves at 10:15 from ___ 3.", "qZh": "下一班10点15分从3号站台出发。", "choices": ["station", "stop", "stage", "platform"], "answer": 3, "explain": "火车站的站台叫 platform。" },
+        { "id": "ed-014-p2", "type": "respond", "q": "One way or return?", "qZh": "单程还是往返？", "choices": ["Yes, one way.", "I'll return it tomorrow.", "Return, please.", "It's the only way."], "answer": 2, "explain": "选择疑问句直接回答选项：One way, please. 或 Return, please." }
+      ]
+    },
+    {
+      "id": "ed-015",
+      "category": "transport",
+      "title": "Taking a Taxi",
+      "titleZh": "坐出租车",
+      "setting": "出租车上",
+      "lines": [
+        { "speaker": "A", "en": "Where to?", "zh": "去哪儿？" },
+        { "speaker": "B", "en": "The International Hotel on Park Road, please.", "zh": "去公园路的国际酒店。" },
+        { "speaker": "A", "en": "Sure. Are you in a hurry? The main road is busy at this time.", "zh": "好的。您赶时间吗？这个时候主路很堵。" },
+        { "speaker": "B", "en": "A little. I have a meeting at nine. Is there a faster way?", "zh": "有点。我九点有个会。有更快的路吗？" },
+        { "speaker": "A", "en": "I can take the side streets. We should get there in fifteen minutes.", "zh": "我可以走小路，十五分钟应该能到。" },
+        { "speaker": "B", "en": "Great, thanks. Could you stop at the main entrance?", "zh": "太好了，谢谢。能停在正门口吗？" }
+      ],
+      "expressions": [
+        { "en": "Where to?", "zh": "去哪儿？", "note": "司机常用的简短问法" },
+        { "en": "Are you in a hurry?", "zh": "您赶时间吗？" },
+        { "en": "Could you stop at ...?", "zh": "能停在……吗？" }
+      ],
+      "practice": [
+        { "id": "ed-015-p1", "type": "fill", "q": "Are you in a ___? The main road is busy.", "qZh": "您赶时间吗？主路很堵。", "choices": ["rush hour", "fast", "quick", "hurry"], "answer": 3, "explain": "be in a hurry 表示“赶时间、匆忙”。" },
+        { "id": "ed-015-p2", "type": "respond", "q": "Where to?", "qZh": "去哪儿？", "choices": ["It's two o'clock.", "I'm from Shanghai.", "Yes, I'm going.", "The International Hotel, please."], "answer": 3, "explain": "司机问 Where to? 时，直接说目的地加 please。" }
+      ]
+    },
+    {
+      "id": "ed-016",
+      "category": "transport",
+      "title": "Missing the Last Bus",
+      "titleZh": "错过末班车",
+      "setting": "深夜的公交车站",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, has the number 12 bus already gone?", "zh": "打扰一下，12路公交车已经走了吗？" },
+        { "speaker": "B", "en": "I'm afraid so. The last one left about ten minutes ago.", "zh": "恐怕是的。末班车大约十分钟前就开走了。" },
+        { "speaker": "A", "en": "Oh no. Is there any other way to get to Riverside?", "zh": "糟糕。还有别的办法去河滨吗？" },
+        { "speaker": "B", "en": "You could take the night bus, N5. It stops right across the street.", "zh": "你可以坐夜班车 N5，就在马路对面停。" },
+        { "speaker": "A", "en": "How often does it run?", "zh": "多长时间一班？" },
+        { "speaker": "B", "en": "Every thirty minutes, I think. You could also use a taxi app.", "zh": "我想是每三十分钟一班。你也可以用打车软件。" }
+      ],
+      "expressions": [
+        { "en": "I'm afraid so.", "zh": "恐怕是这样。", "note": "礼貌地给出不好的消息；否定为 I'm afraid not." },
+        { "en": "How often does it run?", "zh": "多长时间一班？" },
+        { "en": "across the street", "zh": "在马路对面" }
+      ],
+      "practice": [
+        { "id": "ed-016-p1", "type": "fill", "q": "The night bus stops right ___ the street.", "qZh": "夜班车就在马路对面停。", "choices": ["through", "across", "over", "among"], "answer": 1, "explain": "across the street 表示“在街对面”。" },
+        { "id": "ed-016-p2", "type": "respond", "q": "Has the number 12 bus already gone?", "qZh": "12路公交车已经走了吗？", "choices": ["No, I'm going.", "Yes, it's number 12.", "I'm afraid of buses.", "I'm afraid so."], "answer": 3, "explain": "I'm afraid so. 用于礼貌地确认一个不好的事实。" }
+      ]
+    },
+    {
+      "id": "ed-017",
+      "category": "directions",
+      "title": "Finding the Post Office",
+      "titleZh": "找邮局",
+      "setting": "在街上问路人",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, could you tell me how to get to the post office?", "zh": "打扰一下，请问去邮局怎么走？" },
+        { "speaker": "B", "en": "Sure. Go straight down this street and turn left at the second traffic light.", "zh": "好的。沿着这条街一直走，在第二个红绿灯左转。" },
+        { "speaker": "A", "en": "Turn left at the second light. And then?", "zh": "第二个红绿灯左转。然后呢？" },
+        { "speaker": "B", "en": "It's on your right, next to the bank. You can't miss it.", "zh": "就在你的右手边，银行旁边。你不会错过的。" },
+        { "speaker": "A", "en": "Is it far from here?", "zh": "离这儿远吗？" },
+        { "speaker": "B", "en": "Not really. It's about a five-minute walk.", "zh": "不太远，走路大约五分钟。" }
+      ],
+      "expressions": [
+        { "en": "Could you tell me how to get to ...?", "zh": "请问去……怎么走？" },
+        { "en": "turn left / right at ...", "zh": "在……左转／右转" },
+        { "en": "You can't miss it.", "zh": "你不会错过的；很好找。" }
+      ],
+      "practice": [
+        { "id": "ed-017-p1", "type": "fill", "q": "Go straight and turn left ___ the second traffic light.", "qZh": "一直走，在第二个红绿灯左转。", "choices": ["at", "on", "to", "in"], "answer": 0, "explain": "在某个路口、红绿灯转弯用介词 at。" },
+        { "id": "ed-017-p2", "type": "respond", "q": "Is it far from here?", "qZh": "离这儿远吗？", "choices": ["No, I'm not far.", "It's five o'clock.", "Not really. It's about a five-minute walk.", "Yes, I'm from here."], "answer": 2, "explain": "回答距离可以用 It's about a ...-minute walk.（走路约……分钟）。" }
+      ]
+    },
+    {
+      "id": "ed-018",
+      "category": "directions",
+      "title": "Lost in a Shopping Mall",
+      "titleZh": "在商场里迷路",
+      "setting": "大型购物中心的服务台",
+      "lines": [
+        { "speaker": "A", "en": "Hi, I'm looking for the children's clothing section.", "zh": "你好，我在找童装区。" },
+        { "speaker": "B", "en": "That's on the third floor. Take the escalator over there.", "zh": "在三楼。乘那边的自动扶梯上去。" },
+        { "speaker": "A", "en": "Thanks. And where are the restrooms?", "zh": "谢谢。洗手间在哪里？" },
+        { "speaker": "B", "en": "There are some on every floor, at the end of the hallway near the elevators.", "zh": "每层都有，在电梯旁边走廊的尽头。" },
+        { "speaker": "A", "en": "Great. Is there a map of the mall I can take?", "zh": "太好了。有商场地图可以拿吗？" },
+        { "speaker": "B", "en": "Yes, here you are. We're here, at the main entrance.", "zh": "有，给您。我们现在在这里，正门口。" }
+      ],
+      "expressions": [
+        { "en": "I'm looking for ...", "zh": "我在找……" },
+        { "en": "Take the escalator / elevator.", "zh": "乘自动扶梯／电梯。" },
+        { "en": "at the end of the hallway", "zh": "在走廊的尽头" }
+      ],
+      "practice": [
+        { "id": "ed-018-p1", "type": "fill", "q": "There are restrooms at the ___ of the hallway.", "qZh": "走廊的尽头有洗手间。", "choices": ["back", "end", "last", "finish"], "answer": 1, "explain": "at the end of ... 表示“在……的尽头”。" },
+        { "id": "ed-018-p2", "type": "respond", "q": "Is there a map of the mall I can take?", "qZh": "有商场地图可以拿吗？", "choices": ["Yes, you can take the mall.", "No, I'm lost.", "It's on the map.", "Yes, here you are."], "answer": 3, "explain": "递给对方东西时说 Here you are." }
+      ]
+    },
+    {
+      "id": "ed-019",
+      "category": "directions",
+      "title": "Asking the Way to a Museum",
+      "titleZh": "问去博物馆的路",
+      "setting": "在地铁站出口",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, am I going the right way for the City Museum?", "zh": "打扰一下，去城市博物馆是走这个方向吗？" },
+        { "speaker": "B", "en": "Actually, you're going the wrong way. It's in the opposite direction.", "zh": "其实你走反了，在相反的方向。" },
+        { "speaker": "A", "en": "Oh, really? How do I get there from here?", "zh": "哦，真的吗？从这里怎么去？" },
+        { "speaker": "B", "en": "Go back to the station, cross the bridge, and it's the large white building on the corner.", "zh": "回到车站，过桥，拐角处那栋白色的大楼就是。" },
+        { "speaker": "A", "en": "Can I walk there, or should I take a bus?", "zh": "能走过去吗，还是应该坐公交？" },
+        { "speaker": "B", "en": "You can walk. It takes about ten minutes.", "zh": "可以走，大概十分钟。" }
+      ],
+      "expressions": [
+        { "en": "Am I going the right way for ...?", "zh": "去……是走这个方向吗？" },
+        { "en": "in the opposite direction", "zh": "在相反的方向" },
+        { "en": "on the corner", "zh": "在拐角处" }
+      ],
+      "practice": [
+        { "id": "ed-019-p1", "type": "fill", "q": "You're going the wrong way. It's in the ___ direction.", "qZh": "你走反了，在相反的方向。", "choices": ["opposite", "contrary", "other side", "reverse side"], "answer": 0, "explain": "in the opposite direction 表示“朝相反方向”。" },
+        { "id": "ed-019-p2", "type": "respond", "q": "Can I walk there, or should I take a bus?", "qZh": "能走过去吗，还是该坐公交？", "choices": ["You can walk. It takes about ten minutes.", "Yes, you can.", "The bus is white.", "I like buses."], "answer": 0, "explain": "选择疑问句要说出具体选择，并可补充理由或时间。" }
+      ]
+    },
+    {
+      "id": "ed-020",
+      "category": "directions",
+      "title": "Giving Directions to a Tourist",
+      "titleZh": "给游客指路",
+      "setting": "一位游客向你问路",
+      "lines": [
+        { "speaker": "A", "en": "Sorry to bother you. Do you speak English?", "zh": "不好意思打扰一下。您会说英语吗？" },
+        { "speaker": "B", "en": "A little. How can I help?", "zh": "会一点。有什么可以帮你的？" },
+        { "speaker": "A", "en": "I'm trying to find the Old Town. Is it near here?", "zh": "我在找老城区，在这附近吗？" },
+        { "speaker": "B", "en": "Yes, it's quite close. Walk along this road until you reach the river, then follow the signs.", "zh": "是的，挺近的。沿着这条路走到河边，然后跟着指示牌走。" },
+        { "speaker": "A", "en": "Along this road to the river, then follow the signs. Thank you so much!", "zh": "沿着这条路到河边，然后跟着指示牌。太感谢了！" },
+        { "speaker": "B", "en": "You're welcome. Enjoy your visit!", "zh": "不客气，祝你玩得愉快！" }
+      ],
+      "expressions": [
+        { "en": "Sorry to bother you.", "zh": "不好意思打扰一下。" },
+        { "en": "walk along ... until you reach ...", "zh": "沿着……走，直到……" },
+        { "en": "follow the signs", "zh": "跟着指示牌走" }
+      ],
+      "practice": [
+        { "id": "ed-020-p1", "type": "fill", "q": "Walk along this road until you ___ the river.", "qZh": "沿着这条路一直走到河边。", "choices": ["come", "reach", "get", "arrive"], "answer": 1, "explain": "reach 是及物动词，直接接地点；arrive 要用 arrive at / in。" },
+        { "id": "ed-020-p2", "type": "respond", "q": "Thank you so much!", "qZh": "太感谢了！", "choices": ["You're welcome. Enjoy your visit!", "I'm sorry to hear that.", "Yes, so much.", "Thank you too much."], "answer": 0, "explain": "回应感谢用 You're welcome.，可以加一句祝福。" }
+      ]
+    },
+    {
+      "id": "ed-021",
+      "category": "hospital",
+      "title": "Making a Doctor's Appointment",
+      "titleZh": "预约看病",
+      "setting": "打电话给诊所",
+      "lines": [
+        { "speaker": "A", "en": "Good morning, Sunshine Clinic. How can I help you?", "zh": "早上好，阳光诊所。有什么可以帮您？" },
+        { "speaker": "B", "en": "Hello, I'd like to make an appointment with Dr. Lee, please.", "zh": "你好，我想预约李医生。" },
+        { "speaker": "A", "en": "Is it urgent, or can it wait a few days?", "zh": "是急诊，还是可以等几天？" },
+        { "speaker": "B", "en": "It's not urgent. I've had a sore throat for about a week.", "zh": "不是急诊。我嗓子疼了大概一个星期。" },
+        { "speaker": "A", "en": "Dr. Lee is free on Thursday at 2:30. Does that suit you?", "zh": "李医生周四两点半有空。您方便吗？" },
+        { "speaker": "B", "en": "Yes, that's perfect. My name is Zhang Wei.", "zh": "可以，太好了。我叫张伟。" }
+      ],
+      "expressions": [
+        { "en": "I'd like to make an appointment with ...", "zh": "我想预约……" },
+        { "en": "I've had a sore throat for ...", "zh": "我嗓子疼了……（时间）" },
+        { "en": "Does that suit you?", "zh": "那个时间您方便吗？" }
+      ],
+      "practice": [
+        { "id": "ed-021-p1", "type": "fill", "q": "I'd like to make an ___ with Dr. Lee.", "qZh": "我想预约李医生。", "choices": ["meeting", "reservation", "order", "appointment"], "answer": 3, "explain": "预约看医生、见律师等用 make an appointment；餐厅、酒店预订用 reservation。" },
+        { "id": "ed-021-p2", "type": "respond", "q": "Dr. Lee is free on Thursday at 2:30. Does that suit you?", "qZh": "李医生周四两点半有空，您方便吗？", "choices": ["Yes, that's perfect.", "Thursday is a day.", "Yes, it's a nice suit.", "I'm free of charge."], "answer": 0, "explain": "Does that suit you? 意思是“对您合适吗”，同意时说 Yes, that's perfect / fine." }
+      ]
+    },
+    {
+      "id": "ed-022",
+      "category": "hospital",
+      "title": "Describing Symptoms",
+      "titleZh": "描述症状",
+      "setting": "在诊室里",
+      "lines": [
+        { "speaker": "A", "en": "What seems to be the problem?", "zh": "哪里不舒服？" },
+        { "speaker": "B", "en": "I've had a headache and a fever since yesterday.", "zh": "我从昨天开始头疼、发烧。" },
+        { "speaker": "A", "en": "Do you have a cough or a runny nose?", "zh": "有咳嗽或流鼻涕吗？" },
+        { "speaker": "B", "en": "Yes, a bit of a cough. And I feel very tired.", "zh": "有点咳嗽。而且觉得很累。" },
+        { "speaker": "A", "en": "It looks like the flu. Get plenty of rest and drink lots of water.", "zh": "看起来是流感。多休息，多喝水。" },
+        { "speaker": "B", "en": "Should I take any medicine?", "zh": "需要吃药吗？" },
+        { "speaker": "A", "en": "I'll prescribe something for the fever. Come back if you don't feel better in three days.", "zh": "我给你开点退烧的药。如果三天后还没好转，再来复诊。" }
+      ],
+      "expressions": [
+        { "en": "What seems to be the problem?", "zh": "哪里不舒服？", "note": "医生常用的问诊开场" },
+        { "en": "I've had a headache / fever since ...", "zh": "我从……开始头疼／发烧。" },
+        { "en": "runny nose", "zh": "流鼻涕" },
+        { "en": "prescribe", "zh": "开（药）" }
+      ],
+      "practice": [
+        { "id": "ed-022-p1", "type": "fill", "q": "I've had a headache ___ yesterday.", "qZh": "我从昨天开始头疼。", "choices": ["for", "from", "since", "at"], "answer": 2, "explain": "since + 时间点（yesterday），for + 时间段（two days）。" },
+        { "id": "ed-022-p2", "type": "respond", "q": "What seems to be the problem?", "qZh": "哪里不舒服？", "choices": ["It seems fine.", "I'm a doctor.", "There's no problem with you.", "I've had a fever since yesterday."], "answer": 3, "explain": "医生问症状时，直接说出自己的症状和开始时间。" }
+      ]
+    },
+    {
+      "id": "ed-023",
+      "category": "hospital",
+      "title": "At the Pharmacy",
+      "titleZh": "在药店",
+      "setting": "药店柜台",
+      "lines": [
+        { "speaker": "A", "en": "Hi, I have a prescription from my doctor.", "zh": "你好，我有医生开的处方。" },
+        { "speaker": "B", "en": "Thank you. It'll be ready in about ten minutes.", "zh": "谢谢。大约十分钟就好。" },
+        { "speaker": "A", "en": "How often should I take it?", "zh": "这个药应该多久吃一次？" },
+        { "speaker": "B", "en": "Take one tablet three times a day, after meals.", "zh": "一天三次，每次一片，饭后服用。" },
+        { "speaker": "A", "en": "Are there any side effects?", "zh": "有副作用吗？" },
+        { "speaker": "B", "en": "It may make you a little sleepy, so don't drive after taking it.", "zh": "可能会让你有点困，所以吃完药后不要开车。" }
+      ],
+      "expressions": [
+        { "en": "prescription", "zh": "处方" },
+        { "en": "three times a day, after meals", "zh": "一天三次，饭后" },
+        { "en": "side effects", "zh": "副作用" }
+      ],
+      "practice": [
+        { "id": "ed-023-p1", "type": "fill", "q": "Take one tablet three times a day, ___ meals.", "qZh": "一天三次，每次一片，饭后服用。", "choices": ["after", "later", "behind", "past"], "answer": 0, "explain": "after meals = 饭后；before meals = 饭前。" },
+        { "id": "ed-023-p2", "type": "respond", "q": "Are there any side effects?", "qZh": "有副作用吗？", "choices": ["Take it to the side.", "It may make you a little sleepy.", "Yes, it's on the side.", "No, there isn't an effect."], "answer": 1, "explain": "回答副作用时说明可能出现的情况，如 It may make you sleepy." }
+      ]
+    },
+    {
+      "id": "ed-024",
+      "category": "hospital",
+      "title": "Visiting a Friend in Hospital",
+      "titleZh": "去医院探望朋友",
+      "setting": "医院病房",
+      "lines": [
+        { "speaker": "A", "en": "Hi, Mei. How are you feeling today?", "zh": "嗨，小美。今天感觉怎么样？" },
+        { "speaker": "B", "en": "Much better, thanks. The operation went well.", "zh": "好多了，谢谢。手术很顺利。" },
+        { "speaker": "A", "en": "I'm so glad to hear that. I brought you some fruit and a magazine.", "zh": "听到这个太高兴了。我给你带了些水果和一本杂志。" },
+        { "speaker": "B", "en": "That's so thoughtful of you. The days are really long in here.", "zh": "你想得真周到。在这里日子过得好慢。" },
+        { "speaker": "A", "en": "When can you go home?", "zh": "什么时候能出院？" },
+        { "speaker": "B", "en": "The doctor says maybe on Friday if everything is OK.", "zh": "医生说如果一切正常，可能周五。" },
+        { "speaker": "A", "en": "That's great news. Take care, and let me know if you need anything.", "zh": "真是好消息。多保重，需要什么就告诉我。" }
+      ],
+      "expressions": [
+        { "en": "How are you feeling today?", "zh": "今天感觉怎么样？" },
+        { "en": "I'm so glad to hear that.", "zh": "听到这个太高兴了。" },
+        { "en": "That's so thoughtful of you.", "zh": "你想得真周到。" },
+        { "en": "Take care.", "zh": "多保重。" }
+      ],
+      "practice": [
+        { "id": "ed-024-p1", "type": "fill", "q": "That's so ___ of you.", "qZh": "你想得真周到。", "choices": ["thought", "thinking", "thankful", "thoughtful"], "answer": 3, "explain": "It's thoughtful of you. 用来感谢别人的体贴。thankful 是“感激的”，说的是自己的心情。" },
+        { "id": "ed-024-p2", "type": "respond", "q": "The operation went well.", "qZh": "手术很顺利。", "choices": ["Go well.", "You're welcome.", "I'm so glad to hear that.", "I'm sorry to hear that."], "answer": 2, "explain": "听到好消息时说 I'm glad to hear that.；I'm sorry to hear that. 用于坏消息。" }
+      ]
+    },
+    {
+      "id": "ed-025",
+      "category": "bank",
+      "title": "Opening a Bank Account",
+      "titleZh": "开银行账户",
+      "setting": "银行柜台",
+      "lines": [
+        { "speaker": "A", "en": "Good morning. I'd like to open a bank account.", "zh": "早上好。我想开一个银行账户。" },
+        { "speaker": "B", "en": "Certainly. Do you want a savings account or a current account?", "zh": "好的。您想开储蓄账户还是活期账户？" },
+        { "speaker": "A", "en": "A current account, for my salary and daily spending.", "zh": "活期账户，用来收工资和日常开销。" },
+        { "speaker": "B", "en": "May I see your passport and proof of address, please?", "zh": "请出示您的护照和地址证明。" },
+        { "speaker": "A", "en": "Here's my passport, and this is my rental contract.", "zh": "这是我的护照，这是我的租房合同。" },
+        { "speaker": "B", "en": "Thank you. Please fill in this form. Your card will be mailed to you within a week.", "zh": "谢谢。请填写这张表。您的卡会在一周内寄给您。" }
+      ],
+      "expressions": [
+        { "en": "open a bank account", "zh": "开银行账户" },
+        { "en": "savings account / current account", "zh": "储蓄账户／活期账户", "note": "美式常说 checking account" },
+        { "en": "proof of address", "zh": "地址证明" },
+        { "en": "fill in a form", "zh": "填表" }
+      ],
+      "practice": [
+        { "id": "ed-025-p1", "type": "fill", "q": "Please ___ in this form.", "qZh": "请填写这张表。", "choices": ["put", "fill", "write", "do"], "answer": 1, "explain": "fill in / fill out a form 表示“填表”。" },
+        { "id": "ed-025-p2", "type": "respond", "q": "May I see your passport, please?", "qZh": "请出示您的护照。", "choices": ["Yes, you may see.", "I can see it.", "Here you are.", "My passport is red."], "answer": 2, "explain": "对方要求出示证件时，递过去说 Here you are. / Here it is." }
+      ]
+    },
+    {
+      "id": "ed-026",
+      "category": "bank",
+      "title": "Problems with an ATM",
+      "titleZh": "取款机出了问题",
+      "setting": "打电话给银行客服",
+      "lines": [
+        { "speaker": "A", "en": "Hello, the ATM outside your branch just took my card.", "zh": "你好，你们支行外面的取款机刚刚吞了我的卡。" },
+        { "speaker": "B", "en": "I'm sorry to hear that. Did you enter the wrong PIN?", "zh": "很抱歉。您是输错密码了吗？" },
+        { "speaker": "A", "en": "No, the screen froze and then the card didn't come out.", "zh": "没有，屏幕卡住了，然后卡就没出来。" },
+        { "speaker": "B", "en": "For your safety, we'll block the card right away. Can you confirm your full name and date of birth?", "zh": "为了您的安全，我们马上冻结这张卡。能确认一下您的全名和出生日期吗？" },
+        { "speaker": "A", "en": "Yes, it's Liu Yang, born on March 3rd, 1990.", "zh": "好的，刘洋，1990年3月3日出生。" },
+        { "speaker": "B", "en": "Thank you. A new card will arrive in five working days.", "zh": "谢谢。新卡将在五个工作日内寄到。" }
+      ],
+      "expressions": [
+        { "en": "The ATM took my card.", "zh": "取款机吞了我的卡。" },
+        { "en": "enter the wrong PIN", "zh": "输错密码" },
+        { "en": "block the card", "zh": "冻结卡；挂失" },
+        { "en": "working days", "zh": "工作日" }
+      ],
+      "practice": [
+        { "id": "ed-026-p1", "type": "fill", "q": "For your safety, we'll ___ the card right away.", "qZh": "为了您的安全，我们马上冻结这张卡。", "choices": ["close", "stop up", "break", "block"], "answer": 3, "explain": "block a card 表示“冻结、停用银行卡”。" },
+        { "id": "ed-026-p2", "type": "respond", "q": "Did you enter the wrong PIN?", "qZh": "您是输错密码了吗？", "choices": ["No, the screen froze.", "No, it's a pin.", "I don't have a pen.", "Yes, I entered the bank."], "answer": 0, "explain": "根据实际情况回答，并说明原因。" }
+      ]
+    },
+    {
+      "id": "ed-027",
+      "category": "bank",
+      "title": "Exchanging Money",
+      "titleZh": "兑换外币",
+      "setting": "机场的外币兑换处",
+      "lines": [
+        { "speaker": "A", "en": "Hi, I'd like to change some yuan into euros.", "zh": "你好，我想把一些人民币换成欧元。" },
+        { "speaker": "B", "en": "Sure. How much would you like to change?", "zh": "好的。您想换多少？" },
+        { "speaker": "A", "en": "Three thousand yuan. What's the exchange rate today?", "zh": "三千元。今天的汇率是多少？" },
+        { "speaker": "B", "en": "It's on the board over there. There's also a small service fee.", "zh": "在那边的牌子上。还要收一点手续费。" },
+        { "speaker": "A", "en": "OK. Could I have some of it in small notes, please?", "zh": "好的。能给我一些小面额的钞票吗？" },
+        { "speaker": "B", "en": "Of course. Here you are. Please count it before you leave.", "zh": "当然。给您。请当面点清。" }
+      ],
+      "expressions": [
+        { "en": "change ... into ...", "zh": "把……换成……" },
+        { "en": "What's the exchange rate today?", "zh": "今天的汇率是多少？" },
+        { "en": "service fee", "zh": "手续费" },
+        { "en": "small notes", "zh": "小面额钞票" }
+      ],
+      "practice": [
+        { "id": "ed-027-p1", "type": "fill", "q": "I'd like to change some yuan ___ euros.", "qZh": "我想把一些人民币换成欧元。", "choices": ["at", "to be", "into", "for being"], "answer": 2, "explain": "change A into B 表示“把A换成B”。" },
+        { "id": "ed-027-p2", "type": "respond", "q": "How much would you like to change?", "qZh": "您想换多少？", "choices": ["Very much.", "It's changing.", "Three thousand yuan.", "I'd like to change my clothes."], "answer": 2, "explain": "问数量时直接回答金额。" }
+      ]
+    },
+    {
+      "id": "ed-028",
+      "category": "bank",
+      "title": "Asking About a Loan",
+      "titleZh": "咨询贷款",
+      "setting": "银行的咨询窗口",
+      "lines": [
+        { "speaker": "A", "en": "Hello, I'm thinking about buying a car. Could you tell me about your car loans?", "zh": "你好，我在考虑买车。能介绍一下你们的汽车贷款吗？" },
+        { "speaker": "B", "en": "Of course. How much are you planning to borrow?", "zh": "当然。您打算借多少？" },
+        { "speaker": "A", "en": "About fifty thousand. I'd like to pay it back over three years.", "zh": "大约五万，我想分三年还清。" },
+        { "speaker": "B", "en": "The interest rate depends on your credit history and income.", "zh": "利率取决于您的信用记录和收入。" },
+        { "speaker": "A", "en": "What documents do I need to apply?", "zh": "申请需要什么材料？" },
+        { "speaker": "B", "en": "Your ID, your last three months of pay slips, and your bank statements.", "zh": "身份证、最近三个月的工资单和银行流水。" }
+      ],
+      "expressions": [
+        { "en": "How much are you planning to borrow?", "zh": "您打算借多少？" },
+        { "en": "pay it back over ... years", "zh": "分……年还清" },
+        { "en": "It depends on ...", "zh": "取决于……" },
+        { "en": "pay slip / bank statement", "zh": "工资单／银行对账单" }
+      ],
+      "practice": [
+        { "id": "ed-028-p1", "type": "fill", "q": "The interest rate ___ on your credit history.", "qZh": "利率取决于您的信用记录。", "choices": ["depends", "relies to", "decides", "bases"], "answer": 0, "explain": "depend on 表示“取决于”。" },
+        { "id": "ed-028-p2", "type": "respond", "q": "What documents do I need to apply?", "qZh": "申请需要什么材料？", "choices": ["Yes, you do.", "I have many documents.", "You need to apply now.", "Your ID and your recent pay slips."], "answer": 3, "explain": "回答所需材料时直接列出具体文件。" }
+      ]
+    },
+    {
+      "id": "ed-029",
+      "category": "post",
+      "title": "Sending a Parcel Abroad",
+      "titleZh": "寄包裹到国外",
+      "setting": "邮局柜台",
+      "lines": [
+        { "speaker": "A", "en": "Hi, I'd like to send this parcel to Canada.", "zh": "你好，我想把这个包裹寄到加拿大。" },
+        { "speaker": "B", "en": "Sure. What's inside?", "zh": "好的。里面是什么？" },
+        { "speaker": "A", "en": "Just some clothes and books. They're gifts for my sister.", "zh": "就是一些衣服和书，是给我妹妹的礼物。" },
+        { "speaker": "B", "en": "Please fill in this customs form. Would you like to send it by air or by sea?", "zh": "请填写这张报关单。您想寄空运还是海运？" },
+        { "speaker": "A", "en": "What's the difference in price and time?", "zh": "价格和时间有什么区别？" },
+        { "speaker": "B", "en": "Air takes about a week but costs more. Sea is cheaper but takes around two months.", "zh": "空运大约一周，但贵一些。海运便宜，但要两个月左右。" }
+      ],
+      "expressions": [
+        { "en": "I'd like to send this parcel to ...", "zh": "我想把这个包裹寄到……" },
+        { "en": "customs form", "zh": "报关单" },
+        { "en": "by air / by sea", "zh": "空运／海运" }
+      ],
+      "practice": [
+        { "id": "ed-029-p1", "type": "fill", "q": "Would you like to send it by air or ___ sea?", "qZh": "您想寄空运还是海运？", "choices": ["on", "by", "in", "through"], "answer": 1, "explain": "表示运输方式用 by：by air, by sea, by train。" },
+        { "id": "ed-029-p2", "type": "respond", "q": "What's inside?", "qZh": "里面是什么？", "choices": ["Yes, it's in.", "It's inside the box.", "I'm inside.", "Just some clothes and books."], "answer": 3, "explain": "寄包裹时工作人员会问内容物，直接说明物品即可。" }
+      ]
+    },
+    {
+      "id": "ed-030",
+      "category": "post",
+      "title": "Picking Up a Package",
+      "titleZh": "取快递",
+      "setting": "快递驿站",
+      "lines": [
+        { "speaker": "A", "en": "Hi, I got a message saying a package is waiting for me here.", "zh": "你好，我收到短信说这里有我的包裹。" },
+        { "speaker": "B", "en": "Can I have your pickup code, please?", "zh": "请告诉我取件码。" },
+        { "speaker": "A", "en": "It's 4-2-7-1.", "zh": "是4271。" },
+        { "speaker": "B", "en": "And the last four digits of your phone number?", "zh": "还有您手机号的后四位？" },
+        { "speaker": "A", "en": "8-8-0-6.", "zh": "是8806。" },
+        { "speaker": "B", "en": "Here it is. Please sign here to confirm you've received it.", "zh": "在这里。请在这里签字确认收件。" }
+      ],
+      "expressions": [
+        { "en": "pickup code", "zh": "取件码" },
+        { "en": "the last four digits of ...", "zh": "……的后四位" },
+        { "en": "Please sign here.", "zh": "请在这里签字。" }
+      ],
+      "practice": [
+        { "id": "ed-030-p1", "type": "fill", "q": "Please sign here to ___ you've received it.", "qZh": "请在这里签字确认收件。", "choices": ["conform", "contain", "confirm", "consider"], "answer": 2, "explain": "confirm 表示“确认”；conform 是“遵守、符合”，拼写相近要注意。" },
+        { "id": "ed-030-p2", "type": "respond", "q": "Can I have your pickup code, please?", "qZh": "请告诉我取件码。", "choices": ["It's 4-2-7-1.", "I don't have a code. I have a coat.", "Yes, you can have it.", "I'll pick it up later."], "answer": 0, "explain": "对方问号码时直接报出数字。" }
+      ]
+    },
+    {
+      "id": "ed-031",
+      "category": "post",
+      "title": "A Delivery That Didn't Arrive",
+      "titleZh": "快递没送到",
+      "setting": "给快递公司打电话",
+      "lines": [
+        { "speaker": "A", "en": "Hello, my tracking page says my parcel was delivered yesterday, but I didn't receive it.", "zh": "你好，我的物流页面显示包裹昨天已送达，但我没收到。" },
+        { "speaker": "B", "en": "I'm sorry about that. Could you give me the tracking number?", "zh": "很抱歉。能告诉我快递单号吗？" },
+        { "speaker": "A", "en": "Sure, it's KD 2056 3381.", "zh": "好的，是 KD 2056 3381。" },
+        { "speaker": "B", "en": "It shows the driver left it at the front desk of your building.", "zh": "记录显示快递员把它放在了您那栋楼的前台。" },
+        { "speaker": "A", "en": "Oh, I didn't check there. I'll go and ask.", "zh": "哦，我没去那儿看。我去问一下。" },
+        { "speaker": "B", "en": "If it's not there, please call us back and we'll start an investigation.", "zh": "如果不在那里，请再打电话给我们，我们会开始调查。" }
+      ],
+      "expressions": [
+        { "en": "tracking number", "zh": "快递单号；追踪号" },
+        { "en": "It shows ...", "zh": "记录显示……" },
+        { "en": "call ... back", "zh": "回电话" }
+      ],
+      "practice": [
+        { "id": "ed-031-p1", "type": "fill", "q": "Please call us ___ and we'll start an investigation.", "qZh": "请回电话给我们，我们会开始调查。", "choices": ["over", "back", "again to", "return"], "answer": 1, "explain": "call sb back 表示“给某人回电话”。" },
+        { "id": "ed-031-p2", "type": "respond", "q": "Could you give me the tracking number?", "qZh": "能告诉我快递单号吗？", "choices": ["I'm tracking it now.", "The number is wrong.", "Sure, it's KD 2056 3381.", "Yes, I gave it."], "answer": 2, "explain": "对方要单号时，直接把号码告诉对方。" }
+      ]
+    },
+    {
+      "id": "ed-032",
+      "category": "post",
+      "title": "Buying Stamps and Sending a Letter",
+      "titleZh": "买邮票寄信",
+      "setting": "邮局",
+      "lines": [
+        { "speaker": "A", "en": "Good afternoon. How much is it to send a letter to Japan?", "zh": "下午好。寄一封信到日本要多少钱？" },
+        { "speaker": "B", "en": "Let me weigh it. ... It's under 20 grams, so it's five yuan.", "zh": "我称一下。……不到20克，所以是五元。" },
+        { "speaker": "A", "en": "OK. How long will it take to get there?", "zh": "好的。寄到那里要多久？" },
+        { "speaker": "B", "en": "Usually seven to ten days.", "zh": "通常七到十天。" },
+        { "speaker": "A", "en": "Can I send it by registered mail? It's an important document.", "zh": "能寄挂号信吗？这是重要文件。" },
+        { "speaker": "B", "en": "Yes, that's an extra fee, but you'll get a receipt and a tracking number.", "zh": "可以，要另外收费，但您会拿到收据和追踪号码。" }
+      ],
+      "expressions": [
+        { "en": "How much is it to send ... to ...?", "zh": "寄……到……要多少钱？" },
+        { "en": "weigh", "zh": "称重" },
+        { "en": "registered mail", "zh": "挂号信" }
+      ],
+      "practice": [
+        { "id": "ed-032-p1", "type": "fill", "q": "Let me ___ it. It's under 20 grams.", "qZh": "我称一下。不到20克。", "choices": ["weight", "wait", "way", "weigh"], "answer": 3, "explain": "weigh 是动词“称重”，weight 是名词“重量”。" },
+        { "id": "ed-032-p2", "type": "respond", "q": "How long will it take to get there?", "qZh": "寄到那里要多久？", "choices": ["About five yuan.", "It's very long.", "Usually seven to ten days.", "I'll take it there."], "answer": 2, "explain": "How long 问时间，回答天数；How much 才问价格。" }
+      ]
+    },
+    {
+      "id": "ed-033",
+      "category": "work",
+      "title": "Asking a Colleague for Help",
+      "titleZh": "请同事帮忙",
+      "setting": "办公室里",
+      "lines": [
+        { "speaker": "A", "en": "Hey, Mike, do you have a minute?", "zh": "嘿，迈克，你有空吗？" },
+        { "speaker": "B", "en": "Sure, what's up?", "zh": "当然，什么事？" },
+        { "speaker": "A", "en": "I'm having trouble with this spreadsheet. The formulas keep showing errors.", "zh": "这个表格我搞不定，公式一直显示错误。" },
+        { "speaker": "B", "en": "Let me take a look. ... Ah, you need to fix the cell references here.", "zh": "我看看。……啊，你需要改一下这里的单元格引用。" },
+        { "speaker": "A", "en": "That makes sense. Thanks, you're a lifesaver!", "zh": "原来如此。谢谢，你真是我的救星！" },
+        { "speaker": "B", "en": "No problem. Just ask if anything else comes up.", "zh": "不客气。有其他问题随时问我。" }
+      ],
+      "expressions": [
+        { "en": "Do you have a minute?", "zh": "你有空吗？／能占用你一点时间吗？" },
+        { "en": "I'm having trouble with ...", "zh": "我……遇到了麻烦。" },
+        { "en": "You're a lifesaver!", "zh": "你真是我的救星！" },
+        { "en": "That makes sense.", "zh": "原来如此；有道理。" }
+      ],
+      "practice": [
+        { "id": "ed-033-p1", "type": "fill", "q": "I'm having ___ with this spreadsheet.", "qZh": "这个表格我搞不定。", "choices": ["trouble", "problem to", "difficult", "hard"], "answer": 0, "explain": "have trouble with sth 表示“在……方面有困难”。" },
+        { "id": "ed-033-p2", "type": "respond", "q": "Hey, do you have a minute?", "qZh": "嘿，你有空吗？", "choices": ["No, I don't have time to minute.", "Sure, what's up?", "It's one minute.", "Yes, I have a watch."], "answer": 1, "explain": "Do you have a minute? 是问对方是否有空，回答 Sure, what's up? 很自然。" }
+      ]
+    },
+    {
+      "id": "ed-034",
+      "category": "work",
+      "title": "Asking for a Day Off",
+      "titleZh": "请假",
+      "setting": "向主管请假",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, Ms. Brown. Could I take a day off next Friday?", "zh": "布朗女士，打扰一下。下周五我能请一天假吗？" },
+        { "speaker": "B", "en": "Next Friday? What's the occasion?", "zh": "下周五？有什么事吗？" },
+        { "speaker": "A", "en": "My parents are visiting from out of town, and I'd like to pick them up at the airport.", "zh": "我父母从外地来看我，我想去机场接他们。" },
+        { "speaker": "B", "en": "I see. Will your report be finished by then?", "zh": "明白了。到那时你的报告能完成吗？" },
+        { "speaker": "A", "en": "Yes, I'll have it done by Thursday afternoon.", "zh": "能，我周四下午之前完成。" },
+        { "speaker": "B", "en": "Then that's fine. Please put the request in the system.", "zh": "那就可以。请在系统里提交申请。" }
+      ],
+      "expressions": [
+        { "en": "Could I take a day off ...?", "zh": "我能请一天假吗？" },
+        { "en": "What's the occasion?", "zh": "有什么事吗？（问原因）" },
+        { "en": "I'll have it done by ...", "zh": "我会在……之前完成。" }
+      ],
+      "practice": [
+        { "id": "ed-034-p1", "type": "fill", "q": "Could I take a day ___ next Friday?", "qZh": "下周五我能请一天假吗？", "choices": ["away", "out", "off", "free"], "answer": 2, "explain": "take a day off 表示“请一天假”。" },
+        { "id": "ed-034-p2", "type": "respond", "q": "Will your report be finished by then?", "qZh": "到那时你的报告能完成吗？", "choices": ["Yes, I'm finished.", "No, I don't report.", "Yes, I'll have it done by Thursday.", "It's then."], "answer": 2, "explain": "回答工作能否按时完成时，最好给出具体的完成时间。" }
+      ]
+    },
+    {
+      "id": "ed-035",
+      "category": "work",
+      "title": "Talking About a Deadline",
+      "titleZh": "讨论截止日期",
+      "setting": "和同事在工位旁",
+      "lines": [
+        { "speaker": "A", "en": "How's the presentation coming along?", "zh": "演示文稿进展得怎么样？" },
+        { "speaker": "B", "en": "Slowly, to be honest. I'm still waiting for the sales figures.", "zh": "说实话，挺慢的。我还在等销售数据。" },
+        { "speaker": "A", "en": "The deadline is Wednesday, right?", "zh": "截止日期是周三，对吧？" },
+        { "speaker": "B", "en": "Yes. If I don't get the numbers by tomorrow, I might need more time.", "zh": "是的。如果明天之前拿不到数据，我可能需要更多时间。" },
+        { "speaker": "A", "en": "I'll email the sales team and ask them to send the figures today.", "zh": "我给销售部发邮件，请他们今天把数据发过来。" },
+        { "speaker": "B", "en": "That would be a big help. Thanks.", "zh": "那可帮了大忙了。谢谢。" }
+      ],
+      "expressions": [
+        { "en": "How's ... coming along?", "zh": "……进展得怎么样？" },
+        { "en": "to be honest", "zh": "说实话" },
+        { "en": "That would be a big help.", "zh": "那会帮大忙的。" }
+      ],
+      "practice": [
+        { "id": "ed-035-p1", "type": "fill", "q": "How's the presentation coming ___?", "qZh": "演示文稿进展得怎么样？", "choices": ["along", "out", "up", "over"], "answer": 0, "explain": "come along 表示“进展”，How's ... coming along? 是询问进度的常用问法。" },
+        { "id": "ed-035-p2", "type": "respond", "q": "I'll email the sales team and ask them to send the figures.", "qZh": "我给销售部发邮件，请他们把数据发过来。", "choices": ["The figures are big.", "Yes, I emailed you.", "No, I'm not a team.", "That would be a big help. Thanks."], "answer": 3, "explain": "别人主动帮忙时，用 That would be a big help. 表示感谢。" }
+      ]
+    },
+    {
+      "id": "ed-036",
+      "category": "work",
+      "title": "A Job Interview",
+      "titleZh": "求职面试",
+      "setting": "公司的面试室",
+      "lines": [
+        { "speaker": "A", "en": "Thank you for coming in today. Could you tell me a little about yourself?", "zh": "谢谢你今天过来。能简单介绍一下你自己吗？" },
+        { "speaker": "B", "en": "Of course. I graduated in accounting and have worked as an assistant accountant for four years.", "zh": "好的。我是会计专业毕业的，做了四年助理会计。" },
+        { "speaker": "A", "en": "Why are you interested in this position?", "zh": "你为什么对这个职位感兴趣？" },
+        { "speaker": "B", "en": "I'd like to take on more responsibility, and your company is known for training its staff.", "zh": "我希望承担更多责任，而且贵公司以重视员工培训而闻名。" },
+        { "speaker": "A", "en": "What would you say is your greatest strength?", "zh": "你认为自己最大的优点是什么？" },
+        { "speaker": "B", "en": "I'm very organized and good at meeting deadlines, even under pressure.", "zh": "我做事很有条理，即使在压力下也能按时完成工作。" }
+      ],
+      "expressions": [
+        { "en": "Could you tell me a little about yourself?", "zh": "能简单介绍一下你自己吗？" },
+        { "en": "take on more responsibility", "zh": "承担更多责任" },
+        { "en": "greatest strength", "zh": "最大的优点" },
+        { "en": "under pressure", "zh": "在压力下" }
+      ],
+      "practice": [
+        { "id": "ed-036-p1", "type": "fill", "q": "I'm good at meeting deadlines, even ___ pressure.", "qZh": "即使在压力下也能按时完成工作。", "choices": ["with", "below", "under", "in"], "answer": 2, "explain": "under pressure 表示“在压力下”。" },
+        { "id": "ed-036-p2", "type": "respond", "q": "Why are you interested in this position?", "qZh": "你为什么对这个职位感兴趣？", "choices": ["Because I'm in this position now.", "Yes, I'm interested.", "I'd like to take on more responsibility.", "I'm interesting."], "answer": 2, "explain": "面试时回答动机要具体说明理由，不要只说 Yes。" }
+      ]
+    },
+    {
+      "id": "ed-037",
+      "category": "meeting",
+      "title": "Starting a Meeting",
+      "titleZh": "开始会议",
+      "setting": "公司会议室",
+      "lines": [
+        { "speaker": "A", "en": "OK, everyone, let's get started. Thanks for coming.", "zh": "好，各位，我们开始吧。谢谢大家来参加。" },
+        { "speaker": "B", "en": "Is everyone here? I think Jenny is still on her way.", "zh": "大家都到了吗？我想珍妮还在路上。" },
+        { "speaker": "A", "en": "She just messaged me. She'll be five minutes late. We'll begin without her.", "zh": "她刚给我发消息，会晚到五分钟。我们先开始。" },
+        { "speaker": "B", "en": "Sounds good.", "zh": "好的。" },
+        { "speaker": "A", "en": "Today we have three items on the agenda: the budget, the new website and the team event.", "zh": "今天议程上有三项：预算、新网站和团队活动。" },
+        { "speaker": "B", "en": "Could we start with the website? I need to leave a bit early.", "zh": "我们能先讨论网站吗？我得早点走。" }
+      ],
+      "expressions": [
+        { "en": "Let's get started.", "zh": "我们开始吧。" },
+        { "en": "on the agenda", "zh": "在议程上" },
+        { "en": "Could we start with ...?", "zh": "我们能先讨论……吗？" }
+      ],
+      "practice": [
+        { "id": "ed-037-p1", "type": "fill", "q": "We have three items on the ___ today.", "qZh": "今天议程上有三项。", "choices": ["calendar", "diary", "menu", "agenda"], "answer": 3, "explain": "agenda 指会议议程。" },
+        { "id": "ed-037-p2", "type": "respond", "q": "She'll be five minutes late. We'll begin without her.", "qZh": "她会晚到五分钟，我们先开始。", "choices": ["No, I'm not her.", "She sounds late.", "Sounds good.", "Good morning."], "answer": 2, "explain": "Sounds good. 表示同意对方的安排。" }
+      ]
+    },
+    {
+      "id": "ed-038",
+      "category": "meeting",
+      "title": "Giving Your Opinion",
+      "titleZh": "发表意见",
+      "setting": "讨论新项目的会议",
+      "lines": [
+        { "speaker": "A", "en": "What do you think about moving the launch to next month?", "zh": "你觉得把发布推迟到下个月怎么样？" },
+        { "speaker": "B", "en": "In my opinion, it's a good idea. We need more time for testing.", "zh": "我认为这是个好主意。我们需要更多时间测试。" },
+        { "speaker": "A", "en": "I see your point, but our customers are expecting it this month.", "zh": "我明白你的意思，但客户期待这个月就发布。" },
+        { "speaker": "B", "en": "That's true. Maybe we could release a basic version first?", "zh": "确实。也许我们可以先发布一个基础版本？" },
+        { "speaker": "A", "en": "That's an interesting idea. Let's discuss it with the sales team.", "zh": "这个想法挺有意思的。我们和销售部讨论一下。" },
+        { "speaker": "B", "en": "Agreed. I'll set up a meeting for Thursday.", "zh": "同意。我来安排周四开会。" }
+      ],
+      "expressions": [
+        { "en": "In my opinion, ...", "zh": "我认为……" },
+        { "en": "I see your point, but ...", "zh": "我明白你的意思，但是……" },
+        { "en": "Maybe we could ...", "zh": "也许我们可以……" },
+        { "en": "Agreed.", "zh": "同意。" }
+      ],
+      "practice": [
+        { "id": "ed-038-p1", "type": "fill", "q": "I see your ___, but our customers are expecting it this month.", "qZh": "我明白你的意思，但客户期待这个月发布。", "choices": ["idea of", "mind", "opinion to", "point"], "answer": 3, "explain": "I see your point. 表示理解对方的观点，常用于礼貌地提出不同意见。" },
+        { "id": "ed-038-p2", "type": "respond", "q": "What do you think about moving the launch to next month?", "qZh": "你觉得把发布推迟到下个月怎么样？", "choices": ["In my opinion, it's a good idea.", "It's next month.", "I think about it every month.", "I don't think so much."], "answer": 0, "explain": "被问到意见时，用 In my opinion / I think ... 表达看法。" }
+      ]
+    },
+    {
+      "id": "ed-039",
+      "category": "meeting",
+      "title": "Disagreeing Politely",
+      "titleZh": "礼貌地表示不同意",
+      "setting": "部门会议",
+      "lines": [
+        { "speaker": "A", "en": "I suggest we cut the training budget by half this year.", "zh": "我建议今年把培训预算砍掉一半。" },
+        { "speaker": "B", "en": "I'm not sure I agree. Training helps new staff work faster.", "zh": "我不太确定我同意。培训能让新员工更快上手。" },
+        { "speaker": "A", "en": "But we need to save money somewhere.", "zh": "可是总得在什么地方省钱。" },
+        { "speaker": "B", "en": "I understand. Could we reduce travel costs instead? Many meetings could be online.", "zh": "我理解。我们能不能改为减少差旅费？很多会议可以在线开。" },
+        { "speaker": "A", "en": "Hmm, that's worth considering. Can you prepare some numbers?", "zh": "嗯，这值得考虑。你能准备一些数据吗？" },
+        { "speaker": "B", "en": "Sure, I'll have them by Monday.", "zh": "好的，周一前给你。" }
+      ],
+      "expressions": [
+        { "en": "I suggest we ...", "zh": "我建议我们……" },
+        { "en": "I'm not sure I agree.", "zh": "我不太确定我同意。", "note": "比直接说 I disagree 更委婉" },
+        { "en": "... instead?", "zh": "改为……（怎么样）？" },
+        { "en": "That's worth considering.", "zh": "这值得考虑。" }
+      ],
+      "practice": [
+        { "id": "ed-039-p1", "type": "fill", "q": "Hmm, that's worth ___.", "qZh": "嗯，这值得考虑。", "choices": ["to consider", "considering", "considered", "consider"], "answer": 1, "explain": "be worth + 动名词，表示“值得做……”。" },
+        { "id": "ed-039-p2", "type": "respond", "q": "I suggest we cut the training budget by half.", "qZh": "我建议把培训预算砍掉一半。", "choices": ["Yes, cut it with a knife.", "I'm suggested.", "Half is fifty.", "I'm not sure I agree. Training is important."], "answer": 3, "explain": "委婉表达不同意见可以用 I'm not sure I agree. 再说明理由。" }
+      ]
+    },
+    {
+      "id": "ed-040",
+      "category": "meeting",
+      "title": "Wrapping Up a Meeting",
+      "titleZh": "结束会议",
+      "setting": "会议快结束时",
+      "lines": [
+        { "speaker": "A", "en": "We're almost out of time, so let's wrap up.", "zh": "时间快到了，我们收个尾吧。" },
+        { "speaker": "B", "en": "Can you summarize the action points?", "zh": "你能总结一下行动要点吗？" },
+        { "speaker": "A", "en": "Sure. Kevin will update the budget, and Lucy will contact the designer.", "zh": "好的。凯文更新预算，露西联系设计师。" },
+        { "speaker": "B", "en": "And when is our next meeting?", "zh": "我们下次什么时候开会？" },
+        { "speaker": "A", "en": "Same time next week. I'll send the minutes this afternoon.", "zh": "下周同一时间。我今天下午发会议纪要。" },
+        { "speaker": "B", "en": "Great. Thanks, everyone.", "zh": "好的。谢谢大家。" }
+      ],
+      "expressions": [
+        { "en": "We're almost out of time.", "zh": "时间快到了。" },
+        { "en": "let's wrap up", "zh": "我们收尾吧" },
+        { "en": "action points", "zh": "行动要点；待办事项" },
+        { "en": "minutes", "zh": "会议纪要" }
+      ],
+      "practice": [
+        { "id": "ed-040-p1", "type": "fill", "q": "We're almost out of time, so let's ___ up.", "qZh": "时间快到了，我们收个尾吧。", "choices": ["close", "end", "pack", "wrap"], "answer": 3, "explain": "wrap up 表示“结束、收尾”。" },
+        { "id": "ed-040-p2", "type": "respond", "q": "When is our next meeting?", "qZh": "我们下次什么时候开会？", "choices": ["We met last week.", "It's a meeting room.", "Next to me.", "Same time next week."], "answer": 3, "explain": "问时间时，回答具体时间，Same time next week 即“下周同一时间”。" }
+      ]
+    },
+    {
+      "id": "ed-041",
+      "category": "phone",
+      "title": "Leaving a Phone Message",
+      "titleZh": "电话留言",
+      "setting": "打电话找同事",
+      "lines": [
+        { "speaker": "A", "en": "Hello, ABC Trading. This is Karen speaking.", "zh": "你好，ABC贸易公司。我是凯伦。" },
+        { "speaker": "B", "en": "Hi, may I speak to Mr. Zhao, please?", "zh": "你好，请问赵先生在吗？" },
+        { "speaker": "A", "en": "I'm sorry, he's in a meeting right now. Can I take a message?", "zh": "抱歉，他现在在开会。需要我帮您留言吗？" },
+        { "speaker": "B", "en": "Yes, please. This is Ben from Star Logistics. Could you ask him to call me back?", "zh": "好的，我是星辰物流的本。能请他给我回电话吗？" },
+        { "speaker": "A", "en": "Of course. Does he have your number?", "zh": "当然。他有您的电话号码吗？" },
+        { "speaker": "B", "en": "I'll give it to you just in case. It's 138 0013 5520.", "zh": "以防万一我告诉你吧，是138 0013 5520。" }
+      ],
+      "expressions": [
+        { "en": "This is ... speaking.", "zh": "我是……（接电话时）" },
+        { "en": "May I speak to ...?", "zh": "请问……在吗？" },
+        { "en": "Can I take a message?", "zh": "需要我帮您留言吗？" },
+        { "en": "just in case", "zh": "以防万一" }
+      ],
+      "practice": [
+        { "id": "ed-041-p1", "type": "fill", "q": "He's in a meeting right now. Can I ___ a message?", "qZh": "他在开会。需要我帮您留言吗？", "choices": ["write", "do", "take", "make"], "answer": 2, "explain": "take a message 表示“（替别人）记下留言”；leave a message 是“（自己）留言”。" },
+        { "id": "ed-041-p2", "type": "respond", "q": "May I speak to Mr. Zhao, please?", "qZh": "请问赵先生在吗？", "choices": ["Yes, you may speak English.", "I'm sorry, he's in a meeting right now.", "He is Mr. Zhao.", "I'm speaking."], "answer": 1, "explain": "要找的人不在时，礼貌地说明原因。" }
+      ]
+    },
+    {
+      "id": "ed-042",
+      "category": "phone",
+      "title": "A Bad Phone Line",
+      "titleZh": "电话信号不好",
+      "setting": "打电话时",
+      "lines": [
+        { "speaker": "A", "en": "Hello? Can you hear me?", "zh": "喂？你能听到吗？" },
+        { "speaker": "B", "en": "Sorry, you're breaking up. Could you say that again?", "zh": "抱歉，你的声音断断续续的。能再说一遍吗？" },
+        { "speaker": "A", "en": "I said I'll be at the restaurant at seven.", "zh": "我说我七点到餐厅。" },
+        { "speaker": "B", "en": "Seven? OK. The signal is really bad here. I'm in the subway.", "zh": "七点？好的。这里信号很差，我在地铁里。" },
+        { "speaker": "A", "en": "No problem. I'll send you a text with the address.", "zh": "没关系，我发短信把地址告诉你。" },
+        { "speaker": "B", "en": "Perfect. See you later.", "zh": "太好了，待会儿见。" }
+      ],
+      "expressions": [
+        { "en": "Can you hear me?", "zh": "你能听到吗？" },
+        { "en": "You're breaking up.", "zh": "你的声音断断续续的。" },
+        { "en": "Could you say that again?", "zh": "能再说一遍吗？" },
+        { "en": "I'll send you a text.", "zh": "我给你发短信。" }
+      ],
+      "practice": [
+        { "id": "ed-042-p1", "type": "fill", "q": "Sorry, you're breaking ___. Could you say that again?", "qZh": "抱歉，你的声音断断续续的。能再说一遍吗？", "choices": ["down", "off", "out", "up"], "answer": 3, "explain": "break up 在打电话时指“信号不好、声音断断续续”。" },
+        { "id": "ed-042-p2", "type": "respond", "q": "The signal is really bad here.", "qZh": "这里信号很差。", "choices": ["I'm in the signal.", "No problem. I'll send you a text.", "Yes, it's a bad sign.", "Good, I can't hear you."], "answer": 1, "explain": "信号不好时，可以提议改用短信。" }
+      ]
+    },
+    {
+      "id": "ed-043",
+      "category": "phone",
+      "title": "Calling to Change an Appointment",
+      "titleZh": "打电话改约",
+      "setting": "打给美发店",
+      "lines": [
+        { "speaker": "A", "en": "Hi, this is Lin. I have an appointment for a haircut tomorrow at ten.", "zh": "你好，我是林。我约了明天十点理发。" },
+        { "speaker": "B", "en": "Yes, I see it here. How can I help?", "zh": "是的，我看到了。有什么事吗？" },
+        { "speaker": "A", "en": "Something came up at work. Could I change it to Saturday?", "zh": "工作上临时有事。能改到周六吗？" },
+        { "speaker": "B", "en": "Let me check. We have openings at eleven or three.", "zh": "我查一下。十一点或三点有空位。" },
+        { "speaker": "A", "en": "Eleven would be great.", "zh": "十一点很好。" },
+        { "speaker": "B", "en": "Done. See you on Saturday at eleven.", "zh": "改好了。周六十一点见。" }
+      ],
+      "expressions": [
+        { "en": "Something came up.", "zh": "临时有事。" },
+        { "en": "Could I change it to ...?", "zh": "能改到……吗？" },
+        { "en": "We have openings at ...", "zh": "……有空位。" }
+      ],
+      "practice": [
+        { "id": "ed-043-p1", "type": "fill", "q": "Something ___ up at work.", "qZh": "工作上临时有事。", "choices": ["got", "made", "came", "went"], "answer": 2, "explain": "Something came up. 表示“突然有事”，是改约、取消时常用的理由。" },
+        { "id": "ed-043-p2", "type": "respond", "q": "We have openings at eleven or three.", "qZh": "十一点或三点有空位。", "choices": ["I'm eleven.", "Yes, it's open.", "Three is a number.", "Eleven would be great."], "answer": 3, "explain": "从提供的选项中选一个：... would be great." }
+      ]
+    },
+    {
+      "id": "ed-044",
+      "category": "phone",
+      "title": "Calling Customer Service",
+      "titleZh": "打客服电话",
+      "setting": "打给网络公司",
+      "lines": [
+        { "speaker": "A", "en": "Thank you for calling. My name is Leo. How may I help you?", "zh": "感谢您的来电，我是利奥。有什么可以帮您？" },
+        { "speaker": "B", "en": "Hi, my internet has been down since this morning.", "zh": "你好，我家的网从今天早上开始就断了。" },
+        { "speaker": "A", "en": "I'm sorry for the trouble. Have you tried restarting your router?", "zh": "给您带来不便很抱歉。您试过重启路由器吗？" },
+        { "speaker": "B", "en": "Yes, twice, but it still doesn't work.", "zh": "试过两次了，还是不行。" },
+        { "speaker": "A", "en": "I see. There's some maintenance work in your area. It should be fixed by 5 p.m.", "zh": "明白了。您那个区域正在进行维护，下午五点前应该能修好。" },
+        { "speaker": "B", "en": "OK. Will I get a discount on this month's bill?", "zh": "好吧。这个月的账单会有折扣吗？" }
+      ],
+      "expressions": [
+        { "en": "How may I help you?", "zh": "有什么可以帮您？" },
+        { "en": "... has been down since ...", "zh": "……从……开始就断了／不能用了。" },
+        { "en": "Have you tried restarting ...?", "zh": "您试过重启……吗？" },
+        { "en": "maintenance work", "zh": "维护工作" }
+      ],
+      "practice": [
+        { "id": "ed-044-p1", "type": "fill", "q": "My internet has been ___ since this morning.", "qZh": "我家的网从今天早上开始就断了。", "choices": ["under", "low", "down", "off from"], "answer": 2, "explain": "网络、系统 be down 表示“出故障、不能用”。" },
+        { "id": "ed-044-p2", "type": "respond", "q": "Have you tried restarting your router?", "qZh": "您试过重启路由器吗？", "choices": ["Yes, I'm trying.", "Yes, twice, but it still doesn't work.", "The router is new start.", "No, I'm not tired."], "answer": 1, "explain": "回答客服的问题时说明已经做过什么以及结果。" }
+      ]
+    },
+    {
+      "id": "ed-045",
+      "category": "housing",
+      "title": "Viewing an Apartment",
+      "titleZh": "看房",
+      "setting": "和中介一起看出租公寓",
+      "lines": [
+        { "speaker": "A", "en": "Here's the living room. As you can see, it gets a lot of sunlight.", "zh": "这是客厅。您看，采光很好。" },
+        { "speaker": "B", "en": "It's lovely. How much is the rent?", "zh": "很漂亮。房租多少钱？" },
+        { "speaker": "A", "en": "It's 4,500 a month, not including utilities.", "zh": "每月四千五，不含水电煤。" },
+        { "speaker": "B", "en": "Is it furnished?", "zh": "带家具吗？" },
+        { "speaker": "A", "en": "Yes, it comes with a sofa, a bed and a washing machine.", "zh": "带，有沙发、床和洗衣机。" },
+        { "speaker": "B", "en": "And is the area quiet at night?", "zh": "晚上这一带安静吗？" },
+        { "speaker": "A", "en": "Very quiet. And the subway station is only five minutes away.", "zh": "很安静。而且地铁站只要五分钟。" }
+      ],
+      "expressions": [
+        { "en": "How much is the rent?", "zh": "房租多少钱？" },
+        { "en": "not including utilities", "zh": "不含水电煤等费用" },
+        { "en": "Is it furnished?", "zh": "带家具吗？" },
+        { "en": "... is only five minutes away", "zh": "……只有五分钟路程" }
+      ],
+      "practice": [
+        { "id": "ed-045-p1", "type": "fill", "q": "It's 4,500 a month, not ___ utilities.", "qZh": "每月四千五，不含水电煤。", "choices": ["includes", "including", "include", "included in"], "answer": 1, "explain": "not including ... 表示“不包括……”，介词用法。" },
+        { "id": "ed-045-p2", "type": "respond", "q": "Is it furnished?", "qZh": "带家具吗？", "choices": ["No, it's furious.", "Yes, it's finished.", "I'll furnish you.", "Yes, it comes with a sofa and a bed."], "answer": 3, "explain": "furnished 是“带家具的”，注意不要和 finished（完成的）混淆。" }
+      ]
+    },
+    {
+      "id": "ed-046",
+      "category": "housing",
+      "title": "Signing a Lease",
+      "titleZh": "签租房合同",
+      "setting": "中介公司",
+      "lines": [
+        { "speaker": "A", "en": "Before you sign, let me explain the main points of the lease.", "zh": "签字之前，我先说明一下合同的要点。" },
+        { "speaker": "B", "en": "Sure, please go ahead.", "zh": "好的，请讲。" },
+        { "speaker": "A", "en": "The contract is for one year. You'll pay two months' rent as a deposit.", "zh": "合同期一年。您需要付两个月的房租作为押金。" },
+        { "speaker": "B", "en": "Will I get the deposit back when I move out?", "zh": "搬走的时候押金会退吗？" },
+        { "speaker": "A", "en": "Yes, as long as there's no damage to the apartment.", "zh": "会的，只要公寓没有损坏。" },
+        { "speaker": "B", "en": "And are pets allowed? I have a small cat.", "zh": "可以养宠物吗？我有一只小猫。" },
+        { "speaker": "A", "en": "The landlord says cats are fine, but no dogs.", "zh": "房东说猫可以，狗不行。" }
+      ],
+      "expressions": [
+        { "en": "lease / contract", "zh": "租约／合同" },
+        { "en": "deposit", "zh": "押金" },
+        { "en": "move out", "zh": "搬出去" },
+        { "en": "as long as ...", "zh": "只要……" }
+      ],
+      "practice": [
+        { "id": "ed-046-p1", "type": "fill", "q": "Yes, as ___ as there's no damage to the apartment.", "qZh": "会的，只要公寓没有损坏。", "choices": ["long", "far", "well", "soon"], "answer": 0, "explain": "as long as 表示“只要”，引出条件。" },
+        { "id": "ed-046-p2", "type": "respond", "q": "Will I get the deposit back when I move out?", "qZh": "搬走的时候押金会退吗？", "choices": ["Yes, as long as there's no damage.", "Yes, I'll move back.", "You'll get out.", "No, it's my deposit."], "answer": 0, "explain": "回答时说明退押金的条件。" }
+      ]
+    },
+    {
+      "id": "ed-047",
+      "category": "housing",
+      "title": "Reporting a Repair Problem",
+      "titleZh": "报修",
+      "setting": "给房东打电话",
+      "lines": [
+        { "speaker": "A", "en": "Hi, Mr. Smith. It's Zhou from apartment 3B.", "zh": "史密斯先生，您好。我是3B的周。" },
+        { "speaker": "B", "en": "Hello. Is everything all right?", "zh": "你好。一切都还好吗？" },
+        { "speaker": "A", "en": "Not really. The kitchen sink is leaking, and there's water on the floor.", "zh": "不太好。厨房水槽漏水，地上都是水。" },
+        { "speaker": "B", "en": "Oh no. Please turn off the water under the sink for now.", "zh": "糟糕。请先把水槽下面的水阀关掉。" },
+        { "speaker": "A", "en": "I already did. Could you send someone to fix it?", "zh": "我已经关了。您能派人来修吗？" },
+        { "speaker": "B", "en": "Of course. A plumber will come by tomorrow morning between nine and eleven.", "zh": "当然。明天上午九点到十一点之间会有水管工过去。" }
+      ],
+      "expressions": [
+        { "en": "The sink is leaking.", "zh": "水槽漏水了。" },
+        { "en": "turn off the water", "zh": "关水" },
+        { "en": "Could you send someone to fix it?", "zh": "能派人来修吗？" },
+        { "en": "plumber", "zh": "水管工" }
+      ],
+      "practice": [
+        { "id": "ed-047-p1", "type": "fill", "q": "The kitchen sink is ___, and there's water on the floor.", "qZh": "厨房水槽漏水，地上都是水。", "choices": ["leaking", "looking", "lacking", "leaving"], "answer": 0, "explain": "leak 表示“漏（水、气）”。" },
+        { "id": "ed-047-p2", "type": "respond", "q": "Is everything all right?", "qZh": "一切都还好吗？", "choices": ["Yes, everything is right side.", "I'm alright, you?", "Not really. The kitchen sink is leaking.", "All right, I'm going."], "answer": 2, "explain": "有问题时用 Not really. 引出要说的问题。" }
+      ]
+    },
+    {
+      "id": "ed-048",
+      "category": "housing",
+      "title": "Getting to Know a Roommate",
+      "titleZh": "和室友沟通",
+      "setting": "合租公寓的客厅",
+      "lines": [
+        { "speaker": "A", "en": "Hey, now that we're living together, should we talk about some house rules?", "zh": "嘿，既然我们住在一起了，要不要商量一些住宿规则？" },
+        { "speaker": "B", "en": "Good idea. How about we take turns cleaning the kitchen?", "zh": "好主意。厨房轮流打扫怎么样？" },
+        { "speaker": "A", "en": "Sounds fair. I'll do it this week, and you can do it next week.", "zh": "很公平。这周我来，下周你来。" },
+        { "speaker": "B", "en": "Also, I sometimes work late. Is it OK if I come home around midnight?", "zh": "还有，我有时加班。我半夜左右回来可以吗？" },
+        { "speaker": "A", "en": "That's fine, just try to be quiet. I go to bed early.", "zh": "没问题，尽量轻一点就行。我睡得早。" },
+        { "speaker": "B", "en": "Of course. And let's split the internet bill fifty-fifty.", "zh": "当然。网费我们一人一半吧。" }
+      ],
+      "expressions": [
+        { "en": "take turns doing ...", "zh": "轮流做……" },
+        { "en": "Sounds fair.", "zh": "听起来很公平。" },
+        { "en": "Is it OK if ...?", "zh": "……可以吗？" },
+        { "en": "split ... fifty-fifty", "zh": "……一人一半" }
+      ],
+      "practice": [
+        { "id": "ed-048-p1", "type": "fill", "q": "How about we take ___ cleaning the kitchen?", "qZh": "厨房轮流打扫怎么样？", "choices": ["turn on", "turns", "round", "times"], "answer": 1, "explain": "take turns (doing sth) 表示“轮流（做某事）”。" },
+        { "id": "ed-048-p2", "type": "respond", "q": "Is it OK if I come home around midnight?", "qZh": "我半夜左右回来可以吗？", "choices": ["Yes, it's midnight.", "I'm OK, thanks.", "That's fine, just try to be quiet.", "No, it's at home."], "answer": 2, "explain": "同意时说 That's fine，并可以提出一个小要求。" }
+      ]
+    },
+    {
+      "id": "ed-049",
+      "category": "travel",
+      "title": "Planning a Weekend Trip",
+      "titleZh": "计划周末旅行",
+      "setting": "和朋友在咖啡馆",
+      "lines": [
+        { "speaker": "A", "en": "Do you have any plans for the long weekend?", "zh": "长周末你有什么计划吗？" },
+        { "speaker": "B", "en": "Not yet. I was thinking of going to the mountains.", "zh": "还没有。我在考虑去山里。" },
+        { "speaker": "A", "en": "That sounds great. Can I join you?", "zh": "听起来不错。我能一起去吗？" },
+        { "speaker": "B", "en": "Sure! Should we take the train or rent a car?", "zh": "当然！我们坐火车还是租车？" },
+        { "speaker": "A", "en": "Let's rent a car. Then we can stop wherever we like.", "zh": "租车吧。这样我们想在哪儿停就在哪儿停。" },
+        { "speaker": "B", "en": "Good point. I'll look for a cheap guesthouse online tonight.", "zh": "说得对。我今晚在网上找一家便宜的民宿。" }
+      ],
+      "expressions": [
+        { "en": "Do you have any plans for ...?", "zh": "……你有什么计划吗？" },
+        { "en": "I was thinking of ...", "zh": "我在考虑……" },
+        { "en": "Can I join you?", "zh": "我能一起去吗？" },
+        { "en": "Good point.", "zh": "说得对。" }
+      ],
+      "practice": [
+        { "id": "ed-049-p1", "type": "fill", "q": "I was thinking ___ going to the mountains.", "qZh": "我在考虑去山里。", "choices": ["to", "at", "for", "of"], "answer": 3, "explain": "think of / about doing sth 表示“考虑做某事”。" },
+        { "id": "ed-049-p2", "type": "respond", "q": "Can I join you?", "qZh": "我能一起去吗？", "choices": ["No, I'm not a joiner.", "Yes, I can.", "Sure!", "Sure, I'll join it."], "answer": 2, "explain": "欢迎对方加入时说 Sure! 或 Of course!" }
+      ]
+    },
+    {
+      "id": "ed-050",
+      "category": "travel",
+      "title": "At the Tourist Information Center",
+      "titleZh": "在游客中心",
+      "setting": "景区的游客中心",
+      "lines": [
+        { "speaker": "A", "en": "Hi, could you recommend some places to visit in the city?", "zh": "你好，能推荐一些城里值得去的地方吗？" },
+        { "speaker": "B", "en": "Sure. How long are you staying?", "zh": "当然。您要待多久？" },
+        { "speaker": "A", "en": "Just two days. I'm interested in history and local food.", "zh": "只有两天。我对历史和当地美食感兴趣。" },
+        { "speaker": "B", "en": "Then you should visit the old castle in the morning and the night market in the evening.", "zh": "那您应该上午去古城堡，晚上去夜市。" },
+        { "speaker": "A", "en": "Is there a pass that includes public transport?", "zh": "有包含公共交通的通票吗？" },
+        { "speaker": "B", "en": "Yes, the two-day city pass covers buses, trams and most museums.", "zh": "有，两日城市通票包括公交、电车和大多数博物馆。" }
+      ],
+      "expressions": [
+        { "en": "Could you recommend ...?", "zh": "能推荐……吗？" },
+        { "en": "How long are you staying?", "zh": "您要待多久？" },
+        { "en": "I'm interested in ...", "zh": "我对……感兴趣。" },
+        { "en": "The pass covers ...", "zh": "通票包括……" }
+      ],
+      "practice": [
+        { "id": "ed-050-p1", "type": "fill", "q": "The two-day city pass ___ buses, trams and most museums.", "qZh": "两日城市通票包括公交、电车和大多数博物馆。", "choices": ["covers", "includes in", "contains of", "consists"], "answer": 0, "explain": "cover 在这里表示“包括、适用于”。" },
+        { "id": "ed-050-p2", "type": "respond", "q": "How long are you staying?", "qZh": "您要待多久？", "choices": ["It's very long.", "I'm staying at a hotel.", "Since yesterday.", "Just two days."], "answer": 3, "explain": "How long 问停留时间，直接回答天数。" }
+      ]
+    },
+    {
+      "id": "ed-051",
+      "category": "travel",
+      "title": "Taking a Photo for Someone",
+      "titleZh": "帮人拍照",
+      "setting": "在景点",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, would you mind taking a picture of us?", "zh": "打扰一下，能帮我们拍张照吗？" },
+        { "speaker": "B", "en": "Not at all. Just press this button?", "zh": "没问题。按这个按钮就行吗？" },
+        { "speaker": "A", "en": "Yes. Could you get the tower in the background?", "zh": "对。能把塔拍进背景里吗？" },
+        { "speaker": "B", "en": "Sure. Move a little to the left. ... OK, say cheese!", "zh": "好的。往左一点。……好，笑一个！" },
+        { "speaker": "A", "en": "Thank you! Could you take one more, just in case?", "zh": "谢谢！能再拍一张吗？以防万一。" },
+        { "speaker": "B", "en": "No problem. ... Here you go. They look great.", "zh": "没问题。……给你，拍得很好。" }
+      ],
+      "expressions": [
+        { "en": "Would you mind ...?", "zh": "你介意……吗？／能……吗？" },
+        { "en": "in the background", "zh": "在背景里" },
+        { "en": "Say cheese!", "zh": "笑一个！（拍照时）" }
+      ],
+      "practice": [
+        { "id": "ed-051-p1", "type": "fill", "q": "Could you get the tower in the ___?", "qZh": "能把塔拍进背景里吗？", "choices": ["backyard", "back door", "backside", "background"], "answer": 3, "explain": "in the background 表示“在背景中”。" },
+        { "id": "ed-051-p2", "type": "respond", "q": "Would you mind taking a picture of us?", "qZh": "能帮我们拍张照吗？", "choices": ["Not at all.", "Yes, I mind.", "Yes, I'd love to mind.", "I don't have a mind."], "answer": 0, "explain": "Would you mind ...? 是问“你介意吗”，同意帮忙要说 Not at all.（一点也不介意）。" }
+      ]
+    },
+    {
+      "id": "ed-052",
+      "category": "travel",
+      "title": "Asking About a Tour",
+      "titleZh": "咨询一日游",
+      "setting": "旅行社柜台",
+      "lines": [
+        { "speaker": "A", "en": "Hi, I saw your poster for the river tour. Could you tell me more about it?", "zh": "你好，我看到了你们游河项目的海报。能详细介绍一下吗？" },
+        { "speaker": "B", "en": "Of course. It's a three-hour boat trip with lunch on board.", "zh": "当然。是三个小时的乘船游，船上提供午餐。" },
+        { "speaker": "A", "en": "What time does it start?", "zh": "几点开始？" },
+        { "speaker": "B", "en": "The boat leaves at ten from Pier 2, and we pick you up from your hotel at nine.", "zh": "船十点从2号码头出发，我们九点到您的酒店接您。" },
+        { "speaker": "A", "en": "Great. Is there an English-speaking guide?", "zh": "太好了。有说英语的导游吗？" },
+        { "speaker": "B", "en": "Yes, all our guides speak English and Chinese.", "zh": "有，我们所有导游都会说英语和中文。" }
+      ],
+      "expressions": [
+        { "en": "Could you tell me more about it?", "zh": "能详细介绍一下吗？" },
+        { "en": "on board", "zh": "在船上／机上" },
+        { "en": "pick you up from ...", "zh": "从……接您" },
+        { "en": "English-speaking guide", "zh": "说英语的导游" }
+      ],
+      "practice": [
+        { "id": "ed-052-p1", "type": "fill", "q": "It's a three-hour boat trip with lunch on ___.", "qZh": "三个小时的乘船游，船上提供午餐。", "choices": ["deck", "boat", "board", "ship"], "answer": 2, "explain": "on board 表示“在船上、在飞机上”。" },
+        { "id": "ed-052-p2", "type": "respond", "q": "What time does it start?", "qZh": "几点开始？", "choices": ["For three hours.", "It's time.", "It starts the boat.", "The boat leaves at ten."], "answer": 3, "explain": "What time 问时刻，回答具体时间；For three hours 回答的是持续多久。" }
+      ]
+    },
+    {
+      "id": "ed-053",
+      "category": "hotel",
+      "title": "Checking In at a Hotel",
+      "titleZh": "办理入住",
+      "setting": "酒店前台",
+      "lines": [
+        { "speaker": "A", "en": "Good evening. Welcome to the Harbor Hotel. Do you have a reservation?", "zh": "晚上好，欢迎来到港湾酒店。您有预订吗？" },
+        { "speaker": "B", "en": "Yes, under the name Huang. Two nights.", "zh": "有的，名字是黄，住两晚。" },
+        { "speaker": "A", "en": "Let me see... Yes, a double room with breakfast. May I see your passport?", "zh": "我看一下……是的，一间含早餐的双人房。能看一下您的护照吗？" },
+        { "speaker": "B", "en": "Here you are. What time is breakfast served?", "zh": "给您。早餐几点供应？" },
+        { "speaker": "A", "en": "From 6:30 to 10:00 on the second floor. Here's your key card. Your room is 815.", "zh": "六点半到十点，在二楼。这是您的房卡，房间是815。" },
+        { "speaker": "B", "en": "Thank you. What's the Wi-Fi password?", "zh": "谢谢。Wi-Fi 密码是多少？" },
+        { "speaker": "A", "en": "It's printed on the card holder. Enjoy your stay.", "zh": "印在房卡套上。祝您入住愉快。" }
+      ],
+      "expressions": [
+        { "en": "Do you have a reservation?", "zh": "您有预订吗？" },
+        { "en": "under the name ...", "zh": "以……的名字（预订）" },
+        { "en": "What time is breakfast served?", "zh": "早餐几点供应？" },
+        { "en": "Enjoy your stay.", "zh": "祝您入住愉快。" }
+      ],
+      "practice": [
+        { "id": "ed-053-p1", "type": "fill", "q": "Yes, ___ the name Huang. Two nights.", "qZh": "有的，名字是黄，住两晚。", "choices": ["with", "under", "on", "by"], "answer": 1, "explain": "预订时说 under the name ...，表示“以……的名字”。" },
+        { "id": "ed-053-p2", "type": "respond", "q": "Do you have a reservation?", "qZh": "您有预订吗？", "choices": ["I have a passport.", "No, I'm a reservation.", "Yes, under the name Huang.", "Yes, I reserve."], "answer": 2, "explain": "回答时告诉对方预订人的名字。" }
+      ]
+    },
+    {
+      "id": "ed-054",
+      "category": "hotel",
+      "title": "Asking for Something in Your Room",
+      "titleZh": "向前台要东西",
+      "setting": "在酒店房间打电话",
+      "lines": [
+        { "speaker": "A", "en": "Front desk, how can I help you?", "zh": "前台，有什么可以帮您？" },
+        { "speaker": "B", "en": "Hi, this is room 815. Could I have an extra pillow and some more towels, please?", "zh": "你好，这里是815。能再给我一个枕头和几条毛巾吗？" },
+        { "speaker": "A", "en": "Certainly. Anything else?", "zh": "当然。还需要别的吗？" },
+        { "speaker": "B", "en": "Yes, the air conditioner is making a strange noise.", "zh": "是的，空调发出奇怪的声音。" },
+        { "speaker": "A", "en": "I'm sorry about that. I'll send someone up to check it right away.", "zh": "很抱歉。我马上派人上去检查。" },
+        { "speaker": "B", "en": "Thanks. And could I get a wake-up call at six tomorrow?", "zh": "谢谢。明天早上六点能叫醒我吗？" },
+        { "speaker": "A", "en": "Of course. A wake-up call at six.", "zh": "当然。六点叫醒服务。" }
+      ],
+      "expressions": [
+        { "en": "Could I have an extra ...?", "zh": "能再给我一个……吗？" },
+        { "en": "... is making a strange noise.", "zh": "……发出奇怪的声音。" },
+        { "en": "wake-up call", "zh": "叫醒服务" }
+      ],
+      "practice": [
+        { "id": "ed-054-p1", "type": "fill", "q": "I'll send someone ___ to check it right away.", "qZh": "我马上派人上去检查。", "choices": ["in", "on", "over to", "up"], "answer": 3, "explain": "send sb up 表示“派某人上楼（到房间）”。" },
+        { "id": "ed-054-p2", "type": "respond", "q": "Anything else?", "qZh": "还需要别的吗？", "choices": ["Yes, everything.", "Else is fine.", "Yes, could I get a wake-up call at six?", "No, I'm not else."], "answer": 2, "explain": "Anything else? 问还有没有其他需要，有就直接说出来，没有可以说 No, that's all." }
+      ]
+    },
+    {
+      "id": "ed-055",
+      "category": "hotel",
+      "title": "Checking Out",
+      "titleZh": "退房",
+      "setting": "酒店前台",
+      "lines": [
+        { "speaker": "A", "en": "Good morning. I'd like to check out, please. Room 815.", "zh": "早上好。我要退房，815房间。" },
+        { "speaker": "B", "en": "Certainly. Did you take anything from the minibar?", "zh": "好的。您用过迷你吧台里的东西吗？" },
+        { "speaker": "A", "en": "Just two bottles of water.", "zh": "只喝了两瓶水。" },
+        { "speaker": "B", "en": "OK. Here's your bill. Please check it.", "zh": "好的。这是您的账单，请核对。" },
+        { "speaker": "A", "en": "It looks right. Could I leave my luggage here until this afternoon?", "zh": "没问题。我能把行李寄存在这里到下午吗？" },
+        { "speaker": "B", "en": "Of course. Here's your luggage tag. Have a safe trip.", "zh": "当然。这是您的行李牌。祝您一路平安。" }
+      ],
+      "expressions": [
+        { "en": "I'd like to check out.", "zh": "我要退房。" },
+        { "en": "minibar", "zh": "迷你吧台（房间里的小冰箱饮料）" },
+        { "en": "Could I leave my luggage here until ...?", "zh": "能把行李寄存在这里到……吗？" },
+        { "en": "Have a safe trip.", "zh": "一路平安。" }
+      ],
+      "practice": [
+        { "id": "ed-055-p1", "type": "fill", "q": "Could I ___ my luggage here until this afternoon?", "qZh": "我能把行李寄存在这里到下午吗？", "choices": ["put up", "forget", "stay", "leave"], "answer": 3, "explain": "leave sth somewhere 表示“把某物留在／寄存在某处”。" },
+        { "id": "ed-055-p2", "type": "respond", "q": "Here's your bill. Please check it.", "qZh": "这是您的账单，请核对。", "choices": ["No, I don't look.", "It looks right.", "Yes, I'll check in.", "It's a bill."], "answer": 1, "explain": "核对账单后说 It looks right / correct." }
+      ]
+    },
+    {
+      "id": "ed-056",
+      "category": "hotel",
+      "title": "A Problem with the Room",
+      "titleZh": "房间有问题",
+      "setting": "酒店前台",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, I'm in room 602. I'm afraid there's a problem with my room.", "zh": "打扰一下，我住602。我的房间恐怕有点问题。" },
+        { "speaker": "B", "en": "I'm sorry to hear that. What's wrong?", "zh": "很抱歉。怎么了？" },
+        { "speaker": "A", "en": "It's right next to the elevator, and it's very noisy. I couldn't sleep last night.", "zh": "房间就在电梯旁边，非常吵。我昨晚没睡着。" },
+        { "speaker": "B", "en": "I apologize. Let me see if we have another room available.", "zh": "非常抱歉。我看看有没有其他空房。" },
+        { "speaker": "B", "en": "We have a quieter room on the tenth floor. I can move you there now.", "zh": "十楼有一间更安静的房间。我现在可以给您换过去。" },
+        { "speaker": "A", "en": "That would be wonderful. Thank you for your help.", "zh": "那太好了。谢谢你的帮助。" }
+      ],
+      "expressions": [
+        { "en": "There's a problem with my room.", "zh": "我的房间有问题。" },
+        { "en": "What's wrong?", "zh": "怎么了？" },
+        { "en": "available", "zh": "可用的；有空的" },
+        { "en": "I can move you to ...", "zh": "我可以给您换到……" }
+      ],
+      "practice": [
+        { "id": "ed-056-p1", "type": "fill", "q": "Let me see if we have another room ___.", "qZh": "我看看有没有其他空房。", "choices": ["free of", "empty of", "available", "possible"], "answer": 2, "explain": "available 表示“可用的、有空的”。" },
+        { "id": "ed-056-p2", "type": "respond", "q": "I can move you to a quieter room now.", "qZh": "我现在可以给您换到更安静的房间。", "choices": ["It's very quiet.", "I'm moving now.", "That would be wonderful.", "No, I'm not moving."], "answer": 2, "explain": "接受对方的解决方案时说 That would be wonderful / great." }
+      ]
+    },
+    {
+      "id": "ed-057",
+      "category": "airport",
+      "title": "Checking In for a Flight",
+      "titleZh": "办理登机手续",
+      "setting": "机场值机柜台",
+      "lines": [
+        { "speaker": "A", "en": "Good morning. Where are you flying to today?", "zh": "早上好。您今天飞哪里？" },
+        { "speaker": "B", "en": "To Singapore. Here's my passport.", "zh": "新加坡。这是我的护照。" },
+        { "speaker": "A", "en": "Thank you. Do you have any bags to check in?", "zh": "谢谢。有行李要托运吗？" },
+        { "speaker": "B", "en": "Just this suitcase. I'll take the backpack as hand luggage.", "zh": "只有这个行李箱。双肩包我带上飞机。" },
+        { "speaker": "A", "en": "Would you prefer an aisle seat or a window seat?", "zh": "您想要靠过道的座位还是靠窗的？" },
+        { "speaker": "B", "en": "An aisle seat, please.", "zh": "靠过道的，谢谢。" },
+        { "speaker": "A", "en": "Here's your boarding pass. Boarding starts at 9:40 at Gate 23.", "zh": "这是您的登机牌。9点40分在23号登机口开始登机。" }
+      ],
+      "expressions": [
+        { "en": "Do you have any bags to check in?", "zh": "有行李要托运吗？" },
+        { "en": "hand luggage", "zh": "手提行李" },
+        { "en": "aisle seat / window seat", "zh": "靠过道座位／靠窗座位" },
+        { "en": "boarding pass / gate", "zh": "登机牌／登机口" }
+      ],
+      "practice": [
+        { "id": "ed-057-p1", "type": "fill", "q": "Would you prefer an ___ seat or a window seat?", "qZh": "您想要靠过道的座位还是靠窗的？", "choices": ["aisle", "inside", "isle", "alley"], "answer": 0, "explain": "aisle /aɪl/ 是“过道”，s 不发音；isle 是“小岛”。" },
+        { "id": "ed-057-p2", "type": "respond", "q": "Do you have any bags to check in?", "qZh": "有行李要托运吗？", "choices": ["I'm in the bag.", "Just this suitcase.", "No, I have bags.", "Yes, I'm checking."], "answer": 1, "explain": "回答托运行李时，说明有几件行李。" }
+      ]
+    },
+    {
+      "id": "ed-058",
+      "category": "airport",
+      "title": "Going Through Security",
+      "titleZh": "过安检",
+      "setting": "机场安检口",
+      "lines": [
+        { "speaker": "A", "en": "Please put your bag and your jacket in the tray.", "zh": "请把包和外套放在托盘里。" },
+        { "speaker": "B", "en": "Do I need to take out my laptop?", "zh": "需要把笔记本电脑拿出来吗？" },
+        { "speaker": "A", "en": "Yes, laptops and tablets must go in a separate tray. Any liquids?", "zh": "需要，笔记本和平板必须单独放一个托盘。有液体吗？" },
+        { "speaker": "B", "en": "Just this small bottle of hand cream.", "zh": "只有这一小瓶护手霜。" },
+        { "speaker": "A", "en": "That's fine. Please walk through the scanner. ... Could you raise your arms, please?", "zh": "没问题。请通过扫描仪。……请抬起双臂。" },
+        { "speaker": "B", "en": "Sure. Is everything OK?", "zh": "好的。一切正常吗？" },
+        { "speaker": "A", "en": "Yes, you're all set. You can collect your things over there.", "zh": "正常，可以了。您可以在那边取您的物品。" }
+      ],
+      "expressions": [
+        { "en": "Do I need to take out ...?", "zh": "需要把……拿出来吗？" },
+        { "en": "liquids", "zh": "液体" },
+        { "en": "walk through the scanner", "zh": "通过扫描仪" },
+        { "en": "You're all set.", "zh": "好了，可以了。" }
+      ],
+      "practice": [
+        { "id": "ed-058-p1", "type": "fill", "q": "Do I need to take ___ my laptop?", "qZh": "需要把笔记本电脑拿出来吗？", "choices": ["up", "away", "off", "out"], "answer": 3, "explain": "take out 表示“拿出来”；take off 是“脱下（衣物）”。" },
+        { "id": "ed-058-p2", "type": "respond", "q": "Any liquids?", "qZh": "有液体吗？", "choices": ["Just this small bottle of hand cream.", "No, I'm solid.", "Yes, I'm thirsty.", "I like juice."], "answer": 0, "explain": "安检问液体时，如实说明携带的液体物品。" }
+      ]
+    },
+    {
+      "id": "ed-059",
+      "category": "airport",
+      "title": "A Delayed Flight",
+      "titleZh": "航班延误",
+      "setting": "登机口",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, the screen says our flight is delayed. Do you know how long it will be?", "zh": "打扰一下，屏幕显示我们的航班延误了。您知道要延误多久吗？" },
+        { "speaker": "B", "en": "I'm sorry, sir. Due to bad weather, the new departure time is 3:30.", "zh": "很抱歉，先生。由于天气不好，新的起飞时间是三点半。" },
+        { "speaker": "A", "en": "Three hours late? I'll miss my connecting flight in Tokyo.", "zh": "晚三个小时？我会错过在东京的转机航班。" },
+        { "speaker": "B", "en": "Don't worry. Our transfer desk will rebook you on the next available flight.", "zh": "别担心。我们的中转柜台会为您改签下一班有座位的航班。" },
+        { "speaker": "A", "en": "Thank you. Is there anywhere I can get something to eat?", "zh": "谢谢。有地方可以吃点东西吗？" },
+        { "speaker": "B", "en": "Yes, here's a meal voucher. You can use it at any restaurant in the terminal.", "zh": "有，这是餐券。在航站楼内任何餐厅都可以使用。" }
+      ],
+      "expressions": [
+        { "en": "The flight is delayed.", "zh": "航班延误了。" },
+        { "en": "due to ...", "zh": "由于……" },
+        { "en": "connecting flight", "zh": "转机航班" },
+        { "en": "rebook / meal voucher", "zh": "改签／餐券" }
+      ],
+      "practice": [
+        { "id": "ed-059-p1", "type": "fill", "q": "___ to bad weather, the new departure time is 3:30.", "qZh": "由于天气不好，新的起飞时间是三点半。", "choices": ["Due", "Thanks", "Since", "Because"], "answer": 0, "explain": "due to + 名词，表示“由于”；because 后面要接句子或 because of。" },
+        { "id": "ed-059-p2", "type": "respond", "q": "I'll miss my connecting flight in Tokyo.", "qZh": "我会错过在东京的转机航班。", "choices": ["Don't worry. We'll rebook you on the next flight.", "Yes, I miss you too.", "Connect it again.", "Tokyo is a big city."], "answer": 0, "explain": "对方担心时，用 Don't worry 安慰，并给出解决办法。" }
+      ]
+    },
+    {
+      "id": "ed-060",
+      "category": "airport",
+      "title": "Lost Luggage",
+      "titleZh": "行李丢失",
+      "setting": "机场行李查询处",
+      "lines": [
+        { "speaker": "A", "en": "Hello, my suitcase didn't come out on the baggage belt.", "zh": "你好，我的行李箱没有出现在行李传送带上。" },
+        { "speaker": "B", "en": "I'm sorry to hear that. May I see your baggage tag?", "zh": "很抱歉。能看一下您的行李牌吗？" },
+        { "speaker": "A", "en": "Here it is. It's a large black suitcase with a red ribbon on the handle.", "zh": "在这儿。是一个大的黑色行李箱，把手上系着一条红丝带。" },
+        { "speaker": "B", "en": "It seems your bag was sent to another airport by mistake. It should arrive on the next flight tonight.", "zh": "看起来您的行李被误送到了另一个机场。应该会在今晚的下一班航班上到达。" },
+        { "speaker": "A", "en": "Could you deliver it to my hotel?", "zh": "能送到我的酒店吗？" },
+        { "speaker": "B", "en": "Of course. Please write down your hotel address and phone number here.", "zh": "当然。请在这里写下您的酒店地址和电话号码。" }
+      ],
+      "expressions": [
+        { "en": "baggage belt / baggage claim", "zh": "行李传送带／行李提取处" },
+        { "en": "baggage tag", "zh": "行李牌" },
+        { "en": "by mistake", "zh": "错误地" },
+        { "en": "Could you deliver it to ...?", "zh": "能送到……吗？" }
+      ],
+      "practice": [
+        { "id": "ed-060-p1", "type": "fill", "q": "Your bag was sent to another airport by ___.", "qZh": "您的行李被误送到了另一个机场。", "choices": ["accident way", "wrong", "error way", "mistake"], "answer": 3, "explain": "by mistake 表示“错误地、无意中”。" },
+        { "id": "ed-060-p2", "type": "respond", "q": "Could you deliver it to my hotel?", "qZh": "能送到我的酒店吗？", "choices": ["Deliver is a verb.", "No, it's your hotel.", "Yes, I live in a hotel.", "Of course. Please write down your address."], "answer": 3, "explain": "答应对方请求并告诉对方需要提供的信息。" }
+      ]
+    },
+    {
+      "id": "ed-061",
+      "category": "weather",
+      "title": "Talking About the Weather",
+      "titleZh": "谈论天气",
+      "setting": "早上在电梯里遇到邻居",
+      "lines": [
+        { "speaker": "A", "en": "Morning! Lovely day, isn't it?", "zh": "早！天气真好，是吧？" },
+        { "speaker": "B", "en": "It really is. Much warmer than yesterday.", "zh": "确实。比昨天暖和多了。" },
+        { "speaker": "A", "en": "I heard it's going to rain this afternoon, though.", "zh": "不过我听说下午要下雨。" },
+        { "speaker": "B", "en": "Really? I didn't bring an umbrella.", "zh": "真的吗？我没带伞。" },
+        { "speaker": "A", "en": "You can borrow one of mine. I have a spare.", "zh": "你可以借我的，我有一把备用的。" },
+        { "speaker": "B", "en": "That's very kind. I'll give it back tonight.", "zh": "你真好。我今晚还你。" }
+      ],
+      "expressions": [
+        { "en": "Lovely day, isn't it?", "zh": "天气真好，是吧？", "note": "用反意疑问句开启闲聊" },
+        { "en": "I heard it's going to rain.", "zh": "我听说要下雨。" },
+        { "en": "I have a spare.", "zh": "我有备用的。" }
+      ],
+      "practice": [
+        { "id": "ed-061-p1", "type": "fill", "q": "Lovely day, ___ it?", "qZh": "天气真好，是吧？", "choices": ["is", "wasn't", "doesn't", "isn't"], "answer": 3, "explain": "反意疑问句：前肯后否，It's a lovely day, isn't it?" },
+        { "id": "ed-061-p2", "type": "respond", "q": "Lovely day, isn't it?", "qZh": "天气真好，是吧？", "choices": ["It's Monday.", "Yes, it isn't.", "No, I'm lovely.", "It really is."], "answer": 3, "explain": "同意对方时说 It really is. / Yes, it is." }
+      ]
+    },
+    {
+      "id": "ed-062",
+      "category": "weather",
+      "title": "Checking the Weather Forecast",
+      "titleZh": "看天气预报",
+      "setting": "和家人商量周末安排",
+      "lines": [
+        { "speaker": "A", "en": "What's the weather going to be like this weekend?", "zh": "这个周末天气怎么样？" },
+        { "speaker": "B", "en": "The forecast says Saturday will be sunny, but there's a chance of storms on Sunday.", "zh": "天气预报说周六晴，但周日可能有暴风雨。" },
+        { "speaker": "A", "en": "Then let's go hiking on Saturday.", "zh": "那我们周六去爬山吧。" },
+        { "speaker": "B", "en": "Good idea. It'll be hot, though. The high is 32 degrees.", "zh": "好主意。不过会很热，最高气温32度。" },
+        { "speaker": "A", "en": "We'd better start early and bring plenty of water.", "zh": "我们最好早点出发，多带点水。" },
+        { "speaker": "B", "en": "And sunscreen. Let's leave at seven.", "zh": "还有防晒霜。我们七点出发吧。" }
+      ],
+      "expressions": [
+        { "en": "What's the weather going to be like?", "zh": "天气会怎么样？" },
+        { "en": "There's a chance of ...", "zh": "可能会有……" },
+        { "en": "The high / low is ... degrees.", "zh": "最高／最低气温……度。" },
+        { "en": "We'd better ...", "zh": "我们最好……" }
+      ],
+      "practice": [
+        { "id": "ed-062-p1", "type": "fill", "q": "There's a ___ of storms on Sunday.", "qZh": "周日可能有暴风雨。", "choices": ["choice", "luck", "chance", "change"], "answer": 2, "explain": "There's a chance of ... 表示“有……的可能”。" },
+        { "id": "ed-062-p2", "type": "respond", "q": "What's the weather going to be like this weekend?", "qZh": "这个周末天气怎么样？", "choices": ["Saturday will be sunny, but Sunday may be stormy.", "It's going to the weekend.", "Yes, it's like.", "I like the weather."], "answer": 0, "explain": "What's ... like? 问的是情况、状态，回答具体的天气。" }
+      ]
+    },
+    {
+      "id": "ed-063",
+      "category": "weather",
+      "title": "Caught in the Rain",
+      "titleZh": "被雨淋了",
+      "setting": "回到办公室",
+      "lines": [
+        { "speaker": "A", "en": "Oh, you're soaking wet! What happened?", "zh": "哦，你浑身都湿透了！怎么了？" },
+        { "speaker": "B", "en": "It started pouring just as I left the station.", "zh": "我刚出车站就下起了倾盆大雨。" },
+        { "speaker": "A", "en": "Didn't you have an umbrella?", "zh": "你没带伞吗？" },
+        { "speaker": "B", "en": "I did, but the wind was so strong that it broke.", "zh": "带了，但风太大，伞被吹坏了。" },
+        { "speaker": "A", "en": "Here, use this towel. Do you want a hot tea?", "zh": "来，用这条毛巾。要喝杯热茶吗？" },
+        { "speaker": "B", "en": "Yes, please. I'm freezing.", "zh": "好的，谢谢。我冷死了。" }
+      ],
+      "expressions": [
+        { "en": "soaking wet", "zh": "湿透了" },
+        { "en": "It started pouring.", "zh": "下起了倾盆大雨。" },
+        { "en": "I'm freezing.", "zh": "我冷死了。" }
+      ],
+      "practice": [
+        { "id": "ed-063-p1", "type": "fill", "q": "Oh, you're ___ wet! What happened?", "qZh": "哦，你浑身都湿透了！怎么了？", "choices": ["sinking", "soaking", "soaring", "soaping"], "answer": 1, "explain": "soaking wet 表示“湿透的”。" },
+        { "id": "ed-063-p2", "type": "respond", "q": "Do you want a hot tea?", "qZh": "要喝杯热茶吗？", "choices": ["Yes, it's hot weather.", "No, I'm tea.", "Yes, please. I'm freezing.", "I want a cold rain."], "answer": 2, "explain": "接受对方的提议用 Yes, please.，可以说明原因。" }
+      ]
+    },
+    {
+      "id": "ed-064",
+      "category": "weather",
+      "title": "Seasons in Your Hometown",
+      "titleZh": "聊家乡的季节",
+      "setting": "和外国朋友聊天",
+      "lines": [
+        { "speaker": "A", "en": "What's the weather like in your hometown?", "zh": "你家乡的天气怎么样？" },
+        { "speaker": "B", "en": "It has four clear seasons. Summers are hot and humid, and winters are cold and dry.", "zh": "四季分明。夏天又热又潮湿，冬天又冷又干。" },
+        { "speaker": "A", "en": "Which season do you like best?", "zh": "你最喜欢哪个季节？" },
+        { "speaker": "B", "en": "Autumn, definitely. The sky is clear, and the leaves turn red and yellow.", "zh": "当然是秋天。天很晴朗，树叶变成红色和黄色。" },
+        { "speaker": "A", "en": "It sounds beautiful. Does it snow in winter?", "zh": "听起来很美。冬天下雪吗？" },
+        { "speaker": "B", "en": "Sometimes, but not much. It usually melts in a day or two.", "zh": "有时候下，但不多，通常一两天就化了。" }
+      ],
+      "expressions": [
+        { "en": "It has four clear seasons.", "zh": "四季分明。" },
+        { "en": "hot and humid", "zh": "又热又潮湿" },
+        { "en": "Which season do you like best?", "zh": "你最喜欢哪个季节？" },
+        { "en": "melt", "zh": "融化" }
+      ],
+      "practice": [
+        { "id": "ed-064-p1", "type": "fill", "q": "Summers are hot and ___, and winters are cold and dry.", "qZh": "夏天又热又潮湿，冬天又冷又干。", "choices": ["humid", "humble", "human", "wetly"], "answer": 0, "explain": "humid 表示“潮湿的”，常用来形容闷热的天气。" },
+        { "id": "ed-064-p2", "type": "respond", "q": "Which season do you like best?", "qZh": "你最喜欢哪个季节？", "choices": ["Four seasons.", "I like it best.", "Autumn, definitely.", "Yes, I like seasons."], "answer": 2, "explain": "问哪个时要说出具体的选项，并可加理由。" }
+      ]
+    },
+    {
+      "id": "ed-065",
+      "category": "hobby",
+      "title": "Talking About Hobbies",
+      "titleZh": "聊兴趣爱好",
+      "setting": "午休时和同事聊天",
+      "lines": [
+        { "speaker": "A", "en": "What do you usually do in your free time?", "zh": "你空闲时通常做什么？" },
+        { "speaker": "B", "en": "I'm really into photography. I go out to take pictures almost every weekend.", "zh": "我特别喜欢摄影，几乎每个周末都出去拍照。" },
+        { "speaker": "A", "en": "That's cool. What do you like to photograph?", "zh": "真酷。你喜欢拍什么？" },
+        { "speaker": "B", "en": "Mostly street scenes and old buildings. How about you?", "zh": "主要是街景和老建筑。你呢？" },
+        { "speaker": "A", "en": "I've recently taken up yoga. It really helps me relax after work.", "zh": "我最近开始练瑜伽了。下班后练一练真的很放松。" },
+        { "speaker": "B", "en": "I've always wanted to try yoga. Maybe I could join you sometime.", "zh": "我一直想试试瑜伽。也许哪天可以和你一起去。" }
+      ],
+      "expressions": [
+        { "en": "What do you do in your free time?", "zh": "你空闲时做什么？" },
+        { "en": "I'm really into ...", "zh": "我特别喜欢……" },
+        { "en": "take up ...", "zh": "开始从事（某种爱好）" },
+        { "en": "How about you?", "zh": "你呢？" }
+      ],
+      "practice": [
+        { "id": "ed-065-p1", "type": "fill", "q": "I've recently taken ___ yoga.", "qZh": "我最近开始练瑜伽了。", "choices": ["in", "on", "over", "up"], "answer": 3, "explain": "take up 表示“开始从事（爱好、运动等）”。" },
+        { "id": "ed-065-p2", "type": "respond", "q": "What do you usually do in your free time?", "qZh": "你空闲时通常做什么？", "choices": ["It's free of charge.", "I do it in my time.", "I'm really into photography.", "I'm usually free."], "answer": 2, "explain": "回答爱好可以用 I'm into ... / I like ...。" }
+      ]
+    },
+    {
+      "id": "ed-066",
+      "category": "hobby",
+      "title": "Joining a Gym",
+      "titleZh": "办健身卡",
+      "setting": "健身房前台",
+      "lines": [
+        { "speaker": "A", "en": "Hi, I'm interested in joining the gym. What kinds of memberships do you have?", "zh": "你好，我想办健身卡。你们有哪些会员类型？" },
+        { "speaker": "B", "en": "We have monthly and yearly plans. The yearly plan is cheaper per month.", "zh": "有月卡和年卡。年卡平均每月更便宜。" },
+        { "speaker": "A", "en": "Are group classes included?", "zh": "包括团体课吗？" },
+        { "speaker": "B", "en": "Yes, all classes are included, like spinning, dance and boxing.", "zh": "包括，所有课程都包含，比如动感单车、舞蹈和拳击。" },
+        { "speaker": "A", "en": "Can I try it out before I sign up?", "zh": "报名前可以先体验一下吗？" },
+        { "speaker": "B", "en": "Of course. You can have a free one-day pass today.", "zh": "当然。您今天可以免费体验一天。" }
+      ],
+      "expressions": [
+        { "en": "I'm interested in joining ...", "zh": "我想加入／报名……" },
+        { "en": "Are ... included?", "zh": "包括……吗？" },
+        { "en": "try it out", "zh": "试一试；体验" },
+        { "en": "sign up", "zh": "报名；注册" }
+      ],
+      "practice": [
+        { "id": "ed-066-p1", "type": "fill", "q": "Can I try it out before I ___ up?", "qZh": "报名前可以先体验一下吗？", "choices": ["sign", "make", "write", "put"], "answer": 0, "explain": "sign up 表示“报名、注册”。" },
+        { "id": "ed-066-p2", "type": "respond", "q": "Are group classes included?", "qZh": "包括团体课吗？", "choices": ["Yes, I'm in a group.", "Class is over.", "Yes, all classes are included.", "No, I include it."], "answer": 2, "explain": "回答“是否包括”时用 Yes, ... are included. / No, ... are not included." }
+      ]
+    },
+    {
+      "id": "ed-067",
+      "category": "hobby",
+      "title": "Talking About a Movie",
+      "titleZh": "聊电影",
+      "setting": "周一早上在办公室",
+      "lines": [
+        { "speaker": "A", "en": "Did you do anything fun over the weekend?", "zh": "周末做了什么有意思的事吗？" },
+        { "speaker": "B", "en": "I went to see that new science fiction movie.", "zh": "我去看了那部新的科幻电影。" },
+        { "speaker": "A", "en": "Oh, I've heard about it. Was it any good?", "zh": "哦，我听说过。好看吗？" },
+        { "speaker": "B", "en": "It was amazing. The special effects were great, although the story was a bit long.", "zh": "太棒了。特效很好，虽然故事有点长。" },
+        { "speaker": "A", "en": "Would you recommend it?", "zh": "你会推荐吗？" },
+        { "speaker": "B", "en": "Definitely. Just don't watch it on a small screen. See it at the cinema.", "zh": "当然。只是别在小屏幕上看，去电影院看。" }
+      ],
+      "expressions": [
+        { "en": "Did you do anything fun over the weekend?", "zh": "周末做了什么有意思的事吗？" },
+        { "en": "Was it any good?", "zh": "好看吗？／怎么样？" },
+        { "en": "special effects", "zh": "特效" },
+        { "en": "Would you recommend it?", "zh": "你会推荐吗？" }
+      ],
+      "practice": [
+        { "id": "ed-067-p1", "type": "fill", "q": "Was it ___ good?", "qZh": "好看吗？", "choices": ["very much", "much more", "any", "some"], "answer": 2, "explain": "Was it any good? 是口语中询问“好不好”的常用说法。" },
+        { "id": "ed-067-p2", "type": "respond", "q": "Would you recommend it?", "qZh": "你会推荐吗？", "choices": ["Yes, it's a recommendation.", "No, I'd watch it.", "I recommend you.", "Definitely. See it at the cinema."], "answer": 3, "explain": "表示推荐可以说 Definitely.，再给出建议。" }
+      ]
+    },
+    {
+      "id": "ed-068",
+      "category": "hobby",
+      "title": "Learning to Play the Guitar",
+      "titleZh": "学吉他",
+      "setting": "朋友家",
+      "lines": [
+        { "speaker": "A", "en": "Is that your guitar? I didn't know you played.", "zh": "那是你的吉他吗？我不知道你会弹。" },
+        { "speaker": "B", "en": "I'm still a beginner. I started taking lessons three months ago.", "zh": "我还是个初学者，三个月前开始上课。" },
+        { "speaker": "A", "en": "Is it hard to learn?", "zh": "难学吗？" },
+        { "speaker": "B", "en": "At first, my fingers really hurt. But it gets easier if you practice every day.", "zh": "一开始手指很疼。但每天练习就会越来越容易。" },
+        { "speaker": "A", "en": "Can you play me a song?", "zh": "能给我弹首歌吗？" },
+        { "speaker": "B", "en": "Sure, but don't laugh if I make a mistake!", "zh": "好啊，但我弹错了可别笑！" }
+      ],
+      "expressions": [
+        { "en": "I'm still a beginner.", "zh": "我还是个初学者。" },
+        { "en": "take lessons", "zh": "上课；学习" },
+        { "en": "It gets easier if you practice.", "zh": "练习就会越来越容易。" },
+        { "en": "make a mistake", "zh": "犯错" }
+      ],
+      "practice": [
+        { "id": "ed-068-p1", "type": "fill", "q": "It gets easier ___ you practice every day.", "qZh": "每天练习就会越来越容易。", "choices": ["if", "unless", "although", "so"], "answer": 0, "explain": "if 引出条件“如果……”。unless 是“除非”，意思相反。" },
+        { "id": "ed-068-p2", "type": "respond", "q": "Can you play me a song?", "qZh": "能给我弹首歌吗？", "choices": ["Sure, but don't laugh if I make a mistake!", "No, I'm a song.", "Yes, I can play football.", "The song is me."], "answer": 0, "explain": "答应请求时可以带一点幽默，Sure, but ..." }
+      ]
+    },
+    {
+      "id": "ed-069",
+      "category": "invite",
+      "title": "Inviting a Friend to Dinner",
+      "titleZh": "邀请朋友吃饭",
+      "setting": "打电话给朋友",
+      "lines": [
+        { "speaker": "A", "en": "Hi, Emma. Are you free this Friday evening?", "zh": "嗨，艾玛。这周五晚上有空吗？" },
+        { "speaker": "B", "en": "I think so. Why?", "zh": "应该有空。怎么了？" },
+        { "speaker": "A", "en": "I'm cooking dinner at my place for a few friends. Would you like to come?", "zh": "我在家给几个朋友做晚饭。你想来吗？" },
+        { "speaker": "B", "en": "I'd love to! What time should I come?", "zh": "我很乐意！我几点过去？" },
+        { "speaker": "A", "en": "Around seven. You don't need to bring anything.", "zh": "七点左右。什么都不用带。" },
+        { "speaker": "B", "en": "I'll bring some dessert anyway. See you on Friday!", "zh": "我还是带点甜点吧。周五见！" }
+      ],
+      "expressions": [
+        { "en": "Are you free ...?", "zh": "……有空吗？" },
+        { "en": "Would you like to come?", "zh": "你想来吗？" },
+        { "en": "I'd love to!", "zh": "我很乐意！" },
+        { "en": "You don't need to bring anything.", "zh": "什么都不用带。" }
+      ],
+      "practice": [
+        { "id": "ed-069-p1", "type": "fill", "q": "I'm cooking dinner at my place. Would you like to ___?", "qZh": "我在家做晚饭。你想来吗？", "choices": ["coming", "came", "come", "to come"], "answer": 2, "explain": "Would you like to + 动词原形，表示邀请。" },
+        { "id": "ed-069-p2", "type": "respond", "q": "Would you like to come to dinner on Friday?", "qZh": "周五想来吃晚饭吗？", "choices": ["Yes, I would like dinner.", "No, I'd love.", "I'd love to!", "I like Friday."], "answer": 2, "explain": "接受邀请最常用 I'd love to!" }
+      ]
+    },
+    {
+      "id": "ed-070",
+      "category": "invite",
+      "title": "Turning Down an Invitation",
+      "titleZh": "婉拒邀请",
+      "setting": "同事邀请你去唱卡拉OK",
+      "lines": [
+        { "speaker": "A", "en": "A few of us are going to karaoke after work. Do you want to come along?", "zh": "我们几个下班后去唱卡拉OK，你要一起来吗？" },
+        { "speaker": "B", "en": "Thanks for asking, but I'm afraid I can't tonight.", "zh": "谢谢你叫我，不过今晚恐怕不行。" },
+        { "speaker": "A", "en": "Oh, that's a shame. Busy?", "zh": "哦，太可惜了。很忙吗？" },
+        { "speaker": "B", "en": "I promised to help my sister move this evening.", "zh": "我答应今晚帮我妹妹搬家。" },
+        { "speaker": "A", "en": "No worries. Maybe next time.", "zh": "没关系，下次吧。" },
+        { "speaker": "B", "en": "Definitely. Have fun tonight!", "zh": "一定。今晚玩得开心！" }
+      ],
+      "expressions": [
+        { "en": "Do you want to come along?", "zh": "你要一起来吗？" },
+        { "en": "Thanks for asking, but I'm afraid I can't.", "zh": "谢谢你叫我，不过恐怕不行。", "note": "婉拒时先感谢再说明" },
+        { "en": "That's a shame.", "zh": "太可惜了。" },
+        { "en": "Maybe next time.", "zh": "下次吧。" }
+      ],
+      "practice": [
+        { "id": "ed-070-p1", "type": "fill", "q": "Thanks for ___, but I'm afraid I can't tonight.", "qZh": "谢谢你叫我，不过今晚恐怕不行。", "choices": ["asked", "asking", "to ask", "ask"], "answer": 1, "explain": "Thanks for + 动名词，表示“谢谢你做了某事”。" },
+        { "id": "ed-070-p2", "type": "respond", "q": "Do you want to come along to karaoke?", "qZh": "你要一起去唱卡拉OK吗？", "choices": ["Yes, along.", "No, I don't want you.", "I can't sing a song. Go.", "Thanks for asking, but I'm afraid I can't."], "answer": 3, "explain": "拒绝邀请时先感谢，再委婉地说不能去，比直接说 No 礼貌得多。" }
+      ]
+    },
+    {
+      "id": "ed-071",
+      "category": "invite",
+      "title": "Inviting a Colleague to Lunch",
+      "titleZh": "约同事吃午饭",
+      "setting": "办公室",
+      "lines": [
+        { "speaker": "A", "en": "Do you have lunch plans today?", "zh": "你今天中午有约吗？" },
+        { "speaker": "B", "en": "Not really. I was just going to grab a sandwich.", "zh": "没有。我本来打算随便买个三明治。" },
+        { "speaker": "A", "en": "Why don't we try the new noodle shop across the street?", "zh": "我们去试试街对面新开的面馆怎么样？" },
+        { "speaker": "B", "en": "Sounds great. I've heard good things about it.", "zh": "好啊。我听说那家不错。" },
+        { "speaker": "A", "en": "Let's meet in the lobby at twelve.", "zh": "我们十二点在大厅见吧。" },
+        { "speaker": "B", "en": "Perfect. See you then.", "zh": "好的，到时见。" }
+      ],
+      "expressions": [
+        { "en": "Do you have lunch plans?", "zh": "中午有约吗？" },
+        { "en": "grab a sandwich", "zh": "随便买个三明治吃" },
+        { "en": "Why don't we ...?", "zh": "我们……怎么样？", "note": "提出建议" },
+        { "en": "See you then.", "zh": "到时见。" }
+      ],
+      "practice": [
+        { "id": "ed-071-p1", "type": "fill", "q": "___ don't we try the new noodle shop?", "qZh": "我们去试试新开的面馆怎么样？", "choices": ["How", "What", "Why", "Who"], "answer": 2, "explain": "Why don't we ...? 是提出建议的常用句型。" },
+        { "id": "ed-071-p2", "type": "respond", "q": "Why don't we try the new noodle shop across the street?", "qZh": "我们去试试街对面新开的面馆怎么样？", "choices": ["Sounds great.", "Yes, I tried.", "I don't know why.", "Because it's new."], "answer": 0, "explain": "Why don't we ...? 是建议，不是在问原因，同意时说 Sounds great." }
+      ]
+    },
+    {
+      "id": "ed-072",
+      "category": "invite",
+      "title": "Changing Plans with a Friend",
+      "titleZh": "和朋友改约",
+      "setting": "发语音消息",
+      "lines": [
+        { "speaker": "A", "en": "Hi, Jack. I'm really sorry, but I can't make it to the concert on Saturday.", "zh": "嗨，杰克。真抱歉，周六的音乐会我去不了了。" },
+        { "speaker": "B", "en": "Oh no. What happened?", "zh": "哦不。怎么了？" },
+        { "speaker": "A", "en": "My boss asked me to go on a business trip this weekend.", "zh": "我老板让我这个周末出差。" },
+        { "speaker": "B", "en": "That's too bad. Can you give your ticket to someone else?", "zh": "太可惜了。你能把票给别人吗？" },
+        { "speaker": "A", "en": "Yes, my cousin can go instead. Shall we have dinner next week to make up for it?", "zh": "可以，我表弟可以替我去。下周我们一起吃个饭补偿一下好吗？" },
+        { "speaker": "B", "en": "Sure, that sounds good. Have a safe trip!", "zh": "好啊，听起来不错。一路平安！" }
+      ],
+      "expressions": [
+        { "en": "I can't make it to ...", "zh": "我去不了……" },
+        { "en": "go on a business trip", "zh": "出差" },
+        { "en": "... can go instead", "zh": "……可以替我去" },
+        { "en": "make up for it", "zh": "补偿" }
+      ],
+      "practice": [
+        { "id": "ed-072-p1", "type": "fill", "q": "I'm sorry, but I can't ___ it to the concert on Saturday.", "qZh": "抱歉，周六的音乐会我去不了了。", "choices": ["get", "do", "take", "make"], "answer": 3, "explain": "can't make it 表示“去不了、赶不上”。" },
+        { "id": "ed-072-p2", "type": "respond", "q": "I can't make it to the concert on Saturday.", "qZh": "周六的音乐会我去不了了。", "choices": ["I made it myself.", "Oh no. What happened?", "Yes, you can make it.", "The concert is on Saturday."], "answer": 1, "explain": "对方取消约定时，可以关心地问原因。" }
+      ]
+    },
+    {
+      "id": "ed-073",
+      "category": "complaint",
+      "title": "Complaining About Food",
+      "titleZh": "投诉菜品",
+      "setting": "餐厅",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, I'm afraid this soup is cold.", "zh": "打扰一下，这汤恐怕是凉的。" },
+        { "speaker": "B", "en": "Oh, I'm so sorry about that. I'll take it back and bring you a hot one.", "zh": "哦，非常抱歉。我拿回去给您换一碗热的。" },
+        { "speaker": "A", "en": "Thank you. Also, I ordered the chicken without onions, but there are onions in it.", "zh": "谢谢。还有，我点的鸡肉要求不放洋葱，可里面有洋葱。" },
+        { "speaker": "B", "en": "I apologize for the mistake. I'll ask the kitchen to make it again right away.", "zh": "很抱歉弄错了。我马上让厨房重新做。" },
+        { "speaker": "A", "en": "I appreciate it.", "zh": "谢谢你。" },
+        { "speaker": "B", "en": "And your dessert will be on the house today.", "zh": "今天的甜点算我们请客。" }
+      ],
+      "expressions": [
+        { "en": "I'm afraid this ... is cold.", "zh": "这……恐怕是凉的。", "note": "用 I'm afraid 委婉地投诉" },
+        { "en": "I apologize for the mistake.", "zh": "很抱歉弄错了。" },
+        { "en": "I appreciate it.", "zh": "谢谢你；感激不尽。" },
+        { "en": "on the house", "zh": "店家请客；免费" }
+      ],
+      "practice": [
+        { "id": "ed-073-p1", "type": "fill", "q": "Your dessert will be on the ___ today.", "qZh": "今天的甜点算我们请客。", "choices": ["home", "table", "house", "shop"], "answer": 2, "explain": "on the house 表示“由店家请客、免费”。" },
+        { "id": "ed-073-p2", "type": "respond", "q": "Excuse me, I'm afraid this soup is cold.", "qZh": "打扰一下，这汤恐怕是凉的。", "choices": ["I like cold soup.", "I'm so sorry. I'll bring you a hot one.", "Yes, it's cold today.", "Don't be afraid."], "answer": 1, "explain": "服务员面对投诉要先道歉，再提出解决办法。" }
+      ]
+    },
+    {
+      "id": "ed-074",
+      "category": "complaint",
+      "title": "Complaining About Noise",
+      "titleZh": "投诉噪音",
+      "setting": "敲邻居的门",
+      "lines": [
+        { "speaker": "A", "en": "Hi, sorry to bother you. I live downstairs in 4A.", "zh": "你好，不好意思打扰。我住楼下4A。" },
+        { "speaker": "B", "en": "Oh, hi. Is something wrong?", "zh": "哦，你好。有什么事吗？" },
+        { "speaker": "A", "en": "Well, the music has been quite loud for the past few nights, and I have to get up early for work.", "zh": "嗯，这几个晚上音乐声挺大的，而我早上得早起上班。" },
+        { "speaker": "B", "en": "I'm really sorry. I didn't realize it was that loud.", "zh": "真对不起。我没意识到声音那么大。" },
+        { "speaker": "A", "en": "Could you turn it down after ten?", "zh": "十点以后能把声音调小一点吗？" },
+        { "speaker": "B", "en": "Of course. And please let me know if it happens again.", "zh": "当然。如果再这样请告诉我。" }
+      ],
+      "expressions": [
+        { "en": "Sorry to bother you.", "zh": "不好意思打扰。" },
+        { "en": "I didn't realize ...", "zh": "我没意识到……" },
+        { "en": "Could you turn it down?", "zh": "能把声音调小一点吗？", "note": "turn up = 调大" }
+      ],
+      "practice": [
+        { "id": "ed-074-p1", "type": "fill", "q": "Could you turn it ___ after ten?", "qZh": "十点以后能把声音调小一点吗？", "choices": ["down", "off from", "under", "low"], "answer": 0, "explain": "turn down 表示“把（音量）调小”；turn up 表示“调大”。" },
+        { "id": "ed-074-p2", "type": "respond", "q": "Could you turn the music down after ten?", "qZh": "十点以后能把音乐声调小吗？", "choices": ["Yes, I'll turn it up.", "I'm turning ten.", "No, it's not music.", "Of course. I'm really sorry."], "answer": 3, "explain": "接受邻居的合理请求，道歉并答应。" }
+      ]
+    },
+    {
+      "id": "ed-075",
+      "category": "complaint",
+      "title": "Returning a Broken Product",
+      "titleZh": "退还有问题的商品",
+      "setting": "电器店的客服台",
+      "lines": [
+        { "speaker": "A", "en": "Hi, I bought this electric kettle here last week, and it's already stopped working.", "zh": "你好，我上周在这里买的电热水壶已经不能用了。" },
+        { "speaker": "B", "en": "I'm sorry to hear that. Do you have the receipt?", "zh": "很抱歉。您有收据吗？" },
+        { "speaker": "A", "en": "Yes, here it is. I'd like a replacement, please.", "zh": "有，在这儿。我想换一个新的。" },
+        { "speaker": "B", "en": "Let me check if we have the same model in stock. ... Yes, we do.", "zh": "我看看同款还有没有货。……有的。" },
+        { "speaker": "A", "en": "Great. Could you test the new one before I take it home?", "zh": "太好了。我带回家之前，能先测试一下新的吗？" },
+        { "speaker": "B", "en": "Certainly. I'll plug it in for you now.", "zh": "当然。我现在就给您插上电试试。" }
+      ],
+      "expressions": [
+        { "en": "It's stopped working.", "zh": "它坏了；不能用了。" },
+        { "en": "I'd like a replacement.", "zh": "我想换一个新的。" },
+        { "en": "in stock", "zh": "有货" }
+      ],
+      "practice": [
+        { "id": "ed-075-p1", "type": "fill", "q": "Let me check if we have the same model in ___.", "qZh": "我看看同款还有没有货。", "choices": ["stock", "store", "storage", "shop"], "answer": 0, "explain": "in stock 表示“有货”，out of stock 表示“缺货”。" },
+        { "id": "ed-075-p2", "type": "respond", "q": "Do you have the receipt?", "qZh": "您有收据吗？", "choices": ["No, it's broken.", "Yes, here it is. I'd like a replacement.", "Here is the kettle shop.", "Yes, I received it."], "answer": 1, "explain": "退换货时出示收据，并说明想要退款还是换货。" }
+      ]
+    },
+    {
+      "id": "ed-076",
+      "category": "complaint",
+      "title": "A Wrong Charge on a Bill",
+      "titleZh": "账单收费错误",
+      "setting": "打电话给手机运营商",
+      "lines": [
+        { "speaker": "A", "en": "Hello, I'm calling about my phone bill. I think there's a mistake.", "zh": "你好，我打电话是关于我的话费账单，我觉得有错误。" },
+        { "speaker": "B", "en": "I'm sorry about that. What seems to be the problem?", "zh": "很抱歉。是什么问题呢？" },
+        { "speaker": "A", "en": "I was charged for international calls, but I didn't make any.", "zh": "我被收了国际长途费，但我根本没打过。" },
+        { "speaker": "B", "en": "Let me look into it. ... You're right. It was a system error.", "zh": "我查一下。……您说得对，是系统错误。" },
+        { "speaker": "A", "en": "So will the charge be removed?", "zh": "那这笔费用会被取消吗？" },
+        { "speaker": "B", "en": "Yes, we'll refund it to your account within three days. I apologize for the inconvenience.", "zh": "是的，我们会在三天内退到您的账户。给您带来不便，非常抱歉。" }
+      ],
+      "expressions": [
+        { "en": "I'm calling about ...", "zh": "我打电话是关于……" },
+        { "en": "I was charged for ...", "zh": "我被收了……的费用。" },
+        { "en": "Let me look into it.", "zh": "我查一下。" },
+        { "en": "I apologize for the inconvenience.", "zh": "给您带来不便，非常抱歉。" }
+      ],
+      "practice": [
+        { "id": "ed-076-p1", "type": "fill", "q": "Let me look ___ it. You're right.", "qZh": "我查一下。您说得对。", "choices": ["into", "up to", "at for", "over to"], "answer": 0, "explain": "look into 表示“调查、查看”。" },
+        { "id": "ed-076-p2", "type": "respond", "q": "I think there's a mistake on my bill.", "qZh": "我觉得我的账单有错误。", "choices": ["I'm sorry about that. What seems to be the problem?", "Yes, you made a mistake.", "I don't think so much.", "Bills are mistakes."], "answer": 0, "explain": "客服接到投诉时，先道歉，再询问具体问题。" }
+      ]
+    },
+    {
+      "id": "ed-077",
+      "category": "thanks",
+      "title": "Apologizing for Being Late",
+      "titleZh": "为迟到道歉",
+      "setting": "和朋友约在咖啡馆",
+      "lines": [
+        { "speaker": "A", "en": "I'm so sorry I'm late! The traffic was terrible.", "zh": "真抱歉我迟到了！路上堵得厉害。" },
+        { "speaker": "B", "en": "Don't worry about it. I just got here myself.", "zh": "别在意。我也刚到。" },
+        { "speaker": "A", "en": "Really? I feel bad. I should have left earlier.", "zh": "真的吗？我很过意不去，我应该早点出门的。" },
+        { "speaker": "B", "en": "It's fine, really. Let's order. What would you like?", "zh": "真的没事。我们点单吧。你想喝什么？" },
+        { "speaker": "A", "en": "Let me buy you a coffee to make up for it.", "zh": "我请你喝杯咖啡作为补偿吧。" },
+        { "speaker": "B", "en": "Well, if you insist! Thanks.", "zh": "好吧，既然你坚持的话！谢谢。" }
+      ],
+      "expressions": [
+        { "en": "I'm so sorry I'm late.", "zh": "真抱歉我迟到了。" },
+        { "en": "Don't worry about it.", "zh": "别在意。" },
+        { "en": "I should have ...", "zh": "我本应该……" },
+        { "en": "if you insist", "zh": "既然你坚持的话" }
+      ],
+      "practice": [
+        { "id": "ed-077-p1", "type": "fill", "q": "I should have ___ earlier.", "qZh": "我应该早点出门的。", "choices": ["to leave", "leaving", "leave", "left"], "answer": 3, "explain": "should have + 过去分词，表示“本应该做（但没做）”。" },
+        { "id": "ed-077-p2", "type": "respond", "q": "I'm so sorry I'm late!", "qZh": "真抱歉我迟到了！", "choices": ["Don't worry about it. I just got here.", "You're welcome.", "I'm sorry to hear that.", "Yes, you are late. Sorry."], "answer": 0, "explain": "接受别人的道歉可以说 Don't worry about it. / That's OK." }
+      ]
+    },
+    {
+      "id": "ed-078",
+      "category": "thanks",
+      "title": "Thanking Someone for Their Help",
+      "titleZh": "感谢别人的帮助",
+      "setting": "项目结束后",
+      "lines": [
+        { "speaker": "A", "en": "Linda, I just wanted to say thank you for all your help on the project.", "zh": "琳达，我只是想谢谢你在这个项目上给的所有帮助。" },
+        { "speaker": "B", "en": "Oh, it was my pleasure. You did most of the work.", "zh": "哦，不客气。大部分工作都是你做的。" },
+        { "speaker": "A", "en": "Not at all. I couldn't have done it without you.", "zh": "哪里。没有你我做不成。" },
+        { "speaker": "B", "en": "That's very kind of you to say.", "zh": "你这么说真好。" },
+        { "speaker": "A", "en": "Can I buy you lunch this week to say thanks?", "zh": "这周我请你吃午饭表示感谢吧？" },
+        { "speaker": "B", "en": "You don't have to, but I'd be happy to have lunch together.", "zh": "你不必这样，不过我很乐意一起吃午饭。" }
+      ],
+      "expressions": [
+        { "en": "I just wanted to say thank you for ...", "zh": "我只是想谢谢你……" },
+        { "en": "It was my pleasure.", "zh": "不客气；乐意效劳。" },
+        { "en": "I couldn't have done it without you.", "zh": "没有你我做不成。" }
+      ],
+      "practice": [
+        { "id": "ed-078-p1", "type": "fill", "q": "I couldn't have done it ___ you.", "qZh": "没有你我做不成。", "choices": ["without", "with", "unless", "except"], "answer": 0, "explain": "couldn't have done it without you 是表达强烈感谢的常用说法。" },
+        { "id": "ed-078-p2", "type": "respond", "q": "Thank you for all your help on the project.", "qZh": "谢谢你在这个项目上的所有帮助。", "choices": ["It was my pleasure.", "Yes, I helped you a lot.", "I'm sorry.", "Thank you too much."], "answer": 0, "explain": "回应感谢可以说 It was my pleasure. / You're welcome." }
+      ]
+    },
+    {
+      "id": "ed-079",
+      "category": "thanks",
+      "title": "Apologizing for a Mistake at Work",
+      "titleZh": "为工作中的失误道歉",
+      "setting": "主管的办公室",
+      "lines": [
+        { "speaker": "A", "en": "Mr. Gao, I need to apologize. I sent the client the wrong price list yesterday.", "zh": "高先生，我得向您道歉。我昨天给客户发错了价格表。" },
+        { "speaker": "B", "en": "I see. Has the client noticed?", "zh": "明白了。客户发现了吗？" },
+        { "speaker": "A", "en": "Not yet. I've already prepared an email with the correct version.", "zh": "还没有。我已经准备好了一封附有正确版本的邮件。" },
+        { "speaker": "B", "en": "Good. Send it right away and explain the error clearly.", "zh": "好。马上发出去，把错误解释清楚。" },
+        { "speaker": "A", "en": "I will. It won't happen again. I'll double-check everything from now on.", "zh": "我会的。以后不会再犯了，从现在起我会仔细核对每一份文件。" },
+        { "speaker": "B", "en": "Thanks for telling me so quickly. That's the right thing to do.", "zh": "谢谢你这么快告诉我。这样做是对的。" }
+      ],
+      "expressions": [
+        { "en": "I need to apologize.", "zh": "我得道歉。" },
+        { "en": "It won't happen again.", "zh": "以后不会再犯了。" },
+        { "en": "double-check", "zh": "仔细核对；再检查一遍" },
+        { "en": "from now on", "zh": "从现在起" }
+      ],
+      "practice": [
+        { "id": "ed-079-p1", "type": "fill", "q": "I'll ___ everything from now on.", "qZh": "从现在起我会仔细核对每一份文件。", "choices": ["recheck on", "double-check", "double check up", "check twice over"], "answer": 1, "explain": "double-check 表示“再检查一遍、仔细核对”。" },
+        { "id": "ed-079-p2", "type": "respond", "q": "I'm sorry. It won't happen again.", "qZh": "对不起，以后不会再犯了。", "choices": ["Yes, it will happen.", "Thanks for telling me so quickly.", "No problem, do it again.", "You're welcome to happen."], "answer": 1, "explain": "上司接受道歉时，可以肯定对方及时汇报的做法。" }
+      ]
+    },
+    {
+      "id": "ed-080",
+      "category": "thanks",
+      "title": "Thanking a Host After a Visit",
+      "titleZh": "拜访后感谢主人",
+      "setting": "在朋友家门口告别",
+      "lines": [
+        { "speaker": "A", "en": "Thank you so much for having us. Dinner was wonderful.", "zh": "非常感谢你们的招待，晚饭太棒了。" },
+        { "speaker": "B", "en": "We're glad you could come. Thanks for the flowers, too.", "zh": "很高兴你们能来。也谢谢你们的花。" },
+        { "speaker": "A", "en": "Your fish was delicious. You'll have to give me the recipe.", "zh": "你做的鱼太好吃了，一定要把做法告诉我。" },
+        { "speaker": "B", "en": "Of course. I'll send it to you tomorrow.", "zh": "当然。我明天发给你。" },
+        { "speaker": "A", "en": "Next time, you must come to our place.", "zh": "下次你们一定要来我们家。" },
+        { "speaker": "B", "en": "We'd love to. Get home safely!", "zh": "我们很乐意。路上小心！" }
+      ],
+      "expressions": [
+        { "en": "Thank you for having us.", "zh": "谢谢你们的招待。", "note": "做客离开时的常用感谢语" },
+        { "en": "We're glad you could come.", "zh": "很高兴你们能来。" },
+        { "en": "You'll have to give me the recipe.", "zh": "一定要把做法告诉我。" },
+        { "en": "Get home safely!", "zh": "路上小心！" }
+      ],
+      "practice": [
+        { "id": "ed-080-p1", "type": "fill", "q": "Thank you so much for ___ us. Dinner was wonderful.", "qZh": "非常感谢你们的招待，晚饭太棒了。", "choices": ["making", "having", "taking", "getting"], "answer": 1, "explain": "Thank you for having me / us. 表示感谢主人的招待。" },
+        { "id": "ed-080-p2", "type": "respond", "q": "Thank you so much for having us.", "qZh": "非常感谢你们的招待。", "choices": ["We're glad you could come.", "Yes, we have you.", "Sorry about that.", "You're having us."], "answer": 0, "explain": "主人回应感谢时可以说 We're glad you could come. / It was our pleasure." }
       ]
     }
   ]
