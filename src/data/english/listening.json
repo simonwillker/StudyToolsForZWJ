@@ -11,14 +11,31 @@
       "type": "conversation",
       "topic": "在咖啡店点单",
       "script": [
-        { "speaker": "M", "text": "Hi, can I get a large latte, please?" },
-        { "speaker": "W", "text": "Sure. Would you like it hot or iced?" },
-        { "speaker": "M", "text": "Iced, please. And could you make it with oat milk?" },
-        { "speaker": "W", "text": "No problem. That will be five dollars and twenty cents." }
+        {
+          "speaker": "M",
+          "text": "Hi, can I get a large latte, please?"
+        },
+        {
+          "speaker": "W",
+          "text": "Sure. Would you like it hot or iced?"
+        },
+        {
+          "speaker": "M",
+          "text": "Iced, please. And could you make it with oat milk?"
+        },
+        {
+          "speaker": "W",
+          "text": "No problem. That will be five dollars and twenty cents."
+        }
       ],
       "question": "What does the man order?",
       "questionZh": "男士点了什么？",
-      "choices": ["A large hot latte with regular milk", "A large iced latte with oat milk", "A small iced coffee with oat milk", "A large iced tea"],
+      "choices": [
+        "A large iced tea",
+        "A large iced latte with oat milk",
+        "A large hot latte with regular milk",
+        "A small iced coffee with oat milk"
+      ],
       "answer": 1,
       "translation": "男：你好，请给我一杯大杯拿铁。女：好的。要热的还是冰的？男：冰的，谢谢。可以用燕麦奶吗？女：没问题。一共五美元二十美分。",
       "explanation": "男士先说 large latte（大杯拿铁），被问到 hot or iced 时回答 Iced，又要求 oat milk（燕麦奶）。所以是“大杯、冰的、燕麦奶的拿铁”。"
@@ -30,7 +47,12 @@
       "script": "Attention, please. The 8:15 express train to Central Station is running about twenty minutes late due to a signal problem. We apologize for the inconvenience. Passengers who are in a hurry may take the local train from platform 3.",
       "question": "What are passengers in a hurry advised to do?",
       "questionZh": "广播建议赶时间的乘客怎么做？",
-      "choices": ["Wait for the express train", "Take a bus to Central Station", "Take the local train from platform 3", "Ask for a refund at the ticket office"],
+      "choices": [
+        "Wait for the express train",
+        "Take a bus to Central Station",
+        "Take the local train from platform 3",
+        "Ask for a refund at the ticket office"
+      ],
       "answer": 2,
       "translation": "请注意。开往中央车站的8点15分快车由于信号故障，将晚点约二十分钟。给您带来不便，我们深表歉意。赶时间的乘客可以在3号站台乘坐普通列车。",
       "explanation": "最后一句 Passengers who are in a hurry may take the local train from platform 3 给出了建议。in a hurry 意为“赶时间”，local train 是“站站停的普通列车”。"
@@ -42,8 +64,13 @@
       "script": "Hello, this is Green Dental Clinic calling for Ms. Lee. We need to change your appointment on Thursday. The dentist will be away that day, so could we move it to Friday at 10 a.m.? Please call us back at 555-0186 to confirm. Thank you.",
       "question": "Why is the clinic calling Ms. Lee?",
       "questionZh": "诊所为什么给李女士打电话？",
-      "choices": ["To remind her of a payment", "To change the day of her appointment", "To cancel all future appointments", "To tell her the clinic is moving"],
-      "answer": 1,
+      "choices": [
+        "To change the day of her appointment",
+        "To remind her of a payment",
+        "To cancel all future appointments",
+        "To tell her the clinic is moving"
+      ],
+      "answer": 0,
       "translation": "您好，这里是格林牙科诊所，找李女士。我们需要更改您周四的预约。那天牙医不在，能否改到周五上午10点？请回电555-0186确认。谢谢。",
       "explanation": "留言的关键句是 We need to change your appointment on Thursday，并提出改到 Friday at 10 a.m.。打电话的目的就是“更改预约日期”。"
     },
@@ -52,15 +79,32 @@
       "type": "conversation",
       "topic": "同事之间约午饭",
       "script": [
-        { "speaker": "W", "text": "Are you free for lunch today?" },
-        { "speaker": "M", "text": "I'd love to, but I have a meeting until one thirty." },
-        { "speaker": "W", "text": "That's fine. How about meeting at the noodle shop at a quarter to two?" },
-        { "speaker": "M", "text": "Perfect. See you there." }
+        {
+          "speaker": "W",
+          "text": "Are you free for lunch today?"
+        },
+        {
+          "speaker": "M",
+          "text": "I'd love to, but I have a meeting until one thirty."
+        },
+        {
+          "speaker": "W",
+          "text": "That's fine. How about meeting at the noodle shop at a quarter to two?"
+        },
+        {
+          "speaker": "M",
+          "text": "Perfect. See you there."
+        }
       ],
       "question": "What time will they meet?",
       "questionZh": "他们几点见面？",
-      "choices": ["At 12:00", "At 1:30", "At 1:45", "At 2:15"],
-      "answer": 2,
+      "choices": [
+        "At 1:30",
+        "At 1:45",
+        "At 12:00",
+        "At 2:15"
+      ],
+      "answer": 1,
       "translation": "女：你今天中午有空一起吃饭吗？男：我很想去，但我开会要开到一点半。女：没关系。一点四十五分在面馆见怎么样？男：好极了，到时见。",
       "explanation": "a quarter to two 是“差一刻两点”，即 1:45。1:30 是男士开会结束的时间，是干扰项。"
     },
@@ -71,10 +115,4938 @@
       "script": "Good morning, everyone. Today we will first visit the old castle, where you will have one hour to look around. After that, we will have lunch at a local restaurant. In the afternoon, you are free to go shopping. The bus will leave the main square at five o'clock sharp, so please don't be late.",
       "question": "What will the group do right after visiting the castle?",
       "questionZh": "参观完城堡之后，大家马上要做什么？",
-      "choices": ["Go shopping", "Have lunch at a local restaurant", "Get on the bus at the main square", "Visit a museum"],
-      "answer": 1,
+      "choices": [
+        "Have lunch at a local restaurant",
+        "Get on the bus at the main square",
+        "Go shopping",
+        "Visit a museum"
+      ],
+      "answer": 0,
       "translation": "大家早上好。今天我们先参观古城堡，大家有一个小时的参观时间。之后我们去当地的一家餐厅吃午饭。下午大家可以自由购物。大巴五点整从中心广场出发，请不要迟到。",
       "explanation": "After that, we will have lunch at a local restaurant。after that 指参观城堡之后。购物是下午的安排，五点是集合时间。"
+    },
+    {
+      "id": "el-006",
+      "type": "conversation",
+      "topic": "在超市找商品",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Excuse me, where can I find olive oil?"
+        },
+        {
+          "speaker": "M",
+          "text": "It's in aisle five, next to the pasta."
+        },
+        {
+          "speaker": "W",
+          "text": "Thanks. Do you also sell fresh bread?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, the bakery is at the back of the store."
+        }
+      ],
+      "question": "Where is the olive oil?",
+      "questionZh": "橄榄油在哪里？",
+      "choices": [
+        "Next to the bakery",
+        "In aisle five, next to the pasta",
+        "In aisle nine",
+        "At the back of the store"
+      ],
+      "answer": 1,
+      "translation": "女：打扰一下，橄榄油在哪里？男：在第五排，意大利面旁边。女：谢谢。你们也卖新鲜面包吗？男：卖，面包房在商店后面。",
+      "explanation": "男士回答 It's in aisle five, next to the pasta。aisle 是“货架之间的通道”。商店后面是面包房的位置。"
+    },
+    {
+      "id": "el-007",
+      "type": "announcement",
+      "topic": "商场广播：闭店通知",
+      "script": "Attention, shoppers. The store will close in fifteen minutes. Please bring your items to the checkout counters on the first floor. The second-floor registers are already closed. Thank you for shopping with us.",
+      "question": "Where should shoppers pay?",
+      "questionZh": "顾客应该在哪里结账？",
+      "choices": [
+        "On the second floor",
+        "At any register",
+        "On the first floor",
+        "At the entrance"
+      ],
+      "answer": 2,
+      "translation": "各位顾客请注意。本店将在十五分钟后关门。请把商品拿到一楼收银台结账。二楼收银台已经关闭。感谢您的光临。",
+      "explanation": "Please bring your items to the checkout counters on the first floor。二楼收银台 already closed（已经关闭）。"
+    },
+    {
+      "id": "el-008",
+      "type": "message",
+      "topic": "朋友的语音留言：改约时间",
+      "script": "Hi Mei, it's Tom. I'm sorry, but I can't make it to dinner at seven tonight. I have to stay late at work. Could we meet at eight thirty instead? Text me if that works for you.",
+      "question": "What does Tom want to do?",
+      "questionZh": "汤姆想做什么？",
+      "choices": [
+        "Change the dinner time to 8:30",
+        "Have dinner at seven",
+        "Meet at a different restaurant",
+        "Cancel dinner completely"
+      ],
+      "answer": 0,
+      "translation": "嗨，小美，我是汤姆。抱歉，我今晚七点没法去吃饭了，我得在公司加班。我们能改成八点半见吗？如果可以的话给我发个短信。",
+      "explanation": "can't make it 意为“去不了、赶不上”。Could we meet at eight thirty instead? 表示想把时间改到八点半。"
+    },
+    {
+      "id": "el-009",
+      "type": "conversation",
+      "topic": "在酒店办理入住",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Good evening. I have a reservation under the name Chen."
+        },
+        {
+          "speaker": "W",
+          "text": "Let me see... Yes, a double room for three nights. May I see your passport?"
+        },
+        {
+          "speaker": "M",
+          "text": "Here you are. What time is breakfast?"
+        },
+        {
+          "speaker": "W",
+          "text": "From six thirty to ten in the restaurant on the second floor."
+        }
+      ],
+      "question": "How long will the man stay?",
+      "questionZh": "男士要住多久？",
+      "choices": [
+        "Two nights",
+        "One week",
+        "Three nights",
+        "One night"
+      ],
+      "answer": 2,
+      "translation": "男：晚上好，我用“陈”这个名字预订了房间。女：我看一下……有，双人间，住三晚。可以看一下您的护照吗？男：给您。早餐几点？女：六点半到十点，在二楼餐厅。",
+      "explanation": "前台说 a double room for three nights（双人间，三晚）。"
+    },
+    {
+      "id": "el-010",
+      "type": "talk",
+      "topic": "健身房的新会员说明",
+      "script": "Welcome to City Fitness. Members can use the gym from 6 a.m. to 11 p.m. every day. Towels are free, but please bring your own lock for the lockers. Group classes need to be booked online at least one day in advance.",
+      "question": "What should members bring?",
+      "questionZh": "会员需要自带什么？",
+      "choices": [
+        "A lock",
+        "A water bottle",
+        "A towel",
+        "A membership card photo"
+      ],
+      "answer": 0,
+      "translation": "欢迎来到城市健身房。会员每天早上6点到晚上11点可以使用健身房。毛巾免费，但请自带储物柜的锁。团体课需要至少提前一天在网上预约。",
+      "explanation": "Towels are free（毛巾免费），but please bring your own lock（请自带锁）。"
+    },
+    {
+      "id": "el-011",
+      "type": "conversation",
+      "topic": "询问快递",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Hi, I'm calling about a package. It was supposed to arrive yesterday."
+        },
+        {
+          "speaker": "M",
+          "text": "Can I have the tracking number, please?"
+        },
+        {
+          "speaker": "W",
+          "text": "Sure, it's 4 5 8 2 1 9."
+        },
+        {
+          "speaker": "M",
+          "text": "Thanks. It looks like it's been delayed by the snow. It should arrive tomorrow morning."
+        }
+      ],
+      "question": "Why is the package late?",
+      "questionZh": "包裹为什么晚到？",
+      "choices": [
+        "The address was wrong",
+        "The tracking number was lost",
+        "Nobody was home",
+        "It was delayed by the snow"
+      ],
+      "answer": 3,
+      "translation": "女：你好，我打电话是想问一个包裹，本来昨天应该到的。男：请告诉我快递单号好吗？女：好的，是458219。男：谢谢。看起来是因为下雪耽误了，应该明天上午到。",
+      "explanation": "It's been delayed by the snow，因下雪而延误。"
+    },
+    {
+      "id": "el-012",
+      "type": "announcement",
+      "topic": "机场登机口变更",
+      "script": "Passengers on flight NH 207 to Singapore, please note that your departure gate has changed from gate 12 to gate 25. Boarding will begin at 14:40. We apologize for any inconvenience.",
+      "question": "What has changed?",
+      "questionZh": "发生了什么变化？",
+      "choices": [
+        "The departure time",
+        "The destination",
+        "The departure gate",
+        "The flight number"
+      ],
+      "answer": 2,
+      "translation": "乘坐NH207航班前往新加坡的旅客请注意，您的登机口已从12号改为25号。登机将于14点40分开始。给您带来的不便，敬请谅解。",
+      "explanation": "your departure gate has changed from gate 12 to gate 25，变更的是登机口。"
+    },
+    {
+      "id": "el-013",
+      "type": "conversation",
+      "topic": "在药店买感冒药",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Hi, I have a sore throat and a runny nose. What would you recommend?"
+        },
+        {
+          "speaker": "W",
+          "text": "These tablets are good for cold symptoms. Take two every six hours."
+        },
+        {
+          "speaker": "M",
+          "text": "Will they make me sleepy?"
+        },
+        {
+          "speaker": "W",
+          "text": "They might, so don't drive after taking them."
+        }
+      ],
+      "question": "What does the woman warn the man about?",
+      "questionZh": "女士提醒男士注意什么？",
+      "choices": [
+        "He should see a doctor first",
+        "He should take only one tablet a day",
+        "He should not drive after taking them",
+        "He should take the tablets with milk"
+      ],
+      "answer": 2,
+      "translation": "男：你好，我嗓子疼还流鼻涕，你推荐什么药？女：这种药片对感冒症状很有效，每六小时吃两片。男：会让人犯困吗？女：可能会，所以吃完以后不要开车。",
+      "explanation": "女士说 They might, so don't drive after taking them。sore throat 是“嗓子疼”，runny nose 是“流鼻涕”。"
+    },
+    {
+      "id": "el-014",
+      "type": "message",
+      "topic": "房东的留言",
+      "script": "Hello, this is Mr. Brown, your landlord. A plumber will come to fix the kitchen sink on Wednesday between one and three. If you can't be home, please leave the key with the building manager.",
+      "question": "What will happen on Wednesday?",
+      "questionZh": "星期三会发生什么？",
+      "choices": [
+        "The tenant will get a new key",
+        "The rent will go up",
+        "A plumber will fix the kitchen sink",
+        "The building manager will move out"
+      ],
+      "answer": 2,
+      "translation": "你好，我是你的房东布朗先生。星期三一点到三点之间会有水管工来修厨房水槽。如果你不在家，请把钥匙交给大楼管理员。",
+      "explanation": "A plumber will come to fix the kitchen sink on Wednesday。plumber 是“水管工”，sink 是“水槽”。"
+    },
+    {
+      "id": "el-015",
+      "type": "conversation",
+      "topic": "朋友聊周末计划",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "What are you doing this weekend?"
+        },
+        {
+          "speaker": "M",
+          "text": "I'm thinking of going hiking, but the forecast says it might rain."
+        },
+        {
+          "speaker": "W",
+          "text": "If it rains, we could go to the new aquarium instead."
+        },
+        {
+          "speaker": "M",
+          "text": "Good idea. Let's decide on Saturday morning."
+        }
+      ],
+      "question": "What will they do if it rains?",
+      "questionZh": "如果下雨，他们会做什么？",
+      "choices": [
+        "Go to the aquarium",
+        "Stay at home",
+        "Go hiking anyway",
+        "Go to the cinema"
+      ],
+      "answer": 0,
+      "translation": "女：你这个周末打算做什么？男：我想去徒步，但天气预报说可能下雨。女：如果下雨，我们可以改去新开的水族馆。男：好主意。周六早上再决定吧。",
+      "explanation": "If it rains, we could go to the new aquarium instead。instead 表示“作为替代”。"
+    },
+    {
+      "id": "el-016",
+      "type": "announcement",
+      "topic": "图书馆广播",
+      "script": "Good afternoon. The library will be closed this Sunday for computer system maintenance. Books due on Sunday can be returned on Monday without a late fee. The online catalog will also be unavailable on that day.",
+      "question": "Why will the library close on Sunday?",
+      "questionZh": "图书馆星期天为什么闭馆？",
+      "choices": [
+        "For system maintenance",
+        "For a book sale",
+        "For a national holiday",
+        "For cleaning"
+      ],
+      "answer": 0,
+      "translation": "下午好。本周日图书馆因电脑系统维护闭馆。周日到期的图书可以在周一归还，不收逾期费。当天网上目录也无法使用。",
+      "explanation": "closed this Sunday for computer system maintenance，因电脑系统维护闭馆。"
+    },
+    {
+      "id": "el-017",
+      "type": "conversation",
+      "topic": "在餐厅预约",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Hi, I'd like to book a table for four this Friday evening."
+        },
+        {
+          "speaker": "W",
+          "text": "What time would you like?"
+        },
+        {
+          "speaker": "M",
+          "text": "Around seven, if possible."
+        },
+        {
+          "speaker": "W",
+          "text": "I'm sorry, seven is full. We have a table at six or at eight fifteen."
+        },
+        {
+          "speaker": "M",
+          "text": "Eight fifteen is fine."
+        }
+      ],
+      "question": "What time is the table booked for?",
+      "questionZh": "订的是几点的位子？",
+      "choices": [
+        "8:15",
+        "6:00",
+        "7:00",
+        "8:00"
+      ],
+      "answer": 0,
+      "translation": "男：你好，我想订这周五晚上四个人的位子。女：您想要几点？男：可以的话七点左右。女：抱歉，七点已经满了。六点或者八点一刻有空位。男：八点一刻可以。",
+      "explanation": "七点已满，男士最后选了 Eight fifteen（8:15）。"
+    },
+    {
+      "id": "el-018",
+      "type": "talk",
+      "topic": "公司新员工的说明",
+      "script": "On your first day, please come to the reception on the ground floor at nine. You will receive your ID card and a laptop. In the afternoon, there will be a short training session about our security rules.",
+      "question": "What will happen in the afternoon?",
+      "questionZh": "下午会有什么安排？",
+      "choices": [
+        "There will be a welcome party",
+        "New staff will get their ID cards",
+        "There will be a security training session",
+        "New staff will meet the president"
+      ],
+      "answer": 2,
+      "translation": "第一天上班时，请在九点到一楼前台报到。你会领到工作证和一台笔记本电脑。下午会有一个关于公司安全规定的简短培训。",
+      "explanation": "In the afternoon, there will be a short training session about our security rules。工作证和电脑是上午领的。"
+    },
+    {
+      "id": "el-019",
+      "type": "conversation",
+      "topic": "出租车上",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Could you take me to the convention center, please?"
+        },
+        {
+          "speaker": "M",
+          "text": "Sure. There's a lot of traffic downtown, so it may take about thirty minutes."
+        },
+        {
+          "speaker": "W",
+          "text": "That's OK. Can I pay by credit card?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, of course."
+        }
+      ],
+      "question": "How will the woman probably pay?",
+      "questionZh": "女士很可能怎样付款？",
+      "choices": [
+        "With a voucher",
+        "In cash",
+        "By credit card",
+        "By mobile app"
+      ],
+      "answer": 2,
+      "translation": "女：请带我去会展中心。男：好的。市中心车很多，可能要三十分钟左右。女：没关系。可以刷信用卡吗？男：当然可以。",
+      "explanation": "女士问 Can I pay by credit card?，司机回答可以。"
+    },
+    {
+      "id": "el-020",
+      "type": "message",
+      "topic": "学校的通知电话",
+      "script": "This is a message from Green Hill School. Because of the heavy snow, all classes are canceled tomorrow. The school will be open again on Thursday. Please check our website for updates.",
+      "question": "When will the school open again?",
+      "questionZh": "学校什么时候重新开放？",
+      "choices": [
+        "On Wednesday",
+        "Next week",
+        "Tomorrow",
+        "On Thursday"
+      ],
+      "answer": 3,
+      "translation": "这是绿山学校的通知。由于大雪，明天所有课程取消。学校将于星期四重新开放。请留意学校网站上的最新消息。",
+      "explanation": "关键句是 “The school will be open again on Thursday”。正确答案“On Thursday”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-021",
+      "type": "conversation",
+      "topic": "在银行开户",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I'd like to open a savings account."
+        },
+        {
+          "speaker": "W",
+          "text": "Certainly. Do you have a photo ID and proof of address?"
+        },
+        {
+          "speaker": "M",
+          "text": "I have my residence card. Is that enough?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, if your current address is on it."
+        }
+      ],
+      "question": "What does the man need to show?",
+      "questionZh": "男士需要出示什么？",
+      "choices": [
+        "A letter from his company",
+        "Only his passport",
+        "A photo ID with his current address",
+        "His salary statement"
+      ],
+      "answer": 2,
+      "translation": "男：我想开一个储蓄账户。女：好的。您有带照片的身份证件和地址证明吗？男：我有在留卡，这样够吗？女：可以，只要上面有您现在的地址。",
+      "explanation": "在留卡（residence card）上有照片，只要有 current address 就同时满足了身份证件和地址证明。"
+    },
+    {
+      "id": "el-022",
+      "type": "announcement",
+      "topic": "地铁安全提示",
+      "script": "For your safety, please stand behind the yellow line. When the train arrives, let passengers get off first. Please do not run on the stairs or rush onto the train when the doors are closing.",
+      "question": "What should passengers do when the train arrives?",
+      "questionZh": "列车到站时乘客应该怎么做？",
+      "choices": [
+        "Stand in front of the yellow line",
+        "Get on as quickly as possible",
+        "Run to the next car",
+        "Let other passengers get off first"
+      ],
+      "answer": 3,
+      "translation": "为了您的安全，请站在黄线以内。列车到站时，请先下后上。请不要在楼梯上奔跑，也不要在车门关闭时冲上车。",
+      "explanation": "When the train arrives, let passengers get off first（先下后上）。"
+    },
+    {
+      "id": "el-023",
+      "type": "conversation",
+      "topic": "同事讨论报告截止日期",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Have you finished the sales report?"
+        },
+        {
+          "speaker": "M",
+          "text": "Not yet. I'm still waiting for the numbers from the Osaka office."
+        },
+        {
+          "speaker": "W",
+          "text": "The manager needs it by Thursday noon."
+        },
+        {
+          "speaker": "M",
+          "text": "I know. I'll call them again this afternoon."
+        }
+      ],
+      "question": "Why hasn't the man finished the report?",
+      "questionZh": "男士为什么还没完成报告？",
+      "choices": [
+        "He is waiting for data from another office",
+        "He forgot about it",
+        "He was sick",
+        "The manager changed the deadline"
+      ],
+      "answer": 0,
+      "translation": "女：你的销售报告写完了吗？男：还没有，我还在等大阪办事处的数据。女：经理周四中午之前要。男：我知道，今天下午我再给他们打电话。",
+      "explanation": "I'm still waiting for the numbers from the Osaka office，在等大阪办事处的数据。"
+    },
+    {
+      "id": "el-024",
+      "type": "talk",
+      "topic": "博物馆语音导览",
+      "script": "Welcome to the City History Museum. Photography is allowed in most rooms, but please do not use flash. The special exhibition on the third floor requires a separate ticket, which you can buy at the information desk.",
+      "question": "What is needed for the special exhibition?",
+      "questionZh": "看特别展需要什么？",
+      "choices": [
+        "A guide",
+        "A camera with flash",
+        "A separate ticket",
+        "A membership card"
+      ],
+      "answer": 2,
+      "translation": "欢迎来到城市历史博物馆。大部分展室可以拍照，但请不要使用闪光灯。三楼的特别展需要另外买票，可以在问讯处购买。",
+      "explanation": "The special exhibition ... requires a separate ticket（需要另外的票）。"
+    },
+    {
+      "id": "el-025",
+      "type": "conversation",
+      "topic": "在电器店",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I'm looking for a rice cooker that's easy to clean."
+        },
+        {
+          "speaker": "W",
+          "text": "This model has a removable lid, so you can wash it easily."
+        },
+        {
+          "speaker": "M",
+          "text": "How much is it?"
+        },
+        {
+          "speaker": "W",
+          "text": "It's 12,800 yen, but it's 10% off this week."
+        }
+      ],
+      "question": "Why does the woman recommend this model?",
+      "questionZh": "女士为什么推荐这个型号？",
+      "choices": [
+        "It cooks rice very fast",
+        "Its lid can be removed for washing",
+        "It is the cheapest one",
+        "It is very small"
+      ],
+      "answer": 1,
+      "translation": "男：我想找一个容易清洗的电饭煲。女：这个型号的盖子可以拆下来，很容易清洗。男：多少钱？女：12800日元，不过这周打九折。",
+      "explanation": "This model has a removable lid, so you can wash it easily。removable 是“可拆卸的”。"
+    },
+    {
+      "id": "el-026",
+      "type": "message",
+      "topic": "医院预约确认",
+      "script": "Hello, this is Sunrise Hospital. This is a reminder that you have an appointment with Dr. Kato tomorrow at 3 p.m. Please arrive fifteen minutes early and bring your insurance card.",
+      "question": "What should the patient bring?",
+      "questionZh": "病人应该带什么？",
+      "choices": [
+        "A doctor's letter",
+        "Some medicine",
+        "A payment receipt",
+        "An insurance card"
+      ],
+      "answer": 3,
+      "translation": "您好，这里是日出医院。提醒您明天下午3点有加藤医生的预约。请提前十五分钟到达，并带上保险卡。",
+      "explanation": "关键句是 “Please arrive fifteen minutes early and bring your insurance card”。正确答案“An insurance card”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-027",
+      "type": "conversation",
+      "topic": "租房看房",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "The apartment looks nice. How far is it from the station?"
+        },
+        {
+          "speaker": "M",
+          "text": "About eight minutes on foot."
+        },
+        {
+          "speaker": "W",
+          "text": "And is the rent including utilities?"
+        },
+        {
+          "speaker": "M",
+          "text": "Water is included, but gas and electricity are not."
+        }
+      ],
+      "question": "What is included in the rent?",
+      "questionZh": "房租里包含什么？",
+      "choices": [
+        "Water",
+        "Electricity",
+        "Internet",
+        "Gas"
+      ],
+      "answer": 0,
+      "translation": "女：这套公寓看起来不错。离车站多远？男：走路大约八分钟。女：房租包括水电煤吗？男：包括水费，但不包括煤气费和电费。",
+      "explanation": "Water is included, but gas and electricity are not。utilities 指水、电、煤气等公共服务费用。"
+    },
+    {
+      "id": "el-028",
+      "type": "announcement",
+      "topic": "航班延误",
+      "script": "Ladies and gentlemen, due to bad weather in Beijing, flight CA 926 will be delayed by approximately two hours. Passengers can receive a meal voucher at the service counter near gate 30.",
+      "question": "What can passengers get at the service counter?",
+      "questionZh": "乘客可以在服务台领到什么？",
+      "choices": [
+        "A meal voucher",
+        "A hotel room",
+        "A refund",
+        "A new ticket"
+      ],
+      "answer": 0,
+      "translation": "女士们先生们，由于北京天气恶劣，CA926航班将延误大约两小时。乘客可以在30号登机口附近的服务台领取餐券。",
+      "explanation": "Passengers can receive a meal voucher at the service counter。voucher 是“代金券、兑换券”。"
+    },
+    {
+      "id": "el-029",
+      "type": "conversation",
+      "topic": "问同事借东西",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Do you have a phone charger I could borrow?"
+        },
+        {
+          "speaker": "W",
+          "text": "Sure, but mine is for the newer type of phone. Will it fit yours?"
+        },
+        {
+          "speaker": "M",
+          "text": "Let me check... Yes, it works. Thanks!"
+        },
+        {
+          "speaker": "W",
+          "text": "No problem. Just leave it on my desk when you're done."
+        }
+      ],
+      "question": "What does the woman ask the man to do?",
+      "questionZh": "女士让男士做什么？",
+      "choices": [
+        "Charge her phone",
+        "Buy a new charger",
+        "Return the charger to her desk",
+        "Check her phone type"
+      ],
+      "answer": 2,
+      "translation": "男：你有手机充电器可以借我吗？女：有，但我的是新款手机用的，能适配你的吗？男：我看看……可以用，谢谢！女：不客气。用完放在我桌上就行。",
+      "explanation": "Just leave it on my desk when you're done，用完放回她桌上。"
+    },
+    {
+      "id": "el-030",
+      "type": "talk",
+      "topic": "天气预报",
+      "script": "Here is the weather for tomorrow. It will be sunny in the morning, but clouds will move in during the afternoon, and there is a seventy percent chance of rain in the evening. Don't forget your umbrella if you're going out at night.",
+      "question": "When is rain most likely?",
+      "questionZh": "什么时候最可能下雨？",
+      "choices": [
+        "Around noon",
+        "In the evening",
+        "In the morning",
+        "In the afternoon"
+      ],
+      "answer": 1,
+      "translation": "下面是明天的天气。上午晴，下午云量增多，晚上降雨概率为百分之七十。晚上出门的话别忘了带伞。",
+      "explanation": "there is a seventy percent chance of rain in the evening，晚上降雨概率最高。"
+    },
+    {
+      "id": "el-031",
+      "type": "conversation",
+      "topic": "在邮局寄包裹",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I'd like to send this package to Shanghai."
+        },
+        {
+          "speaker": "M",
+          "text": "By air or by sea?"
+        },
+        {
+          "speaker": "W",
+          "text": "How long does each take?"
+        },
+        {
+          "speaker": "M",
+          "text": "Air mail takes about five days, and sea mail takes about a month, but it's much cheaper."
+        },
+        {
+          "speaker": "W",
+          "text": "I'll send it by air. It's a birthday present."
+        }
+      ],
+      "question": "Why does the woman choose air mail?",
+      "questionZh": "女士为什么选择航空邮寄？",
+      "choices": [
+        "She needs it to arrive soon",
+        "The package is heavy",
+        "It is cheaper",
+        "Sea mail is not available"
+      ],
+      "answer": 0,
+      "translation": "女：我想把这个包裹寄到上海。男：航空还是海运？女：各需要多长时间？男：航空大约五天，海运大约一个月，但便宜很多。女：我寄航空，这是生日礼物。",
+      "explanation": "生日礼物要尽快送到，所以选航空。海运虽然便宜但要一个月。"
+    },
+    {
+      "id": "el-032",
+      "type": "message",
+      "topic": "同事的语音留言",
+      "script": "Hi Lisa, it's Ken from the marketing team. The client meeting has been moved from room A to room C on the fourth floor. The time is the same, ten o'clock. See you there.",
+      "question": "What has changed about the meeting?",
+      "questionZh": "会议有什么变化？",
+      "choices": [
+        "The date",
+        "The room",
+        "The client",
+        "The time"
+      ],
+      "answer": 1,
+      "translation": "嗨，丽莎，我是市场部的肯。和客户的会议从A会议室改到了四楼的C会议室。时间不变，还是十点。到时见。",
+      "explanation": "moved from room A to room C，The time is the same。变的是会议室。"
+    },
+    {
+      "id": "el-033",
+      "type": "conversation",
+      "topic": "健康检查后",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "How were your health check results?"
+        },
+        {
+          "speaker": "W",
+          "text": "Mostly fine, but my cholesterol is a little high."
+        },
+        {
+          "speaker": "M",
+          "text": "What did the doctor say?"
+        },
+        {
+          "speaker": "W",
+          "text": "She told me to eat less fried food and walk for thirty minutes a day."
+        }
+      ],
+      "question": "What did the doctor advise?",
+      "questionZh": "医生建议了什么？",
+      "choices": [
+        "Stop drinking coffee",
+        "Come back next week",
+        "Take medicine every day",
+        "Eat less fried food and walk daily"
+      ],
+      "answer": 3,
+      "translation": "男：你的体检结果怎么样？女：大部分正常，不过胆固醇有点高。男：医生怎么说？女：她让我少吃油炸食品，每天走三十分钟路。",
+      "explanation": "关键句是 “eat less fried food and walk for thirty minutes a day”。正确答案“Eat less fried food and walk daily”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-034",
+      "type": "announcement",
+      "topic": "公司内部广播：消防演习",
+      "script": "Attention, all staff. There will be a fire drill at two o'clock this afternoon. When you hear the alarm, please leave the building by the nearest stairs. Do not use the elevators. We will meet in the parking lot.",
+      "question": "Where will staff meet during the drill?",
+      "questionZh": "演习时员工在哪里集合？",
+      "choices": [
+        "At the nearest stairs",
+        "In the parking lot",
+        "In the lobby",
+        "On the roof"
+      ],
+      "answer": 1,
+      "translation": "全体员工请注意。今天下午两点将举行消防演习。听到警报时，请从最近的楼梯离开大楼。不要使用电梯。我们在停车场集合。",
+      "explanation": "We will meet in the parking lot。fire drill 是“消防演习”。"
+    },
+    {
+      "id": "el-035",
+      "type": "conversation",
+      "topic": "网购退货",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I'd like to return a sweater I bought online. The color is different from the picture."
+        },
+        {
+          "speaker": "M",
+          "text": "I'm sorry about that. You can return it for free within 14 days."
+        },
+        {
+          "speaker": "W",
+          "text": "How do I do that?"
+        },
+        {
+          "speaker": "M",
+          "text": "Just print the return label from our website and drop the package at any convenience store."
+        }
+      ],
+      "question": "Where can the woman send the package?",
+      "questionZh": "女士可以在哪里寄回包裹？",
+      "choices": [
+        "At the company's office",
+        "At the post office only",
+        "At any convenience store",
+        "At the delivery center"
+      ],
+      "answer": 2,
+      "translation": "女：我想退一件网上买的毛衣，颜色和图片上的不一样。男：很抱歉。14天内可以免费退货。女：怎么操作？男：从我们网站打印退货标签，然后把包裹交到任何一家便利店就行。",
+      "explanation": "关键句是 “drop the package at any convenience store”。正确答案“At any convenience store”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-036",
+      "type": "talk",
+      "topic": "大学课程说明",
+      "script": "In this course, your final grade will be based on three parts: weekly quizzes, a group presentation, and a final report. The final report is worth fifty percent, so please start working on it early.",
+      "question": "Which part is worth the most?",
+      "questionZh": "哪一部分占比最大？",
+      "choices": [
+        "The final report",
+        "Attendance",
+        "Weekly quizzes",
+        "The group presentation"
+      ],
+      "answer": 0,
+      "translation": "本课程的最终成绩由三部分组成：每周小测验、小组发表和期末报告。期末报告占百分之五十，所以请尽早开始准备。",
+      "explanation": "The final report is worth fifty percent。worth 在这里表示“占（分数比重）”。"
+    },
+    {
+      "id": "el-037",
+      "type": "conversation",
+      "topic": "找丢失的钱包",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Excuse me, I think I left my wallet on the train."
+        },
+        {
+          "speaker": "W",
+          "text": "Which train were you on?"
+        },
+        {
+          "speaker": "M",
+          "text": "The 6:20 from Shinjuku. It's a black leather wallet."
+        },
+        {
+          "speaker": "W",
+          "text": "Let me check... Yes, one was handed in. Can you tell me what's inside?"
+        }
+      ],
+      "question": "What does the woman ask the man to do next?",
+      "questionZh": "女士接下来让男士做什么？",
+      "choices": [
+        "Fill out a form",
+        "Come back tomorrow",
+        "Call the police",
+        "Describe what is in the wallet"
+      ],
+      "answer": 3,
+      "translation": "男：打扰一下，我好像把钱包落在电车上了。女：您坐的是哪班车？男：6点20分从新宿出发的。是一个黑色皮钱包。女：我查一下……有，有人交过来一个。能告诉我里面有什么吗？",
+      "explanation": "Can you tell me what's inside?，要求说明钱包里有什么，以确认失主。"
+    },
+    {
+      "id": "el-038",
+      "type": "announcement",
+      "topic": "超市促销广播",
+      "script": "Good morning, shoppers. Today only, all fresh fruit is twenty percent off. And if you spend more than three thousand yen, you'll get a free reusable shopping bag at the service counter.",
+      "question": "How can shoppers get a free bag?",
+      "questionZh": "顾客怎样才能得到免费购物袋？",
+      "choices": [
+        "Buy fresh fruit",
+        "Spend more than 3,000 yen",
+        "Come in the morning",
+        "Use a membership card"
+      ],
+      "answer": 1,
+      "translation": "各位顾客早上好。仅限今天，所有新鲜水果八折。消费满三千日元以上，可以在服务台领取一个免费的环保购物袋。",
+      "explanation": "if you spend more than three thousand yen, you'll get a free reusable shopping bag。twenty percent off 是“八折”。"
+    },
+    {
+      "id": "el-039",
+      "type": "conversation",
+      "topic": "约看牙医",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I'd like to make an appointment. I have a toothache."
+        },
+        {
+          "speaker": "M",
+          "text": "Is it very painful?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, especially when I drink something cold."
+        },
+        {
+          "speaker": "M",
+          "text": "We have an opening today at four thirty. Can you come then?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, that's perfect."
+        }
+      ],
+      "question": "When is the appointment?",
+      "questionZh": "预约在什么时候？",
+      "choices": [
+        "Next Monday",
+        "Today at 4:00",
+        "Tomorrow morning",
+        "Today at 4:30"
+      ],
+      "answer": 3,
+      "translation": "女：我想预约，我牙疼。男：很疼吗？女：是的，特别是喝冷的东西的时候。男：今天四点半有空位，您能来吗？女：可以，太好了。",
+      "explanation": "We have an opening today at four thirty。opening 在这里是“空位、空档”。"
+    },
+    {
+      "id": "el-040",
+      "type": "message",
+      "topic": "快递员的留言",
+      "script": "Hello, this is Speedy Delivery. We tried to deliver your package today, but no one was home. We will try again tomorrow between six and eight p.m. You can also pick it up at our office near the station.",
+      "question": "What will the delivery company do tomorrow?",
+      "questionZh": "快递公司明天会做什么？",
+      "choices": [
+        "Return the package to the sender",
+        "Leave the package at the door",
+        "Call the customer again",
+        "Try to deliver the package again"
+      ],
+      "answer": 3,
+      "translation": "您好，这里是快捷快递。我们今天尝试给您送包裹，但家里没人。我们明天晚上六点到八点之间会再送一次。您也可以到车站附近的营业所自取。",
+      "explanation": "关键句是 “We will try again tomorrow between six and eight p.m”。正确答案“Try to deliver the package again”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-041",
+      "type": "conversation",
+      "topic": "讨论搬家",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I heard you're moving next month."
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, to a place closer to my office. My commute is almost an hour now."
+        },
+        {
+          "speaker": "M",
+          "text": "How long will it take from the new place?"
+        },
+        {
+          "speaker": "W",
+          "text": "Only about fifteen minutes by bike."
+        }
+      ],
+      "question": "Why is the woman moving?",
+      "questionZh": "女士为什么搬家？",
+      "choices": [
+        "Her rent went up",
+        "She wants to live closer to work",
+        "She got a new job",
+        "Her apartment is too small"
+      ],
+      "answer": 1,
+      "translation": "男：听说你下个月要搬家。女：是的，搬到离公司近一点的地方。我现在通勤差不多要一个小时。男：从新家过去要多久？女：骑自行车只要大约十五分钟。",
+      "explanation": "to a place closer to my office，搬到离公司更近的地方。commute 是“通勤”。"
+    },
+    {
+      "id": "el-042",
+      "type": "talk",
+      "topic": "旅游团集合说明",
+      "script": "Tomorrow we will leave the hotel at seven thirty. Breakfast starts at six thirty, so please eat early. We will spend the morning at the national park and return to the hotel around three.",
+      "question": "What time does the group leave the hotel?",
+      "questionZh": "团队几点离开酒店？",
+      "choices": [
+        "6:30",
+        "7:30",
+        "7:00",
+        "3:00"
+      ],
+      "answer": 1,
+      "translation": "明天我们七点半离开酒店。早餐六点半开始，请早点吃。我们上午在国家公园游览，大约三点回到酒店。",
+      "explanation": "we will leave the hotel at seven thirty。6:30 是早餐开始时间。"
+    },
+    {
+      "id": "el-043",
+      "type": "conversation",
+      "topic": "会议室的投影仪",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "The projector isn't working. Do you know what's wrong?"
+        },
+        {
+          "speaker": "M",
+          "text": "Did you turn on the input switch? It's on the side of the remote."
+        },
+        {
+          "speaker": "W",
+          "text": "Oh, I didn't know that. Let me try... Now it works!"
+        }
+      ],
+      "question": "What was the problem?",
+      "questionZh": "问题出在哪里？",
+      "choices": [
+        "The remote had no battery",
+        "The projector was broken",
+        "The woman had not switched the input",
+        "The cable was missing"
+      ],
+      "answer": 2,
+      "translation": "女：投影仪不工作了，你知道哪里出问题了吗？男：你打开输入切换了吗？在遥控器的侧面。女：哦，我不知道。我试试……现在好了！",
+      "explanation": "男士问是否打开了 input switch（输入切换），女士试了之后就好了，说明问题是没切换输入。"
+    },
+    {
+      "id": "el-044",
+      "type": "announcement",
+      "topic": "游泳馆通知",
+      "script": "Attention, please. The main pool will close at five today for cleaning. The children's pool will remain open until eight. We are sorry for any inconvenience.",
+      "question": "What will happen at five o'clock?",
+      "questionZh": "五点会发生什么？",
+      "choices": [
+        "The children's pool will close",
+        "The main pool will close for cleaning",
+        "The whole facility will close",
+        "A swimming class will start"
+      ],
+      "answer": 1,
+      "translation": "请注意。今天主泳池五点关闭进行清洁。儿童泳池开放到八点。给您带来不便，敬请谅解。",
+      "explanation": "关键句是 “The main pool will close at five today for cleaning”。正确答案“The main pool will close for cleaning”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-045",
+      "type": "conversation",
+      "topic": "朋友推荐餐厅",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Do you know a good place for dinner near here?"
+        },
+        {
+          "speaker": "W",
+          "text": "There's a small Thai restaurant around the corner. The curry is amazing."
+        },
+        {
+          "speaker": "M",
+          "text": "Is it expensive?"
+        },
+        {
+          "speaker": "W",
+          "text": "Not at all. Most dishes are under a thousand yen."
+        }
+      ],
+      "question": "What does the woman say about the restaurant?",
+      "questionZh": "女士怎样评价那家餐厅？",
+      "choices": [
+        "It is cheap and the curry is great",
+        "It is far from here",
+        "It is always crowded",
+        "It is expensive but good"
+      ],
+      "answer": 0,
+      "translation": "男：你知道这附近有好吃的餐厅吗？女：拐角处有一家小泰国餐厅，咖喱特别好吃。男：贵吗？女：一点也不贵，大部分菜都不到一千日元。",
+      "explanation": "The curry is amazing，Most dishes are under a thousand yen。好吃又便宜。"
+    },
+    {
+      "id": "el-046",
+      "type": "message",
+      "topic": "培训取消通知",
+      "script": "Hi everyone, this is Yuki from HR. Tomorrow's Excel training has been canceled because the trainer is sick. We will send you the new date by email next week.",
+      "question": "Why was the training canceled?",
+      "questionZh": "培训为什么取消了？",
+      "choices": [
+        "The room is not available",
+        "The trainer is sick",
+        "The date was wrong",
+        "Not enough people signed up"
+      ],
+      "answer": 1,
+      "translation": "大家好，我是人事部的由纪。明天的Excel培训取消了，因为讲师生病了。我们下周会通过电子邮件通知新的日期。",
+      "explanation": "关键句是 “has been canceled because the trainer is sick”。正确答案“The trainer is sick”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-047",
+      "type": "conversation",
+      "topic": "在电影院买票",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Two tickets for the seven o'clock show, please."
+        },
+        {
+          "speaker": "M",
+          "text": "Sorry, it's sold out. There are seats for the nine thirty show."
+        },
+        {
+          "speaker": "W",
+          "text": "That's too late for us. What about tomorrow?"
+        },
+        {
+          "speaker": "M",
+          "text": "Tomorrow at seven still has plenty of seats."
+        },
+        {
+          "speaker": "W",
+          "text": "OK, we'll take two for tomorrow."
+        }
+      ],
+      "question": "What will the woman do?",
+      "questionZh": "女士会怎么做？",
+      "choices": [
+        "Watch a different movie",
+        "Buy tickets for tomorrow at seven",
+        "Watch the 9:30 show tonight",
+        "Go home without tickets"
+      ],
+      "answer": 1,
+      "translation": "女：请给我两张七点场的票。男：抱歉，已经卖完了。九点半那场还有座位。女：对我们来说太晚了。明天的呢？男：明天七点场还有很多座位。女：好的，我们买两张明天的。",
+      "explanation": "we'll take two for tomorrow，买了明天七点场的票。"
+    },
+    {
+      "id": "el-048",
+      "type": "talk",
+      "topic": "社区垃圾分类说明",
+      "script": "From next month, plastic bottles must be collected separately. Please remove the caps and labels, rinse the bottles, and put them out on Thursday mornings by eight.",
+      "question": "When should plastic bottles be put out?",
+      "questionZh": "塑料瓶应该什么时候拿出去？",
+      "choices": [
+        "On Thursday evenings",
+        "On the first day of the month",
+        "Every morning",
+        "On Thursday mornings by eight"
+      ],
+      "answer": 3,
+      "translation": "从下个月起，塑料瓶必须单独回收。请取下瓶盖和标签，冲洗瓶子，并在星期四早上八点之前拿出去。",
+      "explanation": "put them out on Thursday mornings by eight。by 表示“在……之前”。"
+    },
+    {
+      "id": "el-049",
+      "type": "conversation",
+      "topic": "报名英语课程",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I'd like to sign up for the evening English course."
+        },
+        {
+          "speaker": "W",
+          "text": "We have classes on Tuesday and Thursday from seven to eight thirty."
+        },
+        {
+          "speaker": "M",
+          "text": "Is there a level test?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, you'll take a short online test before the first class."
+        }
+      ],
+      "question": "What must the man do before the first class?",
+      "questionZh": "男士在第一节课前必须做什么？",
+      "choices": [
+        "Buy a textbook",
+        "Take an online level test",
+        "Meet the teacher",
+        "Pay at the front desk"
+      ],
+      "answer": 1,
+      "translation": "男：我想报名晚上的英语课。女：周二和周四晚上七点到八点半有课。男：有分级测试吗？女：有，第一节课前要做一个简短的在线测试。",
+      "explanation": "关键句是 “you'll take a short online test before the first class”。正确答案“Take an online level test”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-050",
+      "type": "announcement",
+      "topic": "列车即将到站",
+      "script": "We will soon arrive at Kyoto. The doors on the left side will open. Please make sure you have all your belongings with you. Passengers changing to the Nara Line, please use platform 8.",
+      "question": "Which side will the doors open on?",
+      "questionZh": "哪一侧的车门会打开？",
+      "choices": [
+        "The left side",
+        "It was not mentioned",
+        "Both sides",
+        "The right side"
+      ],
+      "answer": 0,
+      "translation": "列车即将到达京都站。左侧车门将会打开。请确认带好您的随身物品。换乘奈良线的乘客请前往8号站台。",
+      "explanation": "关键句是 “The doors on the left side will open”。正确答案“The left side”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-051",
+      "type": "conversation",
+      "topic": "询问会议资料",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Did you get the slides for tomorrow's presentation?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, but some of the charts are missing."
+        },
+        {
+          "speaker": "W",
+          "text": "Really? I'll send you the updated file right away."
+        },
+        {
+          "speaker": "M",
+          "text": "Thanks. Please also include the budget table."
+        }
+      ],
+      "question": "What will the woman do next?",
+      "questionZh": "女士接下来会做什么？",
+      "choices": [
+        "Make new charts herself",
+        "Cancel the presentation",
+        "Send an updated file",
+        "Call the client"
+      ],
+      "answer": 2,
+      "translation": "女：你收到明天发表用的幻灯片了吗？男：收到了，但缺了几张图表。女：真的吗？我马上把更新后的文件发给你。男：谢谢，请把预算表也加进去。",
+      "explanation": "关键句是 “I'll send you the updated file right away”。正确答案“Send an updated file”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-052",
+      "type": "message",
+      "topic": "医院检查结果通知",
+      "script": "Hello, this is Dr. Wang's office. Your blood test results are ready. Everything looks normal, so there is no need to come back. If you have any questions, please call us between nine and five.",
+      "question": "What does the message say about the test results?",
+      "questionZh": "留言中关于检查结果说了什么？",
+      "choices": [
+        "The patient needs more tests",
+        "The results are normal",
+        "The patient must come back",
+        "The results are not ready"
+      ],
+      "answer": 1,
+      "translation": "你好，这里是王医生的诊室。你的血液检查结果出来了，一切正常，不需要再来复诊。如果有任何问题，请在九点到五点之间给我们打电话。",
+      "explanation": "关键句是 “Everything looks normal, so there is no need to come back”。正确答案“The results are normal”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-053",
+      "type": "conversation",
+      "topic": "问路去医院",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Excuse me, is the city hospital near here?"
+        },
+        {
+          "speaker": "W",
+          "text": "It's a bit far to walk. Take bus number 12 and get off at the fourth stop."
+        },
+        {
+          "speaker": "M",
+          "text": "How often does the bus come?"
+        },
+        {
+          "speaker": "W",
+          "text": "Every ten minutes or so."
+        }
+      ],
+      "question": "How should the man get to the hospital?",
+      "questionZh": "男士应该怎样去医院？",
+      "choices": [
+        "Take a taxi",
+        "Take bus 4",
+        "Walk for ten minutes",
+        "Take bus 12 and get off at the fourth stop"
+      ],
+      "answer": 3,
+      "translation": "男：打扰一下，市医院在这附近吗？女：走路有点远。坐12路公交车，在第四站下车。男：公交车多久来一趟？女：大约每十分钟一趟。",
+      "explanation": "关键句是 “Take bus number 12 and get off at the fourth stop”。正确答案“Take bus 12 and get off at the fourth stop”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-054",
+      "type": "announcement",
+      "topic": "百货店寻人广播",
+      "script": "This is a message for Mr. Hiroshi Sato. Your daughter is waiting for you at the information desk on the first floor. Mr. Hiroshi Sato, please come to the information desk on the first floor.",
+      "question": "Where should Mr. Sato go?",
+      "questionZh": "佐藤先生应该去哪里？",
+      "choices": [
+        "To the parking lot",
+        "To the children's section",
+        "To the second floor",
+        "To the information desk on the first floor"
+      ],
+      "answer": 3,
+      "translation": "佐藤浩先生请注意，您的女儿正在一楼问讯处等您。佐藤浩先生，请到一楼问讯处。",
+      "explanation": "关键句是 “Your daughter is waiting for you at the information desk on the first floor”。正确答案“To the information desk on the first floor”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-055",
+      "type": "conversation",
+      "topic": "讨论加班",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "You look tired. Did you work late again?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, until eleven. We have a big product launch next week."
+        },
+        {
+          "speaker": "W",
+          "text": "You should take a break after the launch."
+        },
+        {
+          "speaker": "M",
+          "text": "I'm planning to take two days off."
+        }
+      ],
+      "question": "What is the man planning to do after the launch?",
+      "questionZh": "发布会之后男士打算做什么？",
+      "choices": [
+        "Go on a business trip",
+        "Work late again",
+        "Change jobs",
+        "Take two days off"
+      ],
+      "answer": 3,
+      "translation": "女：你看起来很累，又加班到很晚了吗？男：是的，到十一点。下周有个大型产品发布会。女：发布会后你应该休息一下。男：我打算休两天假。",
+      "explanation": "I'm planning to take two days off。take ... off 是“请假、休假”。"
+    },
+    {
+      "id": "el-056",
+      "type": "message",
+      "topic": "朋友邀请参加聚会",
+      "script": "Hey Jun, it's Anna. I'm having a small party at my place on Saturday evening to celebrate my new job. Can you come? Please bring something to drink if you can. Let me know by Thursday.",
+      "question": "Why is Anna having a party?",
+      "questionZh": "安娜为什么开派对？",
+      "choices": [
+        "She is leaving the country",
+        "It is her birthday",
+        "She got a new job",
+        "She moved to a new apartment"
+      ],
+      "answer": 2,
+      "translation": "嘿，阿俊，我是安娜。我星期六晚上在家开个小派对，庆祝我找到新工作。你能来吗？方便的话带点喝的。星期四之前告诉我。",
+      "explanation": "to celebrate my new job，庆祝新工作。"
+    },
+    {
+      "id": "el-057",
+      "type": "conversation",
+      "topic": "在服装店试衣",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Can I try this jacket on?"
+        },
+        {
+          "speaker": "M",
+          "text": "Of course. The fitting room is over there."
+        },
+        {
+          "speaker": "W",
+          "text": "Hmm, it's a little tight around the shoulders. Do you have a medium?"
+        },
+        {
+          "speaker": "M",
+          "text": "Let me check in the back."
+        }
+      ],
+      "question": "What is the problem with the jacket?",
+      "questionZh": "这件夹克有什么问题？",
+      "choices": [
+        "It is too long",
+        "It is the wrong color",
+        "It is too expensive",
+        "It is a bit tight around the shoulders"
+      ],
+      "answer": 3,
+      "translation": "女：我可以试穿这件夹克吗？男：当然，试衣间在那边。女：嗯，肩膀这里有点紧。有中号的吗？男：我去后面查一下。",
+      "explanation": "it's a little tight around the shoulders。tight 是“紧的”。"
+    },
+    {
+      "id": "el-058",
+      "type": "talk",
+      "topic": "公司年会说明",
+      "script": "This year's company party will be held on December 20th at the Grand Hotel. It starts at six thirty. There will be a buffet dinner and a lucky draw. Please reply to the invitation by December 10th.",
+      "question": "What is the deadline to reply?",
+      "questionZh": "回复的截止日期是什么时候？",
+      "choices": [
+        "December 10th",
+        "December 30th",
+        "December 20th",
+        "December 6th"
+      ],
+      "answer": 0,
+      "translation": "今年的公司年会将于12月20日在格兰德酒店举行，六点半开始。有自助晚餐和抽奖。请在12月10日之前回复邀请。",
+      "explanation": "Please reply to the invitation by December 10th。12月20日是年会日期。"
+    },
+    {
+      "id": "el-059",
+      "type": "conversation",
+      "topic": "在火车站买票",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "One ticket to Osaka, please."
+        },
+        {
+          "speaker": "W",
+          "text": "One way or round trip?"
+        },
+        {
+          "speaker": "M",
+          "text": "Round trip. I'm coming back on Sunday."
+        },
+        {
+          "speaker": "W",
+          "text": "That's 27,000 yen. Would you like a window seat?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, please."
+        }
+      ],
+      "question": "What kind of ticket does the man buy?",
+      "questionZh": "男士买了什么票？",
+      "choices": [
+        "A one-way ticket",
+        "A sleeper ticket",
+        "A group ticket",
+        "A round-trip ticket"
+      ],
+      "answer": 3,
+      "translation": "男：一张去大阪的票。女：单程还是往返？男：往返，我星期天回来。女：一共27000日元。要靠窗的座位吗？男：好的。",
+      "explanation": "Round trip（往返）。one way 是单程。"
+    },
+    {
+      "id": "el-060",
+      "type": "announcement",
+      "topic": "电影院开场前广播",
+      "script": "Welcome to Star Cinema. The movie will begin in five minutes. Please turn off your mobile phones. Recording the movie is strictly prohibited. Enjoy the show.",
+      "question": "What are people asked to do?",
+      "questionZh": "观众被要求做什么？",
+      "choices": [
+        "Turn off their phones",
+        "Leave their bags outside",
+        "Take photos",
+        "Buy snacks"
+      ],
+      "answer": 0,
+      "translation": "欢迎来到星光影院。电影将在五分钟后开始。请关闭手机。严禁录制电影。祝您观影愉快。",
+      "explanation": "Please turn off your mobile phones。strictly prohibited 是“严格禁止”。"
+    },
+    {
+      "id": "el-061",
+      "type": "conversation",
+      "topic": "讨论学习方法",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "How do you remember so many new words?"
+        },
+        {
+          "speaker": "M",
+          "text": "I use a flashcard app for ten minutes every morning on the train."
+        },
+        {
+          "speaker": "W",
+          "text": "Only ten minutes?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, but I never skip a day. That's the key."
+        }
+      ],
+      "question": "What does the man say is most important?",
+      "questionZh": "男士认为最重要的是什么？",
+      "choices": [
+        "Using many textbooks",
+        "Studying every day without skipping",
+        "Taking classes on the train",
+        "Studying for many hours"
+      ],
+      "answer": 1,
+      "translation": "女：你是怎么记住这么多新单词的？男：我每天早上在电车上用单词卡应用学十分钟。女：只学十分钟？男：对，但我一天都不落下。这才是关键。",
+      "explanation": "I never skip a day. That's the key。坚持每天学习是关键。"
+    },
+    {
+      "id": "el-062",
+      "type": "message",
+      "topic": "物业通知停水",
+      "script": "This is the building management office. Please note that the water will be turned off this Friday from 10 a.m. to 2 p.m. for pipe repairs. We recommend storing some water in advance.",
+      "question": "Why will the water be turned off?",
+      "questionZh": "为什么停水？",
+      "choices": [
+        "To save water",
+        "For pipe repairs",
+        "Because of a water shortage",
+        "To clean the tank"
+      ],
+      "answer": 1,
+      "translation": "这里是大楼管理处。请注意，本周五上午10点到下午2点因修理水管将停水。建议大家提前储存一些水。",
+      "explanation": "for pipe repairs，因修理水管。"
+    },
+    {
+      "id": "el-063",
+      "type": "conversation",
+      "topic": "健身房咨询",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I'm interested in joining the gym. How much is the monthly fee?"
+        },
+        {
+          "speaker": "W",
+          "text": "It's 8,000 yen for full-time membership, or 5,000 yen if you only come on weekdays during the day."
+        },
+        {
+          "speaker": "M",
+          "text": "I work during the day, so I'll need the full-time one."
+        }
+      ],
+      "question": "Which membership will the man choose?",
+      "questionZh": "男士会选哪种会员？",
+      "choices": [
+        "He will not join",
+        "The weekend membership",
+        "The full-time membership",
+        "The weekday daytime membership"
+      ],
+      "answer": 2,
+      "translation": "男：我想加入健身房。月费是多少？女：全时段会员8000日元，如果只在工作日白天来是5000日元。男：我白天上班，所以需要全时段的。",
+      "explanation": "关键句是 “I work during the day, so I'll need the full-time one”。正确答案“The full-time membership”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-064",
+      "type": "talk",
+      "topic": "超市新店开业",
+      "script": "Fresh Market is opening a new store on Maple Street this Saturday. The first one hundred customers will receive a free bag of rice. The store will be open from 9 a.m. to 10 p.m. every day.",
+      "question": "What will the first 100 customers get?",
+      "questionZh": "前一百名顾客会得到什么？",
+      "choices": [
+        "Free coffee",
+        "A free shopping bag",
+        "A discount coupon",
+        "A free bag of rice"
+      ],
+      "answer": 3,
+      "translation": "新鲜超市本周六将在枫树街开一家新店。前一百名顾客将免费获得一袋大米。商店每天营业时间为上午9点到晚上10点。",
+      "explanation": "关键句是 “The first one hundred customers will receive a free bag of rice”。正确答案“A free bag of rice”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-065",
+      "type": "conversation",
+      "topic": "询问Wi-Fi密码",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Excuse me, does this café have Wi-Fi?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes. The password is on your receipt."
+        },
+        {
+          "speaker": "W",
+          "text": "Oh, I see it. Is there a time limit?"
+        },
+        {
+          "speaker": "M",
+          "text": "You can use it for two hours."
+        }
+      ],
+      "question": "Where is the Wi-Fi password?",
+      "questionZh": "Wi-Fi 密码在哪里？",
+      "choices": [
+        "At the counter",
+        "On the menu",
+        "On the receipt",
+        "On the wall"
+      ],
+      "answer": 2,
+      "translation": "女：打扰一下，这家咖啡店有Wi-Fi吗？男：有，密码在您的小票上。女：哦，看到了。有时间限制吗？男：可以用两个小时。",
+      "explanation": "关键句是 “The password is on your receipt”。正确答案“On the receipt”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-066",
+      "type": "announcement",
+      "topic": "高速公路服务区广播",
+      "script": "Attention, travelers. Due to an accident, the expressway is closed between Exit 5 and Exit 7. Please use the local roads. Traffic information is available on screens near the restaurant.",
+      "question": "What should drivers do?",
+      "questionZh": "司机应该怎么做？",
+      "choices": [
+        "Drive faster",
+        "Wait at the service area",
+        "Turn back to Exit 1",
+        "Use the local roads"
+      ],
+      "answer": 3,
+      "translation": "各位旅客请注意。由于发生事故，高速公路5号出口到7号出口之间封闭。请改走普通道路。交通信息可以在餐厅附近的屏幕上查看。",
+      "explanation": "Please use the local roads，改走普通道路。"
+    },
+    {
+      "id": "el-067",
+      "type": "conversation",
+      "topic": "同事请假",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I need to leave early today. My son has a fever."
+        },
+        {
+          "speaker": "W",
+          "text": "Oh no. Don't worry, I'll cover the afternoon meeting for you."
+        },
+        {
+          "speaker": "M",
+          "text": "Thank you. I'll send you my notes before I go."
+        }
+      ],
+      "question": "Why does the man need to leave early?",
+      "questionZh": "男士为什么需要早退？",
+      "choices": [
+        "He has a meeting outside",
+        "His son is sick",
+        "He has a doctor's appointment",
+        "He is not feeling well"
+      ],
+      "answer": 1,
+      "translation": "男：我今天需要早点走，我儿子发烧了。女：哎呀。别担心，下午的会我替你参加。男：谢谢。我走之前把笔记发给你。",
+      "explanation": "My son has a fever，儿子发烧了。cover 在这里是“代替（某人）处理”。"
+    },
+    {
+      "id": "el-068",
+      "type": "message",
+      "topic": "餐厅预约确认电话",
+      "script": "Good afternoon, this is Bella Restaurant calling to confirm your reservation for six people tomorrow at seven. If there are any changes, please call us by noon tomorrow.",
+      "question": "How many people is the reservation for?",
+      "questionZh": "预约了几个人？",
+      "choices": [
+        "Four",
+        "Six",
+        "Seven",
+        "Two"
+      ],
+      "answer": 1,
+      "translation": "下午好，这里是贝拉餐厅，打电话确认您明天七点六位的预约。如有变更，请在明天中午之前给我们打电话。",
+      "explanation": "your reservation for six people tomorrow at seven，七是时间，六是人数。"
+    },
+    {
+      "id": "el-069",
+      "type": "conversation",
+      "topic": "讨论旅行",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "How was your trip to Hokkaido?"
+        },
+        {
+          "speaker": "M",
+          "text": "Great! The seafood was amazing, but it was colder than I expected."
+        },
+        {
+          "speaker": "W",
+          "text": "Did you see the snow festival?"
+        },
+        {
+          "speaker": "M",
+          "text": "No, we went too early. It starts next week."
+        }
+      ],
+      "question": "What did the man NOT do?",
+      "questionZh": "男士没有做什么？",
+      "choices": [
+        "Eat seafood",
+        "Feel the cold weather",
+        "Go to Hokkaido",
+        "See the snow festival"
+      ],
+      "answer": 3,
+      "translation": "女：你的北海道之行怎么样？男：很棒！海鲜特别好吃，就是比我想象的冷。女：你看雪祭了吗？男：没有，我们去得太早了，下周才开始。",
+      "explanation": "男士说 No, we went too early，没看到雪祭。"
+    },
+    {
+      "id": "el-070",
+      "type": "talk",
+      "topic": "手机店的说明",
+      "script": "With this plan, you get twenty gigabytes of data each month for 3,000 yen. Calls are charged separately. If you use more than twenty gigabytes, your speed will be slower, but there are no extra charges.",
+      "question": "What happens if you use more than 20GB?",
+      "questionZh": "用超过20GB会怎样？",
+      "choices": [
+        "Your speed becomes slower",
+        "Your phone stops working",
+        "You get a new plan",
+        "You pay extra"
+      ],
+      "answer": 0,
+      "translation": "这个套餐每月3000日元，有20GB流量。通话另外收费。如果用超过20GB，网速会变慢，但不会额外收费。",
+      "explanation": "关键句是 “your speed will be slower, but there are no extra charges”。正确答案“Your speed becomes slower”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-071",
+      "type": "conversation",
+      "topic": "在图书馆借书",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I'd like to borrow these three books."
+        },
+        {
+          "speaker": "W",
+          "text": "Can I see your library card?"
+        },
+        {
+          "speaker": "M",
+          "text": "Here it is. How long can I keep them?"
+        },
+        {
+          "speaker": "W",
+          "text": "Two weeks. You can renew them online once."
+        }
+      ],
+      "question": "How long can the man keep the books?",
+      "questionZh": "男士可以借多久？",
+      "choices": [
+        "Three weeks",
+        "One month",
+        "Two weeks",
+        "One week"
+      ],
+      "answer": 2,
+      "translation": "男：我想借这三本书。女：可以看一下您的借书证吗？男：给您。可以借多长时间？女：两周。可以在网上续借一次。",
+      "explanation": "Two weeks。renew 是“续借”。"
+    },
+    {
+      "id": "el-072",
+      "type": "announcement",
+      "topic": "动物园闭园广播",
+      "script": "Thank you for visiting Sunshine Zoo. The zoo will close in thirty minutes. The gift shop near the main gate will stay open until six. We hope to see you again.",
+      "question": "Until when is the gift shop open?",
+      "questionZh": "礼品店营业到几点？",
+      "choices": [
+        "Five thirty",
+        "Six",
+        "Five",
+        "Seven"
+      ],
+      "answer": 1,
+      "translation": "感谢您来到阳光动物园。动物园将在三十分钟后关闭。正门附近的礼品店营业到六点。期待您再次光临。",
+      "explanation": "关键句是 “The gift shop near the main gate will stay open until six”。正确答案“Six”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-073",
+      "type": "conversation",
+      "topic": "上门修理空调",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "My air conditioner is making a strange noise."
+        },
+        {
+          "speaker": "M",
+          "text": "When did it start?"
+        },
+        {
+          "speaker": "W",
+          "text": "About three days ago. And it doesn't cool the room well."
+        },
+        {
+          "speaker": "M",
+          "text": "I'll come and check it tomorrow morning. Will someone be home?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, I'll be here all morning."
+        }
+      ],
+      "question": "What will the man do tomorrow?",
+      "questionZh": "男士明天会做什么？",
+      "choices": [
+        "Check the air conditioner",
+        "Call her again",
+        "Send her a manual",
+        "Sell her a new air conditioner"
+      ],
+      "answer": 0,
+      "translation": "女：我的空调发出奇怪的声音。男：什么时候开始的？女：大约三天前。而且房间也不怎么凉。男：我明天上午过去检查。家里会有人吗？女：有，我整个上午都在。",
+      "explanation": "关键句是 “I'll come and check it tomorrow morning”。正确答案“Check the air conditioner”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-074",
+      "type": "message",
+      "topic": "牙医提醒",
+      "script": "Hi, this is Smile Dental. It has been six months since your last check-up. Please call us to make an appointment for your regular cleaning.",
+      "question": "What is the purpose of the call?",
+      "questionZh": "打这个电话的目的是什么？",
+      "choices": [
+        "To change an appointment",
+        "To remind the patient about a regular check-up",
+        "To announce a new clinic",
+        "To ask for payment"
+      ],
+      "answer": 1,
+      "translation": "你好，这里是微笑牙科。距离您上次检查已经六个月了。请打电话预约定期洁牙。",
+      "explanation": "It has been six months since your last check-up，提醒定期检查和洗牙。"
+    },
+    {
+      "id": "el-075",
+      "type": "conversation",
+      "topic": "讨论新手机",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Is that a new phone?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes. My old one kept turning off by itself."
+        },
+        {
+          "speaker": "M",
+          "text": "How do you like the new one?"
+        },
+        {
+          "speaker": "W",
+          "text": "The camera is much better, and the battery lasts all day."
+        }
+      ],
+      "question": "Why did the woman get a new phone?",
+      "questionZh": "女士为什么换了新手机？",
+      "choices": [
+        "Her old phone kept turning off",
+        "She got it as a present",
+        "She wanted a better camera",
+        "She lost her old phone"
+      ],
+      "answer": 0,
+      "translation": "男：那是新手机吗？女：是的，我的旧手机总是自己关机。男：新手机怎么样？女：摄像头好多了，电池能撑一整天。",
+      "explanation": "My old one kept turning off by itself。keep doing 表示“一直、不断地做”。"
+    },
+    {
+      "id": "el-076",
+      "type": "talk",
+      "topic": "语言交换活动介绍",
+      "script": "Our language exchange meets every Wednesday evening at the community center. For the first hour, we speak English, and for the second hour, we speak Japanese. It's free, and everyone is welcome.",
+      "question": "How much does the event cost?",
+      "questionZh": "这个活动费用多少？",
+      "choices": [
+        "1,000 yen",
+        "500 yen",
+        "It is free",
+        "It depends on the language"
+      ],
+      "answer": 2,
+      "translation": "我们的语言交换活动每周三晚上在社区中心举行。第一个小时说英语，第二个小时说日语。活动免费，欢迎所有人参加。",
+      "explanation": "It's free，免费。"
+    },
+    {
+      "id": "el-077",
+      "type": "conversation",
+      "topic": "在餐厅结账",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Could we have the check, please?"
+        },
+        {
+          "speaker": "M",
+          "text": "Sure. Would you like to pay together or separately?"
+        },
+        {
+          "speaker": "W",
+          "text": "Separately, please. And can I use this coupon?"
+        },
+        {
+          "speaker": "M",
+          "text": "I'm sorry, that coupon is only valid at lunchtime."
+        }
+      ],
+      "question": "Why can't the woman use the coupon?",
+      "questionZh": "女士为什么不能用优惠券？",
+      "choices": [
+        "They are paying separately",
+        "It is only valid at lunch",
+        "It is for another restaurant",
+        "It has expired"
+      ],
+      "answer": 1,
+      "translation": "女：请结账。男：好的。一起付还是分开付？女：分开付。还有，这张优惠券能用吗？男：抱歉，这张优惠券只限午餐时间使用。",
+      "explanation": "that coupon is only valid at lunchtime。valid 是“有效的”。"
+    },
+    {
+      "id": "el-078",
+      "type": "announcement",
+      "topic": "学校开放日",
+      "script": "Welcome to our school's open day. Campus tours start every thirty minutes from the main entrance. Information about scholarships is available in room 101. Lunch is available in the cafeteria until one thirty.",
+      "question": "Where can visitors get scholarship information?",
+      "questionZh": "访客在哪里可以了解奖学金信息？",
+      "choices": [
+        "In room 101",
+        "In the cafeteria",
+        "In the library",
+        "At the main entrance"
+      ],
+      "answer": 0,
+      "translation": "欢迎参加我校的开放日。校园参观每三十分钟从正门出发一次。有关奖学金的信息可以在101教室获取。食堂午餐供应到一点半。",
+      "explanation": "关键句是 “Information about scholarships is available in room 101”。正确答案“In room 101”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-079",
+      "type": "conversation",
+      "topic": "搭同事的车",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Are you driving to the client's office tomorrow?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes. Do you want a ride?"
+        },
+        {
+          "speaker": "M",
+          "text": "That would be great. Can you pick me up at the station?"
+        },
+        {
+          "speaker": "W",
+          "text": "Sure. I'll be there at eight forty-five."
+        }
+      ],
+      "question": "Where will the woman pick the man up?",
+      "questionZh": "女士在哪里接男士？",
+      "choices": [
+        "At the client's office",
+        "At the station",
+        "At the company",
+        "At his house"
+      ],
+      "answer": 1,
+      "translation": "男：你明天开车去客户公司吗？女：是的，要搭车吗？男：太好了。你能在车站接我吗？女：可以，我八点四十五分到。",
+      "explanation": "Can you pick me up at the station? pick up 是“开车接人”。"
+    },
+    {
+      "id": "el-080",
+      "type": "message",
+      "topic": "旅行社的留言",
+      "script": "Hello, this is Global Travel. Your tour to Bali has been confirmed. Please pay the remaining balance by next Friday. Your tickets will be sent by email after payment.",
+      "question": "What must the customer do by next Friday?",
+      "questionZh": "顾客在下周五之前必须做什么？",
+      "choices": [
+        "Choose a hotel",
+        "Pay the remaining balance",
+        "Pick up the tickets",
+        "Send an email"
+      ],
+      "answer": 1,
+      "translation": "您好，这里是环球旅行社。您的巴厘岛旅行团已确认。请在下周五之前付清余款。付款后机票将通过电子邮件发送给您。",
+      "explanation": "Please pay the remaining balance by next Friday。balance 是“余额、尾款”。"
+    },
+    {
+      "id": "el-081",
+      "type": "conversation",
+      "topic": "讨论早餐",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "You usually skip breakfast, don't you?"
+        },
+        {
+          "speaker": "M",
+          "text": "I used to, but now I eat a banana and some yogurt every morning."
+        },
+        {
+          "speaker": "W",
+          "text": "Why did you change?"
+        },
+        {
+          "speaker": "M",
+          "text": "I always felt hungry and couldn't focus before lunch."
+        }
+      ],
+      "question": "Why did the man start eating breakfast?",
+      "questionZh": "男士为什么开始吃早饭？",
+      "choices": [
+        "He wanted to lose weight",
+        "His doctor told him to",
+        "He used to feel hungry and couldn't focus",
+        "His wife makes breakfast now"
+      ],
+      "answer": 2,
+      "translation": "女：你通常不吃早饭，对吧？男：以前是，但现在我每天早上吃一根香蕉和一些酸奶。女：为什么改了？男：以前午饭前总是饿，没法集中注意力。",
+      "explanation": "I always felt hungry and couldn't focus before lunch。used to 表示“过去常常”。"
+    },
+    {
+      "id": "el-082",
+      "type": "talk",
+      "topic": "网上课程的使用说明",
+      "script": "To join the online class, click the link in your email five minutes before the start time. Please keep your microphone off unless you are speaking. If you have a question, you can type it in the chat box.",
+      "question": "What should students do with their microphones?",
+      "questionZh": "学生应该怎样使用麦克风？",
+      "choices": [
+        "Keep them on all the time",
+        "They do not need microphones",
+        "Turn them off unless speaking",
+        "Turn them on to ask questions in chat"
+      ],
+      "answer": 2,
+      "translation": "要参加网课，请在开始时间前五分钟点击邮件里的链接。除了发言时，请保持麦克风关闭。如果有问题，可以在聊天框里输入。",
+      "explanation": "keep your microphone off unless you are speaking。unless 是“除非”。"
+    },
+    {
+      "id": "el-083",
+      "type": "announcement",
+      "topic": "飞机上的广播",
+      "script": "Ladies and gentlemen, we will be landing in about twenty minutes. Please return to your seats and fasten your seat belts. The local time is 3:15 p.m., and the temperature is 18 degrees.",
+      "question": "What are passengers asked to do?",
+      "questionZh": "乘客被要求做什么？",
+      "choices": [
+        "Turn off the lights",
+        "Return to their seats and fasten seat belts",
+        "Fill out a customs form",
+        "Get their bags ready"
+      ],
+      "answer": 1,
+      "translation": "女士们先生们，我们将在大约二十分钟后着陆。请回到座位并系好安全带。当地时间是下午3点15分，气温18度。",
+      "explanation": "关键句是 “Please return to your seats and fasten your seat belts”。正确答案“Return to their seats and fasten seat belts”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-084",
+      "type": "conversation",
+      "topic": "水电费账单",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Our electricity bill is much higher this month."
+        },
+        {
+          "speaker": "W",
+          "text": "Well, we used the heater a lot because it was so cold."
+        },
+        {
+          "speaker": "M",
+          "text": "Maybe we should set it a little lower and wear warmer clothes."
+        }
+      ],
+      "question": "Why was the bill higher?",
+      "questionZh": "账单为什么更高？",
+      "choices": [
+        "They used the heater a lot",
+        "The price of electricity went up",
+        "They forgot to pay last month",
+        "They bought a new TV"
+      ],
+      "answer": 0,
+      "translation": "男：这个月电费高多了。女：嗯，因为太冷了，我们开了很多暖气。男：也许我们应该把温度调低一点，多穿点衣服。",
+      "explanation": "关键句是 “we used the heater a lot because it was so cold”。正确答案“They used the heater a lot”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-085",
+      "type": "message",
+      "topic": "公司前台的留言",
+      "script": "Hello Mr. Park, this is the front desk. A package arrived for you this morning. It's quite heavy, so we've kept it here. Please come and pick it up when you have time.",
+      "question": "Where is the package now?",
+      "questionZh": "包裹现在在哪里？",
+      "choices": [
+        "On Mr. Park's desk",
+        "At the post office",
+        "At the front desk",
+        "In the mail room"
+      ],
+      "answer": 2,
+      "translation": "朴先生您好，这里是前台。今天上午有您的一个包裹。包裹很重，所以我们放在这里了。您有空的时候请过来取。",
+      "explanation": "we've kept it here（前台）。"
+    },
+    {
+      "id": "el-086",
+      "type": "conversation",
+      "topic": "朋友生病",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I heard you were sick last week. Are you OK now?"
+        },
+        {
+          "speaker": "M",
+          "text": "Much better, thanks. It was just a bad cold."
+        },
+        {
+          "speaker": "W",
+          "text": "Did you go to the doctor?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, and she told me to rest for three days."
+        }
+      ],
+      "question": "What did the doctor tell the man to do?",
+      "questionZh": "医生让男士做什么？",
+      "choices": [
+        "Take medicine for a week",
+        "Rest for three days",
+        "Go to the hospital",
+        "Stop working for a month"
+      ],
+      "answer": 1,
+      "translation": "女：听说你上周病了，现在好了吗？男：好多了，谢谢。只是重感冒。女：去看医生了吗？男：去了，医生让我休息三天。",
+      "explanation": "关键句是 “she told me to rest for three days”。正确答案“Rest for three days”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-087",
+      "type": "talk",
+      "topic": "自行车租赁说明",
+      "script": "You can rent a bike for 200 yen an hour or 1,000 yen for the whole day. Please return the bike to any of our stations before nine p.m. A helmet is included for free.",
+      "question": "How much is a one-day rental?",
+      "questionZh": "租一整天多少钱？",
+      "choices": [
+        "2,000 yen",
+        "900 yen",
+        "200 yen",
+        "1,000 yen"
+      ],
+      "answer": 3,
+      "translation": "租自行车每小时200日元，或全天1000日元。请在晚上九点前把自行车还到我们任何一个站点。免费提供头盔。",
+      "explanation": "关键句是 “1,000 yen for the whole day”。正确答案“1,000 yen”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-088",
+      "type": "conversation",
+      "topic": "找停车位",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Is there a parking lot near the stadium?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, but it fills up quickly on game days."
+        },
+        {
+          "speaker": "M",
+          "text": "What do you suggest?"
+        },
+        {
+          "speaker": "W",
+          "text": "Park at the shopping mall and walk. It only takes ten minutes."
+        }
+      ],
+      "question": "What does the woman suggest?",
+      "questionZh": "女士有什么建议？",
+      "choices": [
+        "Arrive very early",
+        "Park on the street",
+        "Park at the mall and walk",
+        "Take a taxi"
+      ],
+      "answer": 2,
+      "translation": "男：体育场附近有停车场吗？女：有，但比赛日很快就满了。男：你有什么建议？女：把车停在购物中心然后走过去，只要十分钟。",
+      "explanation": "关键句是 “Park at the shopping mall and walk”。正确答案“Park at the mall and walk”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-089",
+      "type": "announcement",
+      "topic": "公寓电梯检修",
+      "script": "Dear residents, the elevator will be out of service on Monday from 9 a.m. to 5 p.m. for safety inspection. Please use the stairs during this time. We apologize for the inconvenience.",
+      "question": "Why will the elevator stop?",
+      "questionZh": "电梯为什么停用？",
+      "choices": [
+        "To save electricity",
+        "For a safety inspection",
+        "It is broken",
+        "For cleaning"
+      ],
+      "answer": 1,
+      "translation": "各位住户，周一上午9点到下午5点电梯将停用，进行安全检查。在此期间请走楼梯。给您带来不便，敬请谅解。",
+      "explanation": "for safety inspection（安全检查）。out of service 是“停止使用”。"
+    },
+    {
+      "id": "el-090",
+      "type": "conversation",
+      "topic": "准备面试",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I have a job interview tomorrow. I'm so nervous."
+        },
+        {
+          "speaker": "M",
+          "text": "Have you prepared answers to common questions?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, but I'm not sure how to talk about my weaknesses."
+        },
+        {
+          "speaker": "M",
+          "text": "Mention one real weakness and explain what you're doing to improve it."
+        }
+      ],
+      "question": "What advice does the man give?",
+      "questionZh": "男士给了什么建议？",
+      "choices": [
+        "Talk about a real weakness and how you are improving",
+        "Say you have no weaknesses",
+        "Never talk about weaknesses",
+        "Ask the interviewer about their weaknesses"
+      ],
+      "answer": 0,
+      "translation": "女：我明天有个面试，好紧张。男：你准备了常见问题的回答吗？女：准备了，但我不知道怎么谈自己的缺点。男：说一个真实的缺点，再说明你正在怎样改进。",
+      "explanation": "关键句是 “Mention one real weakness and explain what you're doing to improve it”。正确答案“Talk about a real weakness and how you are improving”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-091",
+      "type": "message",
+      "topic": "健身课取消",
+      "script": "Hi, this is City Fitness. Tonight's yoga class at seven has been canceled because the instructor is away. You can join the eight o'clock stretching class instead at no extra cost.",
+      "question": "What can members do instead?",
+      "questionZh": "会员可以改上什么课？",
+      "choices": [
+        "A swimming class",
+        "Get a refund",
+        "An eight o'clock stretching class",
+        "A yoga class tomorrow"
+      ],
+      "answer": 2,
+      "translation": "你好，这里是城市健身房。今晚七点的瑜伽课因为老师不在而取消。您可以免费改上八点的拉伸课。",
+      "explanation": "关键句是 “You can join the eight o'clock stretching class instead at no extra cost”。正确答案“An eight o'clock stretching class”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-092",
+      "type": "conversation",
+      "topic": "询问营业时间",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Hi, what time does the bank open on Saturday?"
+        },
+        {
+          "speaker": "W",
+          "text": "We're open from nine to twelve on Saturdays."
+        },
+        {
+          "speaker": "M",
+          "text": "And on Sunday?"
+        },
+        {
+          "speaker": "W",
+          "text": "We're closed on Sundays, but the ATM is available 24 hours."
+        }
+      ],
+      "question": "When is the bank closed?",
+      "questionZh": "银行什么时候不营业？",
+      "choices": [
+        "Every evening",
+        "Weekday mornings",
+        "Saturday morning",
+        "Saturday afternoon and Sunday"
+      ],
+      "answer": 3,
+      "translation": "男：你好，银行星期六几点开门？女：星期六营业时间是九点到十二点。男：星期天呢？女：星期天休息，但ATM机24小时可以使用。",
+      "explanation": "星期六只营业到十二点，星期天休息，所以星期六下午和星期天都不营业。"
+    },
+    {
+      "id": "el-093",
+      "type": "talk",
+      "topic": "博物馆儿童活动",
+      "script": "This summer, the science museum is holding special workshops for children aged eight to twelve. Kids can build simple robots and learn basic programming. Each workshop lasts two hours, and spaces are limited, so please book early.",
+      "question": "Who are the workshops for?",
+      "questionZh": "这些工作坊是为谁开设的？",
+      "choices": [
+        "Adults",
+        "Children aged 8 to 12",
+        "High school students",
+        "Teachers"
+      ],
+      "answer": 1,
+      "translation": "今年夏天，科学博物馆为八到十二岁的孩子举办特别工作坊。孩子们可以制作简单的机器人，学习基础编程。每次工作坊两个小时，名额有限，请尽早预约。",
+      "explanation": "关键句是 “for children aged eight to twelve”。正确答案“Children aged 8 to 12”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-094",
+      "type": "conversation",
+      "topic": "讨论电费套餐",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I'm thinking of switching to a different electricity company."
+        },
+        {
+          "speaker": "M",
+          "text": "Why? Is your current one expensive?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes. The new company offers a lower rate at night, and I do most of my laundry at night."
+        }
+      ],
+      "question": "Why does the woman want to switch companies?",
+      "questionZh": "女士为什么想换电力公司？",
+      "choices": [
+        "Her current company has bad service",
+        "She uses less electricity now",
+        "She is moving",
+        "The new company is cheaper at night"
+      ],
+      "answer": 3,
+      "translation": "女：我在考虑换一家电力公司。男：为什么？现在的贵吗？女：是的。新公司夜间电价更低，而我大多在晚上洗衣服。",
+      "explanation": "The new company offers a lower rate at night。rate 在这里是“价格、费率”。"
+    },
+    {
+      "id": "el-095",
+      "type": "announcement",
+      "topic": "公交车上的广播",
+      "script": "The next stop is City Hall. Passengers going to the central library, please get off here. Please press the button if you wish to get off.",
+      "question": "Who should get off at the next stop?",
+      "questionZh": "谁应该在下一站下车？",
+      "choices": [
+        "Passengers going to the station",
+        "Passengers going to the central library",
+        "Passengers going to the hospital",
+        "All passengers"
+      ],
+      "answer": 1,
+      "translation": "下一站是市政厅。去中央图书馆的乘客请在这里下车。要下车的乘客请按铃。",
+      "explanation": "关键句是 “Passengers going to the central library, please get off here”。正确答案“Passengers going to the central library”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-096",
+      "type": "conversation",
+      "topic": "周末加班安排",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Can you work this Saturday? We need to finish the inventory."
+        },
+        {
+          "speaker": "W",
+          "text": "I can come in the morning, but I have plans in the afternoon."
+        },
+        {
+          "speaker": "M",
+          "text": "That's fine. Can you be here by eight?"
+        },
+        {
+          "speaker": "W",
+          "text": "Sure, no problem."
+        }
+      ],
+      "question": "When will the woman work on Saturday?",
+      "questionZh": "女士星期六什么时候上班？",
+      "choices": [
+        "In the morning",
+        "She won't work",
+        "All day",
+        "In the afternoon"
+      ],
+      "answer": 0,
+      "translation": "男：这个星期六你能来上班吗？我们需要完成盘点。女：上午可以，但下午我有安排。男：没问题。你八点前能到吗？女：可以。",
+      "explanation": "I can come in the morning, but I have plans in the afternoon。inventory 是“盘点、库存”。"
+    },
+    {
+      "id": "el-097",
+      "type": "conversation",
+      "topic": "买咖啡豆",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Which coffee beans are less bitter?"
+        },
+        {
+          "speaker": "M",
+          "text": "These from Brazil are smooth and a little sweet."
+        },
+        {
+          "speaker": "W",
+          "text": "Great. Could you grind them for me?"
+        },
+        {
+          "speaker": "M",
+          "text": "Sure. For a drip machine?"
+        }
+      ],
+      "question": "What does the woman ask the man to do?",
+      "questionZh": "女士请男士做什么？",
+      "choices": [
+        "Grind the beans",
+        "Recommend a coffee machine",
+        "Give her a discount",
+        "Make her a cup of coffee"
+      ],
+      "answer": 0,
+      "translation": "女：哪种咖啡豆不太苦？男：这些巴西的口感顺滑，还有点甜。女：太好了，能帮我磨一下吗？男：可以。是用滴滤咖啡机吗？",
+      "explanation": "Could you grind them for me? grind 是“磨（粉）”。"
+    },
+    {
+      "id": "el-098",
+      "type": "announcement",
+      "topic": "体育馆比赛延期",
+      "script": "Due to strong winds, today's baseball game has been postponed. Tickets will be valid for the new date, which will be announced on our website tomorrow.",
+      "question": "What will happen to the tickets?",
+      "questionZh": "门票会怎样？",
+      "choices": [
+        "They will be refunded automatically",
+        "They will no longer be valid",
+        "They must be exchanged at the stadium",
+        "They can be used on the new date"
+      ],
+      "answer": 3,
+      "translation": "由于大风，今天的棒球比赛延期举行。门票在新的比赛日期仍然有效，新日期将于明天在我们的网站上公布。",
+      "explanation": "Tickets will be valid for the new date。postponed 是“延期”。"
+    },
+    {
+      "id": "el-099",
+      "type": "conversation",
+      "topic": "询问会议时间",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "What time is the team meeting tomorrow?"
+        },
+        {
+          "speaker": "W",
+          "text": "It was at ten, but it's been moved to eleven."
+        },
+        {
+          "speaker": "M",
+          "text": "Is it still in the small meeting room?"
+        },
+        {
+          "speaker": "W",
+          "text": "No, the big one on the fifth floor."
+        }
+      ],
+      "question": "Where is the meeting now?",
+      "questionZh": "会议现在在哪里开？",
+      "choices": [
+        "In the small meeting room",
+        "In the manager's office",
+        "In the big room on the fifth floor",
+        "Online"
+      ],
+      "answer": 2,
+      "translation": "男：明天的团队会议是几点？女：原来是十点，现在改到十一点了。男：还是在小会议室吗？女：不是，在五楼的大会议室。",
+      "explanation": "No, the big one on the fifth floor。时间和地点都变了。"
+    },
+    {
+      "id": "el-100",
+      "type": "message",
+      "topic": "朋友借书的留言",
+      "script": "Hi Ming, it's Sara. I finished the book you lent me. It was really interesting. I'll bring it to the office tomorrow. Do you have the second book in the series?",
+      "question": "What does Sara want to know?",
+      "questionZh": "莎拉想知道什么？",
+      "choices": [
+        "Where Ming lives",
+        "Whether Ming has the second book",
+        "When Ming will be at the office",
+        "How much the book costs"
+      ],
+      "answer": 1,
+      "translation": "嗨，小明，我是莎拉。你借我的书我看完了，真的很有意思。我明天带到公司去。你有这个系列的第二本吗？",
+      "explanation": "关键句是 “Do you have the second book in the series?”。正确答案“Whether Ming has the second book”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-101",
+      "type": "talk",
+      "topic": "游船观光说明",
+      "script": "Our river cruise lasts about fifty minutes. Snacks and drinks are sold on the first deck. The upper deck has the best views, but please hold the handrails, as it can be windy.",
+      "question": "Where are snacks sold?",
+      "questionZh": "零食在哪里卖？",
+      "choices": [
+        "On the first deck",
+        "They are not sold",
+        "On the upper deck",
+        "At the ticket office"
+      ],
+      "answer": 0,
+      "translation": "我们的游船观光大约五十分钟。零食和饮料在一层甲板出售。上层甲板风景最好，但风可能比较大，请扶好扶手。",
+      "explanation": "关键句是 “Snacks and drinks are sold on the first deck”。正确答案“On the first deck”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-102",
+      "type": "conversation",
+      "topic": "厨房用具坏了",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "The microwave stopped working this morning."
+        },
+        {
+          "speaker": "M",
+          "text": "Did you check the plug?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes. It's plugged in, but nothing happens."
+        },
+        {
+          "speaker": "M",
+          "text": "It's quite old. Maybe we should just buy a new one."
+        }
+      ],
+      "question": "What does the man suggest?",
+      "questionZh": "男士建议什么？",
+      "choices": [
+        "Repair the microwave",
+        "Call the landlord",
+        "Check the plug again",
+        "Buy a new microwave"
+      ],
+      "answer": 3,
+      "translation": "女：微波炉今天早上坏了。男：你检查插头了吗？女：检查了，插着呢，但没反应。男：它很旧了，也许我们干脆买个新的吧。",
+      "explanation": "关键句是 “Maybe we should just buy a new one”。正确答案“Buy a new microwave”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-103",
+      "type": "announcement",
+      "topic": "游乐园广播",
+      "script": "Attention, guests. The roller coaster is temporarily closed because of strong winds. We will reopen it as soon as it is safe. Other rides are operating as usual.",
+      "question": "Why is the roller coaster closed?",
+      "questionZh": "过山车为什么关闭？",
+      "choices": [
+        "It is too crowded",
+        "Because of strong winds",
+        "The park is closing",
+        "It is being repaired"
+      ],
+      "answer": 1,
+      "translation": "各位游客请注意。由于风大，过山车暂时关闭。安全后我们会尽快重新开放。其他游乐设施照常运行。",
+      "explanation": "关键句是 “temporarily closed because of strong winds”。正确答案“Because of strong winds”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-104",
+      "type": "conversation",
+      "topic": "选择礼物",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I need a gift for my mother's birthday. Any ideas?"
+        },
+        {
+          "speaker": "W",
+          "text": "What does she like?"
+        },
+        {
+          "speaker": "M",
+          "text": "She loves gardening."
+        },
+        {
+          "speaker": "W",
+          "text": "How about a nice pair of gardening gloves and some flower seeds?"
+        }
+      ],
+      "question": "What does the woman suggest?",
+      "questionZh": "女士建议送什么？",
+      "choices": [
+        "A cookbook",
+        "Gardening gloves and seeds",
+        "A plant pot",
+        "Flowers from a shop"
+      ],
+      "answer": 1,
+      "translation": "男：我需要给妈妈买生日礼物，有什么主意吗？女：她喜欢什么？男：她很喜欢园艺。女：送一副好的园艺手套和一些花种子怎么样？",
+      "explanation": "关键句是 “How about a nice pair of gardening gloves and some flower seeds?”。正确答案“Gardening gloves and seeds”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-105",
+      "type": "message",
+      "topic": "签证中心通知",
+      "script": "This is the visa center. Your visa application is complete. You can collect your passport from Monday to Friday between one and four p.m. Please bring your receipt.",
+      "question": "When can the passport be collected?",
+      "questionZh": "什么时候可以取护照？",
+      "choices": [
+        "Any time",
+        "Saturdays",
+        "Weekday mornings",
+        "Weekday afternoons from one to four"
+      ],
+      "answer": 3,
+      "translation": "这里是签证中心。您的签证申请已办理完毕。您可以在周一至周五下午一点到四点之间领取护照。请带好收据。",
+      "explanation": "关键句是 “from Monday to Friday between one and four p.m”。正确答案“Weekday afternoons from one to four”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-106",
+      "type": "conversation",
+      "topic": "讨论电视节目",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Did you watch the cooking show last night?"
+        },
+        {
+          "speaker": "M",
+          "text": "No, I fell asleep. Was it good?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, they made dumplings in ten minutes."
+        },
+        {
+          "speaker": "M",
+          "text": "I'll watch it online later."
+        }
+      ],
+      "question": "What will the man do?",
+      "questionZh": "男士会做什么？",
+      "choices": [
+        "Watch the show online",
+        "Make dumplings",
+        "Go to sleep early",
+        "Ask the woman to cook"
+      ],
+      "answer": 0,
+      "translation": "女：你昨晚看那个烹饪节目了吗？男：没有，我睡着了。好看吗？女：好看，他们十分钟就包好了饺子。男：我待会儿在网上看。",
+      "explanation": "关键句是 “I'll watch it online later”。正确答案“Watch the show online”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-107",
+      "type": "talk",
+      "topic": "公司健康讲座",
+      "script": "Next Tuesday at lunchtime, a nurse will give a talk on how to sleep better. The talk will be in the cafeteria and lasts thirty minutes. Free healthy snacks will be provided.",
+      "question": "What is the talk about?",
+      "questionZh": "讲座的主题是什么？",
+      "choices": [
+        "Better sleep",
+        "Stress at home",
+        "Healthy eating",
+        "Exercise at work"
+      ],
+      "answer": 0,
+      "translation": "下周二午餐时间，一位护士将做关于如何睡得更好的讲座。讲座在食堂举行，时长三十分钟。将免费提供健康零食。",
+      "explanation": "关键句是 “a talk on how to sleep better”。正确答案“Better sleep”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-108",
+      "type": "conversation",
+      "topic": "在花店",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I'd like some flowers for a friend in hospital."
+        },
+        {
+          "speaker": "W",
+          "text": "How about these yellow tulips? They're bright and cheerful."
+        },
+        {
+          "speaker": "M",
+          "text": "Nice. Do they have a strong smell?"
+        },
+        {
+          "speaker": "W",
+          "text": "No, they hardly smell at all, which is good for hospitals."
+        }
+      ],
+      "question": "Why are tulips good for a hospital?",
+      "questionZh": "为什么郁金香适合送去医院？",
+      "choices": [
+        "They are small",
+        "They have almost no smell",
+        "They are cheap",
+        "They last a long time"
+      ],
+      "answer": 1,
+      "translation": "男：我想买些花送给住院的朋友。女：这些黄色郁金香怎么样？明亮又让人开心。男：不错。它们的气味浓吗？女：不浓，几乎没有气味，很适合送去医院。",
+      "explanation": "they hardly smell at all, which is good for hospitals。hardly 是“几乎不”。"
+    },
+    {
+      "id": "el-109",
+      "type": "announcement",
+      "topic": "会议开始前",
+      "script": "Good morning, everyone. Before we begin, please make sure your phones are on silent mode. The meeting will last about one hour, and there will be a ten-minute break in the middle.",
+      "question": "How long is the break?",
+      "questionZh": "休息多长时间？",
+      "choices": [
+        "Thirty minutes",
+        "One hour",
+        "Ten minutes",
+        "Five minutes"
+      ],
+      "answer": 2,
+      "translation": "大家早上好。开始之前，请确认手机已调成静音。会议大约一个小时，中间休息十分钟。",
+      "explanation": "关键句是 “there will be a ten-minute break in the middle”。正确答案“Ten minutes”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-110",
+      "type": "conversation",
+      "topic": "询问护照办理",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "How long does it take to renew a passport?"
+        },
+        {
+          "speaker": "M",
+          "text": "Usually about one week."
+        },
+        {
+          "speaker": "W",
+          "text": "I'm traveling in ten days. Is that OK?"
+        },
+        {
+          "speaker": "M",
+          "text": "It should be, but apply today to be safe."
+        }
+      ],
+      "question": "What does the man advise?",
+      "questionZh": "男士有什么建议？",
+      "choices": [
+        "Apply today to be safe",
+        "Cancel the trip",
+        "Wait until next week",
+        "Use an old passport"
+      ],
+      "answer": 0,
+      "translation": "女：换发护照要多长时间？男：一般大约一周。女：我十天后要出行，来得及吗？男：应该可以，但为了保险起见今天就申请吧。",
+      "explanation": "apply today to be safe。to be safe 是“为了保险起见”。"
+    },
+    {
+      "id": "el-111",
+      "type": "message",
+      "topic": "装修公司的留言",
+      "script": "Hello, this is Home Fix. We've finished checking your bathroom. The repair will cost about 50,000 yen and take two days. Please call us back if you'd like us to go ahead.",
+      "question": "What does the company want the customer to do?",
+      "questionZh": "公司希望顾客做什么？",
+      "choices": [
+        "Visit their office",
+        "Call back to agree to the repair",
+        "Fix the bathroom themselves",
+        "Pay now"
+      ],
+      "answer": 1,
+      "translation": "您好，这里是家居维修。我们已经检查完您的浴室。维修费大约5万日元，需要两天。如果您同意我们施工，请回电。",
+      "explanation": "Please call us back if you'd like us to go ahead。go ahead 是“开始进行”。"
+    },
+    {
+      "id": "el-112",
+      "type": "conversation",
+      "topic": "找共享办公空间",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I'm looking for a place to work outside my home."
+        },
+        {
+          "speaker": "W",
+          "text": "There's a co-working space near the station. You can rent a desk by the day."
+        },
+        {
+          "speaker": "M",
+          "text": "How much is it?"
+        },
+        {
+          "speaker": "W",
+          "text": "About 1,500 yen a day, including coffee."
+        }
+      ],
+      "question": "What is included in the daily price?",
+      "questionZh": "每日价格包括什么？",
+      "choices": [
+        "Lunch",
+        "A private room",
+        "Parking",
+        "Coffee"
+      ],
+      "answer": 3,
+      "translation": "男：我在找一个能在家外面工作的地方。女：车站附近有一个共享办公空间，可以按天租桌子。男：多少钱？女：大约一天1500日元，包括咖啡。",
+      "explanation": "关键句是 “About 1,500 yen a day, including coffee”。正确答案“Coffee”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-113",
+      "type": "talk",
+      "topic": "城市马拉松说明",
+      "script": "The city marathon will start at 8 a.m. on Sunday. Several roads in the city center will be closed from 7 a.m. to 2 p.m. Bus routes will also change on that day, so please check the schedule in advance.",
+      "question": "What should people check in advance?",
+      "questionZh": "人们应该提前确认什么？",
+      "choices": [
+        "The parking fees",
+        "The bus schedule",
+        "The race results",
+        "The weather"
+      ],
+      "answer": 1,
+      "translation": "城市马拉松将于周日上午8点开始。市中心的几条道路将从上午7点到下午2点封闭。当天公交线路也会变化，请提前确认时刻表。",
+      "explanation": "关键句是 “Bus routes will also change on that day, so please check the schedule in advance”。正确答案“The bus schedule”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-114",
+      "type": "conversation",
+      "topic": "讨论体检",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Do I need to do anything before the health check?"
+        },
+        {
+          "speaker": "M",
+          "text": "Don't eat anything after nine p.m. the night before."
+        },
+        {
+          "speaker": "W",
+          "text": "Can I drink water?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, water is fine."
+        }
+      ],
+      "question": "What can the woman do before the check?",
+      "questionZh": "体检前女士可以做什么？",
+      "choices": [
+        "Eat a light breakfast",
+        "Drink coffee",
+        "Drink water",
+        "Eat after 9 p.m."
+      ],
+      "answer": 2,
+      "translation": "女：体检前我需要做什么吗？男：前一天晚上九点以后不要吃东西。女：可以喝水吗？男：可以，喝水没问题。",
+      "explanation": "关键句是 “Yes, water is fine”。正确答案“Drink water”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-115",
+      "type": "announcement",
+      "topic": "商场停车场",
+      "script": "Attention, drivers. The parking lot is now full. Please use the second parking area on the other side of the road. Customers who spend over 2,000 yen can park for free for two hours.",
+      "question": "Who can park for free?",
+      "questionZh": "谁可以免费停车？",
+      "choices": [
+        "Everyone",
+        "Customers who spend over 2,000 yen",
+        "Only members",
+        "Customers who come by bike"
+      ],
+      "answer": 1,
+      "translation": "各位司机请注意。停车场现已满。请使用马路对面的第二停车区。消费超过2000日元的顾客可以免费停车两小时。",
+      "explanation": "关键句是 “Customers who spend over 2,000 yen can park for free for two hours”。正确答案“Customers who spend over 2,000 yen”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-116",
+      "type": "conversation",
+      "topic": "朋友推荐书",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I'm looking for something to read on my flight."
+        },
+        {
+          "speaker": "W",
+          "text": "Have you read the new mystery novel by Ann Lee? I couldn't put it down."
+        },
+        {
+          "speaker": "M",
+          "text": "Is it long?"
+        },
+        {
+          "speaker": "W",
+          "text": "About 300 pages. Perfect for a long flight."
+        }
+      ],
+      "question": "What does the woman mean by \"I couldn't put it down\"?",
+      "questionZh": "女士说 “I couldn't put it down” 是什么意思？",
+      "choices": [
+        "The book was too heavy",
+        "The book was very exciting",
+        "She lost the book",
+        "She didn't finish it"
+      ],
+      "answer": 1,
+      "translation": "男：我在找一本在飞机上看的书。女：你读过安·李的新推理小说吗？我一拿起来就放不下。男：很长吗？女：大约300页，正适合长途飞行。",
+      "explanation": "I couldn't put it down 表示书太好看，一读就停不下来。"
+    },
+    {
+      "id": "el-117",
+      "type": "message",
+      "topic": "幼儿园的电话",
+      "script": "Hello, this is Sunflower Kindergarten. Your son has a slight fever, about 37.8 degrees. He's resting now, but could you come and pick him up as soon as possible?",
+      "question": "What is the parent asked to do?",
+      "questionZh": "家长被要求做什么？",
+      "choices": [
+        "Call a doctor",
+        "Pick up the child soon",
+        "Wait until the afternoon",
+        "Bring some medicine"
+      ],
+      "answer": 1,
+      "translation": "您好，这里是向日葵幼儿园。您的儿子有点发烧，大约37.8度。他现在在休息，您能尽快来接他吗？",
+      "explanation": "关键句是 “could you come and pick him up as soon as possible?”。正确答案“Pick up the child soon”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-118",
+      "type": "conversation",
+      "topic": "讨论工作邮件",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Did you reply to the client's email?"
+        },
+        {
+          "speaker": "M",
+          "text": "Not yet. I need to check the price with the manager first."
+        },
+        {
+          "speaker": "W",
+          "text": "The client wants an answer today."
+        },
+        {
+          "speaker": "M",
+          "text": "I'll talk to the manager right after lunch."
+        }
+      ],
+      "question": "Why hasn't the man replied yet?",
+      "questionZh": "男士为什么还没回复？",
+      "choices": [
+        "He didn't see the email",
+        "He needs to check the price with the manager",
+        "The client called instead",
+        "He was on vacation"
+      ],
+      "answer": 1,
+      "translation": "女：你回复客户的邮件了吗？男：还没有，我得先和经理确认价格。女：客户希望今天得到答复。男：午饭后我马上找经理谈。",
+      "explanation": "关键句是 “I need to check the price with the manager first”。正确答案“He needs to check the price with the manager”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-119",
+      "type": "talk",
+      "topic": "酒店早餐说明",
+      "script": "Breakfast is served in the Garden Restaurant on the first floor from 6:30 to 10:00. Please show your room key at the entrance. Room service breakfast is also available for an extra charge.",
+      "question": "What should guests show at the restaurant entrance?",
+      "questionZh": "客人在餐厅入口需要出示什么？",
+      "choices": [
+        "A breakfast ticket",
+        "Their receipt",
+        "Their room key",
+        "Their passport"
+      ],
+      "answer": 2,
+      "translation": "早餐在一楼的花园餐厅供应，时间是6:30到10:00。请在入口出示房卡。也可以额外付费享用客房送餐早餐。",
+      "explanation": "关键句是 “Please show your room key at the entrance”。正确答案“Their room key”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-120",
+      "type": "conversation",
+      "topic": "询问外卖",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Hi, do you deliver to Green Street?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, we do. The delivery fee is 300 yen, but it's free for orders over 2,000 yen."
+        },
+        {
+          "speaker": "M",
+          "text": "Great. I'd like two large pizzas."
+        },
+        {
+          "speaker": "W",
+          "text": "That's 3,600 yen, so delivery is free."
+        }
+      ],
+      "question": "Why is the delivery free?",
+      "questionZh": "为什么免配送费？",
+      "choices": [
+        "The man is a member",
+        "It is a special day",
+        "The order is over 2,000 yen",
+        "Green Street is very close"
+      ],
+      "answer": 2,
+      "translation": "男：你好，你们送到绿街吗？女：送的。配送费300日元，但订单超过2000日元免费。男：太好了，我要两个大号披萨。女：一共3600日元，所以免配送费。",
+      "explanation": "it's free for orders over 2,000 yen，订单3600日元超过2000日元。"
+    },
+    {
+      "id": "el-121",
+      "type": "announcement",
+      "topic": "公园活动广播",
+      "script": "The fireworks show will start at 7:30 tonight by the lake. For your safety, please do not bring glass bottles. Food stands will be open from five o'clock.",
+      "question": "What should people NOT bring?",
+      "questionZh": "人们不应该带什么？",
+      "choices": [
+        "Chairs",
+        "Food",
+        "Glass bottles",
+        "Cameras"
+      ],
+      "answer": 2,
+      "translation": "今晚7点半将在湖边举行烟花表演。为了您的安全，请不要携带玻璃瓶。小吃摊从五点开始营业。",
+      "explanation": "关键句是 “please do not bring glass bottles”。正确答案“Glass bottles”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-122",
+      "type": "conversation",
+      "topic": "健身计划",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I want to start running, but I get tired so quickly."
+        },
+        {
+          "speaker": "M",
+          "text": "Start slowly. Run for one minute, then walk for two, and repeat."
+        },
+        {
+          "speaker": "W",
+          "text": "How long should I do that?"
+        },
+        {
+          "speaker": "M",
+          "text": "About twenty minutes, three times a week."
+        }
+      ],
+      "question": "How often does the man suggest running?",
+      "questionZh": "男士建议多久跑一次？",
+      "choices": [
+        "Twice a week",
+        "Three times a week",
+        "Every day",
+        "Once a week"
+      ],
+      "answer": 1,
+      "translation": "女：我想开始跑步，但很快就累了。男：慢慢开始。跑一分钟，再走两分钟，反复进行。女：要做多长时间？男：大约二十分钟，一周三次。",
+      "explanation": "关键句是 “About twenty minutes, three times a week”。正确答案“Three times a week”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-123",
+      "type": "message",
+      "topic": "二手家具买家的留言",
+      "script": "Hi, I saw your ad for the dining table. Is it still available? I'd like to come and see it this weekend. Also, could you tell me the size? Thanks.",
+      "question": "What does the caller want to know?",
+      "questionZh": "来电者想知道什么？",
+      "choices": [
+        "The price of the table",
+        "The seller's address",
+        "The color of the chairs",
+        "The size of the table"
+      ],
+      "answer": 3,
+      "translation": "你好，我看到了你卖餐桌的广告。还在吗？我想这个周末来看看。另外，能告诉我尺寸吗？谢谢。",
+      "explanation": "关键句是 “could you tell me the size?”。正确答案“The size of the table”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-124",
+      "type": "conversation",
+      "topic": "在机场值机",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "I'd like to check in for my flight to Taipei."
+        },
+        {
+          "speaker": "W",
+          "text": "May I see your passport? How many bags are you checking?"
+        },
+        {
+          "speaker": "M",
+          "text": "Just one. And this small one is my carry-on."
+        },
+        {
+          "speaker": "W",
+          "text": "Your bag is 25 kilos. The limit is 23, so there's an extra fee."
+        }
+      ],
+      "question": "What is the problem?",
+      "questionZh": "出了什么问题？",
+      "choices": [
+        "He has too many bags",
+        "The passport has expired",
+        "The man's bag is overweight",
+        "The flight is delayed"
+      ],
+      "answer": 2,
+      "translation": "男：我要办理去台北的航班值机。女：可以看一下护照吗？您要托运几件行李？男：只有一件。这个小的是随身行李。女：您的行李25公斤，限额是23公斤，所以要额外收费。",
+      "explanation": "The limit is 23，行李超重了。carry-on 是“随身行李”。"
+    },
+    {
+      "id": "el-125",
+      "type": "talk",
+      "topic": "社区清扫活动",
+      "script": "This Sunday morning, we will hold a cleanup event at the river park. Gloves and garbage bags will be provided. Please wear comfortable clothes and bring a drink. We'll start at nine and finish around eleven.",
+      "question": "What should participants bring?",
+      "questionZh": "参加者应该带什么？",
+      "choices": [
+        "Garbage bags",
+        "Lunch",
+        "Gloves",
+        "A drink"
+      ],
+      "answer": 3,
+      "translation": "本周日上午，我们将在河滨公园举行清扫活动。会提供手套和垃圾袋。请穿舒适的衣服并带上饮料。九点开始，十一点左右结束。",
+      "explanation": "Gloves and garbage bags will be provided（会提供），需要自己带的是 a drink。"
+    },
+    {
+      "id": "el-126",
+      "type": "conversation",
+      "topic": "网上开会的问题",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I can't hear you very well."
+        },
+        {
+          "speaker": "M",
+          "text": "Sorry, is this better? I moved closer to the router."
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, much clearer now."
+        },
+        {
+          "speaker": "M",
+          "text": "Great. Let's start with the budget."
+        }
+      ],
+      "question": "What did the man do to fix the problem?",
+      "questionZh": "男士怎样解决了问题？",
+      "choices": [
+        "He restarted his computer",
+        "He turned on his camera",
+        "He changed his headphones",
+        "He moved closer to the router"
+      ],
+      "answer": 3,
+      "translation": "女：我听不太清你说话。男：抱歉，这样好点了吗？我挪到离路由器近一点的地方了。女：是的，清楚多了。男：太好了，我们先从预算开始吧。",
+      "explanation": "关键句是 “I moved closer to the router”。正确答案“He moved closer to the router”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-127",
+      "type": "announcement",
+      "topic": "公寓管理通知：快递柜",
+      "script": "New delivery lockers have been installed in the entrance hall. When a package arrives for you, you will receive a code by text message. Enter the code to open the locker.",
+      "question": "How do residents open the locker?",
+      "questionZh": "住户怎样打开快递柜？",
+      "choices": [
+        "With their ID card",
+        "By calling the manager",
+        "With a key",
+        "By entering a code sent by text"
+      ],
+      "answer": 3,
+      "translation": "门厅里安装了新的快递柜。有您的包裹时，您会通过短信收到一个密码。输入密码即可打开快递柜。",
+      "explanation": "关键句是 “you will receive a code by text message. Enter the code to open the locker”。正确答案“By entering a code sent by text”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-128",
+      "type": "conversation",
+      "topic": "讨论退休的同事",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Did you hear that Mr. Tanaka is retiring next month?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes. We're planning a farewell party for him."
+        },
+        {
+          "speaker": "M",
+          "text": "Can I help?"
+        },
+        {
+          "speaker": "W",
+          "text": "Sure. Could you collect money for a present?"
+        }
+      ],
+      "question": "What will the man probably do?",
+      "questionZh": "男士可能会做什么？",
+      "choices": [
+        "Plan the party alone",
+        "Give a speech",
+        "Collect money for a gift",
+        "Book a restaurant"
+      ],
+      "answer": 2,
+      "translation": "男：你听说田中先生下个月退休了吗？女：听说了，我们正在为他筹划欢送会。男：我能帮忙吗？女：当然。你能收一下买礼物的钱吗？",
+      "explanation": "关键句是 “Could you collect money for a present?”。正确答案“Collect money for a gift”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-129",
+      "type": "message",
+      "topic": "驾校的留言",
+      "script": "Hi, this is Safe Drive School. Your driving lesson on Tuesday at four has been confirmed. Please bring your learner's permit and wear flat shoes.",
+      "question": "What should the student wear?",
+      "questionZh": "学员应该穿什么？",
+      "choices": [
+        "Flat shoes",
+        "A suit",
+        "Sports clothes",
+        "Glasses"
+      ],
+      "answer": 0,
+      "translation": "你好，这里是安全驾校。你周二四点的驾驶课已确认。请带上学习驾照，并穿平底鞋。",
+      "explanation": "wear flat shoes（平底鞋）。"
+    },
+    {
+      "id": "el-130",
+      "type": "conversation",
+      "topic": "找眼镜",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Have you seen my glasses? I can't find them anywhere."
+        },
+        {
+          "speaker": "M",
+          "text": "Did you check the bathroom?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, and the kitchen too."
+        },
+        {
+          "speaker": "M",
+          "text": "Wait, they're on top of your head!"
+        }
+      ],
+      "question": "Where were the glasses?",
+      "questionZh": "眼镜在哪里？",
+      "choices": [
+        "In the kitchen",
+        "On her head",
+        "In the bathroom",
+        "In her bag"
+      ],
+      "answer": 1,
+      "translation": "女：你看见我的眼镜了吗？到处都找不到。男：你看过浴室了吗？女：看过了，厨房也看了。男：等等，就在你头顶上！",
+      "explanation": "关键句是 “they're on top of your head!”。正确答案“On her head”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-131",
+      "type": "talk",
+      "topic": "网店的会员制度",
+      "script": "Members of our online shop get free shipping on all orders and earn points with every purchase. Every 100 points can be used as 100 yen. Membership costs 500 yen a month, and you can cancel any time.",
+      "question": "What is one benefit of membership?",
+      "questionZh": "会员的好处之一是什么？",
+      "choices": [
+        "A free gift every month",
+        "50% off every item",
+        "Faster customer service",
+        "Free shipping"
+      ],
+      "answer": 3,
+      "translation": "本网店的会员所有订单都免运费，每次购物都能积分。每100积分可以当100日元使用。会员费每月500日元，可以随时取消。",
+      "explanation": "关键句是 “Members ... get free shipping on all orders”。正确答案“Free shipping”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-132",
+      "type": "conversation",
+      "topic": "朋友迟到",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Sorry I'm late. The train stopped for twenty minutes."
+        },
+        {
+          "speaker": "W",
+          "text": "Don't worry. I just got here too."
+        },
+        {
+          "speaker": "M",
+          "text": "Did you order anything?"
+        },
+        {
+          "speaker": "W",
+          "text": "Not yet. I was waiting for you."
+        }
+      ],
+      "question": "Why was the man late?",
+      "questionZh": "男士为什么迟到？",
+      "choices": [
+        "He got lost",
+        "He forgot the time",
+        "His train stopped",
+        "He woke up late"
+      ],
+      "answer": 2,
+      "translation": "男：抱歉我迟到了，电车停了二十分钟。女：别担心，我也刚到。男：你点东西了吗？女：还没，我在等你。",
+      "explanation": "关键句是 “The train stopped for twenty minutes”。正确答案“His train stopped”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-133",
+      "type": "announcement",
+      "topic": "博物馆闭馆提示",
+      "script": "The museum will close in fifteen minutes. Please make your way to the exit. The museum shop on the ground floor will remain open for another thirty minutes.",
+      "question": "What will stay open longer?",
+      "questionZh": "什么会开得更久？",
+      "choices": [
+        "The café",
+        "The special exhibition",
+        "The museum shop",
+        "The second floor"
+      ],
+      "answer": 2,
+      "translation": "博物馆将在十五分钟后闭馆。请前往出口。一楼的博物馆商店会再营业三十分钟。",
+      "explanation": "关键句是 “The museum shop on the ground floor will remain open for another thirty minutes”。正确答案“The museum shop”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-134",
+      "type": "conversation",
+      "topic": "询问学费",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "How much is the tuition for the Japanese course?"
+        },
+        {
+          "speaker": "M",
+          "text": "It's 60,000 yen for three months."
+        },
+        {
+          "speaker": "W",
+          "text": "Can I pay monthly?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, 20,000 yen a month by bank transfer."
+        }
+      ],
+      "question": "How can the woman pay monthly?",
+      "questionZh": "女士怎样按月付款？",
+      "choices": [
+        "By bank transfer",
+        "By mobile payment",
+        "In cash at the school",
+        "By credit card"
+      ],
+      "answer": 0,
+      "translation": "女：日语课的学费是多少？男：三个月6万日元。女：可以按月付吗？男：可以，每月2万日元，通过银行转账。",
+      "explanation": "关键句是 “20,000 yen a month by bank transfer”。正确答案“By bank transfer”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-135",
+      "type": "message",
+      "topic": "同事的感谢留言",
+      "script": "Hi Chen, it's Mika. Thank you so much for helping me with the presentation yesterday. The client loved it, and they want to sign the contract next week. Let me buy you lunch!",
+      "question": "What happened after the presentation?",
+      "questionZh": "发表之后发生了什么？",
+      "choices": [
+        "Mika lost her job",
+        "The client wants to sign a contract",
+        "Chen gave another presentation",
+        "The client canceled the contract"
+      ],
+      "answer": 1,
+      "translation": "嗨，陈，我是美香。非常感谢你昨天帮我准备发表。客户很喜欢，他们想下周签合同。我请你吃午饭吧！",
+      "explanation": "关键句是 “they want to sign the contract next week”。正确答案“The client wants to sign a contract”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-136",
+      "type": "conversation",
+      "topic": "讨论天气和衣服",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Should I bring a jacket today?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes. It's warm now, but it's going to get cold in the evening."
+        },
+        {
+          "speaker": "M",
+          "text": "OK, I'll take my light jacket."
+        }
+      ],
+      "question": "Why should the man bring a jacket?",
+      "questionZh": "男士为什么应该带夹克？",
+      "choices": [
+        "It is windy now",
+        "The office is cold",
+        "It will get cold in the evening",
+        "It is raining"
+      ],
+      "answer": 2,
+      "translation": "男：我今天要带夹克吗？女：要带。现在很暖和，但晚上会变冷。男：好，我带件薄夹克。",
+      "explanation": "关键句是 “it's going to get cold in the evening”。正确答案“It will get cold in the evening”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-137",
+      "type": "talk",
+      "topic": "超市的会员积分",
+      "script": "Starting next month, our point card will be replaced by a smartphone app. Your current points will be moved to the app automatically when you register with your card number.",
+      "question": "What will happen to the current points?",
+      "questionZh": "现有积分会怎样？",
+      "choices": [
+        "They will be doubled",
+        "They will disappear",
+        "They will be moved to the app",
+        "They must be used this month"
+      ],
+      "answer": 2,
+      "translation": "从下个月开始，我们的积分卡将改为手机应用。用卡号注册后，您现有的积分会自动转移到应用里。",
+      "explanation": "关键句是 “Your current points will be moved to the app automatically”。正确答案“They will be moved to the app”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-138",
+      "type": "conversation",
+      "topic": "在理发店",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "How would you like your hair cut today?"
+        },
+        {
+          "speaker": "M",
+          "text": "Just a little shorter on the sides, and keep the top as it is."
+        },
+        {
+          "speaker": "W",
+          "text": "Would you like a shampoo too?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes, please."
+        }
+      ],
+      "question": "What does the man want?",
+      "questionZh": "男士想要怎样理发？",
+      "choices": [
+        "Shorter on the sides only",
+        "Shorter on top only",
+        "Just a shampoo",
+        "Very short all over"
+      ],
+      "answer": 0,
+      "translation": "女：今天想怎么剪？男：两边稍微剪短一点，上面保持原样。女：要洗头吗？男：要，谢谢。",
+      "explanation": "关键句是 “a little shorter on the sides, and keep the top as it is”。正确答案“Shorter on the sides only”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-139",
+      "type": "announcement",
+      "topic": "火车临时停车",
+      "script": "Ladies and gentlemen, this train has stopped because an emergency button was pressed at the previous station. We are checking the situation and will restart shortly. Thank you for your patience.",
+      "question": "Why has the train stopped?",
+      "questionZh": "列车为什么停了？",
+      "choices": [
+        "A signal problem",
+        "An emergency button was pressed",
+        "An accident on the tracks",
+        "Bad weather"
+      ],
+      "answer": 1,
+      "translation": "女士们先生们，由于前一站有人按下了紧急按钮，本次列车暂时停车。我们正在确认情况，很快将重新运行。感谢您的耐心等待。",
+      "explanation": "关键句是 “because an emergency button was pressed at the previous station”。正确答案“An emergency button was pressed”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-140",
+      "type": "conversation",
+      "topic": "讨论储蓄",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I want to save more money, but it's hard."
+        },
+        {
+          "speaker": "M",
+          "text": "Try putting a fixed amount into savings as soon as you get paid."
+        },
+        {
+          "speaker": "W",
+          "text": "Before I spend anything?"
+        },
+        {
+          "speaker": "M",
+          "text": "Exactly. Then you only spend what's left."
+        }
+      ],
+      "question": "What does the man suggest?",
+      "questionZh": "男士建议什么？",
+      "choices": [
+        "Getting a second job",
+        "Using a credit card",
+        "Saving a fixed amount right after payday",
+        "Spending less on food"
+      ],
+      "answer": 2,
+      "translation": "女：我想多存点钱，但是很难。男：试试一发工资就把固定金额存起来。女：在花钱之前吗？男：没错，然后只花剩下的钱。",
+      "explanation": "关键句是 “putting a fixed amount into savings as soon as you get paid”。正确答案“Saving a fixed amount right after payday”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-141",
+      "type": "message",
+      "topic": "理疗诊所的提醒",
+      "script": "Hello, this is Back Care Clinic. Please remember to do the stretching exercises we showed you twice a day. Your next appointment is next Monday at five thirty.",
+      "question": "How often should the patient do the exercises?",
+      "questionZh": "病人应该多久做一次伸展运动？",
+      "choices": [
+        "Twice a day",
+        "Every Monday",
+        "Once a day",
+        "Three times a week"
+      ],
+      "answer": 0,
+      "translation": "你好，这里是背部护理诊所。请记得每天做两次我们教你的伸展运动。你的下次预约是下周一五点半。",
+      "explanation": "关键句是 “do the stretching exercises ... twice a day”。正确答案“Twice a day”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-142",
+      "type": "conversation",
+      "topic": "问同事推荐牙医",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Do you know a good dentist near the office?"
+        },
+        {
+          "speaker": "W",
+          "text": "I go to a clinic in the building next to the station. The dentist speaks English."
+        },
+        {
+          "speaker": "M",
+          "text": "That's helpful. Are they open on Saturdays?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, until one."
+        }
+      ],
+      "question": "Why is the clinic helpful for the man?",
+      "questionZh": "为什么这家诊所对男士有帮助？",
+      "choices": [
+        "It is inside their office",
+        "The dentist speaks English",
+        "It is open on Sundays",
+        "It is very cheap"
+      ],
+      "answer": 1,
+      "translation": "男：你知道公司附近有好的牙医吗？女：我去车站旁边那栋楼里的诊所，牙医会说英语。男：太有用了。他们周六开门吗？女：开，到一点。",
+      "explanation": "The dentist speaks English，男士觉得 That's helpful。"
+    },
+    {
+      "id": "el-143",
+      "type": "talk",
+      "topic": "公司远程办公规定",
+      "script": "From April, employees can work from home up to two days a week. Please inform your manager by Friday which days you plan to work from home next week. Core hours are from ten to three.",
+      "question": "How many days a week can employees work from home?",
+      "questionZh": "员工每周最多可以在家办公几天？",
+      "choices": [
+        "Every day",
+        "Three days",
+        "Two days",
+        "One day"
+      ],
+      "answer": 2,
+      "translation": "从四月开始，员工每周最多可以在家办公两天。请在周五之前告知经理下周打算哪几天在家办公。核心工作时间是十点到三点。",
+      "explanation": "work from home up to two days a week。up to 是“最多”。"
+    },
+    {
+      "id": "el-144",
+      "type": "conversation",
+      "topic": "买电车月票",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I'd like a commuter pass from Ueno to Shibuya."
+        },
+        {
+          "speaker": "M",
+          "text": "For one month, three months, or six months?"
+        },
+        {
+          "speaker": "W",
+          "text": "Which is the best value?"
+        },
+        {
+          "speaker": "M",
+          "text": "Six months. It's about 15% cheaper than buying six one-month passes."
+        }
+      ],
+      "question": "Which pass is the best value?",
+      "questionZh": "哪种定期票最划算？",
+      "choices": [
+        "Six months",
+        "Three months",
+        "One year",
+        "One month"
+      ],
+      "answer": 0,
+      "translation": "女：我想买从上野到涩谷的通勤定期票。男：一个月、三个月还是六个月？女：哪种最划算？男：六个月的，比买六次一个月的便宜约15%。",
+      "explanation": "Six months. It's about 15% cheaper。best value 是“最划算”。"
+    },
+    {
+      "id": "el-145",
+      "type": "announcement",
+      "topic": "图书馆自习室",
+      "script": "The study room on the third floor is now full. Additional seats are available in the reading area on the second floor. Please do not leave your belongings on seats for more than thirty minutes.",
+      "question": "Where can people find more seats?",
+      "questionZh": "哪里还有座位？",
+      "choices": [
+        "On the third floor",
+        "In the café",
+        "In the reading area on the second floor",
+        "On the first floor"
+      ],
+      "answer": 2,
+      "translation": "三楼自习室现已满座。二楼阅览区还有空座位。请不要用随身物品占座超过三十分钟。",
+      "explanation": "关键句是 “Additional seats are available in the reading area on the second floor”。正确答案“In the reading area on the second floor”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-146",
+      "type": "conversation",
+      "topic": "讨论猫",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Your cat looks very healthy."
+        },
+        {
+          "speaker": "W",
+          "text": "Thanks. I changed her food last month, and she has more energy now."
+        },
+        {
+          "speaker": "M",
+          "text": "What kind of food?"
+        },
+        {
+          "speaker": "W",
+          "text": "It has less fat and more protein."
+        }
+      ],
+      "question": "What changed last month?",
+      "questionZh": "上个月有什么变化？",
+      "choices": [
+        "The cat moved house",
+        "The cat's food changed",
+        "The cat saw a vet",
+        "The cat started exercising"
+      ],
+      "answer": 1,
+      "translation": "男：你的猫看起来很健康。女：谢谢。我上个月给她换了猫粮，她现在更有精神了。男：什么样的猫粮？女：脂肪少、蛋白质多的。",
+      "explanation": "关键句是 “I changed her food last month”。正确答案“The cat's food changed”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-147",
+      "type": "message",
+      "topic": "朋友的道歉",
+      "script": "Hi Lin, it's Emma. I'm so sorry I forgot about our lunch today. I had a terrible headache and fell asleep. Can I take you out for dinner this Friday to make up for it?",
+      "question": "Why did Emma miss lunch?",
+      "questionZh": "艾玛为什么错过了午饭？",
+      "choices": [
+        "She was working late",
+        "Her train was late",
+        "She had a headache and fell asleep",
+        "She went to the wrong place"
+      ],
+      "answer": 2,
+      "translation": "嗨，林，我是艾玛。真抱歉我忘了今天一起吃午饭。我头疼得厉害，睡着了。这个星期五我请你吃晚饭作为补偿好吗？",
+      "explanation": "I had a terrible headache and fell asleep。make up for 是“弥补”。"
+    },
+    {
+      "id": "el-148",
+      "type": "conversation",
+      "topic": "询问洗衣店",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "How long does dry cleaning take?"
+        },
+        {
+          "speaker": "M",
+          "text": "Usually two days. If you need it faster, we have a same-day service."
+        },
+        {
+          "speaker": "W",
+          "text": "How much extra is that?"
+        },
+        {
+          "speaker": "M",
+          "text": "300 yen per item, and you need to bring it in before ten a.m."
+        }
+      ],
+      "question": "What is needed for same-day service?",
+      "questionZh": "当天取需要什么条件？",
+      "choices": [
+        "Bring at least three items",
+        "Be a member",
+        "Order online",
+        "Bring it before 10 a.m. and pay extra"
+      ],
+      "answer": 3,
+      "translation": "女：干洗要多长时间？男：一般两天。如果需要更快，我们有当天取的服务。女：要多付多少钱？男：每件300日元，而且需要在上午十点前送来。",
+      "explanation": "关键句是 “300 yen per item, and you need to bring it in before ten a.m”。正确答案“Bring it before 10 a.m. and pay extra”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-149",
+      "type": "talk",
+      "topic": "新年开业时间",
+      "script": "Please note our holiday hours. The shop will be closed from December 31st to January 2nd. We will reopen on January 3rd at ten a.m. Online orders will be shipped after January 4th.",
+      "question": "When will the shop reopen?",
+      "questionZh": "商店什么时候重新营业？",
+      "choices": [
+        "January 2nd",
+        "January 3rd",
+        "December 31st",
+        "January 4th"
+      ],
+      "answer": 1,
+      "translation": "请留意我们的假期营业时间。本店12月31日至1月2日休息，1月3日上午十点重新营业。网上订单将在1月4日以后发货。",
+      "explanation": "关键句是 “We will reopen on January 3rd at ten a.m”。正确答案“January 3rd”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-150",
+      "type": "conversation",
+      "topic": "在公园跑步遇到同事",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Hey, I didn't know you ran here too!"
+        },
+        {
+          "speaker": "W",
+          "text": "I come every morning before work. It helps me wake up."
+        },
+        {
+          "speaker": "M",
+          "text": "I usually run in the evening, but it's so crowded."
+        },
+        {
+          "speaker": "W",
+          "text": "You should try the morning. It's much quieter."
+        }
+      ],
+      "question": "Why does the woman suggest running in the morning?",
+      "questionZh": "女士为什么建议早上跑步？",
+      "choices": [
+        "It is cooler",
+        "It is safer",
+        "The park closes early",
+        "It is quieter"
+      ],
+      "answer": 3,
+      "translation": "男：嘿，我不知道你也在这儿跑步！女：我每天上班前都来，能让我清醒。男：我一般晚上跑，但人太多了。女：你应该试试早上，安静多了。",
+      "explanation": "关键句是 “It's much quieter”。正确答案“It is quieter”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-151",
+      "type": "announcement",
+      "topic": "医院候诊广播",
+      "script": "Patient number 45, please go to examination room 3. Patient number 46, please wait in front of room 3. Thank you.",
+      "question": "Where should patient 46 wait?",
+      "questionZh": "46号病人应该在哪里等？",
+      "choices": [
+        "In room 3",
+        "In the waiting room",
+        "At the reception",
+        "In front of room 3"
+      ],
+      "answer": 3,
+      "translation": "45号病人，请到3号诊室。46号病人，请在3号诊室门前等候。谢谢。",
+      "explanation": "关键句是 “Patient number 46, please wait in front of room 3”。正确答案“In front of room 3”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-152",
+      "type": "conversation",
+      "topic": "租车",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I'd like to rent a small car for three days."
+        },
+        {
+          "speaker": "M",
+          "text": "Do you have an international driving permit?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, here it is."
+        },
+        {
+          "speaker": "M",
+          "text": "Great. The car must be returned with a full tank."
+        }
+      ],
+      "question": "What must the woman do when returning the car?",
+      "questionZh": "还车时女士必须做什么？",
+      "choices": [
+        "Wash the car",
+        "Return it with a full tank of gas",
+        "Pay in cash",
+        "Return it before noon"
+      ],
+      "answer": 1,
+      "translation": "女：我想租一辆小型车，租三天。男：您有国际驾照吗？女：有，给您。男：好的。还车时必须加满油。",
+      "explanation": "关键句是 “The car must be returned with a full tank”。正确答案“Return it with a full tank of gas”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-153",
+      "type": "message",
+      "topic": "会计部门的提醒",
+      "script": "This is a reminder from the accounting department. Please submit your travel expense reports for last month by this Wednesday. Late reports will be processed next month.",
+      "question": "What happens to late reports?",
+      "questionZh": "逾期的报告会怎样？",
+      "choices": [
+        "They will be returned",
+        "They will not be paid",
+        "They will be rejected",
+        "They will be processed next month"
+      ],
+      "answer": 3,
+      "translation": "这是会计部的提醒。请在本周三之前提交上个月的差旅费报销单。逾期的报告将在下个月处理。",
+      "explanation": "关键句是 “Late reports will be processed next month”。正确答案“They will be processed next month”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-154",
+      "type": "conversation",
+      "topic": "讨论学开车",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Are you still taking driving lessons?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, I have my test next week. I'm worried about parking."
+        },
+        {
+          "speaker": "M",
+          "text": "Practice in an empty parking lot on the weekend. That's how I learned."
+        }
+      ],
+      "question": "What is the woman worried about?",
+      "questionZh": "女士担心什么？",
+      "choices": [
+        "Driving at night",
+        "The written test",
+        "Driving on the highway",
+        "Parking"
+      ],
+      "answer": 3,
+      "translation": "男：你还在上驾驶课吗？女：是的，下周考试。我担心停车。男：周末去空停车场练练吧，我就是这样学会的。",
+      "explanation": "关键句是 “I'm worried about parking”。正确答案“Parking”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-155",
+      "type": "talk",
+      "topic": "手机维修店说明",
+      "script": "Screen repairs usually take about one hour. Battery replacements take thirty minutes. Please back up your data before the repair, as we cannot guarantee that it will be saved.",
+      "question": "What should customers do before the repair?",
+      "questionZh": "修理前顾客应该做什么？",
+      "choices": [
+        "Charge the battery",
+        "Pay in advance",
+        "Remove the screen protector",
+        "Back up their data"
+      ],
+      "answer": 3,
+      "translation": "屏幕维修一般需要大约一小时，换电池需要三十分钟。修理前请备份数据，因为我们不能保证数据不丢失。",
+      "explanation": "关键句是 “Please back up your data before the repair”。正确答案“Back up their data”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-156",
+      "type": "conversation",
+      "topic": "找工作",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "How's your job search going?"
+        },
+        {
+          "speaker": "M",
+          "text": "I had two interviews this week. One company asked me to come back for a second interview."
+        },
+        {
+          "speaker": "W",
+          "text": "That's great news! When is it?"
+        },
+        {
+          "speaker": "M",
+          "text": "Next Tuesday."
+        }
+      ],
+      "question": "What happened this week?",
+      "questionZh": "这周发生了什么？",
+      "choices": [
+        "He got a job offer",
+        "He had no interviews",
+        "He was invited to a second interview",
+        "He quit his job"
+      ],
+      "answer": 2,
+      "translation": "女：找工作进展怎么样？男：这周我参加了两次面试。有一家公司让我去参加第二轮面试。女：好消息！什么时候？男：下周二。",
+      "explanation": "关键句是 “One company asked me to come back for a second interview”。正确答案“He was invited to a second interview”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-157",
+      "type": "announcement",
+      "topic": "超市寄存柜",
+      "script": "Customers are kindly asked to leave large bags in the lockers near the entrance. The lockers are free. Your coin will be returned when you open the locker again.",
+      "question": "What happens to the coin?",
+      "questionZh": "硬币会怎样？",
+      "choices": [
+        "It is kept by the store",
+        "It is donated",
+        "It is used as a discount",
+        "It is returned when the locker is opened"
+      ],
+      "answer": 3,
+      "translation": "请顾客把大件包放在入口附近的寄存柜里。寄存柜免费，再次打开柜子时硬币会退还。",
+      "explanation": "关键句是 “Your coin will be returned when you open the locker again”。正确答案“It is returned when the locker is opened”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-158",
+      "type": "conversation",
+      "topic": "讨论语言学习应用",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Which app do you use to study English?"
+        },
+        {
+          "speaker": "W",
+          "text": "I use one that lets me talk with an AI tutor."
+        },
+        {
+          "speaker": "M",
+          "text": "Is it expensive?"
+        },
+        {
+          "speaker": "W",
+          "text": "The basic plan is free, but I pay for the speaking practice."
+        }
+      ],
+      "question": "What does the woman pay for?",
+      "questionZh": "女士为什么付费？",
+      "choices": [
+        "Video lessons",
+        "Grammar lessons",
+        "The basic plan",
+        "Speaking practice"
+      ],
+      "answer": 3,
+      "translation": "男：你用哪个应用学英语？女：我用一个可以和AI老师对话的应用。男：贵吗？女：基本套餐免费，但我为口语练习付费。",
+      "explanation": "关键句是 “I pay for the speaking practice”。正确答案“Speaking practice”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-159",
+      "type": "message",
+      "topic": "邻居的留言",
+      "script": "Hi, this is Mrs. Wilson from next door. Some of your mail was delivered to my box by mistake. I've put it in a bag on your door handle.",
+      "question": "Where is the mail now?",
+      "questionZh": "信件现在在哪里？",
+      "choices": [
+        "In Mrs. Wilson's box",
+        "Under the door",
+        "On the door handle in a bag",
+        "At the post office"
+      ],
+      "answer": 2,
+      "translation": "你好，我是隔壁的威尔逊太太。你的一些邮件被误送到了我的信箱。我把它们装在袋子里挂在你的门把手上了。",
+      "explanation": "关键句是 “I've put it in a bag on your door handle”。正确答案“On the door handle in a bag”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-160",
+      "type": "conversation",
+      "topic": "在餐厅点饮料",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Could I get a glass of orange juice?"
+        },
+        {
+          "speaker": "M",
+          "text": "Sorry, we're out of orange juice. We have apple juice or grapefruit juice."
+        },
+        {
+          "speaker": "W",
+          "text": "Grapefruit, please. No ice."
+        }
+      ],
+      "question": "What will the woman drink?",
+      "questionZh": "女士会喝什么？",
+      "choices": [
+        "Apple juice",
+        "Grapefruit juice without ice",
+        "Orange juice",
+        "Grapefruit juice with ice"
+      ],
+      "answer": 1,
+      "translation": "女：可以给我一杯橙汁吗？男：抱歉，橙汁没有了。有苹果汁和西柚汁。女：西柚汁吧，不要加冰。",
+      "explanation": "关键句是 “Grapefruit, please. No ice”。正确答案“Grapefruit juice without ice”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-161",
+      "type": "talk",
+      "topic": "博物馆的语音导览租借",
+      "script": "Audio guides are available in English, Chinese, and Korean for 500 yen. Please return the device at the exit. If you download our free app, you can listen on your own phone.",
+      "question": "How can visitors listen for free?",
+      "questionZh": "访客怎样免费收听？",
+      "choices": [
+        "Borrow a device at the exit",
+        "Join a group tour",
+        "Ask a staff member",
+        "Download the free app"
+      ],
+      "answer": 3,
+      "translation": "语音导览有英语、中文和韩语，租金500日元。请在出口归还设备。如果下载我们的免费应用，可以用自己的手机收听。",
+      "explanation": "关键句是 “If you download our free app, you can listen on your own phone”。正确答案“Download the free app”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-162",
+      "type": "conversation",
+      "topic": "周末的超市",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Let's go shopping tomorrow morning."
+        },
+        {
+          "speaker": "W",
+          "text": "The supermarket is always crowded on Saturday mornings."
+        },
+        {
+          "speaker": "M",
+          "text": "What about this evening, then?"
+        },
+        {
+          "speaker": "W",
+          "text": "Good idea. They have discounts on fresh food after seven."
+        }
+      ],
+      "question": "When will they probably go shopping?",
+      "questionZh": "他们可能什么时候去购物？",
+      "choices": [
+        "Sunday afternoon",
+        "This evening",
+        "Next week",
+        "Tomorrow morning"
+      ],
+      "answer": 1,
+      "translation": "男：我们明天上午去购物吧。女：星期六上午超市总是很挤。男：那今天晚上呢？女：好主意，七点以后生鲜食品打折。",
+      "explanation": "女士同意 this evening，还提到七点后打折。"
+    },
+    {
+      "id": "el-163",
+      "type": "announcement",
+      "topic": "电车车厢广播：优先座位",
+      "script": "Priority seats are for elderly passengers, pregnant women, and people with disabilities or small children. Please offer your seat to those who need it. Please also switch your phone to silent mode.",
+      "question": "What are passengers asked to do?",
+      "questionZh": "乘客被要求做什么？",
+      "choices": [
+        "Not eat on the train",
+        "Offer priority seats to those who need them",
+        "Keep their bags on their laps",
+        "Stand near the doors"
+      ],
+      "answer": 1,
+      "translation": "优先座位是为老年人、孕妇、残障人士和带小孩的人准备的。请为需要的人让座。也请把手机调成静音模式。",
+      "explanation": "关键句是 “Please offer your seat to those who need it”。正确答案“Offer priority seats to those who need them”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-164",
+      "type": "conversation",
+      "topic": "询问修鞋",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Can you fix the heel of this shoe?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes. It will take about fifteen minutes."
+        },
+        {
+          "speaker": "W",
+          "text": "Great. How much will it cost?"
+        },
+        {
+          "speaker": "M",
+          "text": "1,200 yen. You can wait here or come back later."
+        }
+      ],
+      "question": "How long will the repair take?",
+      "questionZh": "修理要多长时间？",
+      "choices": [
+        "One day",
+        "One hour",
+        "Fifteen minutes",
+        "Five minutes"
+      ],
+      "answer": 2,
+      "translation": "女：能修一下这只鞋的鞋跟吗？男：可以，大约十五分钟。女：太好了，多少钱？男：1200日元。您可以在这里等，也可以过会儿再来。",
+      "explanation": "关键句是 “It will take about fifteen minutes”。正确答案“Fifteen minutes”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-165",
+      "type": "message",
+      "topic": "保险公司的电话",
+      "script": "Hello, this is Sun Insurance. Your car insurance will expire at the end of this month. To continue your coverage, please renew it online or call us by the 25th.",
+      "question": "What does the customer need to do?",
+      "questionZh": "顾客需要做什么？",
+      "choices": [
+        "Renew the insurance by the 25th",
+        "Buy a new car",
+        "Cancel the insurance",
+        "Visit the office"
+      ],
+      "answer": 0,
+      "translation": "您好，这里是太阳保险。您的车险将在本月底到期。为了继续保障，请在25日之前在网上续保或给我们打电话。",
+      "explanation": "please renew it online or call us by the 25th。expire 是“到期”。"
+    },
+    {
+      "id": "el-166",
+      "type": "conversation",
+      "topic": "聊工作压力",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "You've been working so hard lately."
+        },
+        {
+          "speaker": "W",
+          "text": "I know. I have three projects at the same time."
+        },
+        {
+          "speaker": "M",
+          "text": "Can you ask your manager for help?"
+        },
+        {
+          "speaker": "W",
+          "text": "I did. She's going to give one of them to a new team member."
+        }
+      ],
+      "question": "What will the manager do?",
+      "questionZh": "经理会做什么？",
+      "choices": [
+        "Give the woman a raise",
+        "Give one project to a new member",
+        "Hire more managers",
+        "Cancel all the projects"
+      ],
+      "answer": 1,
+      "translation": "男：你最近工作太辛苦了。女：是啊，我同时有三个项目。男：你能请经理帮忙吗？女：我请了。她打算把其中一个交给新同事。",
+      "explanation": "关键句是 “She's going to give one of them to a new team member”。正确答案“Give one project to a new member”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-167",
+      "type": "talk",
+      "topic": "社区中心的课程",
+      "script": "The community center offers cooking classes on Tuesdays and calligraphy classes on Thursdays. Each class costs 1,000 yen, including materials. Please sign up at the front desk at least three days before.",
+      "question": "When are the calligraphy classes?",
+      "questionZh": "书法课在什么时候？",
+      "choices": [
+        "Tuesdays",
+        "Mondays",
+        "Saturdays",
+        "Thursdays"
+      ],
+      "answer": 3,
+      "translation": "社区中心周二有烹饪课，周四有书法课。每节课1000日元，包括材料费。请至少提前三天在前台报名。",
+      "explanation": "关键句是 “calligraphy classes on Thursdays”。正确答案“Thursdays”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-168",
+      "type": "conversation",
+      "topic": "在药店问过敏药",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "I have hay fever. Do you have anything that won't make me sleepy?"
+        },
+        {
+          "speaker": "M",
+          "text": "This one is non-drowsy. Take one tablet a day after breakfast."
+        },
+        {
+          "speaker": "W",
+          "text": "Perfect. I have to drive to work."
+        }
+      ],
+      "question": "When should the woman take the medicine?",
+      "questionZh": "女士应该什么时候吃药？",
+      "choices": [
+        "After breakfast",
+        "Before lunch",
+        "Twice a day",
+        "Before bed"
+      ],
+      "answer": 0,
+      "translation": "女：我有花粉症。有吃了不会犯困的药吗？男：这个不会犯困。每天早饭后吃一片。女：太好了，我要开车上班。",
+      "explanation": "Take one tablet a day after breakfast。non-drowsy 是“不会引起困倦的”。"
+    },
+    {
+      "id": "el-169",
+      "type": "announcement",
+      "topic": "写字楼大堂",
+      "script": "Visitors are kindly asked to register at the security desk and receive a visitor pass. The pass must be worn at all times and returned when you leave the building.",
+      "question": "What must visitors do when they leave?",
+      "questionZh": "访客离开时必须做什么？",
+      "choices": [
+        "Show their ID again",
+        "Sign a form",
+        "Call their host",
+        "Return the visitor pass"
+      ],
+      "answer": 3,
+      "translation": "请访客到保安台登记并领取访客证。访客证必须一直佩戴，离开大楼时归还。",
+      "explanation": "关键句是 “returned when you leave the building”。正确答案“Return the visitor pass”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-170",
+      "type": "conversation",
+      "topic": "讨论电影",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "How was the movie?"
+        },
+        {
+          "speaker": "M",
+          "text": "The story was a bit slow, but the music was beautiful."
+        },
+        {
+          "speaker": "W",
+          "text": "Would you recommend it?"
+        },
+        {
+          "speaker": "M",
+          "text": "Only if you like quiet films."
+        }
+      ],
+      "question": "What did the man like about the movie?",
+      "questionZh": "男士喜欢这部电影的什么？",
+      "choices": [
+        "The music",
+        "The story",
+        "The actors",
+        "The ending"
+      ],
+      "answer": 0,
+      "translation": "女：电影怎么样？男：故事有点慢，但音乐很美。女：你会推荐吗？男：只推荐给喜欢安静电影的人。",
+      "explanation": "关键句是 “the music was beautiful”。正确答案“The music”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-171",
+      "type": "message",
+      "topic": "公寓管理员的提醒",
+      "script": "This is a reminder that the building's fire alarm test will take place tomorrow between 10 and 11 a.m. You may hear the alarm several times. There is no need to leave the building.",
+      "question": "What should residents do during the test?",
+      "questionZh": "测试期间住户应该做什么？",
+      "choices": [
+        "Nothing; there is no need to leave",
+        "Open the windows",
+        "Leave the building",
+        "Turn off the gas"
+      ],
+      "answer": 0,
+      "translation": "提醒您，大楼的火灾警报测试将于明天上午10点到11点之间进行。您可能会听到几次警报声，无需离开大楼。",
+      "explanation": "关键句是 “There is no need to leave the building”。正确答案“Nothing; there is no need to leave”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-172",
+      "type": "conversation",
+      "topic": "分享午餐",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "That looks delicious. Did you make it yourself?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, I cook on Sunday and bring lunch every day."
+        },
+        {
+          "speaker": "M",
+          "text": "Doesn't that take a lot of time?"
+        },
+        {
+          "speaker": "W",
+          "text": "About two hours, but I save a lot of money."
+        }
+      ],
+      "question": "What is the advantage of the woman's method?",
+      "questionZh": "女士这样做有什么好处？",
+      "choices": [
+        "It is faster",
+        "She saves money",
+        "She eats more vegetables",
+        "She can sleep more"
+      ],
+      "answer": 1,
+      "translation": "男：看起来好好吃，你自己做的吗？女：是的，我周日做好，每天带午饭。男：不花很多时间吗？女：大约两个小时，但省了很多钱。",
+      "explanation": "关键句是 “I save a lot of money”。正确答案“She saves money”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-173",
+      "type": "talk",
+      "topic": "公司邮件系统维护",
+      "script": "The email system will be unavailable this Saturday from midnight to 6 a.m. for an upgrade. Emails sent during this time will be delivered after the system restarts.",
+      "question": "What will happen to emails sent during the upgrade?",
+      "questionZh": "升级期间发送的邮件会怎样？",
+      "choices": [
+        "They must be sent again",
+        "They will be lost",
+        "They will be delivered later",
+        "They will be returned"
+      ],
+      "answer": 2,
+      "translation": "本周六午夜至早上6点，电子邮件系统因升级将无法使用。在此期间发送的邮件将在系统重启后送达。",
+      "explanation": "关键句是 “Emails sent during this time will be delivered after the system restarts”。正确答案“They will be delivered later”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-174",
+      "type": "conversation",
+      "topic": "找钥匙的人",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Excuse me, are these your keys? I found them on the bench."
+        },
+        {
+          "speaker": "M",
+          "text": "Oh, yes! Thank you so much. I didn't even notice I dropped them."
+        },
+        {
+          "speaker": "W",
+          "text": "You're welcome. Have a nice day."
+        }
+      ],
+      "question": "Where did the woman find the keys?",
+      "questionZh": "女士在哪里找到钥匙的？",
+      "choices": [
+        "On the floor",
+        "In a shop",
+        "In the car",
+        "On the bench"
+      ],
+      "answer": 3,
+      "translation": "女：打扰一下，这是您的钥匙吗？我在长椅上发现的。男：哦，是的！太感谢了，我都没注意到掉了。女：不客气，祝您愉快。",
+      "explanation": "关键句是 “I found them on the bench”。正确答案“On the bench”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-175",
+      "type": "announcement",
+      "topic": "音乐会中场休息",
+      "script": "There will now be a twenty-minute intermission. Drinks are available in the lobby. Please return to your seats when you hear the bell.",
+      "question": "What should people do when they hear the bell?",
+      "questionZh": "听到铃声后应该做什么？",
+      "choices": [
+        "Go to the lobby",
+        "Leave the hall",
+        "Return to their seats",
+        "Buy drinks"
+      ],
+      "answer": 2,
+      "translation": "现在中场休息二十分钟。大厅里有饮料供应。听到铃声后请回到座位。",
+      "explanation": "Please return to your seats when you hear the bell。intermission 是“幕间休息”。"
+    },
+    {
+      "id": "el-176",
+      "type": "conversation",
+      "topic": "讨论新同事",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Have you met the new engineer?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, she joined us from a company in Singapore."
+        },
+        {
+          "speaker": "M",
+          "text": "What is she working on?"
+        },
+        {
+          "speaker": "W",
+          "text": "She's leading the new app project."
+        }
+      ],
+      "question": "What is the new engineer doing?",
+      "questionZh": "新工程师在做什么？",
+      "choices": [
+        "Working in sales",
+        "Leading the app project",
+        "Training new staff",
+        "Working in Singapore"
+      ],
+      "answer": 1,
+      "translation": "男：你见过新来的工程师了吗？女：见过了，她是从新加坡的一家公司过来的。男：她在负责什么？女：她在领导新的应用项目。",
+      "explanation": "关键句是 “She's leading the new app project”。正确答案“Leading the app project”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-177",
+      "type": "message",
+      "topic": "游泳课家长通知",
+      "script": "Dear parents, next week's swimming lesson will be held at the city pool instead of the school pool. Please bring your child to the city pool by 4:45.",
+      "question": "What has changed?",
+      "questionZh": "什么变了？",
+      "choices": [
+        "The day of the lesson",
+        "The time of the lesson",
+        "The place of the lesson",
+        "The teacher"
+      ],
+      "answer": 2,
+      "translation": "各位家长，下周的游泳课将在市游泳馆而不是学校泳池上。请在4点45分之前把孩子送到市游泳馆。",
+      "explanation": "关键句是 “held at the city pool instead of the school pool”。正确答案“The place of the lesson”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-178",
+      "type": "conversation",
+      "topic": "询问景点",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Is the castle worth visiting?"
+        },
+        {
+          "speaker": "M",
+          "text": "Definitely. The view from the top is amazing."
+        },
+        {
+          "speaker": "W",
+          "text": "How long should I plan for?"
+        },
+        {
+          "speaker": "M",
+          "text": "About two hours, including the garden."
+        }
+      ],
+      "question": "How long does the man suggest spending at the castle?",
+      "questionZh": "男士建议在城堡花多长时间？",
+      "choices": [
+        "All day",
+        "Thirty minutes",
+        "One hour",
+        "About two hours"
+      ],
+      "answer": 3,
+      "translation": "女：那座城堡值得去吗？男：当然。从顶上看的风景非常棒。女：我应该安排多长时间？男：包括花园大约两个小时。",
+      "explanation": "About two hours, including the garden。worth visiting 是“值得参观”。"
+    },
+    {
+      "id": "el-179",
+      "type": "talk",
+      "topic": "银行APP的安全提醒",
+      "script": "Our bank will never ask for your password by email or phone. If you receive such a message, do not reply. Please report it to our customer center immediately.",
+      "question": "What should customers do if asked for their password by email?",
+      "questionZh": "如果邮件里要求提供密码，顾客应该怎么做？",
+      "choices": [
+        "Ignore it and do nothing",
+        "Change banks",
+        "Reply with the password",
+        "Report it to the customer center"
+      ],
+      "answer": 3,
+      "translation": "本行绝不会通过电子邮件或电话索要您的密码。如果收到这样的信息，请不要回复，并立即向我们的客服中心报告。",
+      "explanation": "关键句是 “do not reply. Please report it to our customer center immediately”。正确答案“Report it to the customer center”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-180",
+      "type": "conversation",
+      "topic": "聊周末活动",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "What did you do last weekend?"
+        },
+        {
+          "speaker": "W",
+          "text": "I went to a pottery class. I made a cup."
+        },
+        {
+          "speaker": "M",
+          "text": "That sounds fun. Was it difficult?"
+        },
+        {
+          "speaker": "W",
+          "text": "A little, but the teacher was very patient."
+        }
+      ],
+      "question": "What did the woman make?",
+      "questionZh": "女士做了什么？",
+      "choices": [
+        "A cup",
+        "A plate",
+        "A vase",
+        "A bowl"
+      ],
+      "answer": 0,
+      "translation": "男：你上周末做什么了？女：我去上了陶艺课，做了一个杯子。男：听起来很有趣，难吗？女：有一点，不过老师很有耐心。",
+      "explanation": "I made a cup。pottery 是“陶艺”。"
+    },
+    {
+      "id": "el-181",
+      "type": "announcement",
+      "topic": "机场行李提取",
+      "script": "Passengers arriving from Seoul on flight KE 703, your baggage will arrive at carousel number 4. Please check that you have taken the correct bag before leaving the area.",
+      "question": "Where can passengers collect their baggage?",
+      "questionZh": "乘客在哪里提取行李？",
+      "choices": [
+        "Carousel 4",
+        "Carousel 7",
+        "The information desk",
+        "Carousel 3"
+      ],
+      "answer": 0,
+      "translation": "乘坐KE703航班从首尔抵达的乘客，您的行李将在4号转盘提取。离开前请确认拿对了行李。",
+      "explanation": "关键句是 “your baggage will arrive at carousel number 4”。正确答案“Carousel 4”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-182",
+      "type": "conversation",
+      "topic": "请朋友帮忙搬家",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Could you help me move on Sunday?"
+        },
+        {
+          "speaker": "M",
+          "text": "Sure. What time?"
+        },
+        {
+          "speaker": "W",
+          "text": "The truck comes at nine. Lunch is on me."
+        },
+        {
+          "speaker": "M",
+          "text": "Sounds like a deal."
+        }
+      ],
+      "question": "What will the woman do for the man?",
+      "questionZh": "女士会为男士做什么？",
+      "choices": [
+        "Pay him money",
+        "Help him move later",
+        "Buy him lunch",
+        "Lend him the truck"
+      ],
+      "answer": 2,
+      "translation": "女：星期天你能帮我搬家吗？男：当然，几点？女：卡车九点来。午饭我请。男：成交。",
+      "explanation": "Lunch is on me 表示“午饭我请客”。"
+    },
+    {
+      "id": "el-183",
+      "type": "message",
+      "topic": "宠物医院的留言",
+      "script": "Hello, this is Happy Pets Clinic. Your dog's vaccination is due next month. Please call us to book a time. Remember not to feed him for three hours before the visit.",
+      "question": "What should the owner remember?",
+      "questionZh": "主人应该记住什么？",
+      "choices": [
+        "Walk the dog before the visit",
+        "Bring the dog's toys",
+        "Bring the vaccination card only",
+        "Not feed the dog for three hours before"
+      ],
+      "answer": 3,
+      "translation": "您好，这里是快乐宠物诊所。您的狗下个月该打疫苗了。请打电话预约时间。记住来之前三小时不要喂食。",
+      "explanation": "关键句是 “Remember not to feed him for three hours before the visit”。正确答案“Not feed the dog for three hours before”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-184",
+      "type": "conversation",
+      "topic": "讨论运动会",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Is the sports day still on? It might rain."
+        },
+        {
+          "speaker": "W",
+          "text": "If it rains, it'll be held in the gym."
+        },
+        {
+          "speaker": "M",
+          "text": "Will parents still be able to watch?"
+        },
+        {
+          "speaker": "W",
+          "text": "Yes, but seats will be limited."
+        }
+      ],
+      "question": "What will happen if it rains?",
+      "questionZh": "如果下雨会怎样？",
+      "choices": [
+        "It will be postponed",
+        "It will be canceled",
+        "Parents cannot come",
+        "It will be held in the gym"
+      ],
+      "answer": 3,
+      "translation": "男：运动会还举行吗？可能会下雨。女：如果下雨就在体育馆举行。男：家长还能观看吗？女：能，但座位有限。",
+      "explanation": "关键句是 “If it rains, it'll be held in the gym”。正确答案“It will be held in the gym”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-185",
+      "type": "talk",
+      "topic": "新咖啡店开业",
+      "script": "Our new café opens on Monday. For the first week, all drinks are half price before ten a.m. We also have free Wi-Fi and power outlets at every table.",
+      "question": "When are drinks half price?",
+      "questionZh": "饮料什么时候半价？",
+      "choices": [
+        "Before 10 a.m. in the first week",
+        "Only on Monday",
+        "After 10 a.m.",
+        "All day in the first week"
+      ],
+      "answer": 0,
+      "translation": "我们的新咖啡店周一开业。第一周上午十点前所有饮料半价。我们还提供免费Wi-Fi，每张桌子都有电源插座。",
+      "explanation": "关键句是 “For the first week, all drinks are half price before ten a.m”。正确答案“Before 10 a.m. in the first week”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-186",
+      "type": "conversation",
+      "topic": "询问会员卡",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Do you have a point card?"
+        },
+        {
+          "speaker": "M",
+          "text": "No, I don't."
+        },
+        {
+          "speaker": "W",
+          "text": "Would you like to make one? It's free, and you'll get 5% back on this purchase."
+        },
+        {
+          "speaker": "M",
+          "text": "Sure, why not."
+        }
+      ],
+      "question": "What will the man get by making a card?",
+      "questionZh": "办卡后男士会得到什么？",
+      "choices": [
+        "Free delivery",
+        "A 10% discount",
+        "5% back on this purchase",
+        "A free gift"
+      ],
+      "answer": 2,
+      "translation": "女：您有积分卡吗？男：没有。女：要办一张吗？免费的，这次购物还能返还5%。男：好啊，为什么不呢。",
+      "explanation": "关键句是 “you'll get 5% back on this purchase”。正确答案“5% back on this purchase”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-187",
+      "type": "announcement",
+      "topic": "雪天交通提示",
+      "script": "Due to heavy snow, some trains are running less often than usual. Please allow extra time for your journey and check the latest information on our app.",
+      "question": "What are passengers advised to do?",
+      "questionZh": "乘客被建议怎么做？",
+      "choices": [
+        "Wait at the station",
+        "Take a taxi",
+        "Stay at home",
+        "Allow extra time and check the app"
+      ],
+      "answer": 3,
+      "translation": "由于大雪，部分列车的班次比平时少。请预留更多的出行时间，并在我们的应用上查看最新信息。",
+      "explanation": "关键句是 “Please allow extra time for your journey and check the latest information on our app”。正确答案“Allow extra time and check the app”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-188",
+      "type": "conversation",
+      "topic": "决定周末去哪儿",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Shall we go to the beach or the mountains this weekend?"
+        },
+        {
+          "speaker": "W",
+          "text": "It's going to be very hot. The mountains will be cooler."
+        },
+        {
+          "speaker": "M",
+          "text": "Good point. Let's go hiking then."
+        }
+      ],
+      "question": "Why do they choose the mountains?",
+      "questionZh": "他们为什么选择山区？",
+      "choices": [
+        "It is closer",
+        "It is cheaper",
+        "The beach is closed",
+        "It will be cooler there"
+      ],
+      "answer": 3,
+      "translation": "男：这个周末我们去海边还是去山里？女：天气会很热，山里会凉快一些。男：有道理，那我们去爬山吧。",
+      "explanation": "关键句是 “The mountains will be cooler”。正确答案“It will be cooler there”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-189",
+      "type": "message",
+      "topic": "公司IT部门的通知",
+      "script": "Hello, this is IT support. We noticed your laptop has not been updated for two months. Please restart it today so that the security update can be installed.",
+      "question": "What does IT support ask the employee to do?",
+      "questionZh": "IT支持部门要求员工做什么？",
+      "choices": [
+        "Bring the laptop to the IT office",
+        "Buy a new laptop",
+        "Restart the laptop to install an update",
+        "Change the password"
+      ],
+      "answer": 2,
+      "translation": "你好，这里是IT支持。我们发现你的笔记本电脑已经两个月没有更新了。请今天重启电脑，以便安装安全更新。",
+      "explanation": "关键句是 “Please restart it today so that the security update can be installed”。正确答案“Restart the laptop to install an update”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-190",
+      "type": "conversation",
+      "topic": "在便利店付款",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Can I pay with my phone?"
+        },
+        {
+          "speaker": "M",
+          "text": "Yes. Please hold it over the reader."
+        },
+        {
+          "speaker": "W",
+          "text": "Hmm, it's not working."
+        },
+        {
+          "speaker": "M",
+          "text": "Try again. Sometimes it takes a second."
+        }
+      ],
+      "question": "What does the man tell the woman to do?",
+      "questionZh": "男士让女士做什么？",
+      "choices": [
+        "Try holding the phone over the reader again",
+        "Restart her phone",
+        "Pay in cash",
+        "Use a credit card"
+      ],
+      "answer": 0,
+      "translation": "女：可以用手机付款吗？男：可以，请把手机放在读卡器上方。女：嗯，好像不行。男：再试一次，有时候需要一会儿。",
+      "explanation": "关键句是 “Try again. Sometimes it takes a second”。正确答案“Try holding the phone over the reader again”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-191",
+      "type": "talk",
+      "topic": "酒店退房说明",
+      "script": "Check-out time is eleven a.m. If you would like a late check-out until two p.m., there is an extra charge of 3,000 yen. You can leave your luggage at the front desk after checking out.",
+      "question": "What can guests do after checking out?",
+      "questionZh": "客人退房后可以做什么？",
+      "choices": [
+        "Stay in the room until 2 p.m. for free",
+        "Use the pool",
+        "Leave their luggage at the front desk",
+        "Have a free lunch"
+      ],
+      "answer": 2,
+      "translation": "退房时间是上午十一点。如果想延迟到下午两点退房，需额外支付3000日元。退房后可以把行李寄存在前台。",
+      "explanation": "关键句是 “You can leave your luggage at the front desk after checking out”。正确答案“Leave their luggage at the front desk”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-192",
+      "type": "conversation",
+      "topic": "讨论下雨的通勤",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "The trains were packed this morning because of the rain."
+        },
+        {
+          "speaker": "W",
+          "text": "I know. I took the bus instead, but it was also slow."
+        },
+        {
+          "speaker": "M",
+          "text": "Maybe we should leave earlier on rainy days."
+        }
+      ],
+      "question": "What does the man suggest?",
+      "questionZh": "男士建议什么？",
+      "choices": [
+        "Taking a taxi",
+        "Leaving earlier on rainy days",
+        "Buying a car",
+        "Working from home"
+      ],
+      "answer": 1,
+      "translation": "男：今天早上因为下雨电车挤得要命。女：我知道，我改坐了公交车，但也很慢。男：也许下雨天我们应该早点出门。",
+      "explanation": "Maybe we should leave earlier on rainy days。packed 是“挤满的”。"
+    },
+    {
+      "id": "el-193",
+      "type": "announcement",
+      "topic": "快递柜取件",
+      "script": "Your parcel has been delivered to the locker at Green Station. It will be kept for three days. After that, it will be returned to the sender.",
+      "question": "How long will the parcel be kept?",
+      "questionZh": "包裹会保存多久？",
+      "choices": [
+        "One day",
+        "Until it is collected",
+        "One week",
+        "Three days"
+      ],
+      "answer": 3,
+      "translation": "您的包裹已送到绿站的快递柜，将保存三天。三天后将退回寄件人。",
+      "explanation": "关键句是 “It will be kept for three days”。正确答案“Three days”就是根据这句话判断的，意思请对照上面的中文翻译。"
+    },
+    {
+      "id": "el-194",
+      "type": "conversation",
+      "topic": "讨论早起",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "How do you wake up so early every day?"
+        },
+        {
+          "speaker": "M",
+          "text": "I go to bed at ten and keep my phone in another room."
+        },
+        {
+          "speaker": "W",
+          "text": "Why another room?"
+        },
+        {
+          "speaker": "M",
+          "text": "So I don't look at it in bed."
+        }
+      ],
+      "question": "Why does the man keep his phone in another room?",
+      "questionZh": "男士为什么把手机放在另一个房间？",
+      "choices": [
+        "Because it is too loud",
+        "So he doesn't use it in bed",
+        "To charge it faster",
+        "So his family can use it"
+      ],
+      "answer": 1,
+      "translation": "女：你怎么每天都能起这么早？男：我十点睡觉，把手机放在另一个房间。女：为什么放在另一个房间？男：这样我在床上就不会看手机了。",
+      "explanation": "So I don't look at it in bed，为了不在床上看手机。"
+    },
+    {
+      "id": "el-195",
+      "type": "announcement",
+      "topic": "商场儿童走失",
+      "script": "We are looking for a five-year-old boy named Ken. He is wearing a blue T-shirt and a yellow cap. If you see him, please tell any member of staff.",
+      "question": "What is the boy wearing?",
+      "questionZh": "男孩穿着什么？",
+      "choices": [
+        "A yellow T-shirt and a blue cap",
+        "A white T-shirt",
+        "A red jacket",
+        "A blue T-shirt and a yellow cap"
+      ],
+      "answer": 3,
+      "translation": "我们正在寻找一名叫健的五岁男孩。他穿着蓝色T恤，戴着黄色帽子。如果您看到他，请告诉任何一位工作人员。",
+      "explanation": "注意颜色对应：blue T-shirt（蓝色T恤）和 yellow cap（黄色帽子），第一个选项把颜色弄反了。"
+    },
+    {
+      "id": "el-196",
+      "type": "message",
+      "topic": "房屋中介的留言",
+      "script": "Hi, this is Tom from City Homes. The apartment you liked is still available. The owner agreed to lower the rent by 5,000 yen. Please let me know by tomorrow if you want it.",
+      "question": "What good news does Tom have?",
+      "questionZh": "汤姆带来了什么好消息？",
+      "choices": [
+        "The rent will be lower",
+        "The apartment is bigger than expected",
+        "The deposit is free",
+        "The owner will paint the walls"
+      ],
+      "answer": 0,
+      "translation": "你好，我是城市房屋的汤姆。你喜欢的那套公寓还在。房东同意把房租降低5000日元。如果你想要的话，请在明天之前告诉我。",
+      "explanation": "The owner agreed to lower the rent by 5,000 yen，房东同意降房租。"
+    },
+    {
+      "id": "el-197",
+      "type": "conversation",
+      "topic": "在餐厅换座位",
+      "script": [
+        {
+          "speaker": "M",
+          "text": "Excuse me, could we move to a table by the window?"
+        },
+        {
+          "speaker": "W",
+          "text": "Of course. Is there a problem with this one?"
+        },
+        {
+          "speaker": "M",
+          "text": "It's a bit too close to the air conditioner. It's quite cold."
+        },
+        {
+          "speaker": "W",
+          "text": "I'm sorry. Please follow me."
+        }
+      ],
+      "question": "Why does the man want to change tables?",
+      "questionZh": "男士为什么想换桌？",
+      "choices": [
+        "The table is dirty",
+        "It is too noisy",
+        "It is too cold near the air conditioner",
+        "He wants a bigger table"
+      ],
+      "answer": 2,
+      "translation": "男：打扰一下，我们可以换到靠窗的桌子吗？女：当然可以。这张桌子有什么问题吗？男：离空调有点太近了，很冷。女：抱歉，请跟我来。",
+      "explanation": "It's a bit too close to the air conditioner. It's quite cold，离空调太近，很冷。"
+    },
+    {
+      "id": "el-198",
+      "type": "talk",
+      "topic": "健康检查结果的说明",
+      "script": "Your results show that your blood pressure is slightly high. Try to reduce salt in your meals and get some exercise. We will check it again in three months.",
+      "question": "When will the blood pressure be checked again?",
+      "questionZh": "什么时候再检查血压？",
+      "choices": [
+        "In one month",
+        "In three months",
+        "In a year",
+        "Next week"
+      ],
+      "answer": 1,
+      "translation": "你的检查结果显示血压稍微偏高。请尽量减少饭菜中的盐分，并适当运动。我们三个月后再检查一次。",
+      "explanation": "We will check it again in three months，三个月后复查。"
+    },
+    {
+      "id": "el-199",
+      "type": "conversation",
+      "topic": "询问会议记录",
+      "script": [
+        {
+          "speaker": "W",
+          "text": "Did anyone take notes at yesterday's meeting?"
+        },
+        {
+          "speaker": "M",
+          "text": "I did. I'll share them in the team folder this afternoon."
+        },
+        {
+          "speaker": "W",
+          "text": "Thanks. Could you also add the action items?"
+        },
+        {
+          "speaker": "M",
+          "text": "Sure, I'll list who is doing what."
+        }
+      ],
+      "question": "Where will the man share the notes?",
+      "questionZh": "男士会把记录分享到哪里？",
+      "choices": [
+        "In a printed handout",
+        "By email to the client",
+        "In the team folder",
+        "On the whiteboard"
+      ],
+      "answer": 2,
+      "translation": "女：昨天的会议有人做记录了吗？男：我做了，今天下午我会把它放到团队文件夹里。女：谢谢。能把待办事项也加上吗？男：好的，我会列出谁负责做什么。",
+      "explanation": "I'll share them in the team folder this afternoon。action items 是“待办事项”。"
+    },
+    {
+      "id": "el-200",
+      "type": "announcement",
+      "topic": "港口渡轮",
+      "script": "The 3:30 ferry to Green Island is canceled due to high waves. The next ferry will leave at 5:00 if the weather improves. Please check the board for updates.",
+      "question": "Why is the 3:30 ferry canceled?",
+      "questionZh": "3点半的渡轮为什么取消？",
+      "choices": [
+        "Engine trouble",
+        "High waves",
+        "Not enough passengers",
+        "A holiday schedule"
+      ],
+      "answer": 1,
+      "translation": "开往绿岛的3点30分渡轮因风浪太大取消。如果天气好转，下一班渡轮将于5点出发。请留意公告牌上的最新信息。",
+      "explanation": "canceled due to high waves，因为浪太高取消。"
     }
   ]
 }
