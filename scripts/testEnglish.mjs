@@ -58,6 +58,7 @@ test("記録のキーは勉強者ごと・同期の対象", () => {
 
 test("id の頭で部分を見分ける", () => {
   assert.equal(P.partOf("cet6-0001"), "vocab");
+  ["cet4-0001", "biz-0001", "it-0001", "day-0001"].forEach((x) => assert.equal(P.partOf(x), "vocab"));
   assert.equal(P.partOf("el-001"), "listening");
   assert.equal(P.partOf("er-f01-q1"), "reading");
   assert.equal(P.partOf("ed-001-p2"), "dialogue");
@@ -118,7 +119,7 @@ test("バックアップ：形のちがうファイルは読まない、読む�
 });
 
 test("データの id はどれも部分を見分けられる（錯題本から引ける）", () => {
-  data("vocab.json").vocab.forEach((w) => assert.equal(P.partOf(w.id), "vocab"));
+  data("books.json").books.forEach((b) => data(b.file).vocab.forEach((w) => assert.equal(P.partOf(w.id), "vocab")));
   data("listening.json").listening.forEach((l) => assert.equal(P.partOf(l.id), "listening"));
   data("reading.json").reading.forEach((a) => a.questions.forEach((q) => assert.equal(P.partOf(q.id), "reading")));
   data("dialogue.json").dialogue.forEach((s) => s.practice.forEach((p) => assert.equal(P.partOf(p.id), "dialogue")));

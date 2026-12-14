@@ -17,7 +17,7 @@ import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const load = (f) => JSON.parse(readFileSync(join(root, "src/data/english", f), "utf8"));
-const V = load("vocab.json");
+const BOOKS = load("books.json").books;
 const L = load("listening.json");
 const R = load("reading.json");
 const D = load("dialogue.json");
@@ -47,28 +47,36 @@ function choices(list, answer, where, min = 3, max = 4) {
   if (!Number.isInteger(answer) || answer < 0 || answer >= list.length) err(`${where}：answer が範囲外`);
 }
 
-/* ---------- 単語 ---------- */
-const words = new Set();
-if (!Number.isInteger(V.unitSize) || V.unitSize < 1) err("vocab.unitSize がない");
-V.vocab.forEach((w, i) => {
-  const where = `単語 ${w.id || i}`;
-  id(w.id, /^cet6-\d{4}$/, where);
-  if (w.id !== `cet6-${String(i + 1).padStart(4, "0")}`) err(`${where}：id が連番でない（${i + 1} 番目）`);
-  en(w.word, `${where} word`);
-  const k = String(w.word || "").toLowerCase();
-  if (words.has(k)) err(`${where}：同じ語「${w.word}」がある`);
-  words.add(k);
-  if (!str(w.phonetic) || /^\/|\/$/.test(w.phonetic)) err(`${where}：phonetic がない（前後の / は書かない）`);
-  if (!str(w.pos) || !/^(n|v|vt|vi|adj|adv|prep|conj|pron|num|int)\.(\/(n|v|vt|vi|adj|adv|prep|conj|pron|num|int)\.)*$/.test(w.pos)) err(`${where}：pos「${w.pos}」の形がちがう（n. v. adj. adv. など）`);
-  zh(w.meaning, `${where} meaning`);
-  if (!w.example) err(`${where}：example がない`);
-  else {
-    en(w.example.en, `${where} example.en`);
-    zh(w.example.zh, `${where} example.zh`);
-    const stem = k.replace(/(e|y)$/, "").slice(0, Math.max(3, Math.min(5, k.length - 1)));
-    if (str(w.example.en) && !w.example.en.toLowerCase().includes(stem)) warns.push(`${where}：例文に「${w.word}」が見当たらない`);
-  }
-});
+/* ---------- 単語（単語帳ごと。同じ語は単語帳の中だけで見る） ---------- */
+const POS = /^(n|v|vt|vi|adj|adv|prep|conj|pron|num|int)\.(\/(n|v|vt|vi|adj|adv|prep|conj|pron|num|int)\.)*$/;
+const VB = {};
+if (new Set(BOOKS.map((b) => b.prefix)).size !== BOOKS.length) err("books.json：prefix が重複");
+for (const b of BOOKS) {
+  const V = (VB[b.id] = load(b.file));
+  const words = new Set();
+  if (!Number.isInteger(V.unitSize) || V.unitSize < 1) err(`${b.file}.unitSize がない`);
+  if (!Array.isArray(V.vocab) || !V.vocab.length) { err(`${b.file}：vocab がない（単語帳は 1 語以上）`); continue; }
+  const re = new RegExp(`^${b.prefix}\\d{4}$`);
+  V.vocab.forEach((w, i) => {
+    const where = `単語 ${w.id || `${b.id} ${i}`}`;
+    id(w.id, re, where);
+    if (w.id !== `${b.prefix}${String(i + 1).padStart(4, "0")}`) err(`${where}：id が連番でない（${i + 1} 番目）`);
+    en(w.word, `${where} word`);
+    const k = String(w.word || "").toLowerCase();
+    if (words.has(k)) err(`${where}：同じ語「${w.word}」がある`);
+    words.add(k);
+    if (!str(w.phonetic) || /^\/|\/$/.test(w.phonetic)) err(`${where}：phonetic がない（前後の / は書かない）`);
+    if (!str(w.pos) || !POS.test(w.pos)) err(`${where}：pos「${w.pos}」の形がちがう（n. v. adj. adv. など）`);
+    zh(w.meaning, `${where} meaning`);
+    if (!w.example) err(`${where}：example がない`);
+    else {
+      en(w.example.en, `${where} example.en`);
+      zh(w.example.zh, `${where} example.zh`);
+      const stem = k.split(" ")[0].replace(/(e|y)$/, "").slice(0, Math.max(3, Math.min(5, k.length - 1)));
+      if (str(w.example.en) && !w.example.en.toLowerCase().includes(stem)) warns.push(`${where}：例文に「${w.word}」が見当たらない`);
+    }
+  });
+}
 
 /* ---------- 听力 ---------- */
 const TYPES = ["conversation", "announcement", "message", "talk"];
@@ -154,7 +162,7 @@ D.dialogue.forEach((s, i) => {
 /* ---------- 結果 ---------- */
 const nScenes = D.dialogue.length;
 const cats = (list) => Object.entries(list.reduce((m, x) => ((m[x.category] = (m[x.category] || 0) + 1), m), {})).map(([k, v]) => `${k} ${v}`).join("・");
-console.log(`单词 ${V.vocab.length} 語（${Math.ceil(V.vocab.length / V.unitSize)} 組、目標 ${V.meta.target}）`);
+BOOKS.forEach((b) => { const V = VB[b.id]; console.log(`单词・${b.label} ${V.vocab.length} 語（${Math.ceil(V.vocab.length / V.unitSize)} 組、目標 ${V.meta.target}）`); });
 console.log(`听力 ${L.listening.length} 問（目標 ${L.meta.target}）`);
 console.log(`阅读 ${R.reading.length} 篇（${cats(R.reading)}、目標 ${R.meta.target}）・設問 ${R.reading.reduce((n, a) => n + a.questions.length, 0)}`);
 console.log(`会话 ${nScenes} 場面（${cats(D.dialogue)}、目標 ${D.meta.target}）・練習 ${D.dialogue.reduce((n, s) => n + s.practice.length, 0)}`);
