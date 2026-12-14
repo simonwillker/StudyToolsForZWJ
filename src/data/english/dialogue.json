@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "title": "会话：日常水平",
+    "note": "日常生活场景的会话。全部为原创。",
+    "target": 80
+  },
+  "categories": {
+    "greeting": "打招呼・社交",
+    "shopping": "购物",
+    "restaurant": "餐厅",
+    "transport": "交通",
+    "hospital": "医院・药店",
+    "work": "工作",
+    "phone": "电话",
+    "travel": "旅行・酒店",
+    "life": "生活服务"
+  },
+  "dialogue": [
+    {
+      "id": "ed-001",
+      "category": "greeting",
+      "title": "Meeting a New Neighbor",
+      "titleZh": "认识新邻居",
+      "setting": "在公寓楼的电梯前",
+      "lines": [
+        { "speaker": "A", "en": "Hi, I don't think we've met. I'm Lin. I just moved into 502.", "zh": "你好，我们好像没见过。我叫林，刚搬进502。" },
+        { "speaker": "B", "en": "Oh, welcome! I'm Sarah from 504. How are you settling in?", "zh": "哦，欢迎！我是504的莎拉。你安顿得怎么样了？" },
+        { "speaker": "A", "en": "Pretty well, thanks. I'm still unpacking boxes, though.", "zh": "挺好的，谢谢。不过我还在拆箱子。" },
+        { "speaker": "B", "en": "If you need anything, just knock on my door.", "zh": "如果需要什么，敲我的门就行。" },
+        { "speaker": "A", "en": "That's very kind of you. By the way, which day is garbage day?", "zh": "你真好。顺便问一下，哪天扔垃圾？" },
+        { "speaker": "B", "en": "Burnable trash goes out on Tuesdays and Fridays.", "zh": "可燃垃圾在每周二和周五扔。" }
+      ],
+      "expressions": [
+        { "en": "I don't think we've met.", "zh": "我们好像没见过。", "note": "主动和陌生人打招呼时的自然开场白" },
+        { "en": "How are you settling in?", "zh": "你安顿得怎么样了？", "note": "settle in = 适应新环境、安顿下来" },
+        { "en": "That's very kind of you.", "zh": "你真好／太感谢了。" },
+        { "en": "By the way, ...", "zh": "顺便问一下……", "note": "转换话题时使用" }
+      ],
+      "practice": [
+        { "id": "ed-001-p1", "type": "fill", "q": "A: How are you ___ in? B: Pretty well, thanks.", "qZh": "你安顿得怎么样了？——挺好的，谢谢。", "choices": ["settling", "setting", "sitting", "selling"], "answer": 0, "explain": "settle in 表示“安顿下来、适应新环境”，进行时是 settling in。" },
+        { "id": "ed-001-p2", "type": "respond", "q": "If you need anything, just knock on my door.", "qZh": "如果需要什么，敲我的门就行。", "choices": ["That's very kind of you.", "No, I don't need a door.", "You're welcome.", "I'm sorry to hear that."], "answer": 0, "explain": "对方提供帮助时，用 That's very kind of you. 表示感谢。You're welcome 是回应别人道谢时说的。" }
+      ]
+    },
+    {
+      "id": "ed-002",
+      "category": "shopping",
+      "title": "Returning a Shirt",
+      "titleZh": "退换衬衫",
+      "setting": "在服装店的收银台",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, I bought this shirt last week, but it's too small.", "zh": "打扰一下，我上周买了这件衬衫，但是太小了。" },
+        { "speaker": "B", "en": "I'm sorry about that. Do you have the receipt?", "zh": "很抱歉。您有收据吗？" },
+        { "speaker": "A", "en": "Yes, here it is. Could I exchange it for a larger size?", "zh": "有，在这儿。可以换大一号的吗？" },
+        { "speaker": "B", "en": "Let me check... I'm afraid we're out of large in blue.", "zh": "我查一下……恐怕蓝色的大号卖完了。" },
+        { "speaker": "A", "en": "Then I'd like a refund, please.", "zh": "那我想退款。" },
+        { "speaker": "B", "en": "Sure. The money will go back to your card in a few days.", "zh": "好的。钱会在几天内退回您的卡上。" }
+      ],
+      "expressions": [
+        { "en": "Could I exchange it for ...?", "zh": "可以换成……吗？" },
+        { "en": "We're out of ...", "zh": "……卖完了／没有了" },
+        { "en": "I'd like a refund.", "zh": "我想退款。" },
+        { "en": "Do you have the receipt?", "zh": "您有收据吗？" }
+      ],
+      "practice": [
+        { "id": "ed-002-p1", "type": "fill", "q": "I'm afraid we're ___ of large in blue.", "qZh": "恐怕蓝色的大号卖完了。", "choices": ["out", "off", "over", "away"], "answer": 0, "explain": "be out of ... 表示“用完了、卖完了”。" },
+        { "id": "ed-002-p2", "type": "respond", "q": "Do you have the receipt?", "qZh": "您有收据吗？", "choices": ["Yes, here it is.", "Yes, I received it.", "No, it's too small.", "Here you go to the shop."], "answer": 0, "explain": "递东西给对方时说 Here it is. / Here you are.。" }
+      ]
+    },
+    {
+      "id": "ed-003",
+      "category": "restaurant",
+      "title": "Ordering at a Restaurant",
+      "titleZh": "在餐厅点菜",
+      "setting": "在一家西餐厅",
+      "lines": [
+        { "speaker": "A", "en": "Are you ready to order?", "zh": "您准备好点菜了吗？" },
+        { "speaker": "B", "en": "Almost. What do you recommend?", "zh": "差不多了。你有什么推荐的？" },
+        { "speaker": "A", "en": "The grilled salmon is very popular today.", "zh": "今天的烤三文鱼很受欢迎。" },
+        { "speaker": "B", "en": "Sounds good. I'll have that. Does it come with a salad?", "zh": "听起来不错。我就要这个。配沙拉吗？" },
+        { "speaker": "A", "en": "Yes, it comes with a side salad. Anything to drink?", "zh": "是的，配一份小沙拉。要喝点什么吗？" },
+        { "speaker": "B", "en": "Just water, please. And could we have the bill a bit early? We're in a hurry.", "zh": "水就行，谢谢。还有，能早点给我们账单吗？我们赶时间。" }
+      ],
+      "expressions": [
+        { "en": "Are you ready to order?", "zh": "您准备好点菜了吗？" },
+        { "en": "What do you recommend?", "zh": "你有什么推荐的？" },
+        { "en": "I'll have that.", "zh": "我就要这个。" },
+        { "en": "Does it come with ...?", "zh": "配……吗？／附带……吗？" },
+        { "en": "Could we have the bill?", "zh": "可以结账吗？", "note": "美国英语也常说 check" }
+      ],
+      "practice": [
+        { "id": "ed-003-p1", "type": "fill", "q": "Does it ___ with a salad?", "qZh": "配沙拉吗？", "choices": ["come", "go", "take", "make"], "answer": 0, "explain": "come with ... 表示“附带、配有”。" },
+        { "id": "ed-003-p2", "type": "respond", "q": "Anything to drink?", "qZh": "要喝点什么吗？", "choices": ["Just water, please.", "I'm full, thanks for the bill.", "It's delicious.", "Yes, I'm ready to order."], "answer": 0, "explain": "回答饮料时用 Just water, please. 等。" }
+      ]
+    },
+    {
+      "id": "ed-004",
+      "category": "transport",
+      "title": "Asking for Directions to the Station",
+      "titleZh": "问去车站的路",
+      "setting": "在街上",
+      "lines": [
+        { "speaker": "A", "en": "Excuse me, could you tell me how to get to the station?", "zh": "打扰一下，您能告诉我怎么去车站吗？" },
+        { "speaker": "B", "en": "Sure. Go straight down this street and turn left at the second traffic light.", "zh": "当然。沿着这条街直走，在第二个红绿灯左转。" },
+        { "speaker": "A", "en": "Is it far from here?", "zh": "离这儿远吗？" },
+        { "speaker": "B", "en": "Not really. It's about a ten-minute walk.", "zh": "不太远。走路大约十分钟。" },
+        { "speaker": "A", "en": "Great. Thank you so much.", "zh": "太好了，非常感谢。" },
+        { "speaker": "B", "en": "No problem. You can't miss it. It's right across from a big bookstore.", "zh": "不客气。你一定能找到。就在一家大书店的正对面。" }
+      ],
+      "expressions": [
+        { "en": "Could you tell me how to get to ...?", "zh": "您能告诉我怎么去……吗？" },
+        { "en": "Turn left at the second traffic light.", "zh": "在第二个红绿灯左转。" },
+        { "en": "It's about a ten-minute walk.", "zh": "走路大约十分钟。" },
+        { "en": "You can't miss it.", "zh": "你一定能找到（很显眼）。" }
+      ],
+      "practice": [
+        { "id": "ed-004-p1", "type": "fill", "q": "It's about a ten-minute ___.", "qZh": "走路大约十分钟。", "choices": ["walk", "walking", "walks", "walked"], "answer": 0, "explain": "a ten-minute walk 中 ten-minute 作形容词，walk 是名词“步行路程”。" },
+        { "id": "ed-004-p2", "type": "respond", "q": "Is it far from here?", "qZh": "离这儿远吗？", "choices": ["Not really. It's about a ten-minute walk.", "Yes, turn it on.", "It's a far station, thanks.", "No, I'm not from here."], "answer": 0, "explain": "问距离时，用 Not really. + 所需时间 来回答最自然。" }
+      ]
+    }
+  ]
+}
