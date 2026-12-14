@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { LEARNERS } from "./learner";
-import { getDailySummaries } from "./studyLog";
+import { getDailySummaries, displayAppName } from "./studyLog";
 
 /* ============================================================
    勉強履歴：日ごとに、何をどれだけ勉強したかを一覧する。
@@ -160,7 +160,7 @@ export default function StudyHistory({ learner, onBack }) {
                 <div key={i} className="sh-run">
                   <div className="sh-run-top">
                     <div>
-                      <div className="sh-run-app">{x.app}</div>
+                      <div className="sh-run-app">{displayAppName(x.app)}</div>
                       <div>
                         <span className="sh-run-label">{x.label}</span>
                         <span className="sh-run-round">第{x.round}回</span>

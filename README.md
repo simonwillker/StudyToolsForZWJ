@@ -4,9 +4,19 @@
 
 - **きょうのドリル（Daily Drill）**：小学生向けの日常学習ドリル（v1.60.0〜 アプリ選択画面には出していない。`src/learner.js` の `HIDDEN_APPS` から外せば戻る）
 - **英検マスター（EIKEN Master）**：英検5級〜1級対応の総合学習アプリ
-- **Claude 認定**：Claude 認定資格の対策。中で資格を選ぶ（CCAO-F：Associate – Foundations／CCAR-F：Architect – Foundations／CCDV-F：Developer – Foundations／CCAR-P：Architect – Professional）
+- **Claude勉強**（v1.79.0 で「Claude 認定」から名前を変更）：Claude 認定資格の対策。中で資格を選ぶ（CCAO-F：Associate – Foundations／CCAR-F：Architect – Foundations／CCDV-F：Developer – Foundations／CCAR-P：Architect – Professional）
 - **Sapix**：学年 → 科目（算数・国語・理科・社会・英語）→ 単元の順に選ぶ。いまは4年（算数・国語・社会・理科は小4 冬期講習相当、英語は英検5級〜4級程度）。算数 19 単元・国語 12 単元・社会 15 単元・理科 15 単元・英語 10 単元（各 20 問、計 1,420 問、オリジナル問題）
 - **🗓 スケジュール管理**（v1.48.0〜）：週ごとに毎日の学習内容を自分で決めて、開始・終了の時刻と状態を記録する（全員が使える）
+
+## 🎬 CapCut 学習（v1.79.0〜、ZY と Guest）
+
+CapCut（剪映国际版）の使い方を中国語で学ぶアプリ。操作名・ボタン名は「中文 English」で併記し、主に桌面版（Windows / Mac）と手机版、違うところは网页版も注記。
+- **2.1 功能介绍**（5 章）：界面与基础剪辑（分割・删除・变速・比例/画布）／文字・字幕・贴纸（自动字幕・SRT/TXT 导出）／特效・转场・滤镜・调色／音频（音乐・音效・录音旁白・文本朗读・降噪）／进阶（关键帧・画中画・抠像・模板・导出设置）
+- **2.2 如何使用・编辑**（3 章）：新建项目→导入→剪辑→字幕→音乐→转场特效→调色→导出 の手順、実戦レシピ（9:16 短视频・旁白解说・Vlog・屏幕录制）、快捷键・小技巧・常见问题
+- 各節に「学过了」チェック、各章に確認クイズ（選択肢はまぜて出す。8 割以上で合格）。章カードと全体の進み具合を表示
+- 記録：`capcutProgressV1`（勉強者ごと・GitHub 同期の対象）、画面下の「学习记录备份」で書き出し・読み込み（今の記録と合わせる）。クイズの正誤は勉強履歴に「CapCut 学習」として残る
+- データ：`src/data/capcut/capcut.json`。`meta.sources` に参照した capcut.com の公式ページ、`meta.checkedAt` に確認日。料金・Pro 機能・版による違いは断定しない。公式の画像は使わない（界面の図は自作の SVG）
+- 検証：`npm run validate:capcut`（構成・クイズ・参照・確認日）、`npm run test:capcut`（表示する勉強者・保存・進み具合・バックアップ）
 
 ## 💬 家族の伝言板（v1.63.0〜）
 
@@ -45,7 +55,7 @@
 ## 勉強者の選択と勉強履歴
 
 - **勉強者を選んでから始める**：起動するたびに「だれが勉強しますか？」の画面で **ZWJ / ZY / Guest** から選びます（`src/learner.js`）。選んだ人はそのタブのあいだ覚えていて、アプリ選択画面の「勉強者を切りかえる」で変えられます。アプリの中では画面左下に今の勉強者が出ます。
-- **勉強者ごとに使うアプリが分かれる**（v1.38.0〜）：**ZY は Claude 認定だけ**、**ZWJ は Claude 認定以外**（きょうのドリル・英検マスター・Sapix）、Guest はおためしなので全部がアプリ選択画面に出ます。📅 勉強履歴はだれでも開けます。決まりは `src/learner.js` の `LEARNERS[].apps`。「最後に開いたアプリ」も勉強者ごとに覚えます（ZWJ は以前からのキー `studyToolsActiveApp`、ほかは `studyToolsActiveApp::ZY` など）。`npm run test:learner-apps` で確認。
+- **勉強者ごとに使うアプリが分かれる**（v1.38.0〜）：**ZY は Claude勉強（旧 Claude 認定）と 🎬 CapCut 学習**（v1.79.0〜。スケジュール・伝言板はみんな）、**ZWJ は Claude 認定以外**（きょうのドリル・英検マスター・Sapix）、Guest はおためしなので全部がアプリ選択画面に出ます。📅 勉強履歴はだれでも開けます。決まりは `src/learner.js` の `LEARNERS[].apps`。「最後に開いたアプリ」も勉強者ごとに覚えます（ZWJ は以前からのキー `studyToolsActiveApp`、ほかは `studyToolsActiveApp::ZY` など）。`npm run test:learner-apps` で確認。
 - **ZWJ の Claude 認定の記録は ZY に写す**（v1.38.0）：ZY をはじめて選んだとき、ZWJ として残っていた Claude 認定の記録（学習記録・錯題本・模試の結果・頻出単語・聞いた記録）と、勉強履歴のうち Claude 認定の回を ZY に 1 回だけコピーします（`src/learnerCopy.js`）。ZWJ の分は消しません。ZY にすでに Claude 認定の記録があるときは写しません。端末ごとに 1 回なので、iPad と iPhone それぞれで ZY を選ぶと、それぞれの端末の記録が写ります。
 - **学習記録は勉強者ごと**：英検マスター・Claude 認定（資格ごと）の学習記録・復習リスト・模試結果は、勉強者ごとに別々に保存されます。ZWJ はこれまでと同じ保存先を使うので、今までの記録はそのまま ZWJ の記録になります（ほかの人は `<キー>::ZY` のように名前つきのキー）。
 - **記録の同期（GitHub、v1.40.0〜）**：アプリ選択画面の「☁️ 記録の同期（GitHub）」で、非公開リポジトリ（例：`simonwillker/StudyToolsData`）とトークンを端末ごとに 1 回入れると、iPad・iPhone・PC のどれで勉強しても同じ記録になります（`src/cloudSync.js`・`src/CloudSyncPanel.jsx`）。
@@ -257,9 +267,9 @@ Claude 認定（CCAO-F）と同じしくみです。「単語・熟語」「常�
 - 出題データは分野別ドリルが `src/data/eikenApp/*.json`、模擬テストが `src/data/eikenTest/*.json` に分離されています。スキーマや追加方法はそれぞれの `README.md` を参照してください。
 - データを追加したら `npm run validate` で検証できます（`validate:app` は単語・分野別ドリル、`validate:test` は模擬テスト）。v1.49.1〜 は最初に全データ共通の「同じ選択肢が 2 つないか」を調べます（`validate:choices`、`scripts/validateChoices.mjs`）。
 
-## Claude 認定（v1.33.0〜：CCAO-F と CCAR-F、v1.36.0〜 CCDV-F）
+## Claude勉強（旧「Claude 認定」。v1.33.0〜：CCAO-F と CCAR-F、v1.36.0〜 CCDV-F）
 
-アプリ選択画面の「**Claude 認定**」1 枚から使います（v1.31.0 までの「CCAO-F 対策」カード）。中で資格を選び、どの資格も同じ画面（`src/claudeCert/CertApp.jsx`）で **ドメイン練習・模擬試験・考点讲义・考点別の成績と弱点練習・錯題本（今日の復習）・合格予測・頻出単語・音声読み上げ／音声モード・バックアップ** が使えます。
+アプリ選択画面の「**Claude勉強**」1 枚から使います（v1.31.0 までの「CCAO-F 対策」カード、v1.78.0 までの「Claude 認定」カード。v1.79.0 で表示名だけ変更し、app id `claudeCert`・保存キー・記録はそのまま。勉強履歴は保存してある「CCAO-F 対策」などを「Claude勉強（CCAO-F）」と表示）。中で資格を選び、どの資格も同じ画面（`src/claudeCert/CertApp.jsx`）で **ドメイン練習・模擬試験・考点讲义・考点別の成績と弱点練習・錯題本（今日の復習）・合格予測・頻出単語・音声読み上げ／音声モード・バックアップ** が使えます。
 
 - **データの置き場所**：`src/data/claudeCert/<資格>/`（`meta.json`・`lessons.json`・`d1-*.json`…・`glossary.json`・`vocab.json`）。資格の一覧と画面の文言は `src/claudeCert/certs.js`。資格を足すときは、ここに 1 件足してデータのフォルダを置きます。
 - **学習記録は資格ごと・勉強者ごと**：キーは `<資格の頭>ProgressV1` など（`src/claudeCert/certState.js`）。**CCAO-F は以前の `ccaof*` キーのまま**なので、v1.31.0 までの学習記録・錯題本・模試の結果・頻出単語・バックアップファイルはそのまま使えます。CCAR-F は `ccarf*`、CCDV-F は `ccdvf*`。前回「CCAO-F 対策」を開いていた人は、初回は CCAO-F が直接開きます（アプリ id `ccaof` → `claudeCert` に移行）。

@@ -19,7 +19,8 @@ const NORMALIZERS = { [STORAGE_KEY]: normalize, [BOARD_KEY]: normalizeBoard };
 const OTHER_FORMATS = {
   "eiken-study-backup": "これは英検マスターのバックアップです。英検の画面から読み込んでください。",
   "sapix-study-backup": "これは Sapix のバックアップです。Sapix の画面から読み込んでください。",
-  "ccaof-study-backup": "これは Claude 認定のバックアップです。Claude 認定の画面から読み込んでください。",
+  "ccaof-study-backup": "これは Claude勉強のバックアップです。Claude勉強の画面から読み込んでください。",
+  "capcut-study-backup": "これは CapCut 学習のバックアップです。CapCut 学習の画面から読み込んでください。",
 };
 
 function readKey(key, learner) {

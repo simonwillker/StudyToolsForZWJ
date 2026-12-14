@@ -35,7 +35,7 @@ export const SUBJECTS = [
   { id: "", label: "分類なし" },
   { id: "eiken", label: "英検", color: "#8A3B2F" },
   { id: "sapix", label: "Sapix", color: "#2F7A8A" },
-  { id: "claude", label: "Claude 認定", color: "#C8743D" },
+  { id: "claude", label: "Claude勉強", color: "#C8743D" },
   // v1.78.0〜 学校（柏小学）の宿題など
   { id: "kashiwa", label: "柏小学", color: "#2F6FB0" },
   { id: "other", label: "その他", color: "#5A3B8A" },

@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "title": "CapCut 学习",
+    "eyebrow": "CAPCUT VIDEO EDITING",
+    "lead": "CapCut（剪映国际版）的功能介绍和编辑方法。每一节看完后勾选「学过了」，每章末尾有确认小测验。主要讲 桌面版（Windows / Mac）和 手机版（iPhone / Android），网页版只在不同的地方注明。",
+    "platformNote": "按钮名写成「中文 English」两种。CapCut 会经常更新，菜单的位置和名称可能和你的版本不一样；找不到时，用顶部的搜索或在素材上点选后看右侧（桌面版）／底部（手机版）出现的工具。中国大陆的「剪映」是另一个 App（账号和素材不通用），大部分操作相似但不完全相同。",
+    "paidNote": "哪些功能、特效、素材需要付费（Pro）会随版本、地区和时间变化，本教程不做断定。素材上有 Pro 或皇冠标记时一般需要订阅，导出前 CapCut 会提示。",
+    "checkedAt": "2026-12-14",
+    "sources": [
+      { "label": "How to Use CapCut on PC & Mac", "url": "https://www.capcut.com/resource/how-to-use-capcut-on-pc" },
+      { "label": "Why Can't I Split the Subtitles in CapCut?（Ctrl/Cmd+B 分割）", "url": "https://www.capcut.com/help/split-the-subtiltes" },
+      { "label": "How Do I Fix Inaccurate Auto-Captions in CapCut?", "url": "https://www.capcut.com/help/auto-captions-in-capcut" },
+      { "label": "Why Do the Captions Fail to Export?（SRT / TXT）", "url": "https://www.capcut.com/help/captions-fail-to-export" },
+      { "label": "How to Add Subtitles in CapCut: Web, Mobile, Desktop", "url": "https://www.capcut.com/resource/how-to-add-subtitle-in-capcut" },
+      { "label": "How to Add Keyframes in CapCut PC", "url": "https://www.capcut.com/resource/how-to-add-keyframes-in-capcut" },
+      { "label": "Why Can't I See Keyframes in CapCut on PC?", "url": "https://www.capcut.com/help/keyframes-in-capcut-pc" },
+      { "label": "How to Remove Background in CapCut", "url": "https://www.capcut.com/resource/how-to-remove-background-in-capcut" },
+      { "label": "How to Add Overlays on CapCut", "url": "https://www.capcut.com/resource/how-to-add-capcut-overlays" },
+      { "label": "How to Edit a Video on Your Phone: Six Steps in CapCut", "url": "https://www.capcut.com/resource/how-to-edit-a-video-on-your-phone" },
+      { "label": "How to Edit Vertical Videos", "url": "https://www.capcut.com/resource/how-to-edit-vertical-videos" },
+      { "label": "How to Edit YouTube Videos（导出设置）", "url": "https://www.capcut.com/resource/how-to-edit-youtube-videos" }
+    ]
+  },
+  "parts": [
+    { "id": "features", "title": "2.1 功能介绍", "lead": "CapCut 能做什么、用在什么地方、在哪里找到。" },
+    { "id": "howto", "title": "2.2 如何使用・编辑", "lead": "从新建项目到导出的完整步骤、常见作品的做法、小技巧和常见问题。" }
+  ],
+  "chapters": [
+    {
+      "id": "basics",
+      "part": "features",
+      "icon": "✂️",
+      "title": "界面与基础剪辑",
+      "lead": "先认识界面，再学最常用的 剪辑・分割・删除・变速・比例。",
+      "sections": [
+        {
+          "id": "basics-ui",
+          "title": "界面：素材区・预览・时间线",
+          "body": "CapCut 的编辑界面分三块：素材和功能（媒体、音频、文字等）、预览画面、时间线（Timeline）。时间线上从左到右是时间，从上到下是轨道（track）：主轨道放主要视频，上面的轨道放画中画、文字、贴纸，下面放音频。白色竖线是播放头（playhead），很多操作都以它的位置为准。",
+          "where": {
+            "desktop": "左上：媒体 Media・音频 Audio・文本 Text・贴纸 Stickers・特效 Effects・转场 Transitions・滤镜 Filters 等标签；中间：播放器 Player；右上：所选素材的属性面板；下方：时间线。",
+            "mobile": "上方：预览；中间：时间线（双指缩放）；底部：工具栏（剪辑 Edit、音频 Audio、文字 Text、贴纸 Stickers、画中画 Overlay、特效 Effects、滤镜 Filters、比例 Ratio 等）。选中素材后底部会换成这段素材的工具。"
+          },
+          "tips": ["选中素材 = 工具变成「这段素材」的工具；点空白处取消选中，才会回到整体的工具。", "时间线可以放大缩小：桌面版用滑块或 Ctrl/Cmd 加滚轮，手机版用两根手指。"]
+        },
+        {
+          "id": "basics-split",
+          "title": "剪辑：分割 Split・删除 Delete・修剪・排序",
+          "body": "分割是把一段素材在播放头的位置切成两段，然后删掉不要的部分。拖动素材两端可以修剪（trim）开头和结尾；按住素材拖动可以调整顺序。",
+          "where": {
+            "desktop": "把播放头移到要切的位置，选中素材，点时间线上方的「分割 Split」按钮或按 Ctrl+B（Mac：Cmd+B）。选中要删的那段按 Delete 键。",
+            "mobile": "选中素材 → 底部「分割 Split」；选中不要的那段 → 「删除 Delete」。长按素材可以拖动换顺序。"
+          },
+          "uses": ["去掉说错的地方、空白、无聊的部分", "把长视频分成几段再重新排列"],
+          "tips": ["先分割再删除，比来回拖动边缘更准。", "删掉中间一段后，后面的素材会自动往前补上（主轨道）。"]
+        },
+        {
+          "id": "basics-speed",
+          "title": "变速 Speed：常规变速・曲线变速",
+          "body": "常规变速 Normal 让整段一起变快或变慢（例如 2x、0.5x）；曲线变速 Curve 让同一段里速度忽快忽慢，适合做「卡点」「慢动作强调」的效果。变速后声音也会变调，可以开「声音变调 / Pitch」相关选项来保持原来的音调（名称因版本而异）。",
+          "where": {
+            "desktop": "选中素材 → 右侧属性面板「变速 Speed」。",
+            "mobile": "选中素材 → 底部「变速 Speed」→ 常规变速 / 曲线变速。"
+          },
+          "uses": ["把操作演示里等待的部分加速", "把精彩瞬间做成慢动作"]
+        },
+        {
+          "id": "basics-ratio",
+          "title": "比例 Ratio・画布 Canvas / 背景 Background",
+          "body": "比例决定成片的形状：9:16 竖屏（抖音、TikTok、Reels、Shorts）、16:9 横屏（YouTube、电脑）、1:1 正方形。素材比例和项目比例不一样时，会出现黑边，可以用「画布 / 背景」填充成模糊、颜色或图片。",
+          "where": {
+            "desktop": "预览画面下方的「比例 Ratio」（或在项目设置里改）；背景在选中素材后的属性面板里（名称因版本而异）。",
+            "mobile": "不选中任何素材 → 底部「比例 Ratio」（部分版本叫 Format）；背景在「画布 Canvas / 背景 Background」。"
+          },
+          "tips": ["先定比例再开始剪，后改比例会让文字和贴纸的位置跑掉。"]
+        }
+      ],
+      "quiz": [
+        { "id": "q-basics-1", "q": "CapCut 桌面版（Windows）里，在播放头位置分割素材的快捷键是？", "choices": ["Ctrl+B", "Ctrl+S", "Ctrl+D", "Ctrl+E"], "answer": 0, "explain": "分割是 Ctrl+B（Mac 是 Cmd+B），先把播放头移到要切的位置。" },
+        { "id": "q-basics-2", "q": "要给抖音 / TikTok 做竖屏短视频，项目比例一般选？", "choices": ["16:9", "9:16", "4:3", "21:9"], "answer": 1, "explain": "竖屏短视频是 9:16。16:9 是横屏（YouTube、电脑）。" },
+        { "id": "q-basics-3", "q": "想让同一段视频里「先快后慢再快」，应该用？", "choices": ["常规变速 Normal", "曲线变速 Curve", "分割后删除", "倒放 Reverse"], "answer": 1, "explain": "曲线变速可以让同一段里速度变化；常规变速是整段一个速度。" },
+        { "id": "q-basics-4", "q": "手机版底部只显示某段素材的工具，找不到「比例」时怎么办？", "choices": ["重新安装 App", "点时间线空白处取消选中，回到整体工具栏", "先导出再改", "只能在桌面版改"], "answer": 1, "explain": "选中素材时工具栏是这段素材的工具；取消选中后才会出现比例等整体工具。" }
+      ]
+    },
+    {
+      "id": "text",
+      "part": "features",
+      "icon": "🔤",
+      "title": "文字・字幕・贴纸",
+      "lead": "加标题、自动识别字幕、导出字幕文件、加贴纸。",
+      "sections": [
+        {
+          "id": "text-add",
+          "title": "文字 Text：新建文本・文字模板・花字",
+          "body": "新建文本 Add text 后输入文字，可以改字体、颜色、描边、阴影、背景、位置和出现时间。文字模板 Text template 是做好动画和样式的标题，替换文字就能用。文字在时间线上是一条独立的轨道，拖动两端决定出现多久。",
+          "where": {
+            "desktop": "左上「文本 Text」→ 新建文本 / 文字模板，拖到时间线；右侧属性面板改样式。",
+            "mobile": "底部「文字 Text」→「新建文本 Add text」；选中文字后可改样式、动画。"
+          },
+          "uses": ["片头标题、章节标题", "强调重点、标注画面"]
+        },
+        {
+          "id": "text-captions",
+          "title": "自动字幕 Auto captions（识别字幕）",
+          "body": "CapCut 可以识别视频里的说话声音，自动生成字幕，再逐条修改错字。选择识别语言要和说话的语言一致。识别不准时，可以在自然停顿的地方把字幕分割成短句再改。",
+          "where": {
+            "desktop": "「字幕 Captions」或「文本 Text」里的自动字幕 / 识别字幕（位置因版本而异）→ 选语言 → 生成；双击字幕条修改文字。",
+            "mobile": "底部「文字 Text」→「自动字幕 Auto captions」（新版本也可能在底部单独的「字幕 Captions」）。",
+            "web": "网页版也有自动字幕，入口在左侧的字幕相关菜单。"
+          },
+          "note": "官方说明：桌面版不能只对一部分音频重新识别；识别不准时要手动修改。可用语言、次数限制和是否需要付费因版本而异。",
+          "tips": ["背景音乐太大时识别会变差：先单独识别人声，或把音乐调小再识别。", "字幕条太短（约 0.2～0.3 秒以下）时可能无法再分割。"]
+        },
+        {
+          "id": "text-export",
+          "title": "导出字幕文件（SRT / TXT）",
+          "body": "做好的字幕可以单独导出成 SRT（带时间码，可上传到 YouTube 等）或 TXT（只有文字）。在桌面版的导出窗口里，视频导出和字幕导出是分开的选项。",
+          "where": {
+            "desktop": "右上「导出 Export」→ 勾选「字幕导出 Caption Export」（而不是只勾视频导出）→ 选 SRT 或 TXT。",
+            "mobile": "手机版能否单独导出字幕文件因版本而异；需要 SRT 时建议用桌面版。"
+          },
+          "note": "官方帮助建议 SRT 用 UTF-8（不带 BOM）编码，以免在其他软件里乱码。"
+        },
+        {
+          "id": "text-stickers",
+          "title": "贴纸 Stickers・表情",
+          "body": "贴纸是可以放在画面上的小图案或动图（箭头、表情、对话框等），可以改大小、位置、角度，也可以加动画和关键帧。",
+          "where": {
+            "desktop": "左上「贴纸 Stickers」→ 拖到时间线。",
+            "mobile": "底部「贴纸 Stickers」。"
+          },
+          "uses": ["用箭头指出操作的位置", "让 Vlog 更活泼"]
+        }
+      ],
+      "quiz": [
+        { "id": "q-text-1", "q": "自动字幕识别出很多错字，最合适的处理是？", "choices": ["直接导出，不用管", "在停顿处分割字幕，再逐条修改文字", "把视频变速后再识别", "换成贴纸"], "answer": 1, "explain": "官方建议在自然停顿处分割成短句，再手动修改。" },
+        { "id": "q-text-2", "q": "想把字幕上传到 YouTube（需要时间码），应该导出哪种格式？", "choices": ["TXT", "SRT", "MP3", "PNG"], "answer": 1, "explain": "SRT 带时间码；TXT 只有文字。" },
+        { "id": "q-text-3", "q": "桌面版导出字幕文件时要注意什么？", "choices": ["在导出窗口里勾选「字幕导出 Caption Export」", "只能截图", "必须先删掉视频", "字幕会自动跟视频一起变成 SRT"], "answer": 0, "explain": "视频导出和字幕导出是分开的，要勾选字幕导出并选 SRT / TXT。" }
+      ]
+    },
+    {
+      "id": "look",
+      "part": "features",
+      "icon": "✨",
+      "title": "特效・转场・滤镜・调色",
+      "lead": "让画面更好看：转场、特效、动画、滤镜和调节。",
+      "sections": [
+        {
+          "id": "look-transitions",
+          "title": "转场 Transitions",
+          "body": "转场放在两段素材之间，让切换更自然（叠化、推移、缩放等）。可以调整转场时长，也可以一键「应用到全部」。转场不要用太多太花，一般同一个视频里用 1～2 种就够。",
+          "where": {
+            "desktop": "左上「转场 Transitions」→ 拖到两段素材的接缝处；或选中接缝后在右侧调时长。",
+            "mobile": "点两段素材之间的白色小方块 → 选转场 → 调时长。"
+          }
+        },
+        {
+          "id": "look-effects",
+          "title": "特效 Effects・动画 Animation",
+          "body": "特效分两大类：画面特效（加在一段时间上，例如闪光、模糊、复古）和人物 / 身体特效（跟着人物动，名称因版本而异）。动画是给某段素材、文字或贴纸加「入场 In・出场 Out・组合 Combo」的动作。",
+          "where": {
+            "desktop": "左上「特效 Effects」拖到时间线；动画在选中素材后右侧的「动画 Animation」。",
+            "mobile": "底部「特效 Effects」；选中素材后「动画 Animation」。"
+          }
+        },
+        {
+          "id": "look-filters",
+          "title": "滤镜 Filters・调节 Adjust（调色）",
+          "body": "滤镜是一键套用的色彩风格，可以调强度。调节是自己手动调亮度、对比度、饱和度、色温、高光、阴影、锐化等。可以只调一段素材，也可以加一条「调节」轨道，让它覆盖的时间都生效。",
+          "where": {
+            "desktop": "左上「滤镜 Filters」「调节 Adjustment」拖到时间线；或选中素材后右侧「调节 Adjust」。",
+            "mobile": "底部「滤镜 Filters」「调节 Adjust」；选中素材后也有。"
+          },
+          "tips": ["先调亮度 / 白平衡（色温），再加滤镜，滤镜强度不要开太满。", "多段素材颜色不统一时，用同一个调节轨道盖住它们。"]
+        }
+      ],
+      "quiz": [
+        { "id": "q-look-1", "q": "转场 Transition 要放在哪里？", "choices": ["一段素材的正中间", "两段素材的接缝处", "音频轨道上", "导出窗口里"], "answer": 1, "explain": "转场作用在两段素材之间的切换处。" },
+        { "id": "q-look-2", "q": "想手动调亮度、对比度、色温，应该用？", "choices": ["滤镜 Filters", "调节 Adjust", "贴纸 Stickers", "变速 Speed"], "answer": 1, "explain": "调节是手动调各项数值；滤镜是一键套用的风格。" },
+        { "id": "q-look-3", "q": "给文字加「从左边飞进来」的效果，用哪个功能？", "choices": ["动画 Animation 的入场 In", "转场 Transitions", "滤镜 Filters", "比例 Ratio"], "answer": 0, "explain": "文字、贴纸、素材的进出动作用动画（入场 / 出场 / 组合）。" }
+      ]
+    },
+    {
+      "id": "audio",
+      "part": "features",
+      "icon": "🎵",
+      "title": "音频：音乐・音效・配音",
+      "lead": "加背景音乐、音效、录旁白、文字转语音，调音量。",
+      "sections": [
+        {
+          "id": "audio-music",
+          "title": "音乐 Music・音效 Sound effects",
+          "body": "可以用 CapCut 的音乐库、音效库，或导入自己的音频文件，也可以从视频里「提取音频 Extract audio」。音乐的版权规则复杂：库里的音乐能否用于商业或在某个平台发布，要看当时的授权说明，本教程不做断定。",
+          "where": {
+            "desktop": "左上「音频 Audio」→ 音乐 / 音效 / 提取音频。",
+            "mobile": "不选中素材 → 底部「音频 Audio」→ 音乐 Sounds / 音效 / 提取音频 Extract。"
+          }
+        },
+        {
+          "id": "audio-voice",
+          "title": "录音・旁白 Voiceover・文字朗读 Text to speech",
+          "body": "录音（Record / Voiceover）可以边看画面边录自己的解说。文字朗读（Text to speech）把文字变成 AI 声音。还有变声（Voice changer / 声音效果）等功能，名称和可用的声音因版本而异。",
+          "where": {
+            "desktop": "播放器或时间线附近的麦克风「录音 Record」按钮；选中文字后右侧「朗读 Text to speech」。",
+            "mobile": "「音频 Audio」→「录音 Voiceover」（按住或点一下开始，因版本而异）；选中文字 →「文本朗读 Text to speech」。"
+          },
+          "tips": ["录旁白前先把视频原声调小或关掉，避免两个声音打架。"]
+        },
+        {
+          "id": "audio-volume",
+          "title": "音量・淡入淡出・降噪",
+          "body": "选中音频或视频可以调音量，加「淡入 Fade in / 淡出 Fade out」让音乐开头结尾不突兀。录音有杂音时可以试「降噪 Noise reduction / Reduce noise」。说话时让背景音乐变小，可以分割音乐后分别调音量，或用关键帧调音量。",
+          "where": {
+            "desktop": "选中音频 → 右侧「音频 Audio」面板（音量、淡入淡出、降噪等）。",
+            "mobile": "选中音频 → 底部「音量 Volume」「淡化 Fade」「降噪」等。"
+          }
+        }
+      ],
+      "quiz": [
+        { "id": "q-audio-1", "q": "想把一段视频里的声音单独拿出来当背景音乐，用哪个功能？", "choices": ["提取音频 Extract audio", "曲线变速", "抠像 Remove BG", "导出字幕"], "answer": 0, "explain": "提取音频可以把视频里的声音变成单独的音频素材。" },
+        { "id": "q-audio-2", "q": "背景音乐开头太突然，应该加？", "choices": ["淡入 Fade in", "转场", "滤镜", "关键帧比例"], "answer": 0, "explain": "淡入让音量从小慢慢变大。" },
+        { "id": "q-audio-3", "q": "关于 CapCut 音乐库里的音乐，下面哪种说法最稳妥？", "choices": ["全部可以免费商用", "全部不能用", "能不能商用 / 在某平台使用，要看当时的授权说明", "只要加滤镜就没有版权问题"], "answer": 2, "explain": "授权规则会变，要以使用时的说明为准。" }
+      ]
+    },
+    {
+      "id": "advanced",
+      "part": "features",
+      "icon": "🧩",
+      "title": "进阶：关键帧・画中画・抠像・模板・导出",
+      "lead": "让画面动起来、叠加画面、去背景，以及导出设置。",
+      "sections": [
+        {
+          "id": "adv-keyframe",
+          "title": "关键帧 Keyframe",
+          "body": "关键帧记录某个时刻的数值（位置、缩放、旋转、不透明度、音量等）。在两个时刻各打一个关键帧并设成不同的值，CapCut 会自动做出中间的变化，比如画面慢慢放大、文字从左移到右。",
+          "where": {
+            "desktop": "选中素材 → 播放头移到开始处 → 在右侧属性（位置 / 缩放 / 旋转 / 不透明度等）旁点菱形 ◆ → 移到后面的时间 → 改数值（会自动加关键帧或再点菱形）。",
+            "mobile": "选中素材 → 播放头移到开始处 → 点预览下方的菱形关键帧按钮 → 移动播放头 → 在画面上拖动、缩放（会自动加下一个关键帧）。"
+          },
+          "note": "官方帮助：没有选中视频、图片或文字素材时，关键帧按钮不会出现；部分模板素材或组合在一起的素材不能加关键帧。",
+          "uses": ["照片慢慢推近（Ken Burns 效果）", "画面某处放大说明", "说话时背景音乐自动变小"]
+        },
+        {
+          "id": "adv-overlay",
+          "title": "画中画 Overlay（叠加画面）",
+          "body": "画中画是在主视频上面再叠一层视频或图片，例如屏幕录制上叠一个人像小窗、Logo、对比画面。叠加的素材在主轨道上方的轨道，可以改大小、位置、混合模式 Blend、蒙版 Mask。",
+          "where": {
+            "desktop": "把素材拖到主轨道上方的轨道即可。",
+            "mobile": "底部「画中画 Overlay」→「添加画中画 Add overlay」（部分版本在「剪辑 Edit」里）。"
+          }
+        },
+        {
+          "id": "adv-removebg",
+          "title": "抠像：智能抠像 Auto removal・色度抠图 Chroma key",
+          "body": "智能抠像自动把人物从背景里分离出来；色度抠图把绿幕 / 蓝幕等纯色背景去掉，需要用取色器选颜色，再调强度 Intensity 和阴影 Shadow。一般做法：新背景放下面的轨道，要抠的素材放上面。",
+          "where": {
+            "desktop": "选中素材 → 右侧「画面 Video」→「抠像 Remove BG」→ 智能抠像 / 色度抠图（官方页面里也有写在其他菜单的，因版本而异）。",
+            "mobile": "选中素材（通常是画中画素材）→「抠像 Remove BG」→ 智能抠像 / 色度抠图 Chroma key。"
+          },
+          "tips": ["纯色背景用色度抠图更干净；普通背景用智能抠像。", "灯光均匀、人物衣服颜色和背景不同，抠得更好。"]
+        },
+        {
+          "id": "adv-template",
+          "title": "模板 Templates",
+          "body": "模板是别人做好的剪辑（音乐、转场、文字、节奏都设好），只要替换成自己的照片和视频就能快速出片。适合做简单的生日视频、旅行合集；想学剪辑时，还是自己从头剪更有收获。",
+          "where": {
+            "desktop": "首页或编辑界面的「模板 Templates」。",
+            "mobile": "首页「模板 Templates」标签 → 选模板 → 选素材 → 预览 → 导出。"
+          }
+        },
+        {
+          "id": "adv-export",
+          "title": "导出 Export 设置",
+          "body": "导出时设置 分辨率 Resolution（如 720p / 1080p / 2K / 4K）、帧率 Frame rate（如 24 / 25 / 30 / 50 / 60 fps）、码率 Bitrate、编码 Codec（H.264 兼容性最好，HEVC/H.265 文件更小）、格式 Format（MP4 最通用）。一般社交平台用 1080p、30fps、MP4、H.264 就够了。",
+          "where": {
+            "desktop": "右上「导出 Export」→ 改文件名、保存位置和各项设置 → 导出。上传 YouTube 并自己做封面时，可以取消「把封面加到片头」之类的选项（名称因版本而异）。",
+            "mobile": "右上的分辨率（如 1080P）可以点开调分辨率和帧率 → 点导出箭头。"
+          },
+          "note": "4K、60fps 等高规格以及去掉片尾 / 水印是否需要付费，因版本和地区而异，本教程不做断定。"
+        }
+      ],
+      "quiz": [
+        { "id": "q-adv-1", "q": "想让一张照片在 5 秒内慢慢放大，最合适的方法是？", "choices": ["在开头和结尾各打一个关键帧，结尾的缩放更大", "加一个滤镜", "用曲线变速", "分割成 5 段"], "answer": 0, "explain": "关键帧记录两个时刻的数值，中间自动变化。" },
+        { "id": "q-adv-2", "q": "桌面版找不到关键帧的菱形按钮，最常见的原因是？", "choices": ["没有选中视频 / 图片 / 文字素材", "电脑没有声卡", "项目比例是 9:16", "没有登录"], "answer": 0, "explain": "官方帮助：没选中素材时关键帧控件不会出现。" },
+        { "id": "q-adv-3", "q": "人物站在绿幕前拍的视频，想换背景，用？", "choices": ["色度抠图 Chroma key", "滤镜", "淡入淡出", "提取音频"], "answer": 0, "explain": "纯色背景用色度抠图：取色 → 调强度。" },
+        { "id": "q-adv-4", "q": "一般上传社交平台时，下面哪个导出设置最通用？", "choices": ["1080p・30fps・MP4・H.264", "240p・5fps・GIF", "4K・120fps・MOV・ProRes", "只导出 TXT"], "answer": 0, "explain": "1080p、30fps、MP4（H.264）兼容性好、文件大小适中。" }
+      ]
+    },
+    {
+      "id": "workflow",
+      "part": "howto",
+      "icon": "🧭",
+      "title": "基本流程：从新建到导出",
+      "lead": "一个视频的标准做法，按顺序做一遍就会了。",
+      "sections": [
+        {
+          "id": "wf-new",
+          "title": "① 新建项目 → ② 导入素材",
+          "steps": [
+            "桌面版：打开 CapCut → 首页「开始创作 / 新建项目 Create project」→ 进入编辑界面 → 左上「媒体 Media」→「导入 Import」选文件（也可以直接把文件拖进来）→ 把素材拖到时间线。",
+            "手机版：打开 CapCut → 首页「新建项目 New project」→ 在相册里选视频 / 照片（可多选，选的顺序就是排列顺序）→「添加 Add」。",
+            "先设置比例（9:16 / 16:9 等），再开始剪。"
+          ],
+          "tips": ["素材先在相册或文件夹里整理好、删掉没用的，剪起来更快。"]
+        },
+        {
+          "id": "wf-cut",
+          "title": "③ 剪辑：分割・删除・排序",
+          "steps": [
+            "从头播放，在不要的地方开头分割（Ctrl/Cmd+B 或「分割 Split」），在结尾再分割一次。",
+            "选中中间那段 → 删除。",
+            "拖动素材调整顺序；拖动两端微调开头和结尾。",
+            "需要的话对某段加变速。"
+          ]
+        },
+        {
+          "id": "wf-text",
+          "title": "④ 加字幕・文字",
+          "steps": [
+            "有人说话：用「自动字幕 Auto captions」生成 → 逐条检查错字 → 统一改字体和位置（选中一条改样式时，很多版本可以一起应用到全部字幕）。",
+            "加片头标题：「文字 Text」→ 新建文本或文字模板，放在开头 2～3 秒。",
+            "竖屏视频注意文字不要太靠下，平台的按钮和说明文字可能会挡住。"
+          ]
+        },
+        {
+          "id": "wf-audio",
+          "title": "⑤ 音乐・音效・旁白",
+          "steps": [
+            "「音频 Audio」→ 加背景音乐，拖到需要的长度，结尾分割后删掉多余部分。",
+            "加淡入淡出；有人说话时把音乐调小（例如原声 100、音乐 20～30 左右，按耳朵调整）。",
+            "需要解说时用「录音 / Voiceover」录旁白。"
+          ]
+        },
+        {
+          "id": "wf-look",
+          "title": "⑥ 转场・特效 → ⑦ 调色",
+          "steps": [
+            "在需要的接缝处加转场（不用每个接缝都加）。",
+            "需要强调的地方加特效或文字动画。",
+            "先用「调节 Adjust」把亮度、色温调正常，再按喜好加滤镜。"
+          ]
+        },
+        {
+          "id": "wf-export",
+          "title": "⑧ 预览 → 导出",
+          "steps": [
+            "从头完整播放一遍，检查错字、音量忽大忽小、黑屏、多余的片段。",
+            "桌面版：右上「导出 Export」→ 文件名、位置、分辨率、帧率、格式 → 导出。需要字幕文件时勾选字幕导出（SRT / TXT）。",
+            "手机版：右上选分辨率 / 帧率 → 导出箭头 → 保存到相册或直接分享。",
+            "项目会自动保存在 CapCut 里，之后还能继续改。"
+          ]
+        }
+      ],
+      "quiz": [
+        { "id": "q-wf-1", "q": "下面哪个顺序最合理？", "choices": ["导入素材 → 剪辑 → 字幕 → 音乐 → 调色 → 导出", "导出 → 导入 → 剪辑", "调色 → 导入 → 导出 → 剪辑", "字幕 → 新建项目 → 导入"], "answer": 0, "explain": "先有素材，再剪辑结构，然后加字幕、音乐、效果，最后导出。" },
+        { "id": "q-wf-2", "q": "为什么建议先设置比例再开始剪？", "choices": ["后改比例会让文字、贴纸的位置跑掉", "不设比例就不能导出", "比例会影响音乐", "比例决定帧率"], "answer": 0, "explain": "改比例会改变画面大小，已经放好的文字和贴纸需要重新调整。" },
+        { "id": "q-wf-3", "q": "有人说话的视频，背景音乐应该？", "choices": ["比说话声小很多", "和说话声一样大", "比说话声大", "一定要删掉"], "answer": 0, "explain": "背景音乐要让位给人声，通常调得比较小。" },
+        { "id": "q-wf-4", "q": "导出之前最后一步应该做什么？", "choices": ["从头完整预览一遍，检查错字和音量", "删除项目", "把所有素材加速", "关掉字幕"], "answer": 0, "explain": "完整预览能发现错字、音量问题和多余片段。" }
+      ]
+    },
+    {
+      "id": "recipes",
+      "part": "howto",
+      "icon": "🍳",
+      "title": "实战配方：常见作品的做法",
+      "lead": "竖屏短视频、旁白解说、Vlog、屏幕录制的编辑。",
+      "sections": [
+        {
+          "id": "rc-short",
+          "title": "配方 1：竖屏短视频（9:16）",
+          "steps": [
+            "比例选 9:16；横拍的素材放大填满，或用模糊背景填充。",
+            "前 1～3 秒放最吸引人的画面或问题，开头不要拖。",
+            "每个镜头 1～3 秒左右，去掉停顿；可以跟着音乐节拍分割（卡点）。",
+            "加大字号的字幕，放在画面中间偏上，避开底部按钮区域。",
+            "导出 1080p・30fps（或 60fps）・MP4。"
+          ]
+        },
+        {
+          "id": "rc-voiceover",
+          "title": "配方 2：带旁白的解说视频",
+          "steps": [
+            "先写好稿子（分成短句），按稿子准备画面素材。",
+            "用「录音 Voiceover」录旁白，或先把旁白录好再导入；录完试试降噪。",
+            "以旁白为准排列画面：旁白说到哪，画面就切到哪。",
+            "用自动字幕识别旁白，检查错字。",
+            "背景音乐调小，开头结尾淡入淡出。",
+            "想不用自己的声音时，可以用「文本朗读 Text to speech」（可用声音因版本而异）。"
+          ]
+        },
+        {
+          "id": "rc-vlog",
+          "title": "配方 3：Vlog",
+          "steps": [
+            "按时间顺序导入当天的素材，先粗剪：每段只留最好的几秒。",
+            "片头加地点 / 日期文字；章节之间用简单的转场。",
+            "加一首轻松的背景音乐，说话的部分把音乐调小。",
+            "统一调色（加一条调节轨道盖住整个视频）。",
+            "结尾加一句总结或下期预告。"
+          ]
+        },
+        {
+          "id": "rc-screen",
+          "title": "配方 4：屏幕录制（操作演示）的编辑",
+          "steps": [
+            "比例一般用 16:9；导入录好的屏幕视频。",
+            "删掉等待加载、说错、多余鼠标移动的部分；等待的地方也可以加速。",
+            "用关键帧在操作的位置放大画面，看清楚后再缩回。",
+            "用箭头贴纸、方框或文字标出要点击的按钮。",
+            "需要人像小窗时用画中画 Overlay 叠在角落。",
+            "加旁白或字幕说明每一步。"
+          ],
+          "note": "桌面版 CapCut 是否带有屏幕录制功能、在哪里，因版本而异；也可以用电脑自带的录屏工具录好再导入。"
+        }
+      ],
+      "quiz": [
+        { "id": "q-rc-1", "q": "竖屏短视频的开头最重要的是？", "choices": ["前 1～3 秒就放最吸引人的内容", "先放 10 秒片头动画", "先放黑屏", "先放字幕说明"], "answer": 0, "explain": "短视频的观众很快就划走，开头要直接抓住注意。" },
+        { "id": "q-rc-2", "q": "做旁白解说视频时，画面和旁白的关系最好是？", "choices": ["以旁白为准排列画面", "画面和旁白随便放", "先导出再录旁白", "不需要字幕"], "answer": 0, "explain": "以旁白为主线，旁白说到哪里画面就切到哪里。" },
+        { "id": "q-rc-3", "q": "屏幕录制里想让观众看清某个小按钮，最好用？", "choices": ["关键帧放大该位置 + 箭头贴纸", "加滤镜", "加转场", "降低分辨率"], "answer": 0, "explain": "用关键帧放大，再用箭头或方框标出位置。" }
+      ]
+    },
+    {
+      "id": "tips",
+      "part": "howto",
+      "icon": "🛠",
+      "title": "快捷键・小技巧・常见问题",
+      "lead": "让剪辑更快的方法，和遇到问题时怎么办。",
+      "sections": [
+        {
+          "id": "tips-keys",
+          "title": "桌面版常用快捷键",
+          "facts": [
+            { "label": "Ctrl/Cmd+B", "text": "在播放头位置分割（官方帮助确认）" },
+            { "label": "空格 Space", "text": "播放 / 暂停" },
+            { "label": "Delete", "text": "删除选中的素材" },
+            { "label": "Ctrl/Cmd+Z", "text": "撤销（Ctrl/Cmd+Shift+Z 或 Ctrl+Y 重做，因系统和版本而异）" },
+            { "label": "Ctrl/Cmd+C / V", "text": "复制 / 粘贴素材、文字、效果" }
+          ],
+          "note": "完整的快捷键列表在 CapCut 的菜单 / 设置里可以查看（位置因版本而异），以你的版本显示为准。"
+        },
+        {
+          "id": "tips-tricks",
+          "title": "小技巧",
+          "steps": [
+            "常用的文字样式做好后，复制粘贴到其他地方，比每次重新设置快。",
+            "先粗剪（只定结构）再精剪（调细节），不要一开始就加特效。",
+            "开启吸附（磁吸）功能可以让素材自动对齐播放头和其他素材（名称因版本而异）。",
+            "定期把重要的项目导出一份，或确认云空间 / 本地备份，换手机或电脑时不容易丢。",
+            "同一种效果想用在多段素材上，可以用「应用到全部」类的按钮（转场、字幕样式等）。"
+          ]
+        },
+        {
+          "id": "tips-trouble",
+          "title": "常见问题与解决办法",
+          "facts": [
+            { "label": "不能分割", "text": "播放头不在素材上、没选中素材、或字幕还在识别中；字幕条太短也可能不能再分割。" },
+            { "label": "字幕不准", "text": "确认识别语言；音乐调小；在停顿处分割后手动改。" },
+            { "label": "没有关键帧", "text": "先选中视频 / 图片 / 文字素材；模板或组合素材可能不支持。" },
+            { "label": "画面有黑边", "text": "素材比例和项目比例不同：放大素材填满，或用画布 / 背景填充。" },
+            { "label": "导出失败或很慢", "text": "确认存储空间；降低分辨率 / 帧率再试；关掉其他程序；重启 CapCut。" },
+            { "label": "字幕文件乱码", "text": "SRT 用 UTF-8（不带 BOM）编码（官方帮助建议）。" },
+            { "label": "Pro 提示", "text": "用了带 Pro 标记的素材或功能时导出会提示；可以换成免费的素材。是否付费以你的版本为准。" }
+          ]
+        }
+      ],
+      "quiz": [
+        { "id": "q-tips-1", "q": "按 Ctrl+B 却分割不了，先检查什么？", "choices": ["播放头是否在素材上、素材是否被选中", "电脑的音量", "导出格式", "比例是不是 1:1"], "answer": 0, "explain": "分割以播放头位置为准，并且需要选中素材。" },
+        { "id": "q-tips-2", "q": "导出一直失败，下面哪个不是合理的处理？", "choices": ["删掉项目重新拍", "确认存储空间", "降低分辨率或帧率再试", "重启 CapCut"], "answer": 0, "explain": "先检查空间、降低设置、重启；不需要重新拍。" },
+        { "id": "q-tips-3", "q": "剪辑的推荐顺序是？", "choices": ["先粗剪定结构，再精剪调细节", "先加特效再剪", "先导出再剪", "一边加滤镜一边录音"], "answer": 0, "explain": "先把结构定好，再调整细节和效果，返工最少。" }
+      ]
+    }
+  ]
+}

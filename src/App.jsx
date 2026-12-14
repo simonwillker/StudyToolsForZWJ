@@ -15,6 +15,7 @@ const KanjiApp = lazy(() => import("./KanjiApp.jsx"));
 const FamilyBoard = lazy(() => import("./FamilyBoard.jsx"));
 const EikenApp = lazy(() => import("./EikenApp.jsx"));
 const ClaudeCertApp = lazy(() => import("./claudeCert/ClaudeCertApp.jsx"));
+const CapcutApp = lazy(() => import("./capcut/CapcutApp.jsx"));
 const SapixApp = lazy(() => import("./SapixApp.jsx"));
 const StudyHistory = lazy(() => import("./StudyHistory.jsx"));
 const ScheduleApp = lazy(() => import("./ScheduleApp.jsx"));
@@ -228,6 +229,15 @@ export default function App() {
         </Suspense>
       </ErrorBoundary>
     );
+  if (active === "capcut")
+    return (
+      <ErrorBoundary key="capcut" name="capcut" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <CapcutApp onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
+    );
   if (active === "sapix")
     return (
       <ErrorBoundary key="sapix" name="sapix" onBack={backToMenu}>
@@ -324,8 +334,14 @@ export default function App() {
           )}
           {show("claudeCert") && (
             <button className="app-switcher-card" style={{ "--c": "#C8743D" }} onClick={() => choose("claudeCert")}>
-              <div className="label">Claude 認定</div>
-              <div className="desc">Claude 認定資格の対策。CCAO-F（Associate）・CCDV-F（Developer）・CCAR-F（Architect）・CCAR-P（Architect Professional）から選ぶ。ドメイン別練習・模擬試験・考点讲义・錯題本・合格予測・頻出単語つき</div>
+              <div className="label">Claude勉強</div>
+              <div className="desc">Claude を体系的に勉強する。4 つの認定資格（CCAO-F・CCDV-F・CCAR-F・CCAR-P）のドメイン別練習・模擬試験・考点讲义・錯題本・合格予測・頻出単語と、考前准备・动手练习つき</div>
+            </button>
+          )}
+          {show("capcut") && (
+            <button className="app-switcher-card" style={{ "--c": "#E0457B" }} onClick={() => choose("capcut")}>
+              <div className="label">🎬 CapCut 学習</div>
+              <div className="desc">CapCut（剪映国际版）の使い方を中国語で。功能介绍（剪辑・字幕・特效・音频・关键帧・抠像・导出）と编辑の手順・実戦レシピ・よくあるトラブル。章ごとの確認クイズと進み具合つき</div>
             </button>
           )}
           {show("sapix") && (
