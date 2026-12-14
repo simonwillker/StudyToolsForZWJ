@@ -45,7 +45,8 @@
 - 読み取りに自信がない語は PR に書いて確認してもらう
 
 ## 状態
-- 最新バージョン：v1.79.0（2026-12-14）
+- 最新バージョン：v1.80.0（2026-12-14）
+- v1.80.0：新しいアプリ「📘 英语学习」（id `english`、ZY と Guest だけ。中国語）。单词（英语六级 CET-6、539 語・20 語 1 組：卡片・英→中・中→英・听音选词・错词本）・听力（日常）・阅读（财经・IT）・会话（日常）の 4 部分、今日复习（錯題本）。听力・阅读・会话はまず数件（次の PR で 200 問・40 篇・80 場面に）。データ `src/data/english/`（追加は `scripts/addEnglishVocab.mjs`、`src/data/english/README.md`）、記録 `englishProgressV1`（勉強者ごと・同期・バックアップ・勉強履歴「英语学习」）。英検マスターの CSS を `src/eikenStyles.js` に取り出して共用、`eikenSpeech.js` に `speakLines`。検証 `npm run validate:english`・`npm run test:english`
 - v1.79.0：「Claude 認定」の表示名を「Claude勉強」に（トップのカード・見出し・きょうやること・スケジュールの分類・勉強履歴の表示。app id `claudeCert`・保存キー・保存してある履歴のアプリ名は変えない）。新しいアプリ「🎬 CapCut 学習」（id `capcut`、ZY と Guest だけ）：2.1 功能介绍・2.2 如何使用・编辑 の 8 章、各章の確認クイズ・学过了・進み具合。データ `src/data/capcut/capcut.json`、記録 `capcutProgressV1`（勉強者ごと・同期・バックアップ・勉強履歴「CapCut 学習」）。検証 `npm run validate:capcut`・`npm run test:capcut`
 - v1.78.0：スケジュール管理の分類に「柏小学」（id `kashiwa`、青）を追加（英検・Sapix・Claude 認定・柏小学・その他）
 - v1.77.0：スケジュール管理の項目ぜんたいの色：完了（確認まち）はピンク、✅ 確認済みは緑、やらなかったはグレー、ほか（未着手・進行中・一部完了）は白（🧱 ブロックは完了・確認済みをふちの色で）

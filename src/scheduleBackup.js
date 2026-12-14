@@ -21,6 +21,7 @@ const OTHER_FORMATS = {
   "sapix-study-backup": "これは Sapix のバックアップです。Sapix の画面から読み込んでください。",
   "ccaof-study-backup": "これは Claude勉強のバックアップです。Claude勉強の画面から読み込んでください。",
   "capcut-study-backup": "これは CapCut 学習のバックアップです。CapCut 学習の画面から読み込んでください。",
+  "english-study-backup": "これは英语学习のバックアップです。英语学习の画面から読み込んでください。",
 };
 
 function readKey(key, learner) {

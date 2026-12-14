@@ -16,6 +16,7 @@ const FamilyBoard = lazy(() => import("./FamilyBoard.jsx"));
 const EikenApp = lazy(() => import("./EikenApp.jsx"));
 const ClaudeCertApp = lazy(() => import("./claudeCert/ClaudeCertApp.jsx"));
 const CapcutApp = lazy(() => import("./capcut/CapcutApp.jsx"));
+const EnglishApp = lazy(() => import("./english/EnglishApp.jsx"));
 const SapixApp = lazy(() => import("./SapixApp.jsx"));
 const StudyHistory = lazy(() => import("./StudyHistory.jsx"));
 const ScheduleApp = lazy(() => import("./ScheduleApp.jsx"));
@@ -229,6 +230,15 @@ export default function App() {
         </Suspense>
       </ErrorBoundary>
     );
+  if (active === "english")
+    return (
+      <ErrorBoundary key="english" name="english" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <EnglishApp onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
+    );
   if (active === "capcut")
     return (
       <ErrorBoundary key="capcut" name="capcut" onBack={backToMenu}>
@@ -342,6 +352,12 @@ export default function App() {
             <button className="app-switcher-card" style={{ "--c": "#E0457B" }} onClick={() => choose("capcut")}>
               <div className="label">🎬 CapCut 学習</div>
               <div className="desc">CapCut（剪映国际版）の使い方を中国語で。功能介绍（剪辑・字幕・特效・音频・关键帧・抠像・导出）と编辑の手順・実戦レシピ・よくあるトラブル。章ごとの確認クイズと進み具合つき</div>
+            </button>
+          )}
+          {show("english") && (
+            <button className="app-switcher-card" style={{ "--c": "#2F5D8A" }} onClick={() => choose("english")}>
+              <div className="label">📘 英语学习</div>
+              <div className="desc">面向中文母语者的英语学习：英语六级（CET-6）单词、日常听力、财经・IT 阅读、日常会话。中文解说和翻译，进度・正确率・错题本</div>
             </button>
           )}
           {show("sapix") && (

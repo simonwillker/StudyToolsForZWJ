@@ -155,3 +155,42 @@ export function similarityFeedback(score) {
   if (score >= 60) return "おしい！もう一度チャレンジしてみましょう。";
   return "もう一度、お手本をよく聞いてからチャレンジしてみましょう。";
 }
+
+/**
+ * 何行かを順に読み上げる（英语学习の听力・会话、v1.80.0〜）。
+ * lines：[{ speaker, text }]。speaker が A/M なら高め、B/W なら低めの声にして話し手を分ける。
+ * onDone：最後まで読んだら呼ぶ。
+ */
+export function speakLines(lines, opts = {}) {
+  if (!isSpeechSynthesisSupported() || !Array.isArray(lines) || !lines.length) return;
+  try {
+    window.speechSynthesis.cancel();
+  } catch (e) {
+    return;
+  }
+  const voice = pickEnglishVoice();
+  const pitchOf = (s) => (s === "A" || s === "W" ? 1.15 : s === "B" || s === "M" ? 0.85 : 1);
+  let i = 0;
+  const next = () => {
+    if (i >= lines.length) {
+      if (opts.onDone) opts.onDone();
+      return;
+    }
+    const line = lines[i];
+    const u = new SpeechSynthesisUtterance(line.text);
+    u.lang = "en-US";
+    u.rate = opts.rate ?? 0.92;
+    u.pitch = pitchOf(line.speaker);
+    if (voice) u.voice = voice;
+    u.onend = () => {
+      i += 1;
+      next();
+    };
+    try {
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      // 無視
+    }
+  };
+  next();
+}

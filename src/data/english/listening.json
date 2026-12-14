@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "title": "听力：日常水平",
+    "note": "日常对话、广播通知、语音留言、短文独白。音频由浏览器朗读（语音合成）。全部为原创。",
+    "target": 200
+  },
+  "unitSize": 20,
+  "listening": [
+    {
+      "id": "el-001",
+      "type": "conversation",
+      "topic": "在咖啡店点单",
+      "script": [
+        { "speaker": "M", "text": "Hi, can I get a large latte, please?" },
+        { "speaker": "W", "text": "Sure. Would you like it hot or iced?" },
+        { "speaker": "M", "text": "Iced, please. And could you make it with oat milk?" },
+        { "speaker": "W", "text": "No problem. That will be five dollars and twenty cents." }
+      ],
+      "question": "What does the man order?",
+      "questionZh": "男士点了什么？",
+      "choices": ["A large hot latte with regular milk", "A large iced latte with oat milk", "A small iced coffee with oat milk", "A large iced tea"],
+      "answer": 1,
+      "translation": "男：你好，请给我一杯大杯拿铁。女：好的。要热的还是冰的？男：冰的，谢谢。可以用燕麦奶吗？女：没问题。一共五美元二十美分。",
+      "explanation": "男士先说 large latte（大杯拿铁），被问到 hot or iced 时回答 Iced，又要求 oat milk（燕麦奶）。所以是“大杯、冰的、燕麦奶的拿铁”。"
+    },
+    {
+      "id": "el-002",
+      "type": "announcement",
+      "topic": "车站广播：列车晚点",
+      "script": "Attention, please. The 8:15 express train to Central Station is running about twenty minutes late due to a signal problem. We apologize for the inconvenience. Passengers who are in a hurry may take the local train from platform 3.",
+      "question": "What are passengers in a hurry advised to do?",
+      "questionZh": "广播建议赶时间的乘客怎么做？",
+      "choices": ["Wait for the express train", "Take a bus to Central Station", "Take the local train from platform 3", "Ask for a refund at the ticket office"],
+      "answer": 2,
+      "translation": "请注意。开往中央车站的8点15分快车由于信号故障，将晚点约二十分钟。给您带来不便，我们深表歉意。赶时间的乘客可以在3号站台乘坐普通列车。",
+      "explanation": "最后一句 Passengers who are in a hurry may take the local train from platform 3 给出了建议。in a hurry 意为“赶时间”，local train 是“站站停的普通列车”。"
+    },
+    {
+      "id": "el-003",
+      "type": "message",
+      "topic": "牙科诊所的语音留言",
+      "script": "Hello, this is Green Dental Clinic calling for Ms. Lee. We need to change your appointment on Thursday. The dentist will be away that day, so could we move it to Friday at 10 a.m.? Please call us back at 555-0186 to confirm. Thank you.",
+      "question": "Why is the clinic calling Ms. Lee?",
+      "questionZh": "诊所为什么给李女士打电话？",
+      "choices": ["To remind her of a payment", "To change the day of her appointment", "To cancel all future appointments", "To tell her the clinic is moving"],
+      "answer": 1,
+      "translation": "您好，这里是格林牙科诊所，找李女士。我们需要更改您周四的预约。那天牙医不在，能否改到周五上午10点？请回电555-0186确认。谢谢。",
+      "explanation": "留言的关键句是 We need to change your appointment on Thursday，并提出改到 Friday at 10 a.m.。打电话的目的就是“更改预约日期”。"
+    },
+    {
+      "id": "el-004",
+      "type": "conversation",
+      "topic": "同事之间约午饭",
+      "script": [
+        { "speaker": "W", "text": "Are you free for lunch today?" },
+        { "speaker": "M", "text": "I'd love to, but I have a meeting until one thirty." },
+        { "speaker": "W", "text": "That's fine. How about meeting at the noodle shop at a quarter to two?" },
+        { "speaker": "M", "text": "Perfect. See you there." }
+      ],
+      "question": "What time will they meet?",
+      "questionZh": "他们几点见面？",
+      "choices": ["At 12:00", "At 1:30", "At 1:45", "At 2:15"],
+      "answer": 2,
+      "translation": "女：你今天中午有空一起吃饭吗？男：我很想去，但我开会要开到一点半。女：没关系。一点四十五分在面馆见怎么样？男：好极了，到时见。",
+      "explanation": "a quarter to two 是“差一刻两点”，即 1:45。1:30 是男士开会结束的时间，是干扰项。"
+    },
+    {
+      "id": "el-005",
+      "type": "talk",
+      "topic": "导游介绍行程",
+      "script": "Good morning, everyone. Today we will first visit the old castle, where you will have one hour to look around. After that, we will have lunch at a local restaurant. In the afternoon, you are free to go shopping. The bus will leave the main square at five o'clock sharp, so please don't be late.",
+      "question": "What will the group do right after visiting the castle?",
+      "questionZh": "参观完城堡之后，大家马上要做什么？",
+      "choices": ["Go shopping", "Have lunch at a local restaurant", "Get on the bus at the main square", "Visit a museum"],
+      "answer": 1,
+      "translation": "大家早上好。今天我们先参观古城堡，大家有一个小时的参观时间。之后我们去当地的一家餐厅吃午饭。下午大家可以自由购物。大巴五点整从中心广场出发，请不要迟到。",
+      "explanation": "After that, we will have lunch at a local restaurant。after that 指参观城堡之后。购物是下午的安排，五点是集合时间。"
+    }
+  ]
+}
