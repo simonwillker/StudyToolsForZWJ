@@ -17,6 +17,7 @@ const EikenApp = lazy(() => import("./EikenApp.jsx"));
 const ClaudeCertApp = lazy(() => import("./claudeCert/ClaudeCertApp.jsx"));
 const CapcutApp = lazy(() => import("./capcut/CapcutApp.jsx"));
 const EnglishApp = lazy(() => import("./english/EnglishApp.jsx"));
+const LeisureApp = lazy(() => import("./leisure/LeisureApp.jsx"));
 const SapixApp = lazy(() => import("./SapixApp.jsx"));
 const StudyHistory = lazy(() => import("./StudyHistory.jsx"));
 const ScheduleApp = lazy(() => import("./ScheduleApp.jsx"));
@@ -239,6 +240,15 @@ export default function App() {
         </Suspense>
       </ErrorBoundary>
     );
+  // 休闲（ゲーム）は画面いっぱいに使うので、勉強者のしるしは出さない（ボタンに重なる）
+  if (active === "leisure")
+    return (
+      <ErrorBoundary key="leisure" name="leisure" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <LeisureApp onExitApp={backToMenu} />
+        </Suspense>
+      </ErrorBoundary>
+    );
   if (active === "capcut")
     return (
       <ErrorBoundary key="capcut" name="capcut" onBack={backToMenu}>
@@ -358,6 +368,12 @@ export default function App() {
             <button className="app-switcher-card" style={{ "--c": "#2F5D8A" }} onClick={() => choose("english")}>
               <div className="label">📘 英语学习</div>
               <div className="desc">面向中文母语者的英语学习：英语六级（CET-6）单词、日常听力、财经・IT 阅读、日常会话。中文解说和翻译，进度・正确率・错题本</div>
+            </button>
+          )}
+          {show("leisure") && (
+            <button className="app-switcher-card" style={{ "--c": "#7A5A2F" }} onClick={() => choose("leisure")}>
+              <div className="label">🎮 休闲</div>
+              <div className="desc">学习累了放松一下的小游戏。现在有俄罗斯方块（触屏按钮・滑动・键盘都能玩，最高分和最近成绩会保存）。可离线玩</div>
             </button>
           )}
           {show("sapix") && (
