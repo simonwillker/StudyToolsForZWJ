@@ -2,20 +2,24 @@
    休闲（トップの 1 枚のカード。v1.89.0〜、ZY と Guest）
 
    画面（中国語）：
-   - 游戏列表：games.js のゲームをカードで並べる（最高分・玩过的局数）。いまは俄罗斯方块だけ
-   - ゲームごとの記録：最高分 TOP 10・最近 20 局
+   - 游戏列表：games.js のゲームをカードで並べる（最高分・最快・战绩、玩过的局数）。
+     俄罗斯方块（v1.89.0〜）・2048 数字合并・扫雷・五子棋（v1.91.0〜）
+   - ゲームごとの記録：いちばんの記録 TOP 10・最近 20 局（難しさのあるゲームは難しさごと。列はゲームで変わる）
    - 记录备份：書き出し・読み込み（読み込みは今の記録と合わせる）。GitHub 同期の対象（leisureGamesV1）
    見た目は CapCut 学習（capcut/CapcutApp.jsx）にそろえてある。記録は records.js。
-   ゲームを足すときは games.js に 1 行足して、下の GAME_VIEWS に画面をつなぐ。
+   ゲームを足すときは games.js に 1 つ足して、下の GAME_VIEWS に画面をつなぐ。
    ============================================================ */
 
 import React, { lazy, Suspense, useRef, useState } from "react";
 import { getLearner } from "../learner";
-import { GAMES, findGame } from "./games";
-import { loadState, saveState, bestScore, buildBackup, parseBackup, mergeStates, backupFileName, formatDate, formatDuration } from "./records";
+import { GAMES, findGame, recordKey } from "./games";
+import { loadState, saveState, bestOf, statsOf, rankModeOf, buildBackup, parseBackup, mergeStates, backupFileName, formatDate, formatDuration } from "./records";
 
 const GAME_VIEWS = {
   blocks: lazy(() => import("./BlocksGame.jsx")),
+  g2048: lazy(() => import("./Game2048.jsx")),
+  mines: lazy(() => import("./MinesGame.jsx")),
+  gomoku: lazy(() => import("./GomokuGame.jsx")),
 };
 
 const ACCENT = "#2F5D8A";
@@ -70,17 +74,42 @@ function BackupPanel({ state, setAndSave }) {
   );
 }
 
-function ResultTable({ rows, numbered }) {
+/** ゲームごとの表の列 */
+const COLUMNS = {
+  blocks: [
+    ["得分", (r) => r.score, true],
+    ["等级", (r) => r.level || 1],
+    ["行", (r) => r.lines || 0],
+    ["用时", (r) => formatDuration(r.ms)],
+  ],
+  g2048: [
+    ["得分", (r) => r.score, true],
+    ["最大数字", (r) => r.max || "-"],
+    ["步数", (r) => r.moves || 0],
+    ["用时", (r) => formatDuration(r.ms)],
+  ],
+  mines: [
+    ["结果", (r) => (r.win ? "✅ 成功" : "💥 失败")],
+    ["用时", (r) => formatDuration(r.ms), true],
+  ],
+  gomoku: [
+    ["结果", (r) => (r.win === true ? "🎉 赢" : r.win === false ? "输" : "平局")],
+    ["手数", (r) => r.moves || 0, true],
+    ["用时", (r) => formatDuration(r.ms)],
+  ],
+};
+
+function ResultTable({ gameId, rows, numbered }) {
   if (!rows.length) return <div className="lz-empty">还没有记录</div>;
+  const cols = COLUMNS[gameId] || COLUMNS.blocks;
   return (
     <table className="lz-table">
       <thead>
         <tr>
           {numbered && <th>#</th>}
-          <th>得分</th>
-          <th>等级</th>
-          <th>行</th>
-          <th>用时</th>
+          {cols.map(([h]) => (
+            <th key={h}>{h}</th>
+          ))}
           <th>日期</th>
         </tr>
       </thead>
@@ -88,16 +117,38 @@ function ResultTable({ rows, numbered }) {
         {rows.map((r, i) => (
           <tr key={`${r.at}-${r.score}`}>
             {numbered && <td>{i + 1}</td>}
-            <td className="lz-num">{r.score}</td>
-            <td>{r.level}</td>
-            <td>{r.lines}</td>
-            <td>{formatDuration(r.ms)}</td>
+            {cols.map(([h, f, strong]) => (
+              <td key={h} className={strong ? "lz-num" : ""}>
+                {f(r)}
+              </td>
+            ))}
             <td>{formatDate(r.at)}</td>
           </tr>
         ))}
       </tbody>
     </table>
   );
+}
+
+const TOP_TITLE = { score: "🏆 最高分 TOP 10", time: "🏆 最快成功 TOP 10", moves: "🏆 最少手数获胜 TOP 10" };
+
+/** 入口のカードに出す一言 */
+function summaryOf(game, state) {
+  const keys = game.variants ? game.variants.map((v) => recordKey(game.id, v.id)) : [game.id];
+  const plays = keys.reduce((n, k) => n + statsOf(state, k).attempted, 0);
+  let head;
+  if (game.summary === "score") {
+    const b = bestOf(state, game.id);
+    head = `最高分 ${b ? b.score : 0}`;
+  } else if (game.summary === "time") {
+    const v = game.variants[0];
+    const b = bestOf(state, recordKey(game.id, v.id));
+    head = `${v.label}最快 ${b ? formatDuration(b.ms) : "—"}`;
+  } else {
+    const wins = keys.reduce((n, k) => n + statsOf(state, k).correct, 0);
+    head = `战绩 ${wins} 胜／${plays} 局`;
+  }
+  return { head, plays };
 }
 
 export default function LeisureApp({ onExitApp }) {
@@ -131,7 +182,7 @@ export default function LeisureApp({ onExitApp }) {
   const rec = recordsOf ? findGame(recordsOf) : null;
   let content;
   if (rec) {
-    const g = state.games[rec.id] || { top: [], recent: [] };
+    const keys = rec.variants ? rec.variants.map((v) => ({ key: recordKey(rec.id, v.id), label: v.label })) : [{ key: rec.id, label: "" }];
     content = (
       <>
         <button className="lz-back" onClick={() => setRecordsOf(null)}>
@@ -140,10 +191,23 @@ export default function LeisureApp({ onExitApp }) {
         <h1 className="lz-title">
           {rec.icon} {rec.title}・记录
         </h1>
-        <h2 className="lz-h2">🏆 最高分 TOP {g.top.length || 10}</h2>
-        <ResultTable rows={g.top} numbered />
-        <h2 className="lz-h2">🕒 最近的成绩</h2>
-        <ResultTable rows={g.recent} />
+        {keys.map(({ key, label }) => {
+          const g = state.games[key] || { top: [], recent: [] };
+          const st = statsOf(state, key);
+          const mode = rankModeOf(key);
+          return (
+            <div key={key} className="lz-variant">
+              {label && <h2 className="lz-h2 lz-variant-title">{label}</h2>}
+              <div className="lz-stat-line">
+                共玩 {st.attempted} 局{mode !== "score" ? `，${mode === "time" ? "成功" : "获胜"} ${st.correct} 局` : ""}
+              </div>
+              <h3 className="lz-h3">{TOP_TITLE[mode]}</h3>
+              <ResultTable gameId={rec.id} rows={g.top} numbered />
+              <h3 className="lz-h3">🕒 最近的成绩</h3>
+              <ResultTable gameId={rec.id} rows={g.recent} />
+            </div>
+          );
+        })}
         <button className="lz-btn" onClick={() => setPlaying(rec.id)}>
           ▶ 开始游戏
         </button>
@@ -162,15 +226,14 @@ export default function LeisureApp({ onExitApp }) {
           <p className="lz-sub">学习累了就来放松一下。不需要网络，也可以离线玩。</p>
         </div>
         {GAMES.map((g) => {
-          const data = state.games[g.id];
-          const plays = data ? data.recent.length : 0;
+          const { head, plays } = summaryOf(g, state);
           return (
             <div key={g.id} className="lz-card" style={{ "--c": g.color }} data-testid={`game-${g.id}`}>
               <div className="lz-card-top">
                 <span className="lz-card-title">
                   {g.icon} {g.title}
                 </span>
-                <span className="lz-card-best">最高分 {bestScore(state, g.id)}</span>
+                <span className="lz-card-best">{head}</span>
               </div>
               <div className="lz-card-lead">{g.lead}</div>
               <div className="lz-card-row">
@@ -178,7 +241,7 @@ export default function LeisureApp({ onExitApp }) {
                   ▶ 开始
                 </button>
                 <button className="lz-rec" onClick={() => setRecordsOf(g.id)}>
-                  记录{plays ? `（最近 ${plays} 局）` : ""}
+                  记录{plays ? `（${plays} 局）` : ""}
                 </button>
               </div>
             </div>
@@ -213,6 +276,10 @@ export default function LeisureApp({ onExitApp }) {
         .lz-play { flex: 2; font: inherit; font-weight: 800; font-size: 15px; padding: 10px; border-radius: 10px; border: 2px solid var(--c); background: var(--c); color: #fff; cursor: pointer; }
         .lz-rec { flex: 1; font: inherit; font-weight: 700; font-size: 13px; padding: 10px; border-radius: 10px; border: 2px solid var(--c); background: #fff; color: var(--c); cursor: pointer; }
         .lz-btn { display: block; width: 100%; margin-top: 16px; padding: 12px; border-radius: 10px; border: 2px solid ${ACCENT}; background: ${ACCENT}; color: #fff; font-weight: 800; cursor: pointer; font-size: 15px; font-family: inherit; }
+        .lz-h3 { font-size: 14px; margin: 12px 0 6px; color: #374151; }
+        .lz-variant { margin-top: 8px; }
+        .lz-variant-title { border-left: 4px solid ${ACCENT}; padding-left: 8px; }
+        .lz-stat-line { font-size: 12.5px; color: #4B5563; }
         .lz-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 12.5px; }
         .lz-table th, .lz-table td { padding: 7px 6px; text-align: center; border-bottom: 1px solid #F3F4F6; white-space: nowrap; }
         .lz-table th { background: #EEF2F7; color: #4B5563; font-size: 11.5px; }

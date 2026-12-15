@@ -532,7 +532,7 @@ export default function BlocksGame({ onExit }) {
             <div className="bk-big">{hud.score}</div>
             {lastResult && lastResult.newBest && <div className="bk-new">🎉 新纪录！</div>}
             <p>
-              <span className="bk-nw">等级 {hud.level}</span>　<span className="bk-nw">消除 {hud.lines} 行</span>　
+              <span className="bk-nw">等级 {hud.level}</span>　<span className="bk-nw">消除 {hud.lines} 行</span>{"　"}
               <span className="bk-nw">用时 {lastResult ? formatDuration(lastResult.ms) : "-"}</span>
               <br />
               <span className="bk-nw">最高分 {best}</span>
