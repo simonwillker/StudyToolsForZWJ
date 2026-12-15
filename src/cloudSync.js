@@ -6,7 +6,7 @@
    （例：simonwillker/StudyToolsData）に勉強者ごとの JSON を置いて
    出し入れする。サーバーは持たず、ブラウザから GitHub API を直接呼ぶ。
 
-   - 同期する記録：英検・Sapix・Claude 認定（考前准备・动手练习の claudeCertPrepV1 も、v1.70.0〜）・CapCut 学習（capcutProgressV1、v1.79.0〜）・英语学习（englishProgressV1、v1.80.0〜）・休闲のゲーム記録（leisureGamesV1、v1.87.0〜）・小学漢字（kanji…、v1.61.0〜）・小学知識点まとめ（shogakuProgressV1、v1.85.0〜）の学習記録と勉強履歴、スケジュール管理（scheduleV1）
+   - 同期する記録：英検・Sapix・Claude 認定（考前准备・动手练习の claudeCertPrepV1 も、v1.70.0〜）・CapCut 学習（capcutProgressV1、v1.79.0〜）・英语学习（englishProgressV1、v1.80.0〜）・休闲のゲーム記録（leisureGamesV1、v1.89.0〜）・小学漢字（kanji…、v1.61.0〜）・小学知識点まとめ（shogakuProgressV1、v1.85.0〜）の学習記録と勉強履歴、スケジュール管理（scheduleV1）
      （isRecordKey）。最後に開いたアプリ・音声設定など端末の設定は同期しない。
    - ファイル：progress/<勉強者>.json
      { format, version, learner, updatedAt, keys: { 基本キー: { t, v } } }
