@@ -4,7 +4,8 @@
    ロジックは blocksCore.js（純粋な関数）。ここは描画と操作だけ。
    - 盤面は canvas。画面の大きさに合わせてマスの大きさを決める（縦向きの iPhone でも全部見える）
    - 操作
-     ・画面下のボタン：暂存（ホールド）・旋转・直接落下 ／ ← ・ ↓ ・ →（← → ↓ は押しっぱなしで連続）
+     ・画面下のボタン（v1.90.0〜 ゲーム機の配置）：左に十字キー（◀ ▶ 移動・▼ 下へ・▲ 直接落下、◀ ▶ ▼ は押しっぱなしで連続）、
+       右に丸い A（旋转）と B（暂存）を斜めに並べる
      ・盤面のスワイプ：左右になぞる＝移動、下へなぞる＝下へ、下へすばやく払う＝直接落下、上へ払う＝暂存、軽くタップ＝旋转
      ・キーボード：← → 移動、↓ 下へ、↑ / X 右回転、Z 左回転、スペース 直接落下、C / Shift 暂存、P / Esc 暂停
    - アプリが裏に回る・ほかのウィンドウに移ると自動で暂停
@@ -31,7 +32,7 @@ const ARR = 50;
 const SOFT_REPEAT = 45;
 
 /** 盤面とボタン以外に使う高さ（上の帯・得点の帯・ボタン・余白） */
-const RESERVED_H = 262;
+const RESERVED_H = 286;
 const MAX_CELL = 34;
 const MIN_CELL = 12;
 
@@ -425,12 +426,24 @@ export default function BlocksGame({ onExit }) {
         .bk-obtn { font: inherit; font-weight: 800; font-size: 15px; padding: 10px 22px; border-radius: 10px; border: 2px solid #fff; background: #fff; color: ${ACCENT}; cursor: pointer; min-width: 150px; }
         .bk-obtn.ghost { background: transparent; color: #fff; }
         .bk-help { font-size: 11.5px; color: #D1D5DB; line-height: 1.7; text-align: left; max-width: 260px; }
-        .bk-controls { width: 100%; max-width: 420px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-        .bk-btn { font: inherit; height: 54px; border-radius: 12px; border: 2px solid ${ACCENT}; background: #fff; color: ${ACCENT}; font-size: 22px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; touch-action: none; -webkit-tap-highlight-color: transparent; }
-        .bk-btn small { font-size: 10.5px; margin-top: 3px; font-weight: 700; }
-        .bk-btn:active { background: ${ACCENT}; color: #fff; }
-        .bk-btn.primary { background: ${ACCENT}; color: #fff; }
-        .bk-btn:disabled { opacity: 0.4; }
+        .bk-pad { width: 100%; max-width: 460px; display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding: 0 6px; box-sizing: border-box; }
+        .bk-dpad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); }
+        .bk-key { font: inherit; border: none; background: #3A4150; color: #F3F4F6; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: none; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 -3px 0 rgba(0,0,0,0.35); padding: 0; }
+        .bk-key:active { background: #1F2430; box-shadow: none; transform: translateY(1px); }
+        .bk-key.up { grid-area: 1 / 2; border-radius: 8px 8px 0 0; }
+        .bk-key.left { grid-area: 2 / 1; border-radius: 8px 0 0 8px; }
+        .bk-key.right { grid-area: 2 / 3; border-radius: 0 8px 8px 0; }
+        .bk-key.down { grid-area: 3 / 2; border-radius: 0 0 8px 8px; }
+        .bk-hub { grid-area: 2 / 2; background: #3A4150; }
+        .bk-hub::after { content: ""; display: block; width: 14px; height: 14px; margin: 16px; border-radius: 50%; background: #2B313D; }
+        .bk-ab { position: relative; width: 150px; height: 128px; }
+        .bk-round { position: absolute; font: inherit; width: 64px; height: 64px; border-radius: 50%; border: none; background: #B83A4B; color: #fff; font-size: 22px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; touch-action: none; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.15); padding: 0; }
+        .bk-round small { font-size: 10px; margin-top: 3px; font-weight: 700; }
+        .bk-round:active { filter: brightness(0.85); box-shadow: none; transform: translateY(2px); }
+        .bk-round.a { right: 0; top: 0; }
+        .bk-round.b { left: 0; bottom: 0; }
+        .bk-pad button:disabled { opacity: 0.4; }
+        .bk-keyhint { font-size: 10px; color: #9AA093; text-align: center; margin-top: 4px; font-weight: 700; letter-spacing: 1px; }
       `}</style>
 
       <div className="bk-top">
@@ -492,7 +505,7 @@ export default function BlocksGame({ onExit }) {
               ▶ 开始游戏
             </button>
             <div className="bk-help">
-              <b>触屏</b>：用下面的按钮，或在棋盘上滑动——左右滑＝移动，向下慢滑＝下移，向下快划＝直接落下，向上划＝暂存，轻点＝旋转
+              <b>触屏</b>：左边十字键 ◀ ▶ 移动、▼ 下移、▲ 直接落下，右边 A 旋转、B 暂存；也可以在棋盘上滑动——左右滑＝移动，向下慢滑＝下移，向下快划＝直接落下，向上划＝暂存，轻点＝旋转
               <br />
               <b>键盘</b>：← → 移动，↓ 下移，↑ / X 旋转（Z 反向），空格 直接落下，C 暂存，P 暂停
             </div>
@@ -535,25 +548,36 @@ export default function BlocksGame({ onExit }) {
         )}
       </div>
 
-      <div className="bk-controls" aria-label="操作按钮">
-        <button className="bk-btn" onPointerDown={tap(holdPiece)} onContextMenu={(e) => e.preventDefault()} disabled={status !== "playing" || !hud.canHold} data-testid="bk-hold">
-          ⇄<small>暂存</small>
-        </button>
-        <button className="bk-btn" onPointerDown={tap((x) => rotate(x, 1))} onContextMenu={(e) => e.preventDefault()} disabled={status !== "playing"} data-testid="bk-rotate">
-          ⟳<small>旋转</small>
-        </button>
-        <button className="bk-btn primary" onPointerDown={tap(hardDrop)} onContextMenu={(e) => e.preventDefault()} disabled={status !== "playing"} data-testid="bk-drop">
-          ⤓<small>直接落下</small>
-        </button>
-        <button className="bk-btn" {...repeatProps("left", (x) => move(x, -1))} disabled={status !== "playing"} data-testid="bk-left">
-          ←<small>左移</small>
-        </button>
-        <button className="bk-btn" {...repeatProps("down", softDrop)} disabled={status !== "playing"} data-testid="bk-down">
-          ↓<small>下移</small>
-        </button>
-        <button className="bk-btn" {...repeatProps("right", (x) => move(x, 1))} disabled={status !== "playing"} data-testid="bk-right">
-          →<small>右移</small>
-        </button>
+      {/* ゲーム機の配置：左に十字キー、右に A・B */}
+      <div className="bk-pad" aria-label="操作按钮">
+        <div>
+          <div className="bk-dpad">
+            <button className="bk-key up" onPointerDown={tap(hardDrop)} onContextMenu={(e) => e.preventDefault()} disabled={status !== "playing"} aria-label="直接落下" data-testid="bk-drop">
+              ▲
+            </button>
+            <button className="bk-key left" {...repeatProps("left", (x) => move(x, -1))} disabled={status !== "playing"} aria-label="左移" data-testid="bk-left">
+              ◀
+            </button>
+            <span className="bk-hub" aria-hidden="true" />
+            <button className="bk-key right" {...repeatProps("right", (x) => move(x, 1))} disabled={status !== "playing"} aria-label="右移" data-testid="bk-right">
+              ▶
+            </button>
+            <button className="bk-key down" {...repeatProps("down", softDrop)} disabled={status !== "playing"} aria-label="下移" data-testid="bk-down">
+              ▼
+            </button>
+          </div>
+          <div className="bk-keyhint">▲ 落下　▼ 下移</div>
+        </div>
+        <div>
+          <div className="bk-ab">
+            <button className="bk-round b" onPointerDown={tap(holdPiece)} onContextMenu={(e) => e.preventDefault()} disabled={status !== "playing" || !hud.canHold} data-testid="bk-hold">
+              B<small>暂存</small>
+            </button>
+            <button className="bk-round a" onPointerDown={tap((x) => rotate(x, 1))} onContextMenu={(e) => e.preventDefault()} disabled={status !== "playing"} data-testid="bk-rotate">
+              A<small>旋转</small>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
