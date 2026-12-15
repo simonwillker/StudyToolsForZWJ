@@ -30,6 +30,9 @@ const { mergeRecordValue } = await import("../src/syncMerge.js");
 const B = await import("../src/leisure/blocksCore.js");
 const R = await import("../src/leisure/records.js");
 const { GAMES } = await import("../src/leisure/games.js");
+const G = await import("../src/leisure/g2048Core.js");
+const M = await import("../src/leisure/minesCore.js");
+const W = await import("../src/leisure/gomokuCore.js");
 
 let passed = 0;
 function test(name, fn) {
@@ -76,8 +79,8 @@ test("記録 leisureGamesV1 は勉強者ごと・GitHub 同期の対象", () => 
   assert.deepEqual(parseRecordKey("leisureGamesV1::ZY"), { base: "leisureGamesV1", learner: "ZY" });
 });
 
-test("ゲームの一覧に俄罗斯方块があり、商標の名前は使わない", () => {
-  assert.equal(GAMES[0].id, "blocks");
+test("ゲームの一覧：俄罗斯方块・2048・扫雷・五子棋、商標の名前は使わない", () => {
+  assert.deepEqual(GAMES.map((g) => g.id), ["blocks", "g2048", "mines", "gomoku"]);
   assert.equal(GAMES[0].title, "俄罗斯方块");
   GAMES.forEach((g) => assert.ok(!/tetris/i.test(JSON.stringify(g)), g.id));
 });
@@ -382,6 +385,247 @@ test("バックアップ：書き出し→読み込みで合わせる、ほか�
 test("表示：遊んだ時間", () => {
   assert.equal(R.formatDuration(5000), "5秒");
   assert.equal(R.formatDuration(125000), "2分05秒");
+});
+
+/* ---------- 2048 ---------- */
+
+test("2048：1 行を寄せて合わせる（1 回の手で同じマスは 1 回だけ）", () => {
+  assert.deepEqual(G.slideRow([2, 2, 0, 0]).row, [4, 0, 0, 0]);
+  assert.deepEqual(G.slideRow([2, 2, 2, 2]).row, [4, 4, 0, 0]);
+  assert.deepEqual(G.slideRow([4, 4, 8, 0]).row, [8, 8, 0, 0], "合わさった 8 とすでにある 8 は合わさない");
+  assert.deepEqual(G.slideRow([2, 0, 2, 4]).row, [4, 4, 0, 0]);
+  assert.deepEqual(G.slideRow([2, 2, 2, 0]).row, [4, 2, 0, 0], "左から順に合わさる");
+  assert.equal(G.slideRow([2, 2, 4, 4]).gained, 12);
+  assert.equal(G.slideRow([2, 4, 8, 16]).moved, false);
+});
+
+test("2048：上下左右に寄せる", () => {
+  const g = [2, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0];
+  assert.deepEqual(G.slide(g, "left").grid.slice(0, 4), [4, 0, 0, 0]);
+  assert.deepEqual(G.slide(g, "right").grid.slice(0, 4), [0, 0, 0, 4]);
+  const up = G.slide(g, "up").grid;
+  assert.deepEqual([up[0], up[4], up[8], up[12]], [4, 2, 0, 0]);
+  const down = G.slide(g, "down").grid;
+  assert.deepEqual([down[0], down[4], down[8], down[12]], [0, 0, 2, 4]);
+  assert.equal(G.slide(g, "left").gained, 4);
+});
+
+test("2048：始めは 2 つ、動いたら 1 つ増えて得点、動かなければ何も変わらない", () => {
+  const rand = B.seededRandom(1);
+  const s0 = G.createGame({ rand });
+  assert.equal(s0.grid.filter((v) => v).length, 2);
+  const fixed = { ...s0, grid: [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
+  const s1 = G.move(fixed, "left", rand);
+  assert.equal(s1.score, 4);
+  assert.equal(s1.moves, 1);
+  assert.equal(s1.grid[0], 4);
+  assert.equal(s1.grid.filter((v) => v).length, 2, "合わさって 1 つ＋新しく 1 つ");
+  const still = { ...s0, grid: [2, 4, 8, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
+  assert.equal(G.move(still, "left", rand), still);
+});
+
+test("2048：2048 ができたら成功、動けなくなったら終わり", () => {
+  const near = { ...G.createGame({ rand: B.seededRandom(2) }), grid: [1024, 1024, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
+  const w = G.move(near, "left", B.seededRandom(3));
+  assert.equal(w.won, true);
+  assert.equal(w.max, 2048);
+  assert.equal(w.over, false, "続けられる");
+  const full = [2, 4, 2, 4, 4, 2, 4, 2, 2, 4, 2, 4, 4, 2, 4, 2];
+  assert.equal(G.canMove(full), false);
+  assert.equal(G.canMove([2, 2, ...full.slice(2)]), true);
+  // 最後の 1 マスを埋めて動けなくなる
+  const almost = { ...G.createGame({ rand: B.seededRandom(4) }), grid: [0, 4, 2, 4, 2, 4, 2, 4, 4, 2, 4, 2, 2, 4, 2, 4] };
+  const end = G.move(almost, "left", () => 0.5); // 左へ寄せる → 右端が空き → 2 が入る
+  assert.deepEqual(end.grid.slice(0, 4), [4, 2, 4, 2]);
+  assert.equal(end.over, true);
+  assert.equal(G.move(end, "up"), end);
+  assert.deepEqual(Object.keys(G.gameResult(end, 1000, 5)).sort(), ["at", "max", "moves", "ms", "score"]);
+});
+
+/* ---------- 扫雷 ---------- */
+
+test("扫雷：難しさは 初级 9×9・10、中级 16×16・40、高级 16×30・99", () => {
+  assert.deepEqual([M.LEVELS.easy.w, M.LEVELS.easy.h, M.LEVELS.easy.mines], [9, 9, 10]);
+  assert.deepEqual([M.LEVELS.medium.w, M.LEVELS.medium.h, M.LEVELS.medium.mines], [16, 16, 40]);
+  assert.deepEqual([M.LEVELS.hard.w, M.LEVELS.hard.h, M.LEVELS.hard.mines], [16, 30, 99]);
+  assert.equal(M.neighbors(9, 9, 0).length, 3);
+  assert.equal(M.neighbors(9, 9, 40).length, 8);
+});
+
+test("扫雷：最初に開けたマスとその周りには雷がない、雷の数は決まった数", () => {
+  for (let seed = 1; seed <= 30; seed += 1) {
+    const s = M.reveal(M.createGame("medium"), 17, B.seededRandom(seed));
+    assert.notEqual(s.status, "lost");
+    assert.equal(s.cells.filter((c) => c.mine).length, 40);
+    [17, ...M.neighbors(16, 16, 17)].forEach((i) => assert.equal(s.cells[i].mine, false));
+    assert.equal(s.cells[17].adj, 0);
+    assert.ok(s.opened > 1, "0 のマスから広がる");
+  }
+});
+
+/** 決まった位置に雷を置いた 5×5 の盤 */
+function minesBoard(positions) {
+  const base = { ...M.createGame("easy"), w: 5, h: 5, mines: positions.length };
+  base.cells = Array.from({ length: 25 }, () => ({ mine: false, adj: 0, open: false, flag: false }));
+  return M.placeMines(base, positions);
+}
+
+test("扫雷：数字・広がり・旗・成功", () => {
+  // 雷は右下の角 (4,4)=24 だけ
+  let s = minesBoard([24]);
+  assert.equal(s.cells[18].adj, 1);
+  assert.equal(s.cells[0].adj, 0);
+  s = M.reveal(s, 0);
+  assert.equal(s.status, "won", "0 から広がって雷以外が全部開く");
+  assert.equal(s.cells[24].flag, true, "成功したら雷に旗");
+  assert.equal(M.gameResult(s, 12345, 9).win, true);
+});
+
+test("扫雷：旗のマスは開かない、雷を開けたら失敗", () => {
+  let s = minesBoard([0, 24]);
+  s = M.toggleFlag(s, 0);
+  assert.equal(s.cells[0].flag, true);
+  assert.equal(M.flagCount(s), 1);
+  assert.equal(M.reveal(s, 0).cells[0].open, false, "旗のマスは開かない");
+  s = M.toggleFlag(s, 0);
+  s = M.reveal(s, 24);
+  assert.equal(s.status, "lost");
+  assert.equal(s.exploded, 24);
+  assert.equal(s.cells[0].open, true, "雷を全部見せる");
+  assert.equal(M.toggleFlag(s, 5), s, "終わったら何もしない");
+  assert.equal(M.gameResult(s, 1, 2).win, false);
+});
+
+test("扫雷：数字のまわりの旗が合っていれば一度に開ける（chord）", () => {
+  // 雷は (1,0)=1。(1,1)=6 は 1
+  let s = minesBoard([1, 23]);
+  s = M.reveal(s, 6);
+  assert.equal(s.cells[6].open, true);
+  assert.equal(s.cells[6].adj, 1);
+  assert.equal(M.reveal(s, 6), s, "旗が足りなければ何もしない");
+  s = M.toggleFlag(s, 1);
+  s = M.reveal(s, 6);
+  assert.equal(s.cells[0].open && s.cells[2].open && s.cells[5].open, true);
+  assert.equal(s.status, "playing");
+  // 旗をまちがえて chord すると失敗
+  let t = M.reveal(minesBoard([1, 23]), 6);
+  t = M.toggleFlag(t, 0);
+  t = M.reveal(t, 6);
+  assert.equal(t.status, "lost");
+});
+
+/* ---------- 五子棋 ---------- */
+
+const at = (x, y) => y * W.N + x;
+function stones(list) {
+  // list: [[x, y, color], …] を順に置かず盤面だけ作る
+  const g = W.createGame();
+  const board = g.board.slice();
+  list.forEach(([x, y, c]) => (board[at(x, y)] = c));
+  return board;
+}
+
+test("五子棋：縦・横・斜めに 5 つで勝ち、4 つでは勝たない", () => {
+  let s = W.createGame({ player: W.BLACK });
+  const moves = [[3, 7], [3, 8], [4, 7], [4, 8], [5, 7], [5, 8], [6, 7], [6, 8]];
+  moves.forEach(([x, y]) => (s = W.place(s, at(x, y))));
+  assert.equal(s.winner, 0);
+  s = W.place(s, at(7, 7));
+  assert.equal(s.winner, W.BLACK);
+  assert.deepEqual(s.winLine.slice().sort((a, b) => a - b), [3, 4, 5, 6, 7].map((x) => at(x, 7)));
+  assert.equal(W.place(s, at(0, 0)), s, "終わったら置けない");
+  const diag = stones([[0, 0, 2], [1, 1, 2], [2, 2, 2], [3, 3, 2]]);
+  diag[at(4, 4)] = 2;
+  assert.ok(W.fiveAt(diag, at(4, 4), 2));
+  const anti = stones([[10, 0, 1], [9, 1, 1], [8, 2, 1], [7, 3, 1]]);
+  anti[at(6, 4)] = 1;
+  assert.ok(W.fiveAt(anti, at(6, 4), 1));
+});
+
+test("五子棋：同じ点には置けない、黑白が交代", () => {
+  let s = W.createGame();
+  s = W.place(s, at(7, 7));
+  assert.equal(s.turn, W.WHITE);
+  assert.equal(W.place(s, at(7, 7)), s);
+});
+
+test("五子棋：電脳は勝てる手を打ち、相手の四をふさぐ（简单でも）", () => {
+  ["normal", "easy"].forEach((level) => {
+    // 白（電脳）が 4 つ並んでいる → 5 つ目
+    const g1 = { ...W.createGame({ level, player: W.BLACK }), turn: W.WHITE, board: stones([[2, 2, 2], [3, 2, 2], [4, 2, 2], [5, 2, 2], [9, 9, 1], [10, 10, 1]]) };
+    const m1 = W.aiMove(g1, B.seededRandom(1));
+    assert.ok([at(1, 2), at(6, 2)].includes(m1), level);
+    // 黑（人）が 4 つ → ふさぐ
+    const g2 = { ...W.createGame({ level, player: W.BLACK }), turn: W.WHITE, board: stones([[5, 5, 1], [5, 6, 1], [5, 7, 1], [5, 8, 1], [5, 4, 2], [0, 0, 2]]) };
+    assert.equal(W.aiMove(g2, B.seededRandom(1)), at(5, 9), level);
+  });
+});
+
+test("五子棋：普通の電脳は相手の活三（両端が空いた 3 つ）をふさぐ", () => {
+  const g = { ...W.createGame({ level: "normal" }), turn: W.WHITE, board: stones([[6, 7, 1], [7, 7, 1], [8, 7, 1], [7, 8, 2]]) };
+  const m = W.aiMove(g);
+  assert.ok([at(5, 7), at(9, 7)].includes(m), `got ${m % 15},${Math.floor(m / 15)}`);
+  assert.equal(W.aiMove(W.createGame()), at(7, 7), "最初は真ん中");
+});
+
+test("五子棋：悔棋で自分と電脳の手をもどす", () => {
+  let s = W.createGame({ player: W.BLACK });
+  s = W.place(s, at(7, 7));
+  s = W.place(s, W.aiMove(s));
+  assert.equal(s.history.length, 2);
+  const u = W.undo(s);
+  assert.equal(u.history.length, 0);
+  assert.equal(u.turn, W.BLACK);
+  assert.ok(u.board.every((v) => v === 0));
+  assert.equal(W.undo(W.createGame()).history.length, 0);
+});
+
+test("五子棋：電脳どうしで打っても最後まで終わる（勝ちか引き分け）", () => {
+  let s = W.createGame({ level: "normal", player: W.BLACK });
+  let n = 0;
+  while (!s.winner && !s.draw && n < 225) {
+    s = W.place(s, W.aiMove(s));
+    n += 1;
+  }
+  assert.ok(s.winner || s.draw);
+  const r = W.gameResult({ ...s, player: s.winner || W.BLACK }, 1000, 3);
+  if (s.winner) assert.equal(r.win, true);
+});
+
+/* ---------- 記録の並べ方 ---------- */
+
+test("記録：扫雷は勝った局の速い順、五子棋は勝った局の手数の少ない順、局数と勝ち数", () => {
+  assert.equal(R.rankModeOf("blocks"), "score");
+  assert.equal(R.rankModeOf("g2048"), "score");
+  assert.equal(R.rankModeOf("mines:easy"), "time");
+  assert.equal(R.rankModeOf("gomoku:normal"), "moves");
+  let s = R.emptyState();
+  s = R.addResult(s, "mines:easy", { score: 0, win: true, ms: 30000, at: 1 });
+  s = R.addResult(s, "mines:easy", { score: 0, win: false, ms: 5000, at: 2 });
+  s = R.addResult(s, "mines:easy", { score: 0, win: true, ms: 12000, at: 3 });
+  assert.equal(R.bestOf(s, "mines:easy").ms, 12000);
+  assert.equal(s.games["mines:easy"].top.length, 2, "負けは入れない");
+  assert.deepEqual(R.statsOf(s, "mines:easy"), { attempted: 3, correct: 2 });
+  s = R.addResult(s, "gomoku:normal", { score: 0, win: true, moves: 30, ms: 1, at: 4 });
+  s = R.addResult(s, "gomoku:normal", { score: 0, win: true, moves: 18, ms: 1, at: 5 });
+  s = R.addResult(s, "gomoku:normal", { score: 0, moves: 113, ms: 1, at: 6 });
+  assert.equal(R.bestOf(s, "gomoku:normal").moves, 18);
+  assert.deepEqual(R.statsOf(s, "gomoku:normal"), { attempted: 3, correct: 2 });
+  assert.equal(s.games["gomoku:normal"].recent[0].win, undefined, "引き分けは win なし");
+  assert.equal(R.bestOf(s, "mines:hard"), null);
+  assert.deepEqual(R.statsOf(s, "mines:hard"), { attempted: 0, correct: 0 });
+  s = R.addResult(s, "g2048", { score: 2000, max: 256, moves: 200, ms: 60000, at: 7 });
+  assert.equal(R.bestOf(s, "g2048").max, 256);
+});
+
+test("記録：局数は同期で 2 台の分を足し、バックアップの読み込みでは二重に数えない", () => {
+  const base = R.addResult(R.emptyState(), "mines:easy", { win: true, ms: 9000, at: 1 });
+  const a = R.addResult(base, "mines:easy", { win: false, ms: 1, at: 2 });
+  const b = R.addResult(base, "mines:easy", { win: true, ms: 8000, at: 3 });
+  const merged = R.normalizeState(JSON.parse(mergeRecordValue("leisureGamesV1", JSON.stringify(base), JSON.stringify(a), JSON.stringify(b), "local")));
+  assert.deepEqual(R.statsOf(merged, "mines:easy"), { attempted: 3, correct: 2 });
+  assert.equal(R.bestOf(merged, "mines:easy").ms, 8000);
+  assert.deepEqual(R.statsOf(R.mergeStates(a, a), "mines:easy"), { attempted: 2, correct: 1 });
 });
 
 console.log(`\n${passed} 件のテストがすべて通りました\n`);
