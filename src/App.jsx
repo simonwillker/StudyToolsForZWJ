@@ -12,6 +12,7 @@ import { migrateClaudeCertApp } from "./claudeCert/certs";
    きょうのドリルを使う日に英検の問題まで読み込む必要はない。 */
 const DailyDrill = lazy(() => import("./DailyDrill.jsx"));
 const KanjiApp = lazy(() => import("./KanjiApp.jsx"));
+const ShogakuApp = lazy(() => import("./shogaku/ShogakuApp.jsx"));
 const FamilyBoard = lazy(() => import("./FamilyBoard.jsx"));
 const EikenApp = lazy(() => import("./EikenApp.jsx"));
 const ClaudeCertApp = lazy(() => import("./claudeCert/ClaudeCertApp.jsx"));
@@ -213,6 +214,15 @@ export default function App() {
         </Suspense>
       </ErrorBoundary>
     );
+  if (active === "shogaku")
+    return (
+      <ErrorBoundary key="shogaku" name="shogaku" onBack={backToMenu}>
+        <Suspense fallback={<AppLoading />}>
+          <ShogakuApp onExitApp={backToMenu} />
+          <LearnerBadge learner={learner} />
+        </Suspense>
+      </ErrorBoundary>
+    );
   if (active === "eiken")
     return (
       <ErrorBoundary key="eiken" name="eiken" onBack={backToMenu}>
@@ -344,6 +354,12 @@ export default function App() {
             <button className="app-switcher-card" style={{ "--c": "#B5452F" }} onClick={() => choose("kanji")}>
               <div className="label">✏️ 小学漢字テスト</div>
               <div className="desc">学校の漢字プリントと同じ形（縦書き・―線）で、書き取り（手書き）と読みのテスト。まちがえた漢字は今日の復習に。いまは6年</div>
+            </button>
+          )}
+          {show("shogaku") && (
+            <button className="app-switcher-card" style={{ "--c": "#3B6E8A" }} onClick={() => choose("shogaku")}>
+              <div className="label">📚 小学知識点まとめ</div>
+              <div className="desc">小学校 1〜6 年の算数・国語・社会・理科で学ぶ知識点を、教科 → 学年 → 単元でまとめて確認。概要・まとめ・注釈・例題と解答、「わかった／もう一度」と学年ごとの達成率、キーワード検索</div>
             </button>
           )}
           {show("eiken") && (
