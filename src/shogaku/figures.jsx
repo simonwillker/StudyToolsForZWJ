@@ -230,6 +230,93 @@ function ProportionGraph() {
   );
 }
 
+/** てこ（支点・力点・作用点とつり合い） */
+function Lever() {
+  return (
+    <Svg h={140} label="てこの図：支点・力点・作用点。左右のおもりの重さ×支点からのきょりが等しいとつり合う">
+      <line x1={20} y1={60} x2={300} y2={60} stroke={INK} strokeWidth="5" />
+      <polygon points="160,62 145,92 175,92" fill={G} />
+      <T x={160} y={108} fill={G}>支点</T>
+      <rect x={52} y={64} width={16} height={22} fill={A} />
+      <T x={60} y={102} fill={A}>作用点</T>
+      <line x1={280} y1={20} x2={280} y2={56} stroke={B} strokeWidth="2.5" />
+      <polygon points="280,58 274,46 286,46" fill={B} />
+      <T x={280} y={14} fill={B}>力点</T>
+      <T x={160} y={30} size={10} fill={SUB}>支点から力点が遠いほど、小さい力で持ち上がる</T>
+      <T x={160} y={130} size={11} weight="700">左の（重さ×きょり）＝右の（重さ×きょり）でつり合う</T>
+    </Svg>
+  );
+}
+
+/** かん電池のつなぎ方（直列・並列） */
+function Circuit() {
+  const wire = (pts) => <polyline points={pts} fill="none" stroke={INK} strokeWidth="1.5" />;
+  // 電池の記号（左の長い線が＋極、右の短く太い線が－極）
+  const cell = (x, y) => (
+    <g>
+      <line x1={x} y1={y - 10} x2={x} y2={y + 10} stroke={INK} strokeWidth="2" />
+      <line x1={x + 6} y1={y - 5} x2={x + 6} y2={y + 5} stroke={INK} strokeWidth="4" />
+    </g>
+  );
+  const bulb = (x, y) => (
+    <g>
+      <circle cx={x} cy={y} r={9} fill="#FEF3C7" stroke={INK} />
+      <line x1={x - 6} y1={y - 6} x2={x + 6} y2={y + 6} stroke={INK} />
+      <line x1={x - 6} y1={y + 6} x2={x + 6} y2={y - 6} stroke={INK} />
+    </g>
+  );
+  return (
+    <Svg h={170} label="かん電池の直列つなぎと並列つなぎの回路図">
+      {wire("20,100 20,30 140,30 140,100")}
+      {wire("20,100 50,100")}
+      {wire("56,100 80,100")}
+      {wire("86,100 140,100")}
+      {cell(50, 100)}
+      {cell(80, 100)}
+      {bulb(80, 30)}
+      <T x={80} y={148} weight="700">直列つなぎ</T>
+      <T x={80} y={164} size={10} fill={SUB}>電流が大きい・明るい</T>
+      {wire("180,100 180,30 300,30 300,100")}
+      {wire("180,100 215,100")}
+      {wire("265,100 300,100")}
+      {wire("215,100 215,124 237,124")}
+      {wire("243,124 265,124 265,100")}
+      {wire("215,100 237,100")}
+      {wire("243,100 265,100")}
+      {cell(237, 100)}
+      {cell(237, 124)}
+      {bulb(240, 30)}
+      <T x={240} y={148} weight="700">並列つなぎ</T>
+      <T x={240} y={164} size={10} fill={SUB}>1 個と同じ明るさ・長もち</T>
+    </Svg>
+  );
+}
+
+/** 月の形の見え方（太陽との位置関係） */
+function MoonPhases() {
+  const moon = (x, label, lit) => (
+    <g key={label}>
+      <circle cx={x} cy={50} r={18} fill="#374151" />
+      {lit === "full" && <circle cx={x} cy={50} r={18} fill="#FDE68A" />}
+      {lit === "right" && <path d={`M ${x} 32 A 18 18 0 0 1 ${x} 68 Z`} fill="#FDE68A" />}
+      {lit === "left" && <path d={`M ${x} 32 A 18 18 0 0 0 ${x} 68 Z`} fill="#FDE68A" />}
+      {lit === "crescent" && <path d={`M ${x} 32 A 18 18 0 0 1 ${x} 68 A 14 18 0 0 0 ${x} 32 Z`} fill="#FDE68A" />}
+      <T x={x} y={84} size={10}>{label}</T>
+    </g>
+  );
+  return (
+    <Svg h={130} label="月の形の変化：新月、三日月、上弦の月、満月、下弦の月">
+      {moon(35, "新月", "none")}
+      {moon(97, "三日月", "crescent")}
+      {moon(160, "上弦の月", "right")}
+      {moon(223, "満月", "full")}
+      {moon(285, "下弦の月", "left")}
+      <T x={160} y={106} size={10} fill={SUB}>月は太陽の光を反射して光り、太陽のある側がかがやく</T>
+      <T x={160} y={122} size={10} fill={SUB}>新月から約 29.5 日でもとの形にもどる</T>
+    </Svg>
+  );
+}
+
 export const FIGURES = {
   "tens-frame": TensFrame,
   clock: Clock,
@@ -241,6 +328,9 @@ export const FIGURES = {
   "area-formulas": AreaFormulas,
   symmetry: Symmetry,
   "proportion-graph": ProportionGraph,
+  lever: Lever,
+  circuit: Circuit,
+  "moon-phases": MoonPhases,
 };
 
 export function Figure({ name }) {
