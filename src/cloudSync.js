@@ -6,7 +6,7 @@
    （例：simonwillker/StudyToolsData）に勉強者ごとの JSON を置いて
    出し入れする。サーバーは持たず、ブラウザから GitHub API を直接呼ぶ。
 
-   - 同期する記録：英検・Sapix・Claude 認定（考前准备・动手练习の claudeCertPrepV1 も、v1.70.0〜）・CapCut 学習（capcutProgressV1、v1.79.0〜）・英语学习（englishProgressV1、v1.80.0〜）・小学漢字（kanji…、v1.61.0〜）・小学知識点まとめ（shogakuProgressV1、v1.85.0〜）の学習記録と勉強履歴、スケジュール管理（scheduleV1）
+   - 同期する記録：英検・Sapix・Claude 認定（考前准备・动手练习の claudeCertPrepV1 も、v1.70.0〜）・CapCut 学習（capcutProgressV1、v1.79.0〜）・英语学习（englishProgressV1、v1.80.0〜）・休闲のゲーム記録（leisureGamesV1、v1.89.0〜）・小学漢字（kanji…、v1.61.0〜）・小学知識点まとめ（shogakuProgressV1、v1.85.0〜）の学習記録と勉強履歴、スケジュール管理（scheduleV1）
      （isRecordKey）。最後に開いたアプリ・音声設定など端末の設定は同期しない。
    - ファイル：progress/<勉強者>.json
      { format, version, learner, updatedAt, keys: { 基本キー: { t, v } } }
@@ -44,7 +44,7 @@ const LOG_BASE = "studyLogV1";
 const SCHEDULE_BASE = "scheduleV1";
 
 /** 同期する学習記録の基本キー（勉強者の名前なし） */
-const RECORD_RE = /^(eiken|sapix|ccaof|ccarf|ccdvf|ccarp|claudeCertPrep|capcut|english|studyLog|schedule|kanji|shogaku)[A-Za-z0-9]*V\d+$/;
+const RECORD_RE = /^(eiken|sapix|ccaof|ccarf|ccdvf|ccarp|claudeCertPrep|capcut|english|leisure|studyLog|schedule|kanji|shogaku)[A-Za-z0-9]*V\d+$/;
 
 /** "eikenProgressV1::ZY" → { base: "eikenProgressV1", learner: "ZY" }。記録でなければ null */
 export function parseRecordKey(fullKey) {
