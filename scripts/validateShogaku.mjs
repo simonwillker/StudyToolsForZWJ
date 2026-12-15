@@ -1,5 +1,5 @@
 /* ============================================================
-   小学知識点まとめ（src/data/shogaku/<教科>/g<学年>.json）の検査（v1.84.0〜）
+   小学知識点まとめ（src/data/shogaku/<教科>/g<学年>.json）の検査（v1.85.0〜）
 
      node scripts/validateShogaku.mjs
 

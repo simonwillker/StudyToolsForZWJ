@@ -7,7 +7,7 @@
        items: { 問題 id: { s: 答えた回数, c: 正解の回数, l: 前回正解なら 1, t: 前回の時刻 ms } },
        mistakes: 錯題本（claudeCert/studyCore.js と同じ形。domain は部分 vocab / listening / reading / dialogue）
      }
-   問題 id は部分ごとに頭がちがう（cet6- 単語、el- 听力、er- 阅读の設問、ed- 会话の練習）。
+   問題 id は部分ごとに頭がちがう（cet6-・cet4-・biz-・it-・day- 単語（単語帳ごと）、el- 听力、er- 阅读の設問、ed- 会话の練習）。
    GitHub 同期の対象（cloudSync.js の RECORD_RE に english）。1 問ごとの正誤は勉強履歴（アプリ名「英语学习」）にも残す。
    錯題本は英検・Claude勉強と同じしくみ（まちがえると 1→3→7 日後に出し、2 回続けて正解で外れる）。
    ============================================================ */
@@ -23,6 +23,10 @@ export const PART_LABELS = { vocab: "单词", listening: "听力", reading: "阅
 
 const PREFIX = [
   ["cet6-", "vocab"],
+  ["cet4-", "vocab"],
+  ["biz-", "vocab"],
+  ["it-", "vocab"],
+  ["day-", "vocab"],
   ["el-", "listening"],
   ["er-", "reading"],
   ["ed-", "dialogue"],
