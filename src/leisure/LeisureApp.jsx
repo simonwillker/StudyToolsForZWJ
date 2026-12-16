@@ -3,7 +3,7 @@
 
    画面（中国語）：
    - 游戏列表：games.js のゲームをカードで並べる（最高分・最快・战绩、玩过的局数）。
-     俄罗斯方块（v1.89.0〜）・2048 数字合并・扫雷・五子棋（v1.91.0〜）
+     俄罗斯方块（v1.89.0〜）・2048 数字合并・扫雷・五子棋（v1.91.0〜）・乱世争霸（v1.92.0〜）
    - ゲームごとの記録：いちばんの記録 TOP 10・最近 20 局（難しさのあるゲームは難しさごと。列はゲームで変わる）
    - 记录备份：書き出し・読み込み（読み込みは今の記録と合わせる）。GitHub 同期の対象（leisureGamesV1）
    見た目は CapCut 学習（capcut/CapcutApp.jsx）にそろえてある。記録は records.js。
@@ -20,6 +20,7 @@ const GAME_VIEWS = {
   g2048: lazy(() => import("./Game2048.jsx")),
   mines: lazy(() => import("./MinesGame.jsx")),
   gomoku: lazy(() => import("./GomokuGame.jsx")),
+  warlords: lazy(() => import("./WarlordsGame.jsx")),
 };
 
 const ACCENT = "#2F5D8A";
@@ -92,6 +93,12 @@ const COLUMNS = {
     ["结果", (r) => (r.win ? "✅ 成功" : "💥 失败")],
     ["用时", (r) => formatDuration(r.ms), true],
   ],
+  warlords: [
+    ["结果", (r) => (r.win ? "🎉 统一" : "灭亡")],
+    ["月数", (r) => r.moves || 0, true],
+    ["城池", (r) => r.score],
+    ["用时", (r) => formatDuration(r.ms)],
+  ],
   gomoku: [
     ["结果", (r) => (r.win === true ? "🎉 赢" : r.win === false ? "输" : "平局")],
     ["手数", (r) => r.moves || 0, true],
@@ -131,6 +138,7 @@ function ResultTable({ gameId, rows, numbered }) {
 }
 
 const TOP_TITLE = { score: "🏆 最高分 TOP 10", time: "🏆 最快成功 TOP 10", moves: "🏆 最少手数获胜 TOP 10" };
+const TOP_TITLE_BY_GAME = { warlords: "🏆 最快统一 TOP 10（月数）" };
 
 /** 入口のカードに出す一言 */
 function summaryOf(game, state) {
@@ -146,7 +154,7 @@ function summaryOf(game, state) {
     head = `${v.label}最快 ${b ? formatDuration(b.ms) : "—"}`;
   } else {
     const wins = keys.reduce((n, k) => n + statsOf(state, k).correct, 0);
-    head = `战绩 ${wins} 胜／${plays} 局`;
+    head = game.id === "warlords" ? `统一 ${wins} 次／${plays} 局` : `战绩 ${wins} 胜／${plays} 局`;
   }
   return { head, plays };
 }
@@ -199,9 +207,9 @@ export default function LeisureApp({ onExitApp }) {
             <div key={key} className="lz-variant">
               {label && <h2 className="lz-h2 lz-variant-title">{label}</h2>}
               <div className="lz-stat-line">
-                共玩 {st.attempted} 局{mode !== "score" ? `，${mode === "time" ? "成功" : "获胜"} ${st.correct} 局` : ""}
+                共玩 {st.attempted} 局{mode !== "score" ? `，${mode === "time" ? "成功" : rec.id === "warlords" ? "统一" : "获胜"} ${st.correct} 局` : ""}
               </div>
-              <h3 className="lz-h3">{TOP_TITLE[mode]}</h3>
+              <h3 className="lz-h3">{TOP_TITLE_BY_GAME[rec.id] || TOP_TITLE[mode]}</h3>
               <ResultTable gameId={rec.id} rows={g.top} numbered />
               <h3 className="lz-h3">🕒 最近的成绩</h3>
               <ResultTable gameId={rec.id} rows={g.recent} />

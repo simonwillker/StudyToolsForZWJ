@@ -52,6 +52,14 @@ export const GAMES = [
       { id: "normal", label: "普通" },
     ],
   },
+  {
+    id: "warlords",
+    icon: "🏯",
+    title: "乱世争霸",
+    lead: "原创的群雄争霸战略游戏。选择一位君主，开发城池、招募人才、出兵攻城，统一 15 座城池。会自动存档，可以分几次玩完。",
+    color: "#8B3A2E",
+    summary: "wins",
+  },
 ];
 
 export function findGame(id) {
