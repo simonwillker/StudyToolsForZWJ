@@ -10,7 +10,7 @@
    top の並べ方は記録の id で決まる（rankModeOf）
      - score：得点の高い順（俄罗斯方块・2048）
      - time ：勝った局だけ、時間の短い順（扫雷）
-     - moves：勝った局だけ、手数の少ない順（五子棋）
+     - moves：勝った局だけ、手数の少ない順（五子棋。乱世争霸は統一までの月数、v1.92.0〜）
    いちばんの記録を数字 1 つで持たないのは、GitHub 同期（cloudSync.js の RECORD_RE に leisure）で
    2 台の記録を合わせたとき、一覧は両方の行が残る（syncMerge.js）ので最高記録が消えないようにするため。
    読み込むたびに並べ直して件数をそろえる（normalizeState）。
@@ -41,7 +41,7 @@ export function emptyState() {
 export function rankModeOf(key) {
   const game = String(key).split(":")[0];
   if (game === "mines") return "time";
-  if (game === "gomoku") return "moves";
+  if (game === "gomoku" || game === "warlords") return "moves";
   return "score";
 }
 

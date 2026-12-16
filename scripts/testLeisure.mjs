@@ -33,6 +33,8 @@ const { GAMES } = await import("../src/leisure/games.js");
 const G = await import("../src/leisure/g2048Core.js");
 const M = await import("../src/leisure/minesCore.js");
 const W = await import("../src/leisure/gomokuCore.js");
+const L = await import("../src/leisure/warlordsCore.js");
+const LD = await import("../src/leisure/warlordsData.js");
 
 let passed = 0;
 function test(name, fn) {
@@ -80,7 +82,7 @@ test("記録 leisureGamesV1 は勉強者ごと・GitHub 同期の対象", () => 
 });
 
 test("ゲームの一覧：俄罗斯方块・2048・扫雷・五子棋、商標の名前は使わない", () => {
-  assert.deepEqual(GAMES.map((g) => g.id), ["blocks", "g2048", "mines", "gomoku"]);
+  assert.deepEqual(GAMES.map((g) => g.id), ["blocks", "g2048", "mines", "gomoku", "warlords"]);
   assert.equal(GAMES[0].title, "俄罗斯方块");
   GAMES.forEach((g) => assert.ok(!/tetris/i.test(JSON.stringify(g)), g.id));
 });
@@ -626,6 +628,187 @@ test("記録：局数は同期で 2 台の分を足し、バックアップの�
   assert.deepEqual(R.statsOf(merged, "mines:easy"), { attempted: 3, correct: 2 });
   assert.equal(R.bestOf(merged, "mines:easy").ms, 8000);
   assert.deepEqual(R.statsOf(R.mergeStates(a, a), "mines:easy"), { attempted: 2, correct: 1 });
+});
+
+/* ---------- 乱世争霸 ---------- */
+
+test("乱世争霸：世界のデータがそろっている（道は両方向・名前は重ならない・勢力の君主と城）", () => {
+  assert.equal(LD.CITIES.length, 15);
+  const ids = new Set(LD.CITIES.map((c) => c.id));
+  LD.ROADS.forEach(([a, b]) => assert.ok(ids.has(a) && ids.has(b) && a !== b, `${a}-${b}`));
+  LD.CITIES.forEach((c) => assert.ok(L.neighbors(c.id).length >= 2, c.name));
+  assert.equal(new Set(LD.GENERALS.map((g) => g.name)).size, LD.GENERALS.length, "武将の名前は重ならない");
+  assert.equal(new Set(LD.CITIES.map((c) => c.name)).size, LD.CITIES.length);
+  LD.FACTIONS.forEach((f) => {
+    const lord = LD.GENERALS.find((g) => g.id === f.lord);
+    assert.equal(lord.faction, f.id, f.id);
+    f.cities.forEach((c) => assert.ok(ids.has(c)));
+  });
+  // つながっている（どの城からでも全部の城へ行ける）
+  const seen = new Set(["c1"]);
+  const stack = ["c1"];
+  while (stack.length) L.neighbors(stack.pop()).forEach((n) => !seen.has(n) && (seen.add(n), stack.push(n)));
+  assert.equal(seen.size, 15);
+});
+
+test("乱世争霸：はじめの状態", () => {
+  const s = L.newGame("cang", B.seededRandom(1));
+  assert.equal(s.player, "cang");
+  assert.deepEqual(L.citiesOf(s, "cang").map((c) => c.id), ["c6"]);
+  assert.equal(L.generalsIn(s, "c6").length, 3);
+  assert.equal(L.generalsIn(s, "c4", "hidden").length, 2, "在野は隠れている");
+  assert.equal(s.cities.c4.owner, null);
+  assert.throws(() => L.newGame("nope"));
+});
+
+test("乱世争霸：开发・征兵は金を使い、武将は 1 か月に 1 回だけ", () => {
+  let s = L.newGame("cang", B.seededRandom(1));
+  const gold = s.factions.cang.gold;
+  let r = L.develop(s, "g7", "agri", () => 0);
+  assert.equal(r.ok, true);
+  assert.equal(r.state.cities.c6.agri, s.cities.c6.agri + 2 + Math.floor(82 / 20));
+  assert.equal(r.state.factions.cang.gold, gold - L.DEV_COST);
+  assert.equal(L.develop(r.state, "g7", "comm").ok, false, "同じ月にもう一度は動けない");
+  r = L.draft(r.state, "g6");
+  assert.equal(r.state.cities.c6.troops, s.cities.c6.troops + 300 + 80 * 8);
+  assert.equal(L.draft(s, "g1").ok, false, "ほかの勢力の武将は動かせない");
+  const poor = { ...s, factions: { ...s.factions, cang: { ...s.factions.cang, gold: 10 } } };
+  assert.equal(L.draft(poor, "g6").ok, false);
+  // 月が変わればまた動ける
+  s = L.endTurn(r.state, B.seededRandom(2));
+  assert.equal(s.month, 2);
+  assert.equal(L.develop(s, "g7", "comm", () => 0).ok, true);
+});
+
+test("乱世争霸：月の収入と兵糧", () => {
+  const s = L.newGame("cang", B.seededRandom(1));
+  const inc = L.monthlyIncome(s, "cang");
+  assert.equal(inc.gold, Math.round(45 * 1.2));
+  assert.equal(inc.food, Math.round(55 * 2.5));
+  assert.equal(inc.eat, Math.ceil(8000 / 100));
+  const next = L.endTurn(s, B.seededRandom(3));
+  assert.equal(next.factions.cang.gold, s.factions.cang.gold + inc.gold);
+  // 粮が足りないと兵が逃げる
+  const hungry = JSON.parse(JSON.stringify(s));
+  hungry.factions.cang.food = 0;
+  hungry.cities.c6.agri = 0;
+  const after = L.endTurn(hungry, B.seededRandom(3));
+  assert.equal(after.factions.cang.food, 0);
+  assert.equal(after.cities.c6.troops, Math.floor(8000 * 0.9));
+});
+
+test("乱世争霸：搜索で在野の人材が見つかり、登用できる", () => {
+  let s = L.newGame("cang", B.seededRandom(1));
+  // 云阙（c4、在野 2 人）を自分の城にして武将を置く
+  s.cities.c4.owner = "cang";
+  s.generals.g7.city = "c4";
+  let r = L.search(s, "g7", () => 0);
+  assert.equal(L.generalsIn(r.state, "c4", "free").length, 1);
+  const found = L.generalsIn(r.state, "c4", "free")[0].id;
+  s = L.endTurn(r.state, B.seededRandom(4));
+  r = L.employ(s, "g7", found, () => 0);
+  assert.equal(r.success, true);
+  assert.equal(r.state.generals[found].faction, "cang");
+  assert.equal(r.state.generals[found].status, "active");
+  // 見つからなかったときは金
+  const t = L.newGame("cang", B.seededRandom(1));
+  const r2 = L.search(t, "g7", () => 0.99);
+  assert.ok(r2.state.factions.cang.gold > t.factions.cang.gold);
+  assert.equal(L.employChance("g7", "g1", "captive"), 0, "君主は登用できない");
+});
+
+test("乱世争霸：出征はとなりの城だけ、勝てば城を取り守将を俘虏にする", () => {
+  let s = L.newGame("cang", B.seededRandom(1));
+  assert.equal(L.attack(s, "c6", "c7", ["g6"], 5000).ok, false, "となりでない城は攻められない");
+  assert.equal(L.attack(s, "c6", "c9", ["g6", "g7", "g5", "g6"], 5000).ok, false, "武将は 3 人まで");
+  assert.equal(L.attack(s, "c6", "c9", ["g6"], 300).ok, false, "500 兵から");
+  // 空城の白鹭（守 1800）を 6000 で攻める
+  const r = L.attack(s, "c6", "c9", ["g6", "g5"], 6000, B.seededRandom(5));
+  assert.equal(r.ok, true);
+  assert.equal(r.won, true);
+  assert.equal(r.state.cities.c9.owner, "cang");
+  assert.equal(r.state.generals.g6.city, "c9");
+  assert.ok(r.report.length >= 2);
+  assert.ok(r.state.factions.cang.food < s.factions.cang.food, "军粮を使う");
+  // 敵の城：守将が俘虏になる（逃げ道がないとき）
+  s = JSON.parse(JSON.stringify(r.state));
+  s.cities.c7.troops = 600; // 赤岩をほとんど空に
+  s.cities.c9.troops = 9000;
+  s.generals.g6.done = false;
+  s.generals.g5.done = false;
+  const r2 = L.attack(s, "c9", "c7", ["g6", "g5"], 8000, B.seededRandom(6));
+  assert.equal(r2.won, true);
+  assert.equal(r2.state.factions.chi.alive, false, "城がなくなった勢力は滅ぶ");
+  const lord = r2.state.generals.g8;
+  assert.ok(lord.status === "captive" || lord.status === "free");
+  assert.ok(r2.report.some((l) => /俘虏|灭亡/.test(l)));
+});
+
+test("乱世争霸：負けたら兵は元の城へもどる", () => {
+  const s = L.newGame("cang", B.seededRandom(1));
+  s.cities.c9.troops = 20000;
+  const r = L.attack(s, "c6", "c9", ["g7"], 800, B.seededRandom(7));
+  assert.equal(r.ok, true);
+  assert.equal(r.won, false);
+  assert.equal(r.state.cities.c9.owner, null);
+  assert.equal(r.state.generals.g7.city, "c6");
+  assert.ok(r.state.cities.c6.troops <= s.cities.c6.troops);
+});
+
+test("乱世争霸：移动はとなりの自分の城へ", () => {
+  const s = L.newGame("jin", B.seededRandom(1));
+  const r = L.moveTroops(s, "c1", "c3", ["g2"], 3000);
+  assert.equal(r.ok, true);
+  assert.equal(r.state.cities.c3.troops, 8000);
+  assert.equal(r.state.cities.c1.troops, 5000);
+  assert.equal(r.state.generals.g2.city, "c3");
+  assert.equal(L.moveTroops(s, "c1", "c4", ["g2"], 100).ok, false, "空城へは移動できない");
+});
+
+test("乱世争霸：はじめの 6 か月は電脳がプレイヤーの城を攻めない", () => {
+  let s = L.newGame("xuan", B.seededRandom(8));
+  for (let i = 0; i < L.PEACE_MONTHS; i += 1) s = L.endTurn(s, B.seededRandom(100 + i));
+  assert.deepEqual(L.citiesOf(s, "xuan").map((c) => c.id), ["c12"]);
+});
+
+test("乱世争霸：全部の城を取れば勝ち、なくなれば負け、記録の形", () => {
+  const s = L.newGame("cang", B.seededRandom(1));
+  const win = JSON.parse(JSON.stringify(s));
+  Object.values(win.cities).forEach((c) => (c.owner = "cang"));
+  win.cities.c7.owner = "chi";
+  win.cities.c7.troops = 0;
+  win.generals.g6.done = false;
+  win.cities.c9.troops = 5000;
+  const r = L.attack(win, "c6", "c9", ["g6"], 1000, B.seededRandom(1));
+  assert.equal(r.ok, false, "自分の城は攻められない");
+  win.generals.g6.city = "c4";
+  win.cities.c4.troops = 5000;
+  const r2 = L.attack(win, "c4", "c7", ["g6"], 3000, B.seededRandom(1));
+  assert.equal(r2.won, true);
+  assert.equal(r2.state.over, "win");
+  assert.equal(L.endTurn(r2.state), r2.state, "終わったら進まない");
+  const res = L.gameResult(r2.state, 5000, 9);
+  assert.deepEqual([res.win, res.score, res.moves], [true, 15, 0]);
+  assert.equal(R.rankModeOf("warlords"), "moves");
+});
+
+test("乱世争霸：電脳どうしで 20 年進めても壊れない（兵・金・粮は 0 以上、武将はどこかにいる）", () => {
+  ["jin", "cang", "chi", "xuan", "bi"].forEach((fid, k) => {
+    const rand = B.seededRandom(30 + k);
+    let s = L.newGame(fid, rand);
+    for (let t = 0; t < 240 && !s.over; t += 1) {
+      s = L.aiFaction(s, fid, rand);
+      s = L.endTurn(s, rand);
+    }
+    Object.values(s.cities).forEach((c) => assert.ok(c.troops >= 0 && c.troops <= L.MAX_TROOPS && c.agri <= 100));
+    Object.values(s.factions).forEach((f) => assert.ok(f.gold >= 0 && f.food >= 0));
+    Object.values(s.generals).forEach((g) => {
+      assert.ok(s.cities[g.city], g.id);
+      if (g.status === "active") assert.equal(s.factions[g.faction].alive, true, `${g.id} は滅んだ勢力に仕えていない`);
+    });
+    assert.ok(L.validSave(JSON.parse(JSON.stringify(s))));
+  });
+  assert.equal(L.validSave({ version: 2 }), null);
 });
 
 console.log(`\n${passed} 件のテストがすべて通りました\n`);
