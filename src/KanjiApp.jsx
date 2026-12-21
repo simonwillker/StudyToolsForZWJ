@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { getLearner } from "./learner";
-import { recordStudy, newStudySession } from "./studyLog";
+import { recordStudyRun, newStudySession } from "./studyLog";
 import {
-  MODES, splitSentence, buildQuestions, checkTyped, recordMistake, missDetail, dueQuestions, loadMistakes,
+  MODES, splitSentence, buildQuestions, recordMistake, dueQuestions, loadMistakes, initialMarks, kanjiRunItems,
   loadResults, saveResult, unitSummary, todayKey,
 } from "./kanjiStudy";
 import { dueMistakeIds } from "./claudeCert/studyCore";
@@ -189,15 +189,7 @@ function TestScreen({ title, questions, onFinish, onQuit }) {
 
 /** 答えふりかえり：正解を赤で出し、手書きは自分で ○×、入力は自動で判定（直せる） */
 function CheckScreen({ title, questions, answers, onSave }) {
-  const [marks, setMarks] = useState(() => {
-    const m = {};
-    questions.forEach((q) => {
-      const a = answers[q.key] || {};
-      if (a.text && a.text.trim()) m[q.key] = checkTyped(q, a.text);
-      else if (!a.image) m[q.key] = false; // 何も書いていない
-    });
-    return m;
-  });
+  const [marks, setMarks] = useState(() => initialMarks(questions, answers));
   const undecided = questions.filter((q) => marks[q.key] == null).length;
   const correct = questions.filter((q) => marks[q.key]).length;
   return (
@@ -271,24 +263,22 @@ export default function KanjiApp({ onExitApp }) {
 
   const start = (title, items, unit = null) => {
     newStudySession();
-    setRun({ title, unit, questions: buildQuestions(items, mode, count), review: false });
+    setRun({ id: `kanji-${Date.now()}`, title, unit, questions: buildQuestions(items, mode, count), review: false });
     setStage("test");
     setAnswers({});
   };
   const startReview = () => {
     newStudySession();
-    setRun({ title: `${grade}年 今日の復習`, unit: null, questions: due, review: true });
+    setRun({ id: `kanji-${Date.now()}`, title: `${grade}年 今日の復習`, unit: null, questions: due, review: true });
     setStage("test");
     setAnswers({});
   };
   const save = (marks) => {
     const qs = run.questions;
     const today = todayKey();
-    qs.forEach((q) => {
-      const ok = !!marks[q.key];
-      recordMistake(q, ok, learner, undefined, today);
-      recordStudy("小学漢字", run.title, ok, ok ? null : missDetail(q, answers[q.key]));
-    });
+    qs.forEach((q) => recordMistake(q, !!marks[q.key], learner, undefined, today));
+    // 「答え合わせ」で書いておいた回（○×つけ途中）を、つけ終わった ○× で置きかえる
+    recordStudyRun("小学漢字", run.title, kanjiRunItems(qs, answers, marks).items, { id: run.id });
     const correct = qs.filter((q) => marks[q.key]).length;
     const rec = saveResult(
       {
@@ -400,6 +390,10 @@ export default function KanjiApp({ onExitApp }) {
             onQuit={() => setRun(null)}
             onFinish={(a) => {
               setAnswers(a);
+              // 答え合わせの時点で勉強履歴に書いておく（○× をつけ終わる前にアプリを閉じても、受けた回が残るように。v1.94.0〜）。
+              // 手書きでまだ ○× のない問題は ❌ で数え、「記録する」で同じ回を置きかえる
+              const pre = kanjiRunItems(run.questions, a, initialMarks(run.questions, a));
+              recordStudyRun("小学漢字", run.title, pre.items, { id: run.id, pending: pre.pending });
               setStage("check");
               window.scrollTo(0, 0);
             }}

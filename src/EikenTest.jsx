@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import { recordAnswer } from "./eikenProgress";
-import { newStudySession } from "./studyLog";
+import { newStudySession, recordStudyRun, EIKEN_MODE_LABELS } from "./studyLog";
 import { saveTestResult, getTestResults, formatDateTime } from "./eikenTestResults";
 import { SCOPES, sectionCount, scopeSectionIds, scopeMinutes, scopeLabel, isFullScope, isFullResult } from "./eikenTestScope";
 import { isSpeechSynthesisSupported, speak, stopSpeaking } from "./eikenSpeech";
@@ -936,7 +936,7 @@ export default function EikenTest({ test, onExit }) {
     stopSpeaking();
     const r = grade();
     const partial = !isFullScope(test, sectionIds);
-    saveTestResult(test.level, {
+    const saved = saveTestResult(test.level, {
       ...(test.setId ? { setId: test.setId, setLabel: test.setLabel } : {}),
       ...(partial ? { partial: true, scopeLabel: scopeLabel(test, sectionIds), sectionIds } : {}),
       examMode: r.examMode,
@@ -946,9 +946,24 @@ export default function EikenTest({ test, onExit }) {
       elapsedSec: r.elapsedSec,
       sections: r.sections.map((s) => ({ id: s.id, part: s.part, title: s.title, correct: s.correct, total: s.total })),
     });
+    // 自動採点の問題がない範囲（ライティングだけ）でも、受けた回を勉強履歴に残す（v1.94.0〜）。
+    // 書いた問題を ⭕、何も書いていない問題を ❌ とする（点数は自己採点）
+    if (!r.total) {
+      const ws = items.filter((it) => it.type === "writing");
+      recordStudyRun(
+        "英検マスター",
+        `${test.levelLabel} ${EIKEN_MODE_LABELS.test}`,
+        ws.map((it) => {
+          const a = answers[it.key];
+          const wrote = typeof a === "string" ? a.trim().length > 0 : !!a;
+          return { ok: wrote, detail: { q: `${it.section.title}（ライティング）`, a: "（書いていない）", c: "解答例を見て自己採点" } };
+        }),
+        { startAt: saved.at, ref: `test:${test.level}:${saved.at}` }
+      );
+    }
     setResult(partial ? { ...r, partial, scopeLabel: scopeLabel(test, sectionIds) } : r);
     setStage("result");
-  }, [grade, test, sectionIds]);
+  }, [grade, test, sectionIds, items, answers]);
 
   const goNextPhase = useCallback(() => {
     stopSpeaking();

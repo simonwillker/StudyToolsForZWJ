@@ -54,6 +54,35 @@ export function missDetail(q, answer) {
   return { q: `${q.type === "write" ? "書き" : "読み"}：${before}［${q.shown}］${after}`, a: given, c: q.answer };
 }
 
+/** 答え合わせを始めたときの ○×：入力は自動で判定、何も書いていなければ ×、手書きは未定（undefined） */
+export function initialMarks(questions, answers) {
+  const m = {};
+  questions.forEach((q) => {
+    const a = (answers && answers[q.key]) || {};
+    if (a.text && a.text.trim()) m[q.key] = checkTyped(q, a.text);
+    else if (!a.image) m[q.key] = false;
+  });
+  return m;
+}
+
+/**
+ * 勉強履歴に書く 1 回ぶん（v1.94.0〜）。marks に無い問題（手書きで ○× をまだつけていない）は ❌ で数え、
+ * 答えを「（手書き・○×をつけていない）」として pending に数える。
+ * 「答え合わせ」を押した時点で書いておき（そのあと閉じても履歴に残る）、「記録する」で同じ回を置きかえる。
+ */
+export function kanjiRunItems(questions, answers, marks) {
+  let pending = 0;
+  const items = questions.map((q) => {
+    const m = marks ? marks[q.key] : undefined;
+    if (m == null) {
+      pending += 1;
+      return { ok: false, detail: { ...missDetail(q, answers && answers[q.key]), a: "（手書き・○×をつけていない）" } };
+    }
+    return { ok: !!m, detail: m ? null : missDetail(q, answers && answers[q.key]) };
+  });
+  return { items, pending };
+}
+
 /** 出題：items から count 問（0 なら全部）。mode が mix なら書き・読みを交互に */
 export function buildQuestions(items, mode, count = 0, rand = Math.random) {
   const pool = [...items];

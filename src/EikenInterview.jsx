@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { getLearner } from "./learner";
+import { recordStudyRun, interviewRun } from "./studyLog";
 import { speak, stopSpeaking, listenOnce, isSpeechRecognitionSupported, isSpeechSynthesisSupported, scoreSimilarity } from "./eikenSpeech";
 import { STEPS, STEP_LABEL, MARKS, questionText, modelAnswers, readMark, totalOf, loadStore, attemptsOf, saveResult, summary } from "./eikenInterview";
 
@@ -93,7 +94,13 @@ function Session({ data, card, level, onEnd }) {
     const i = STEPS.indexOf(phase);
     if (i >= 0 && i + 1 < STEPS.length) setPhase(STEPS[i + 1]);
     else {
-      setSaved(saveResult(level.level, card.id, marks, transcripts, learner));
+      const attempt = saveResult(level.level, card.id, marks, transcripts, learner);
+      // 勉強履歴にも 1 回として残す（v1.93 までは書いていなかった。v1.94.0〜）
+      if (attempt) {
+        const r = interviewRun(card.id, attempt);
+        recordStudyRun(r.app, r.label, r.items, r.opts);
+      }
+      setSaved(attempt);
       setPhase("done");
     }
   };

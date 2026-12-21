@@ -71,6 +71,19 @@ function parseJson(s) {
   }
 }
 
+/**
+ * 同じ回の 2 つの版のどちらが新しいか。解いた数が多いほう。同じなら、書きかえた時刻（updatedAt、v1.94.0〜：
+ * 小学漢字の「○×つけ途中」を「記録する」で置きかえたときなど）・終わりの時刻が新しいほう。
+ */
+function newerSession(s, cur) {
+  const a = s.attempted || 0;
+  const b = cur.attempted || 0;
+  if (a !== b) return a > b;
+  const ua = String(s.updatedAt || s.endAt || "");
+  const ub = String(cur.updatedAt || cur.endAt || "");
+  return ua > ub;
+}
+
 /** 勉強履歴を 2 つ足し合わせる。同じ回（アプリ・内容・始めた時刻が同じ）は解いた数が多いほうを残す */
 export function mergeStudyLog(aStr, bStr) {
   const a = parseJson(aStr) || { days: {} };
@@ -85,7 +98,7 @@ export function mergeStudyLog(aStr, bStr) {
     [...(da.sessions || []), ...(db.sessions || [])].forEach((s) => {
       const k = `${s.app}｜${s.label}｜${s.startAt}`;
       const cur = sessions.get(k);
-      if (!cur || (s.attempted || 0) > (cur.attempted || 0)) sessions.set(k, s);
+      if (!cur || newerSession(s, cur)) sessions.set(k, s);
     });
     if (sessions.size) {
       day.sessions = [...sessions.values()].sort((x, y) => String(x.startAt).localeCompare(String(y.startAt)));
