@@ -502,6 +502,12 @@ test("くじ：決まった候補が分類と項目名でスケジュールに�
   assert.equal(S.normalize(JSON.parse(JSON.stringify(d))).days["2026-12-21"].items[0].random, true);
   const odd = S.normalize({ days: { "2026-12-21": { items: [{ id: "x", title: "t", random: "yes" }] } } });
   assert.equal("random" in odd.days["2026-12-21"].items[0], false);
+  // 編集で分類を手で変えたら印は外れる（random: false）、印のない項目に false を渡してもキーは増えない
+  const off = S.updateItem(d, "2026-12-21", a.id, { subject: "math", random: false });
+  assert.equal("random" in S.itemsOf(off, "2026-12-21")[0], false);
+  const off2 = S.updateItem(d, "2026-12-21", b.id, { title: "ふつう2", random: false });
+  assert.equal("random" in S.itemsOf(off2, "2026-12-21")[1], false);
+  assert.equal(S.updateItem(off, "2026-12-21", a.id, { random: true }).days["2026-12-21"].items[0].random, true);
   const m = S.mergeScheduleData(d, S.emptyData());
   assert.equal(m.days["2026-12-21"].items[0].random, true);
   // 前の週のコピーには印を付けない（コピーしたのはくじで決めていない）

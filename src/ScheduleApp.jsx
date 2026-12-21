@@ -71,17 +71,28 @@ function SubjectTag({ id, title }) {
   return <span className="sc-subject" style={{ "--sc": s.color }}>{s.label}</span>;
 }
 
-/** 分類の選択。最後に「🎲 ランダム（くじ引き）」（v1.94.0〜）：選ぶとくじ引きの画面が開く（値は変えない） */
-function SubjectSelect({ value, onChange, onRandom, ...rest }) {
+/** 分類の選択。最後に「🎲 ランダム（くじ引き）」（v1.94.0〜）。ランダムのときだけ項目名の横に 🎲 が出る */
+function SubjectSelect({ value, onChange, ...rest }) {
   return (
-    <select
-      value={value}
-      onChange={(e) => (e.target.value === RANDOM_SUBJECT ? onRandom() : onChange(e.target.value))}
-      {...rest}
-    >
+    <select value={value} onChange={(e) => onChange(e.target.value)} {...rest}>
       {SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-      {onRandom && <option value={RANDOM_SUBJECT}>{RANDOM_LABEL}</option>}
+      <option value={RANDOM_SUBJECT}>{RANDOM_LABEL}</option>
     </select>
+  );
+}
+
+/**
+ * 項目名の入力。分類が「🎲 ランダム」のときだけ横に 🎲 のボタン（v1.94.0〜）。
+ * 押すとくじ引きの画面が開き、決まった項目名がここに入る（分類も決まった科目になるので 🎲 は消える）
+ */
+function TitleInput({ random, onDice, ...rest }) {
+  return (
+    <div className="sc-title-in">
+      <input {...rest} />
+      {random && (
+        <button type="button" className="sc-dice" onClick={onDice} aria-label="くじ引きで項目名を決める" title="くじ引きで決める">🎲</button>
+      )}
+    </div>
   );
 }
 
@@ -95,14 +106,18 @@ function RandomMark({ item }) {
 function ItemEditor({ item, onSave, onCancel, onDelete, onLottery }) {
   const [f, setF] = useState({ ...item });
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
+  const isRandom = f.subject === RANDOM_SUBJECT;
   const lottery = () => onLottery((r) => setF((x) => ({ ...x, title: r.title, subject: r.subject, random: true })));
+  // 分類を手で変えたら、くじで決めた印は外す
+  const setSubject = (v) => setF((x) => ({ ...x, subject: v, random: false }));
   return (
     <div className="sc-edit">
-      <label>項目名<input value={f.title} onChange={set("title")} maxLength={60} /></label>
+      <label>項目名<TitleInput random={isRandom} onDice={lottery} value={f.title} onChange={set("title")} maxLength={60} /></label>
+      {isRandom && <div className="sc-dice-hint">🎲 を押して、くじで項目を決めよう</div>}
       <label>メモ（任意）<textarea value={f.memo} onChange={set("memo")} rows={2} maxLength={300} /></label>
       <div className="sc-edit-row">
         <label>分類
-          <SubjectSelect value={f.subject} onChange={(v) => setF((x) => ({ ...x, subject: v }))} onRandom={lottery} />
+          <SubjectSelect value={f.subject} onChange={setSubject} />
         </label>
         <label>状態
           <select value={f.status} onChange={set("status")}>
@@ -117,7 +132,7 @@ function ItemEditor({ item, onSave, onCancel, onDelete, onLottery }) {
       {f.random && <div className="sc-edit-dur"><RandomMark item={f} /> くじ引きで決めた項目</div>}
       {f.start && f.end && <div className="sc-edit-dur">所要時間：{formatMinutes(durationMinutes(f))}</div>}
       <div className="sc-edit-btns">
-        <button className="sc-btn primary" onClick={() => onSave(f)} disabled={!f.title.trim()}>保存</button>
+        <button className="sc-btn primary" onClick={() => onSave(f)} disabled={!f.title.trim() || isRandom}>保存</button>
         <button className="sc-btn" onClick={onCancel}>やめる</button>
         <button className="sc-btn danger" onClick={onDelete}>削除</button>
       </div>
@@ -224,30 +239,38 @@ function AddForm({ onAdd, onLottery }) {
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [memo, setMemo] = useState("");
-  const [subject, setSubject] = useState("");
+  const [subject, setSubjectState] = useState("");
+  const [picked, setPicked] = useState(false); // くじで決めた
+  const isRandom = subject === RANDOM_SUBJECT;
+  const setSubject = (v) => {
+    setSubjectState(v);
+    setPicked(false);
+  };
   const submit = (e) => {
     e.preventDefault();
-    if (!title.trim()) return;
-    onAdd({ title, memo, subject });
+    if (!title.trim() || isRandom) return;
+    onAdd({ title, memo, subject, ...(picked ? { random: true } : {}) });
     setTitle("");
     setMemo("");
+    setPicked(false);
   };
-  // 🎲 ランダム：くじで決まったら、その分類・項目名ですぐに追加する（書いたメモはいっしょに）
+  // 🎲：くじで決まった項目名と分類をフォームに入れる（「追加」で確定）
   const lottery = () =>
     onLottery((r) => {
-      onAdd({ ...r, memo });
-      setTitle("");
-      setMemo("");
-      setOpen(false);
+      setTitle(r.title);
+      setSubjectState(r.subject);
+      setPicked(true);
     });
   if (!open) return <button className="sc-add-open" onClick={() => setOpen(true)}>＋ 学習項目を追加</button>;
   return (
     <form className="sc-add" onSubmit={submit}>
-      <input autoFocus placeholder="項目名（例：英検 単語 1組。分類で「🎲 ランダム」を選ぶとくじ引き）" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={60} />
+      <TitleInput random={isRandom} onDice={lottery} autoFocus placeholder={isRandom ? "🎲 を押してくじ引き" : "項目名（例：英検 単語 1組）"} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={60} />
+      {isRandom && <div className="sc-dice-hint">🎲 を押して、くじで項目を決めよう</div>}
+      {picked && !isRandom && <div className="sc-dice-hint"><RandomMark item={{ random: true }} /> くじで決まりました。「追加」で入ります</div>}
       <input placeholder="メモ（任意）" value={memo} onChange={(e) => setMemo(e.target.value)} maxLength={300} />
       <div className="sc-add-row">
-        <SubjectSelect value={subject} onChange={setSubject} onRandom={lottery} aria-label="分類" />
-        <button type="submit" className="sc-btn primary" disabled={!title.trim()}>追加</button>
+        <SubjectSelect value={subject} onChange={setSubject} aria-label="分類" />
+        <button type="submit" className="sc-btn primary" disabled={!title.trim() || isRandom}>追加</button>
         <button type="button" className="sc-btn link" onClick={() => setOpen(false)}>閉じる</button>
       </div>
     </form>
@@ -483,7 +506,7 @@ export default function ScheduleApp({ learner, onBack }) {
   const actionsFor = (date) => ({
     patch: (id, p) => commit(updateItem(data, date, id, p)),
     save: (id, f) => {
-      commit(updateItem(data, date, id, { title: f.title, memo: f.memo, subject: f.subject, status: f.status, start: f.start, end: f.end, ...(f.random ? { random: true } : {}) }));
+      commit(updateItem(data, date, id, { title: f.title, memo: f.memo, subject: f.subject, status: f.status, start: f.start, end: f.end, random: f.random === true }));
       setEditing(null);
     },
     remove: (item) => {
@@ -656,6 +679,13 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-item-main { min-width: 0; flex: 1; }
         .sc-item-title { font-weight: 800; font-size: 15px; word-break: break-word; }
         .sc-subject { display: inline-block; font-size: 11px; font-weight: 800; color: var(--sc); border: 1px solid var(--sc); border-radius: 999px; padding: 0 7px; margin-right: 6px; vertical-align: 1px; }
+        .sc-title-in { display: flex; gap: 6px; align-items: stretch; }
+        .sc-title-in input { flex: 1; min-width: 0; }
+        .sc-dice { flex: 0 0 auto; min-width: 48px; border: none; border-radius: 10px; background: linear-gradient(180deg, #F472B6, #DB2777); box-shadow: 0 3px 0 #9D174D; font-size: 24px; cursor: pointer; animation: sc-dice-wiggle 1.6s ease-in-out infinite; }
+        .sc-dice:active { transform: translateY(2px); box-shadow: 0 1px 0 #9D174D; }
+        @keyframes sc-dice-wiggle { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-14deg); } 86% { transform: rotate(12deg); } 94% { transform: rotate(-6deg); } }
+        @media (prefers-reduced-motion: reduce) { .sc-dice { animation: none; } }
+        .sc-dice-hint { font-size: 12.5px; font-weight: 700; color: #7C3AED; }
         .sc-random { display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 800; color: #7C3AED; background: #F3E8FF; border-radius: 999px; padding: 0 6px; vertical-align: 1px; white-space: nowrap; }
         .sc-item-memo { font-size: 12.5px; color: #6B7280; margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
         .sc-item-time { font-size: 12.5px; color: #6B7280; margin-top: 3px; font-variant-numeric: tabular-nums; }
@@ -674,6 +704,8 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-add input, .sc-edit input, .sc-edit textarea, .sc-add select, .sc-edit select { width: 100%; box-sizing: border-box; border: 1.5px solid #D8DCD3; border-radius: 8px; padding: 8px 10px; font-size: 16px; font-family: inherit; background: #fff; color: #2B2E28; }
         .sc-add-row { display: flex; gap: 8px; align-items: center; }
         .sc-add-row select { flex: 1; width: auto; }
+        .sc-add-row select { min-width: 0; }
+        .sc-add-row .sc-btn { white-space: nowrap; flex-shrink: 0; }
         .sc-edit label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #6B7280; flex: 1; min-width: 0; }
         .sc-edit-row { display: flex; gap: 8px; }
         .sc-edit-dur { font-size: 13px; color: #4B5563; }
@@ -706,7 +738,7 @@ export default function ScheduleApp({ learner, onBack }) {
           onDecide={(r) => {
             lottery.onDecide(r);
             setLottery(null);
-            setMsg({ kind: "ok", text: `🎲 くじ引きで「${candidateLabel(r)}」に決まりました。` });
+            setMsg({ kind: "ok", text: `🎲 くじ引きで「${candidateLabel(r)}」に決まりました。「追加」（編集なら「保存」）で確定します。` });
           }}
         />
       )}

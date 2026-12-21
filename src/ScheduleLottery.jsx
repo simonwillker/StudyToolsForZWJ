@@ -332,7 +332,7 @@ export default function ScheduleLottery({ learner, onDecide, onClose }) {
                 <button className="lot-btn" onClick={() => setPhase("edit")} disabled={phase === "spinning"}>✎ 候補を編集</button>
                 <button className="lot-btn" onClick={onClose} disabled={phase === "spinning"}>やめる</button>
               </div>
-              <div className="lot-hint">「これにする！」で、決まった分類と項目名がスケジュールに入ります。開始・終了や状態はいつもどおり使えます。</div>
+              <div className="lot-hint">「これにする！」で、決まった分類と項目名が入ります。あとは「追加」（編集なら「保存」）で決まり。</div>
             </div>
           </>
         )}

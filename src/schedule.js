@@ -402,6 +402,11 @@ export function updateItem(data, date, id, patch) {
       if (patch[k] !== undefined) next[k] = normClock(patch[k]);
     });
     if (patch.planMin !== undefined) next.planMin = clampPlanMin(patch.planMin);
+    // くじで決めた印（v1.94.0〜）：true のときだけキーを持つ
+    if (patch.random !== undefined) {
+      if (patch.random === true) next.random = true;
+      else delete next.random;
+    }
     if (patch.checkedAt !== undefined) next.checkedAt = Number(patch.checkedAt) > 0 ? Number(patch.checkedAt) : 0;
     // 終わっていない状態にもどしたら、確認は取り消す
     if (patch.status !== undefined && !CHECKABLE_STATUSES.includes(next.status)) {
