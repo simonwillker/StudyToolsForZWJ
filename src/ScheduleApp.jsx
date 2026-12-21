@@ -59,9 +59,15 @@ function StatusSelect({ value, onChange }) {
   );
 }
 
-function SubjectTag({ id }) {
+/** 項目名と分類名が同じ（「算数」の分類で項目名も「算数」など）。v1.94.0〜 そのときは分類の印を出さない */
+function sameAsSubject(item) {
+  const s = subjectOf(item && item.subject);
+  return !!s.id && String((item && item.title) || "").trim() === s.label;
+}
+
+function SubjectTag({ id, title }) {
   const s = subjectOf(id);
-  if (!s.id) return null;
+  if (!s.id || sameAsSubject({ subject: id, title })) return null;
   return <span className="sc-subject" style={{ "--sc": s.color }}>{s.label}</span>;
 }
 
@@ -167,8 +173,9 @@ function ItemRow({ item, index, count, editing, finishing, actions }) {
       <div className="sc-item-top">
         <div className="sc-item-main">
           <div className="sc-item-title">
-            <SubjectTag id={item.subject} />
-            <span>{item.title}</span>
+            <SubjectTag id={item.subject} title={item.title} />
+            {/* 分類名と同じ項目名は、分類の印のかわりに項目名を分類の色で */}
+            <span style={sameAsSubject(item) ? { color: subjectOf(item.subject).color } : undefined}>{item.title}</span>
             <RandomMark item={item} />
           </div>
           {item.memo && <div className="sc-item-memo">{item.memo}</div>}
