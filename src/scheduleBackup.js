@@ -8,13 +8,15 @@
 
 import { learnerKey } from "./learner.js";
 import { STORAGE_KEY, normalize, BOARD_KEY, normalizeBoard } from "./schedule.js";
+import { LOTTERY_KEY, normalizeLotterySettings } from "./scheduleLottery.js";
 
 const FORMAT = "schedule-backup";
 const FORMAT_VERSION = 1;
 
 // v1.53.0〜 公示版（勉強のルール）もいっしょに書き出す。古いバックアップ（予定だけ）もそのまま読める
-export const BACKUP_KEYS = [STORAGE_KEY, BOARD_KEY];
-const NORMALIZERS = { [STORAGE_KEY]: normalize, [BOARD_KEY]: normalizeBoard };
+// v1.94.0〜 🎲 くじ引きの候補も。入っていないバックアップを戻しても候補はそのまま
+export const BACKUP_KEYS = [STORAGE_KEY, BOARD_KEY, LOTTERY_KEY];
+const NORMALIZERS = { [STORAGE_KEY]: normalize, [BOARD_KEY]: normalizeBoard, [LOTTERY_KEY]: normalizeLotterySettings };
 
 const OTHER_FORMATS = {
   "eiken-study-backup": "これは英検マスターのバックアップです。英検の画面から読み込んでください。",

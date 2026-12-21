@@ -14,6 +14,8 @@ import {
 } from "./schedule";
 import { getMe, memberOf } from "./familyBoard";
 import ScheduleBlocks from "./ScheduleBlocks";
+import ScheduleLottery from "./ScheduleLottery";
+import { RANDOM_SUBJECT, RANDOM_LABEL, candidateLabel } from "./scheduleLottery";
 import { downloadBackup, parseBackup, applyBackup, describeBackup } from "./scheduleBackup";
 import { getSyncConfig, getSyncStatus, onSyncStatus, syncNow } from "./cloudSync";
 import CloudSyncPanel from "./CloudSyncPanel";
@@ -63,19 +65,38 @@ function SubjectTag({ id }) {
   return <span className="sc-subject" style={{ "--sc": s.color }}>{s.label}</span>;
 }
 
+/** 分類の選択。最後に「🎲 ランダム（くじ引き）」（v1.94.0〜）：選ぶとくじ引きの画面が開く（値は変えない） */
+function SubjectSelect({ value, onChange, onRandom, ...rest }) {
+  return (
+    <select
+      value={value}
+      onChange={(e) => (e.target.value === RANDOM_SUBJECT ? onRandom() : onChange(e.target.value))}
+      {...rest}
+    >
+      {SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+      {onRandom && <option value={RANDOM_SUBJECT}>{RANDOM_LABEL}</option>}
+    </select>
+  );
+}
+
+/** くじで決めた項目の小さな印（v1.94.0〜） */
+function RandomMark({ item }) {
+  if (!item.random) return null;
+  return <span className="sc-random" title="くじ引きで決めた項目">🎲 くじ</span>;
+}
+
 /** 項目の編集（名前・メモ・分類・時刻・状態・削除） */
-function ItemEditor({ item, onSave, onCancel, onDelete }) {
+function ItemEditor({ item, onSave, onCancel, onDelete, onLottery }) {
   const [f, setF] = useState({ ...item });
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
+  const lottery = () => onLottery((r) => setF((x) => ({ ...x, title: r.title, subject: r.subject, random: true })));
   return (
     <div className="sc-edit">
       <label>項目名<input value={f.title} onChange={set("title")} maxLength={60} /></label>
       <label>メモ（任意）<textarea value={f.memo} onChange={set("memo")} rows={2} maxLength={300} /></label>
       <div className="sc-edit-row">
         <label>分類
-          <select value={f.subject} onChange={set("subject")}>
-            {SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-          </select>
+          <SubjectSelect value={f.subject} onChange={(v) => setF((x) => ({ ...x, subject: v }))} onRandom={lottery} />
         </label>
         <label>状態
           <select value={f.status} onChange={set("status")}>
@@ -87,6 +108,7 @@ function ItemEditor({ item, onSave, onCancel, onDelete }) {
         <label>開始<input type="time" value={f.start} onChange={set("start")} /></label>
         <label>終了<input type="time" value={f.end} onChange={set("end")} /></label>
       </div>
+      {f.random && <div className="sc-edit-dur"><RandomMark item={f} /> くじ引きで決めた項目</div>}
       {f.start && f.end && <div className="sc-edit-dur">所要時間：{formatMinutes(durationMinutes(f))}</div>}
       <div className="sc-edit-btns">
         <button className="sc-btn primary" onClick={() => onSave(f)} disabled={!f.title.trim()}>保存</button>
@@ -135,6 +157,7 @@ function ItemRow({ item, index, count, editing, finishing, actions }) {
         onSave={(f) => actions.save(item.id, f)}
         onCancel={actions.closeEdit}
         onDelete={() => actions.remove(item)}
+        onLottery={actions.openLottery}
       />
     );
   }
@@ -146,6 +169,7 @@ function ItemRow({ item, index, count, editing, finishing, actions }) {
           <div className="sc-item-title">
             <SubjectTag id={item.subject} />
             <span>{item.title}</span>
+            <RandomMark item={item} />
           </div>
           {item.memo && <div className="sc-item-memo">{item.memo}</div>}
           {planStartMin(item) !== null && (
@@ -189,7 +213,7 @@ function ItemRow({ item, index, count, editing, finishing, actions }) {
   );
 }
 
-function AddForm({ onAdd }) {
+function AddForm({ onAdd, onLottery }) {
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [memo, setMemo] = useState("");
@@ -201,15 +225,21 @@ function AddForm({ onAdd }) {
     setTitle("");
     setMemo("");
   };
+  // 🎲 ランダム：くじで決まったら、その分類・項目名ですぐに追加する（書いたメモはいっしょに）
+  const lottery = () =>
+    onLottery((r) => {
+      onAdd({ ...r, memo });
+      setTitle("");
+      setMemo("");
+      setOpen(false);
+    });
   if (!open) return <button className="sc-add-open" onClick={() => setOpen(true)}>＋ 学習項目を追加</button>;
   return (
     <form className="sc-add" onSubmit={submit}>
-      <input autoFocus placeholder="項目名（例：英検 単語 1組）" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={60} />
+      <input autoFocus placeholder="項目名（例：英検 単語 1組。分類で「🎲 ランダム」を選ぶとくじ引き）" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={60} />
       <input placeholder="メモ（任意）" value={memo} onChange={(e) => setMemo(e.target.value)} maxLength={300} />
       <div className="sc-add-row">
-        <select value={subject} onChange={(e) => setSubject(e.target.value)} aria-label="分類">
-          {SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-        </select>
+        <SubjectSelect value={subject} onChange={setSubject} onRandom={lottery} aria-label="分類" />
         <button type="submit" className="sc-btn primary" disabled={!title.trim()}>追加</button>
         <button type="button" className="sc-btn link" onClick={() => setOpen(false)}>閉じる</button>
       </div>
@@ -372,6 +402,9 @@ export default function ScheduleApp({ learner, onBack }) {
     }
   };
   const [finishing, setFinishing] = useState(null); // "date|id"
+  // 🎲 くじ引き（v1.94.0〜）：開いているときは { onDecide }
+  const [lottery, setLottery] = useState(null);
+  const openLottery = (onDecide) => setLottery({ onDecide });
   const [msg, setMsg] = useState(null);
   // 日ごとの折りたたみ（v1.52.0〜）。既定は今日だけ開く。開け閉めはこの端末に覚える
   const [folds, setFolds] = useState(() => loadFolds(learner));
@@ -443,7 +476,7 @@ export default function ScheduleApp({ learner, onBack }) {
   const actionsFor = (date) => ({
     patch: (id, p) => commit(updateItem(data, date, id, p)),
     save: (id, f) => {
-      commit(updateItem(data, date, id, { title: f.title, memo: f.memo, subject: f.subject, status: f.status, start: f.start, end: f.end }));
+      commit(updateItem(data, date, id, { title: f.title, memo: f.memo, subject: f.subject, status: f.status, start: f.start, end: f.end, ...(f.random ? { random: true } : {}) }));
       setEditing(null);
     },
     remove: (item) => {
@@ -481,6 +514,7 @@ export default function ScheduleApp({ learner, onBack }) {
     closeEdit: () => setEditing(null),
     openFinish: (id) => setFinishing(`${date}|${id}`),
     closeFinish: () => setFinishing(null),
+    openLottery,
   });
 
   const handleCopy = () => {
@@ -615,6 +649,7 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-item-main { min-width: 0; flex: 1; }
         .sc-item-title { font-weight: 800; font-size: 15px; word-break: break-word; }
         .sc-subject { display: inline-block; font-size: 11px; font-weight: 800; color: var(--sc); border: 1px solid var(--sc); border-radius: 999px; padding: 0 7px; margin-right: 6px; vertical-align: 1px; }
+        .sc-random { display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 800; color: #7C3AED; background: #F3E8FF; border-radius: 999px; padding: 0 6px; vertical-align: 1px; white-space: nowrap; }
         .sc-item-memo { font-size: 12.5px; color: #6B7280; margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
         .sc-item-time { font-size: 12.5px; color: #6B7280; margin-top: 3px; font-variant-numeric: tabular-nums; }
         .sc-item-time b { color: #2B2E28; }
@@ -657,6 +692,17 @@ export default function ScheduleApp({ learner, onBack }) {
         .sc-board-count { margin-left: auto; font-size: 11px; color: #A08840; }
         .sc-note { font-size: 11px; color: #9CA3AF; line-height: 1.6; margin-top: 12px; }
       `}</style>
+      {lottery && (
+        <ScheduleLottery
+          learner={learner}
+          onClose={() => setLottery(null)}
+          onDecide={(r) => {
+            lottery.onDecide(r);
+            setLottery(null);
+            setMsg({ kind: "ok", text: `🎲 くじ引きで「${candidateLabel(r)}」に決まりました。` });
+          }}
+        />
+      )}
       <div className="sc-inner">
         <button className="sc-back" onClick={onBack}>← アプリの選択にもどる</button>
         <h1 className="sc-title">🗓 スケジュール管理</h1>
@@ -796,7 +842,7 @@ export default function ScheduleApp({ learner, onBack }) {
                 onCheck={actions.check}
                 onUncheck={actions.uncheck}
               />
-              <AddForm onAdd={(f) => commit(addItem(data, date, f))} />
+              <AddForm onAdd={(f) => commit(addItem(data, date, f))} onLottery={openLottery} />
               </>}
               {open && view === "list" && <>
               {items.length === 0 && <div className="sc-empty">まだ予定がありません。</div>}
@@ -811,7 +857,7 @@ export default function ScheduleApp({ learner, onBack }) {
                   actions={actions}
                 />
               ))}
-              <AddForm onAdd={(f) => commit(addItem(data, date, f))} />
+              <AddForm onAdd={(f) => commit(addItem(data, date, f))} onLottery={openLottery} />
               </>}
             </div>
           );
