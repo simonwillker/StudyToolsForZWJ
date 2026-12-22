@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { onSyncStatus } from "./cloudSync";
 import { LEARNERS } from "./learner";
 import { getDailySummaries, displayAppName } from "./studyLog";
 
@@ -82,7 +83,10 @@ function Misses({ misses }) {
 export default function StudyHistory({ learner, onBack }) {
   const [who, setWho] = useState(learner);
   const [shown, setShown] = useState(PAGE_DAYS);
-  const days = useMemo(() => getDailySummaries(who), [who]);
+  // 同期でほかの端末の回が届いたら読み直す（開いたままでも出るように、v1.94.0〜）
+  const [rev, setRev] = useState(0);
+  useEffect(() => onSyncStatus(() => setRev((n) => n + 1)), []);
+  const days = useMemo(() => getDailySummaries(who), [who, rev]); // eslint-disable-line react-hooks/exhaustive-deps
   const color = (LEARNERS.find((l) => l.id === who) || LEARNERS[0]).color;
 
   return (
@@ -171,10 +175,12 @@ export default function StudyHistory({ learner, onBack }) {
                   <div className="sh-run-score">
                     ⭕ {x.correct}　❌ {x.attempted - x.correct}　<small>（{x.attempted}問・正解率 {pct(x.correct, x.attempted)}%）</small>
                   </div>
+                  {x.pending > 0 && <div className="sh-note">✍ 手書き {x.pending} 問の ○× がまだです（❌ で数えています）。</div>}
                   <Marks marks={x.marks} attempted={x.attempted} />
                   <Misses misses={x.misses} />
                 </div>
               ))}
+              {d.recovered && <div className="sh-note">※ ライティング・面接練習などで、v1.93 まで勉強履歴に書いていなかった回を、その記録から補って出しています。</div>}
               {d.legacy && <div className="sh-note">※ 勉強履歴を記録し始める前の日なので、残っていた記録から作った概要です（回の区切りは目安）。</div>}
             </div>
           ))

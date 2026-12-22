@@ -424,7 +424,7 @@ test("公示版：バックアップに入り、戻せる。古いバックア�
   assert.equal(B.describeBackup(old).hasBoard, false);
 });
 
-/* ---------- 🎲 ランダム（くじ引き、v1.94.0〜） ---------- */
+/* ---------- 🎲 ランダム（くじ引き、v1.95.0〜） ---------- */
 
 const L = await import("../src/scheduleLottery.js");
 

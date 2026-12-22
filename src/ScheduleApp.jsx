@@ -59,7 +59,7 @@ function StatusSelect({ value, onChange }) {
   );
 }
 
-/** 項目名と分類名が同じ（「算数」の分類で項目名も「算数」など）。v1.94.0〜 そのときは分類の印を出さない */
+/** 項目名と分類名が同じ（「算数」の分類で項目名も「算数」など）。v1.95.0〜 そのときは分類の印を出さない */
 function sameAsSubject(item) {
   const s = subjectOf(item && item.subject);
   return !!s.id && String((item && item.title) || "").trim() === s.label;
@@ -71,7 +71,7 @@ function SubjectTag({ id, title }) {
   return <span className="sc-subject" style={{ "--sc": s.color }}>{s.label}</span>;
 }
 
-/** 分類の選択。最後に「🎲 ランダム（くじ引き）」（v1.94.0〜）。ランダムのときだけ項目名の横に 🎲 が出る */
+/** 分類の選択。最後に「🎲 ランダム（くじ引き）」（v1.95.0〜）。ランダムのときだけ項目名の横に 🎲 が出る */
 function SubjectSelect({ value, onChange, ...rest }) {
   return (
     <select value={value} onChange={(e) => onChange(e.target.value)} {...rest}>
@@ -82,7 +82,7 @@ function SubjectSelect({ value, onChange, ...rest }) {
 }
 
 /**
- * 項目名の入力。分類が「🎲 ランダム」のときだけ横に 🎲 のボタン（v1.94.0〜）。
+ * 項目名の入力。分類が「🎲 ランダム」のときだけ横に 🎲 のボタン（v1.95.0〜）。
  * 押すとくじ引きの画面が開き、決まった項目名がここに入る（分類も決まった科目になるので 🎲 は消える）
  */
 function TitleInput({ random, onDice, ...rest }) {
@@ -96,7 +96,7 @@ function TitleInput({ random, onDice, ...rest }) {
   );
 }
 
-/** くじで決めた項目の小さな印（v1.94.0〜） */
+/** くじで決めた項目の小さな印（v1.95.0〜） */
 function RandomMark({ item }) {
   if (!item.random) return null;
   return <span className="sc-random" title="くじ引きで決めた項目">🎲 くじ</span>;
@@ -432,7 +432,7 @@ export default function ScheduleApp({ learner, onBack }) {
     }
   };
   const [finishing, setFinishing] = useState(null); // "date|id"
-  // 🎲 くじ引き（v1.94.0〜）：開いているときは { onDecide }
+  // 🎲 くじ引き（v1.95.0〜）：開いているときは { onDecide }
   const [lottery, setLottery] = useState(null);
   const openLottery = (onDecide) => setLottery({ onDecide });
   const [msg, setMsg] = useState(null);

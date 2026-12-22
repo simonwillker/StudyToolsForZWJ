@@ -8,6 +8,8 @@
 
 import { learnerKey } from "./learner";
 import { LEVEL_META } from "./eikenLevels";
+import { CRITERIA as WRITING_CRITERIA } from "./eikenWriting.js";
+import { STEPS as INTERVIEW_STEPS, STEP_LABEL as INTERVIEW_STEP_LABEL } from "./eikenInterview.js";
 
 /** 英検マスターのモード名。EikenApp.jsx の MODES と同じ表記 */
 export const EIKEN_MODE_LABELS = {
@@ -20,6 +22,8 @@ export const EIKEN_MODE_LABELS = {
   dialogue: "会話文",
   pronunciation: "発音練習",
   test: "模擬テスト",
+  writing: "ライティング",
+  interview: "面接練習",
 };
 
 /**
@@ -61,8 +65,15 @@ export function loadStudyLog(learner) {
 
 /** 次に答えた問題から新しい回（テスト1回ぶん）として記録する。各アプリが出題を始めるときに呼ぶ */
 let forceNewSession = true;
+/**
+ * この端末でいま続けている回（v1.94.0〜）。以前は「その日の最後の回」に足していたが、同期でほかの端末の回が
+ * 後ろに並ぶと、その回に答えを足してしまい（同期の合わせ方で片方の答えが消える）、自分の回が 2 つに分かれた。
+ * 回の始めの時刻・アプリ・内容・勉強者で、自分が始めた回を探して続ける。
+ */
+let currentRef = null;
 export function newStudySession() {
   forceNewSession = true;
+  currentRef = null;
 }
 
 /** 呼び忘れても回が分かれるように、内容が変わったときと、これだけ間があいたときも新しい回にする */
@@ -101,14 +112,18 @@ export function recordStudy(app, label, isCorrect, detail) {
   const day = store.days[date] || (store.days[date] = {});
   if (!Array.isArray(day.sessions)) day.sessions = [];
 
-  let cur = day.sessions[day.sessions.length - 1];
-  const continues =
-    cur && !forceNewSession && cur.app === app && cur.label === label && now - new Date(cur.endAt) < SESSION_GAP_MS;
+  const who = learnerKey(STORAGE_KEY);
+  let cur =
+    !forceNewSession && currentRef && currentRef.key === who && currentRef.date === date
+      ? day.sessions.find((x) => x.startAt === currentRef.startAt && x.app === currentRef.app && x.label === currentRef.label && !x.id)
+      : null;
+  const continues = cur && cur.app === app && cur.label === label && now - new Date(cur.endAt) < SESSION_GAP_MS;
   if (!continues) {
     cur = { app, label, startAt: at, endAt: at, attempted: 0, correct: 0, marks: "" };
     day.sessions.push(cur);
   }
   forceNewSession = false;
+  currentRef = { key: who, date, startAt: cur.startAt, app, label };
   cur.attempted += 1;
   if (isCorrect) cur.correct += 1;
   cur.endAt = at;
@@ -120,15 +135,147 @@ export function recordStudy(app, label, isCorrect, detail) {
       if (cur.misses.length < MAX_MISSES) cur.misses.push(miss);
     }
   }
+  return saveStore(store, at);
+}
 
+function saveStore(store, at) {
   const dates = Object.keys(store.days).sort();
   dates.slice(0, Math.max(0, dates.length - MAX_DAYS)).forEach((d) => delete store.days[d]);
   store.updatedAt = at;
   try {
     window.localStorage.setItem(learnerKey(STORAGE_KEY), JSON.stringify(store));
+    return true;
   } catch (e2) {
-    // 保存できなくても学習そのものは続けられる
+    // 保存できなくても学習そのものは続けられる（容量がいっぱいなどは storageGuard が画面に知らせる）
+    return false;
   }
+}
+
+/**
+ * テスト 1 回ぶんをまとめて記録する（v1.94.0〜）。items：[{ ok, detail? }]。
+ * opts.id を渡すと、同じ id の回がすでにあればその回を置きかえる（小学漢字の「○×つけ途中」→「記録する」など）。
+ * opts.ref：その回の元になった記録（ライティングの 1 回など）。履歴を補うときに二重に出さないために使う。
+ * opts.pending：まだ ○× をつけ終わっていない問題の数（画面に「○×つけ途中」と出す）。
+ * 返り値：保存できたら true
+ */
+export function recordStudyRun(app, label, items, opts = {}) {
+  const list = Array.isArray(items) ? items : [];
+  if (!list.length) return false;
+  const store = loadStudyLog();
+  const now = new Date();
+  const at = now.toISOString();
+  let found = null;
+  if (opts.id) {
+    Object.entries(store.days).forEach(([date, d]) => {
+      (d.sessions || []).forEach((x, i) => {
+        if (x.id === opts.id) found = { date, i, x };
+      });
+    });
+  }
+  const startAt = (found && found.x.startAt) || opts.startAt || at;
+  const run = { app, label, startAt, endAt: found ? found.x.endAt : at, attempted: 0, correct: 0, marks: "", updatedAt: at };
+  if (opts.id) run.id = opts.id;
+  if (opts.ref) run.ref = opts.ref;
+  if (opts.pending) run.pending = opts.pending;
+  list.forEach((it) => {
+    const ok = !!(it && it.ok);
+    run.attempted += 1;
+    if (ok) run.correct += 1;
+    if (run.marks.length < MAX_MARKS) run.marks += ok ? "o" : "x";
+    if (!ok) {
+      const miss = makeMiss(run.attempted, it && it.detail);
+      if (miss) {
+        if (!Array.isArray(run.misses)) run.misses = [];
+        if (run.misses.length < MAX_MISSES) run.misses.push(miss);
+      }
+    }
+  });
+  if (found) {
+    store.days[found.date].sessions[found.i] = run;
+  } else {
+    const date = localDateKey(new Date(startAt));
+    const day = store.days[date] || (store.days[date] = {});
+    if (!Array.isArray(day.sessions)) day.sessions = [];
+    day.sessions.push(run);
+  }
+  // 次に 1 問ずつ記録するアプリは新しい回から
+  forceNewSession = true;
+  currentRef = null;
+  return saveStore(store, at);
+}
+
+const levelLabelOf = (level) => (LEVEL_META.find((l) => l.level === level) || {}).levelLabel || level;
+const WRITING_KIND = { email: "Eメール", opinion: "意見論述" };
+
+/**
+ * ライティング 1 回を勉強履歴の回にする（v1.94.0〜）。観点（内容・構成・語い・文法、各 4 点）ごとに 1 問とし、3 点以上を ⭕。
+ * attempt：eikenWriting.js の saveAttempt が返す { at, level, kind, scores }
+ */
+export function writingRun(promptId, attempt) {
+  const kind = WRITING_KIND[attempt.kind] || "";
+  return {
+    app: "英検マスター",
+    label: `${levelLabelOf(attempt.level)} ${EIKEN_MODE_LABELS.writing}`,
+    items: WRITING_CRITERIA.map((c) => {
+      const v = Number(attempt.scores && attempt.scores[c.id]) || 0;
+      return { ok: v >= 3, detail: { q: `${kind}・${c.label}`, a: `${v}点`, c: "3点以上" } };
+    }),
+    opts: { startAt: attempt.at, ref: `writing:${promptId}:${attempt.at}` },
+  };
+}
+
+/** 面接練習 1 回を勉強履歴の回にする（v1.94.0〜）。音読・No.1〜5 を 1 問ずつ、○（2）を ⭕、△・× を ❌ */
+export function interviewRun(cardId, attempt) {
+  return {
+    app: "英検マスター",
+    label: `${levelLabelOf(attempt.level)} ${EIKEN_MODE_LABELS.interview}`,
+    items: INTERVIEW_STEPS.map((st) => {
+      const m = attempt.marks ? attempt.marks[st] : null;
+      return { ok: m === 2, detail: { q: INTERVIEW_STEP_LABEL[st], a: m === 1 ? "△" : m === 0 ? "×" : "（つけていない）", c: "○" } };
+    }),
+    opts: { startAt: attempt.at, ref: `interview:${cardId}:${attempt.at}` },
+  };
+}
+
+/**
+ * v1.93 まで勉強履歴に入らなかったテストを、それぞれの記録から補う（画面に出すときだけ。保存はしない）。
+ * - 英検のライティング・面接練習（記録はあるのに勉強履歴に書いていなかった）
+ * - 英検の模擬テストで、自動採点の問題がない範囲（ライティングだけ）を受けた回
+ * v1.94.0 からは受けたときに勉強履歴にも書くので、ref が同じ回はくり返さない。
+ */
+function recoveredRuns(learner, haveRefs) {
+  const out = [];
+  const add = (run) => {
+    if (!run.opts.ref || haveRefs.has(run.opts.ref) || !run.opts.startAt) return;
+    const s = { app: run.app, label: run.label, startAt: run.opts.startAt, endAt: run.opts.startAt, attempted: 0, correct: 0, marks: "", recovered: true };
+    run.items.forEach((it) => {
+      s.attempted += 1;
+      if (it.ok) s.correct += 1;
+      s.marks += it.ok ? "o" : "x";
+      if (!it.ok) {
+        const m = makeMiss(s.attempted, it.detail);
+        if (m) (s.misses || (s.misses = [])).push(m);
+      }
+    });
+    out.push(s);
+  };
+  const w = readJson(learnerKey("eikenWritingV1", learner));
+  Object.entries((w && w.prompts) || {}).forEach(([id, p]) => (p.attempts || []).forEach((a) => a && a.at && add(writingRun(id, a))));
+  const iv = readJson(learnerKey("eikenInterviewV1", learner));
+  Object.entries((iv && iv.cards) || {}).forEach(([id, c]) => (c.attempts || []).forEach((a) => a && a.at && add(interviewRun(id, a))));
+  const tr = readJson(learnerKey("eikenTestResultsV1", learner));
+  Object.entries((tr && tr.levels) || {}).forEach(([level, list]) =>
+    (list || []).forEach((r) => {
+      if (!r || !r.at || r.total) return;
+      add({
+        app: "英検マスター",
+        label: `${levelLabelOf(level)} ${EIKEN_MODE_LABELS.test}`,
+        items: [{ ok: true }],
+        opts: { startAt: r.at, ref: `test:${level}:${r.at}` },
+      });
+    })
+  );
+  return out;
 }
 
 function readJson(key) {
@@ -224,6 +371,12 @@ export function getDailySummaries(learner) {
   Object.entries(legacyDays(learner)).forEach(([date, sessions]) => {
     if (date < started) days[date] = sessions;
   });
+  const refs = new Set();
+  Object.values(days).forEach((list) => list.forEach((x) => x.ref && refs.add(x.ref)));
+  recoveredRuns(learner, refs).forEach((x) => {
+    const date = localDateKey(new Date(x.startAt));
+    (days[date] || (days[date] = [])).push(x);
+  });
   return Object.keys(days)
     .sort()
     .reverse()
@@ -248,6 +401,7 @@ export function getDailySummaries(learner) {
       const firstAt = sessions.reduce((m, x) => (x.startAt && (!m || x.startAt < m) ? x.startAt : m), null);
       const lastAt = sessions.reduce((m, x) => (x.endAt && (!m || x.endAt > m) ? x.endAt : m), null);
       const legacy = sessions.some((x) => x.legacy);
-      return { date, sessions, tests: sessions.length, attempted, correct, firstAt, lastAt, legacy };
+      const recovered = sessions.some((x) => x.recovered);
+      return { date, sessions, tests: sessions.length, attempted, correct, firstAt, lastAt, legacy, recovered };
     });
 }

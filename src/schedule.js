@@ -8,7 +8,7 @@
      { version: 1, days: { "2026-11-30": { items: [項目…] } }, removed: { 項目id: 消した時刻(ms) }, updatedAt }
      項目：{ id, title, memo, subject, status, start: "HH:MM" | "", end: "HH:MM" | "", plan: "HH:MM" | "", planMin, u: 最後に変えた時刻(ms) }
      start・end は実際にやった時刻、plan・planMin は「🧱 ブロック」で置いた予定の時刻と長さ（v1.74.0〜）
-     random: true は「🎲 ランダム」のくじ引きで決めた項目（v1.94.0〜。くじで決めていない項目にはキーが無い）
+     random: true は「🎲 ランダム」のくじ引きで決めた項目（v1.95.0〜。くじで決めていない項目にはキーが無い）
      checkedAt・checkedBy は「✅ 確認済み」（v1.76.0〜）：おうちの人が終わった宿題を確かめた時刻(ms、0 は未確認)と、
      確かめた人（家族の伝言板の「この端末はだれ？」の papa・mama など。わからなければ ""）
    - 端末をまたいだ同期（v1.48.1〜）は項目ごとに合わせる（mergeScheduleData）。
@@ -34,7 +34,7 @@ export const FINISH_STATUSES = ["done", "partial", "skipped"];
 
 export const SUBJECTS = [
   { id: "", label: "分類なし" },
-  // v1.94.0〜 教科（🎲 ランダムのくじ引きで決まる項目など）
+  // v1.95.0〜 教科（🎲 ランダムのくじ引きで決まる項目など）
   { id: "math", label: "算数", color: "#2563EB" },
   { id: "japanese", label: "国語", color: "#DC2626" },
   { id: "social", label: "社会", color: "#B45309" },
@@ -402,7 +402,7 @@ export function updateItem(data, date, id, patch) {
       if (patch[k] !== undefined) next[k] = normClock(patch[k]);
     });
     if (patch.planMin !== undefined) next.planMin = clampPlanMin(patch.planMin);
-    // くじで決めた印（v1.94.0〜）：true のときだけキーを持つ
+    // くじで決めた印（v1.95.0〜）：true のときだけキーを持つ
     if (patch.random !== undefined) {
       if (patch.random === true) next.random = true;
       else delete next.random;

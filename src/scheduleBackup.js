@@ -14,7 +14,7 @@ const FORMAT = "schedule-backup";
 const FORMAT_VERSION = 1;
 
 // v1.53.0〜 公示版（勉強のルール）もいっしょに書き出す。古いバックアップ（予定だけ）もそのまま読める
-// v1.94.0〜 🎲 くじ引きの候補も。入っていないバックアップを戻しても候補はそのまま
+// v1.95.0〜 🎲 くじ引きの候補も。入っていないバックアップを戻しても候補はそのまま
 export const BACKUP_KEYS = [STORAGE_KEY, BOARD_KEY, LOTTERY_KEY];
 const NORMALIZERS = { [STORAGE_KEY]: normalize, [BOARD_KEY]: normalizeBoard, [LOTTERY_KEY]: normalizeLotterySettings };
 

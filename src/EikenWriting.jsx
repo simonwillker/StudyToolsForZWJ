@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { getLearner } from "./learner";
+import { recordStudyRun, writingRun } from "./studyLog";
 import { CRITERIA, WORD_RANGE, countWords, wordStatus, autoChecks, totalScore, loadStore, attemptsOf, saveAttempt, summary } from "./eikenWriting";
 
 /* ============================================================
@@ -62,7 +63,12 @@ function WriteScreen({ data, prompt, level, onBack }) {
   const allScored = CRITERIA.every((c) => scores[c.id] != null);
 
   const save = () => {
-    saveAttempt(level.level, prompt.id, prompt.kind, text, scores, learner);
+    const attempt = saveAttempt(level.level, prompt.id, prompt.kind, text, scores, learner);
+    // 勉強履歴にも 1 回として残す（v1.93 までは書いていなかった。v1.94.0〜）
+    if (attempt) {
+      const r = writingRun(prompt.id, attempt);
+      recordStudyRun(r.app, r.label, r.items, r.opts);
+    }
     try {
       window.localStorage.removeItem(draftKey);
     } catch (e) {
