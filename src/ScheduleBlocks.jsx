@@ -194,7 +194,7 @@ export default function ScheduleBlocks({ date, items, isToday, onPlace, onResize
                 {...dragProps(it)}
               >
                 <div className={`sb-block-in ${small ? "small" : ""}`}>
-                  <span className="sb-block-title">{isChecked(it) ? "✅ " : it.status === "done" ? "✓ " : ""}{it.title}</span>
+                  <span className="sb-block-title">{isChecked(it) ? "✅ " : it.status === "done" ? "✓ " : ""}{it.random ? "🎲 " : ""}{it.title}</span>
                   <span className="sb-block-time">{minToClock(s)}〜{minToClock(s + len)}{st.id !== "todo" ? `・${st.label}` : ""}</span>
                 </div>
               </div>
@@ -258,7 +258,7 @@ export default function ScheduleBlocks({ date, items, isToday, onPlace, onResize
                 style={{ "--b": colorOf(it) }}
                 {...dragProps(it)}
               >
-                <span className="sb-piece-title">{it.title}</span>
+                <span className="sb-piece-title">{it.random ? "🎲 " : ""}{it.title}</span>
                 <span className="sb-piece-len"><Cells min={it.planMin} />{formatMinutes(clampPlanMin(it.planMin))}</span>
               </div>
             ))}

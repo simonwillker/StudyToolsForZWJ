@@ -424,4 +424,140 @@ test("公示版：バックアップに入り、戻せる。古いバックア�
   assert.equal(B.describeBackup(old).hasBoard, false);
 });
 
+/* ---------- 🎲 ランダム（くじ引き、v1.95.0〜） ---------- */
+
+const L = await import("../src/scheduleLottery.js");
+
+test("くじ：分類に 算数・国語・社会・理科・英語 があり、「ランダム」は保存する分類にはならない", () => {
+  ["math", "japanese", "social", "science", "english"].forEach((id) => assert.equal(S.subjectOf(id).id, id));
+  assert.equal(S.subjectOf(L.RANDOM_SUBJECT).id, "");
+  const d = S.addItem(S.emptyData(), "2026-12-21", { title: "x", subject: L.RANDOM_SUBJECT });
+  assert.equal(S.itemsOf(d, "2026-12-21")[0].subject, "");
+});
+
+test("くじ：はじめの候補は 8 つ（算数／国語 漢字テスト／社会／理科／英語 4 つ）", () => {
+  const set = L.defaultSettings();
+  assert.deepEqual(set.items.map(L.candidateLabel), ["算数", "国語 漢字テスト", "社会", "理科", "英語 聴力", "英語 文法・穴埋め", "英語 文章読む", "英語 作文"]);
+  set.items.forEach((c) => assert.ok(S.subjectOf(c.subject).id, c.title));
+});
+
+test("くじ：drawIndex は 0〜n-1 におさまり、どれも出る", () => {
+  assert.equal(L.drawIndex(8, () => 0), 0);
+  assert.equal(L.drawIndex(8, () => 0.999999), 7);
+  assert.equal(L.drawIndex(8, () => 1), 7); // 1 を返す壊れた乱数でもはみ出さない
+  assert.equal(L.drawIndex(8, () => NaN), 0);
+  assert.equal(L.drawIndex(0), -1);
+  const seen = new Set();
+  for (let i = 0; i < 8; i += 1) seen.add(L.drawIndex(8, () => (i + 0.5) / 8));
+  assert.equal(seen.size, 8);
+  // 本物の乱数でもかたよりすぎない（8000 回でどれも 700〜1300 回）
+  const counts = Array(8).fill(0);
+  for (let i = 0; i < 8000; i += 1) counts[L.drawIndex(8)] += 1;
+  counts.forEach((n) => assert.ok(n > 700 && n < 1300, String(counts)));
+  assert.equal(L.drawCandidate(L.DEFAULT_CANDIDATES, () => 0.15).candidate.title, "漢字テスト");
+  assert.equal(L.drawCandidate([], () => 0.5), null);
+});
+
+test("くじ：演出は 2〜4 秒、何周か回って引いた候補で止まり、だんだんゆっくり", () => {
+  for (let n = 2; n <= 12; n += 1) {
+    for (let target = 0; target < n; target += 1) {
+      [-1, 0, target].forEach((from) => {
+        const plan = L.spinPlan(n, target, { from, loops: 3, total: 3000 });
+        assert.equal(plan[plan.length - 1].index, target);
+        assert.ok(plan.length >= 3 * n + 1);
+        const sum = plan.reduce((a, p) => a + p.delay, 0);
+        assert.equal(sum, 3000);
+        plan.forEach((p) => assert.ok(p.index >= 0 && p.index < n && p.delay > 0));
+        // 光は 1 つずつ隣へ
+        plan.slice(1).forEach((p, k) => assert.equal(p.index, (plan[k].index + 1) % n));
+        assert.ok(plan[plan.length - 1].delay > plan[0].delay * 3);
+      });
+    }
+  }
+  const sum = (p) => p.reduce((a, x) => a + x.delay, 0);
+  assert.equal(sum(L.spinPlan(8, 3, { total: 99999 })), L.SPIN_MAX_MS);
+  assert.equal(sum(L.spinPlan(8, 3, { total: 10 })), L.SPIN_MIN_MS);
+  assert.deepEqual(L.spinPlan(8, 8), []);
+  assert.deepEqual(L.spinPlan(0, 0), []);
+});
+
+test("くじ：決まった候補が分類と項目名でスケジュールに入り、印は保存・同期・バックアップで残る", () => {
+  const f = L.itemFieldsFromCandidate({ subject: "japanese", title: "漢字テスト" }, "20 問");
+  assert.deepEqual(f, { title: "漢字テスト", subject: "japanese", memo: "20 問", random: true });
+  let d = S.addItem(S.emptyData(), "2026-12-21", f);
+  d = S.addItem(d, "2026-12-21", { title: "ふつう", subject: "eiken" });
+  const [a, b] = S.itemsOf(d, "2026-12-21");
+  assert.equal(a.subject, "japanese");
+  assert.equal(a.title, "漢字テスト");
+  assert.equal(a.random, true);
+  assert.equal("random" in b, false); // くじで決めていない項目の形は今までどおり
+  // 開始・終了・状態はいつもどおり
+  d = S.startItem(d, "2026-12-21", a.id, new Date(2026, 11, 21, 17, 0));
+  d = S.finishItem(d, "2026-12-21", a.id, "done", new Date(2026, 11, 21, 17, 30));
+  const done = S.itemsOf(d, "2026-12-21")[0];
+  assert.equal(done.status, "done");
+  assert.equal(S.durationMinutes(done), 30);
+  assert.equal(done.random, true);
+  // normalize（読み込み・同期）で残る。壊れた値は付けない
+  assert.equal(S.normalize(JSON.parse(JSON.stringify(d))).days["2026-12-21"].items[0].random, true);
+  const odd = S.normalize({ days: { "2026-12-21": { items: [{ id: "x", title: "t", random: "yes" }] } } });
+  assert.equal("random" in odd.days["2026-12-21"].items[0], false);
+  // 編集で分類を手で変えたら印は外れる（random: false）、印のない項目に false を渡してもキーは増えない
+  const off = S.updateItem(d, "2026-12-21", a.id, { subject: "math", random: false });
+  assert.equal("random" in S.itemsOf(off, "2026-12-21")[0], false);
+  const off2 = S.updateItem(d, "2026-12-21", b.id, { title: "ふつう2", random: false });
+  assert.equal("random" in S.itemsOf(off2, "2026-12-21")[1], false);
+  assert.equal(S.updateItem(off, "2026-12-21", a.id, { random: true }).days["2026-12-21"].items[0].random, true);
+  const m = S.mergeScheduleData(d, S.emptyData());
+  assert.equal(m.days["2026-12-21"].items[0].random, true);
+  // 前の週のコピーには印を付けない（コピーしたのはくじで決めていない）
+  const c = S.copyPreviousWeek(d, S.addDays(S.weekStart("2026-12-21"), 7));
+  const copied = S.itemsOf(c.data, "2026-12-28");
+  assert.equal(copied[0].subject, "japanese");
+  assert.equal("random" in copied[0], false);
+});
+
+test("くじ：候補の編集は勉強者ごとに保存、2 つ未満・壊れた値ははじめの候補、同じものは 1 つ", () => {
+  assert.equal(L.loadLotterySettings("ZY").items.length, 8);
+  const saved = L.saveLotterySettings([
+    { subject: "math", title: " 計算 ドリル " },
+    { subject: "math", title: "計算 ドリル" },
+    { subject: "science", title: "" },
+    { subject: "nope", title: "" },
+    { subject: "english", title: "x".repeat(50) },
+  ], "ZY", new Date("2026-12-21T00:00:00Z"));
+  assert.deepEqual(saved.items, [
+    { subject: "math", title: "計算 ドリル" },
+    { subject: "science", title: "理科" },
+    { subject: "english", title: "x".repeat(L.MAX_TITLE) },
+  ]);
+  assert.equal(L.loadLotterySettings("ZY").items.length, 3);
+  assert.equal(L.loadLotterySettings("Guest").items.length, 8); // ほかの勉強者はそのまま
+  assert.equal(window.localStorage.getItem("scheduleLotterySettingsV1::ZY") !== null, true);
+  assert.equal(L.saveLotterySettings([{ subject: "math", title: "a" }], "ZY"), null);
+  assert.equal(L.loadLotterySettings("ZY").items.length, 3); // 失敗したら前のまま
+  const many = Array.from({ length: 20 }, (_, i) => ({ subject: "math", title: `t${i}` }));
+  assert.equal(L.saveLotterySettings(many, "ZY").items.length, L.MAX_CANDIDATES);
+  assert.equal(L.normalizeLotterySettings({ items: "x" }).items.length, 8);
+  assert.equal(L.normalizeLotterySettings(null).items.length, 8);
+  assert.equal(L.resetLotterySettings("ZY").items.length, 8);
+  assert.equal(L.loadLotterySettings("ZY").items.length, 8);
+});
+
+test("くじ：候補は同期の対象（キーまるごと新しいほう）で、バックアップに入り戻せる", () => {
+  const a = JSON.stringify({ version: 1, items: [{ subject: "math", title: "A" }, { subject: "math", title: "B" }] });
+  const b = JSON.stringify({ version: 1, items: [{ subject: "english", title: "C" }, { subject: "english", title: "D" }] });
+  const m = mergeRecords({ scheduleLotterySettingsV1: { t: 100, v: a } }, { scheduleLotterySettingsV1: { t: 200, v: b } }, { scheduleLotterySettingsV1: a });
+  assert.equal(JSON.parse(m.scheduleLotterySettingsV1.v).items[0].title, "C");
+  L.saveLotterySettings([{ subject: "math", title: "X" }, { subject: "social", title: "Y" }], "Guest");
+  const backup = B.buildBackup("Guest");
+  assert.equal(backup.data.scheduleLotterySettingsV1.items.length, 2);
+  L.resetLotterySettings("Guest");
+  B.applyBackup(B.parseBackup(JSON.stringify(backup)).backup, "Guest");
+  assert.equal(L.loadLotterySettings("Guest").items[1].title, "Y");
+  // 候補の入っていない古いバックアップを戻しても候補は消えない
+  B.applyBackup({ format: "schedule-backup", version: 1, data: { scheduleV1: { version: 1, days: {} } } }, "Guest");
+  assert.equal(L.loadLotterySettings("Guest").items[1].title, "Y");
+});
+
 console.log(`\n✅ ${passed} 件すべて成功\n`);
